@@ -300,7 +300,7 @@ void game_finish(void)
 	io_write8(tile_chip_scroll_control, 0u);
 	clear_sprites();
 	clear_tile_layers();
-	score_address = marge_score_ADDRESS;
+	score_address = seat_1_score_ADDRESS;
 	finish_scores_left = 4u;
 	do
 	{

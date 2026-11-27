@@ -467,32 +467,32 @@ void ignore_interrupt(void)
 void apply_settings(void)
 {
 	uint8_t coinage = 0, output = 0, sprite_control = 0;
-	uint16_t settings = 0, u = 0, x = 0, y = 0;
-	uint8_t stack = 0, stack_2 = 0, stack_3 = 0;
-	uint8_t t2 = 0, t3 = 0, lives_chosen = 0, difficulty_chosen = 0, attract_sound_chosen = 0, flip_chosen = 0, stereo_chosen = 0, extra_coins_chosen = 0;
-	uint16_t t1 = 0;
+	uint16_t coinage_table = 0, settings = 0, settings_again = 0, slot = 0;
+	uint8_t settings_low = 0, settings_high = 0, coinage_kept = 0;
+	uint8_t slots_left_before = 0, slots_mode = 0, lives_chosen = 0, difficulty_chosen = 0, attract_sound_chosen = 0, flip_chosen = 0, stereo_chosen = 0, extra_coins_chosen = 0;
+	uint16_t setting_place = 0;
 
 	settings = coin_setting_ADDRESS;
-	u = coinages_ADDRESS;
-	y = slot_credits_ADDRESS;
+	coinage_table = coinages_ADDRESS;
+	slot = slot_credits_ADDRESS;
 	scratch_f0(0) = 2u;
-	stack_2 = 0x59u;
-	stack = 0xF1u;
+	settings_high = 0x59u;
+	settings_low = 0xF1u;
 	do
 	{
-		t1 = settings;
-		settings = t1 + 1u;
-		coinage = DATA8(u + (int8_t)mem_read8(t1));
-		stack_3 = coinage;
-		mem_write8(y + 6u, coinage & 0xFu);
-		mem_write8(y + 5u, (((stack_3 >> 1) >> 1) >> 1) >> 1);
-		y += 8u;
-		t2 = scratch_f0(0);
-		scratch_f0(0) = t2 - 1u;
-	} while (t2 != 1u);
-	x = ((uint32_t)stack_2 << 8) | stack;
-	t3 = io_read8(x + 7u);
-	if (t3 == 0u)
+		setting_place = settings;
+		settings = setting_place + 1u;
+		coinage = DATA8(coinage_table + (int8_t)mem_read8(setting_place));
+		coinage_kept = coinage;
+		mem_write8(slot + 6u, coinage & 0xFu);
+		mem_write8(slot + 5u, (((coinage_kept >> 1) >> 1) >> 1) >> 1);
+		slot += 8u;
+		slots_left_before = scratch_f0(0);
+		scratch_f0(0) = slots_left_before - 1u;
+	} while (slots_left_before != 1u);
+	settings_again = ((uint32_t)settings_high << 8) | settings_low;
+	slots_mode = io_read8(settings_again + 7u);
+	if (slots_mode == 0u)
 	{
 		separate_coin_slots = 1u;
 		four_coin_slots = 1u;
@@ -502,13 +502,13 @@ void apply_settings(void)
 		separate_coin_slots = 0u;
 		four_coin_slots = 0u;
 	}
-	lives_chosen = io_read8(x + 4u);
+	lives_chosen = io_read8(settings_again + 4u);
 	lives_per_credit = lives_chosen + 1u;
-	difficulty_chosen = io_read8(x + 3u);
+	difficulty_chosen = io_read8(settings_again + 3u);
 	difficulty_setting = difficulty_chosen;
-	attract_sound_chosen = io_read8(x + 5u);
+	attract_sound_chosen = io_read8(settings_again + 5u);
 	attract_sound = attract_sound_chosen;
-	flip_chosen = io_read8(x + 6u);
+	flip_chosen = io_read8(settings_again + 6u);
 	if (flip_chosen != 0u)
 	{
 		io_write8(tile_chip_flip, 1u);
@@ -536,11 +536,11 @@ void apply_settings(void)
 	sprite_scroll_x_pad = 0u;
 	sprite_scroll_y_pad = 0u;
 	output = 0x30u;
-	stereo_chosen = io_read8(x + 8u);
+	stereo_chosen = io_read8(settings_again + 8u);
 	if (stereo_chosen != 0u)
 		output |= 4u;
 	board_output = output;
-	extra_coins_chosen = io_read8(x + 9u);
+	extra_coins_chosen = io_read8(settings_again + 9u);
 	first_credit_extra_coins = extra_coins_chosen;
 }
 

@@ -140,7 +140,7 @@ uint16_t cemetery_obstacle_start(uint16_t object)
 		return u;
 	}
 	parameter_2 = OBJECT(object)->parameter;
-	OBJECT(object)->cemetery_obstacle.holds_food = TABLE8(cemetery_obstacle_food, (uint16_t)((uint8_t)((((((uint8_t)marge_score + (uint8_t)homer_score + (uint8_t)bart_score + (uint8_t)lisa_score) & 7u) << 1) << 1) << 1) + (int8_t)parameter_2));
+	OBJECT(object)->cemetery_obstacle.holds_food = TABLE8(cemetery_obstacle_food, (uint16_t)((uint8_t)((((((uint8_t)seat_1_score + (uint8_t)seat_2_score + (uint8_t)bart_score + (uint8_t)lisa_score) & 7u) << 1) << 1) << 1) + (int8_t)parameter_2));
 	x_table = cemetery_obstacle_xs_ADDRESS;
 	parameter_3 = OBJECT(object)->parameter;
 	entry_x = cemetery_obstacle_xs[(int8_t)((uint8_t)((uint32_t)parameter_3 << 1)) / 2];

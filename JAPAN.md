@@ -184,9 +184,20 @@ As of 27-11-2026:
       register here (`japan_symbols.txt`). 184 lines of `symbols.txt` and 76 of `sound_symbols.txt` are still held
       back (`#? `), with 20 and 45 lines about them: 148 locals (those carried by hand under another routine, the
       ones of the 16 routines the Japanese program does not have, and the ones whose instructions are gone) and
-      the lines of those 16 routines. No function of `src/` is left without a name (`sub_0xxxxx`): the entries of
-      tables that are no routine's start in the listing have theirs too. `src/sound/unused_effects.c` waits for
-      its `file` line
+      the lines of those 16 routines. No function of the 053248's C is left without a name (`sub_0xxxxx`): the
+      entries of tables that are no routine's start in the listing have theirs too. The sound program's C has
+      52 (`sound_XXXX`), and `src/sound/unused_effects.c` waits for its `file` line
+- [ ] The C as readable as the World decompilation's. Upstream's meter (`tools/noise_report.py`, the World figures
+      in brackets): 457 parameters and locals named after a register (187), 341 values named by a number (0), 58
+      stack slots named after their offset (0), 165 addresses of memory with no name (0), 103 functions with no
+      comment (1), 480 of 3,609 prototypes other than the World ones; 84.1% of the functions with none of it
+      (85.6%). Done so far: the gauges' records as the Japanese program lays them out (the World structure put
+      its field names on the wrong bytes), the seats' score, state and play status under their own names, the
+      locals of some 20 of its own and of its most changed routines, and one `unread` line that took U out of
+      360 prototypes. Left: the seats' 12 bytes of the player record (no structure of their own: the C reads them
+      as `PLAYER(player + 0x1B)->` with the World record's field names), the rest of the locals, the sound
+      program's, and the causes of the other prototypes (each a routine of the Japanese program's that takes or
+      hands back a register the World one does not)
 - [ ] The comments of `symbols.txt` are the World program's: the places they quote are moved where matched, the CPU
       addresses in their quotes are not
 - [x] The changed functions read one by one against the World's ([JAPAN_CHANGES.md](JAPAN_CHANGES.md)): the 304

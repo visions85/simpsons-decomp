@@ -496,7 +496,7 @@ void name_entry_rank_players(void)
 	ranked = name_entry_ranking;
 	io_write8(name_entry_ranking, 0u);
 	io_write8(0x3862u, 1u);
-	if (marge_score < homer_score)
+	if (seat_1_score < seat_2_score)
 	{
 		io_write8(ranked, 1u);
 		mem_write8(ranked + 2u, 0u);

@@ -3149,7 +3149,7 @@ void game_start_join_players(void);
 void game_start_run_portraits(void);
 void player_select_show_cursor(uint16_t seat_record);
 void portrait_run(uint16_t object, uint16_t test_player);
-void portrait_start(uint16_t object, uint16_t u);
+void portrait_start(uint16_t object, uint16_t record);
 uint16_t portrait_animate(uint16_t object, uint16_t u);
 void portrait_first_frames(uint16_t object);
 void portrait_blink_now_and_then(uint16_t object);
@@ -3731,8 +3731,8 @@ void eeprom_sum(void);
 /* system/inputs.c: the coin slots, the credits and the players' controls, read at each IRQ */
 uint32_t coin_inserted(uint16_t coin_bit);
 void add_coin(uint16_t slot);
-void read_controls(uint16_t controls, uint16_t *p_port, uint16_t *p_d);
-void update_controls(uint16_t controls, uint16_t *p_port, uint16_t *p_d);
+void read_controls(uint16_t controls, uint16_t *p_port, uint16_t *p_pressed_pair);
+void update_controls(uint16_t controls, uint16_t *p_port, uint16_t *p_seat);
 
 /* system/interrupts.c: the IRQ's handler (the K052109's, at VBLANK: the inputs, the coin counters, the jobs) and the FIRQ's (the sprite DMA's) */
 void irq_handler(void);
@@ -3825,7 +3825,7 @@ void vector_queue_job(uint16_t job);
 void vector_reset_sound(void);
 uint16_t enemy_hurt(uint16_t object);
 uint32_t vector_check_landing(uint16_t object);
-void vector_print_big_digit(uint16_t x, uint16_t d);
+void vector_print_big_digit(uint16_t x, uint16_t digit_and_colour);
 void unused_vector_take_floor_priority(uint16_t object);
 uint16_t vector_set_walk_speed_by_direction(uint16_t object, uint16_t u, uint16_t heading);
 void unused_vector_no_op_3(void);

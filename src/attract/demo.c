@@ -190,7 +190,7 @@ void demo_start(void)
 void demo_play(uint16_t palette_job)
 {
 	uint8_t controls_2 = 0, kind = 0;
-	uint16_t controls = 0, d = 0, input_step = 0, object = 0, playback = 0, port = 0, request = 0;
+	uint16_t controls = 0, input_step = 0, object = 0, playback = 0, port = 0, request = 0, seat = 0;
 	uint8_t t1 = 0, step_frames_left = 0, frames = 0, t2 = 0;
 	uint16_t demo_frames_left = 0;
 
@@ -253,13 +253,13 @@ void demo_play(uint16_t palette_job)
 	marge_demo_controls = ~marge_demo_controls;
 	port = marge_demo_controls_ADDRESS;
 	controls = 0x4A30u;
-	d = 0u;
-	update_controls(controls, &port, &d);
+	seat = 0u;
+	update_controls(controls, &port, &seat);
 	homer_demo_controls = ~homer_demo_controls;
 	port = homer_demo_controls_ADDRESS;
 	controls = 0x4A33u;
-	d = 0x100u;
-	update_controls(controls, &port, &d);
+	seat = 0x100u;
+	update_controls(controls, &port, &seat);
 	game_mode_frame();
 	in_attract = 1u;
 }

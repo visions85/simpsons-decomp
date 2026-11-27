@@ -1391,34 +1391,34 @@ uint32_t bonus_timer_tick(void)
    not shown. */
 void bonus_draw_timer(void)
 {
-	uint8_t a = 0, b = 0;
-	uint16_t d = 0, x = 0;
-	uint8_t stack = 0;
-	uint8_t t1 = 0;
+	uint8_t b = 0, colour = 0, seconds = 0;
+	uint16_t digit_and_colour = 0, x = 0;
+	uint8_t value_kept = 0;
+	uint8_t tens = 0;
 
-	b = bonus_seconds;
-	a = 2u;
+	seconds = bonus_seconds;
+	colour = 2u;
 	x = 0x2161u;
-	stack = b;
-	t1 = (((b >> 1) >> 1) >> 1) >> 1;
-	b = t1;
-	if (t1 == 0u)
+	value_kept = seconds;
+	tens = (((seconds >> 1) >> 1) >> 1) >> 1;
+	b = tens;
+	if (tens == 0u)
 		b = 0u;
 	else
 		b += 0x30u;
-	d = ((uint32_t)a << 8) | b;
-	vector_print_big_digit(x, d);
+	digit_and_colour = ((uint32_t)colour << 8) | b;
+	vector_print_big_digit(x, digit_and_colour);
 	x += 2u;
-	d = ((uint32_t)a << 8) | (uint8_t)((stack & 0xFu) + 0x30u);
-	vector_print_big_digit(x, d);
+	digit_and_colour = ((uint32_t)colour << 8) | (uint8_t)((value_kept & 0xFu) + 0x30u);
+	vector_print_big_digit(x, digit_and_colour);
 	b = bonus_frames;
-	stack = b;
+	value_kept = b;
 	x += 3u;
-	d = ((uint32_t)a << 8) | (uint8_t)(((((b >> 1) >> 1) >> 1) >> 1) + 0x30u);
-	vector_print_big_digit(x, d);
+	digit_and_colour = ((uint32_t)colour << 8) | (uint8_t)(((((b >> 1) >> 1) >> 1) >> 1) + 0x30u);
+	vector_print_big_digit(x, digit_and_colour);
 	x += 2u;
-	d = ((uint32_t)a << 8) | (uint8_t)((stack & 0xFu) + 0x30u);
-	vector_print_big_digit(x, d);
+	digit_and_colour = ((uint32_t)colour << 8) | (uint8_t)((value_kept & 0xFu) + 0x30u);
+	vector_print_big_digit(x, digit_and_colour);
 }
 
 /* Bonus 1: puts each player's balloon and its three parts (the character blowing, the part between and

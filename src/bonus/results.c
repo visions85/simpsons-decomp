@@ -889,7 +889,7 @@ void bonus_add_score(uint16_t object, uint16_t points)
 		character = bonus_add_score_table[(int8_t)((uint8_t)(box_offset >> 6))];
 	}
 	seat_offset = mem_read8(character_seats_ADDRESS + (int8_t)character) * 8u;
-	score_place = marge_score_ADDRESS + seat_offset;
+	score_place = seat_1_score_ADDRESS + seat_offset;
 	score_before = mem_read16(score_place);
 	a = (uint8_t)(score_before >> 8);
 	t1 = ((uint32_t)a << 8) | (uint8_t)score_before;

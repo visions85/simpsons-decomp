@@ -19,7 +19,7 @@ void irq_handler(void)
 {
 	uint32_t zero = 0, negative = 0, overflow = 0, coin_dropped = 0;
 	uint8_t control = 0, output = 0, scroll_x_high = 0, sprite_control = 0;
-	uint16_t coin_bit = 0, command = 0, controls = 0, d = 0, port = 0, queue_place = 0, request = 0, slot = 0, u = 0;
+	uint16_t coin_bit = 0, command = 0, controls = 0, d = 0, port = 0, pressed_pair = 0, queue_place = 0, request = 0, slot = 0, u = 0;
 	uint8_t saved_board_control = 0;
 	uint8_t coin_port = 0, t1 = 0, t2 = 0, mode_before_firq = 0, test_inputs = 0, sound_irq_read = 0, watchdog_read = 0;
 	uint16_t t3 = 0, t4 = 0, sound_slot_place = 0, sound_command = 0, t5 = 0, t6 = 0, layer_a_x = 0, layer_a_chip_x = 0, layer_a_x_swapped = 0, layer_b_x = 0, layer_b_chip_x = 0, layer_b_x_swapped = 0, kept_layer_a_x = 0, kept_layer_a_y = 0, kept_layer_b_x = 0, kept_layer_b_y = 0, camera_x_low = 0, camera_y_low = 0, cemetery_scroll_low = 0;
@@ -193,8 +193,8 @@ void irq_handler(void)
 	run_palette_jobs();
 	port = player_1_input_port;
 	controls = 0x4A30u;
-	d = 0u;
-	read_controls(controls, &port, &d);
+	pressed_pair = 0u;
+	read_controls(controls, &port, &pressed_pair);
 	u = player_2_input_port;
 	controls = 0x4A33u;
 	d = 0x100u;

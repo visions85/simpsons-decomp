@@ -739,7 +739,7 @@ uint16_t end_game(void)
 	step_subphase = 0u;
 	step_countdown = 0u;
 	players_going_on = 0u;
-	play_status = marge_play_status_ADDRESS;
+	play_status = seat_1_play_status_ADDRESS;
 	health_address = 0x49D2u;
 	players_left = 4u;
 	do
@@ -767,8 +767,8 @@ uint16_t end_game(void)
 	}
 	u = reset_for_play();
 	game_mode = 1u;
-	marge_state = 0u;
-	homer_state = 0u;
+	seat_1_state = 0u;
+	seat_2_state = 0u;
 	bart_state = 0u;
 	lisa_state = 0u;
 	return u;

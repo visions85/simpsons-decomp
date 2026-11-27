@@ -782,9 +782,9 @@ uint32_t vector_check_landing(uint16_t object)
 }
 
 /* Jumps to print_big_digit. */
-void vector_print_big_digit(uint16_t x, uint16_t d)
+void vector_print_big_digit(uint16_t x, uint16_t digit_and_colour)
 {
-	print_big_digit(x, d);
+	print_big_digit(x, digit_and_colour);
 }
 
 /* Unused: jumps to unused_take_floor_priority. */

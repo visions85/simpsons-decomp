@@ -110,8 +110,8 @@ uint16_t reset_sprites_and_objects(void)
 uint16_t reset_for_game(void)
 {
 	palette_clear_and_flash();
-	marge_score = 0u;
-	homer_score = 0u;
+	seat_1_score = 0u;
+	seat_2_score = 0u;
 	bart_score = 0u;
 	lisa_score = 0u;
 	return reset_for_play();

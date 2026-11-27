@@ -77,7 +77,7 @@ void check_players_out(void)
 	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 
-	if (marge_play_status == 2u || homer_play_status == 2u)
+	if (seat_1_play_status == 2u || seat_2_play_status == 2u)
 		return;
 	command = 0xA100u;
 	queue_sound_always(command, &zero, &negative, &overflow, &carry);
@@ -103,7 +103,7 @@ uint16_t continue_screen(uint16_t countdown_address)
 	uint8_t old_seconds = 0, seconds_sum = 0, record_state = 0, old_seconds_2 = 0, seconds_sum_2 = 0, record_state_2 = 0;
 	uint16_t countdown = 0, credit_given = 0, countdown_2 = 0, countdown_3 = 0;
 
-	if (marge_play_status != 0u || homer_play_status != 0u)
+	if (seat_1_play_status != 0u || seat_2_play_status != 0u)
 	{
 		window_bank = 0x20u;
 		set_lines(window_bank);
@@ -252,7 +252,7 @@ uint16_t continue_screen(uint16_t countdown_address)
    and the step's part set to 1. */
 void game_phase_check_choosing(void)
 {
-	if (marge_play_status == 2u || homer_play_status == 2u)
+	if (seat_1_play_status == 2u || seat_2_play_status == 2u)
 	{
 		objects_frozen = 0u;
 		mode_phase = 1u;

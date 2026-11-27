@@ -168,21 +168,22 @@ void job_set_text_colour(uint8_t colour)
 	text_colour = colour;
 }
 
-/* Job 3: adds score_additions' entry B to Marge's score (player 1). */
+/* Job 3: adds score_additions' entry B to the first seat's score (the World program's first player is
+   Marge: the routine keeps its name). */
 void job_add_marge_score(uint8_t addition)
 {
 	uint16_t score = 0;
 
-	score = marge_score_ADDRESS;
+	score = seat_1_score_ADDRESS;
 	add_score(score, addition);
 }
 
-/* Job 4: adds score_additions' entry B to Homer's score (player 2). */
+/* Job 4: adds score_additions' entry B to the second seat's score. */
 void job_add_homer_score(uint8_t addition)
 {
 	uint16_t score = 0;
 
-	score = homer_score_ADDRESS;
+	score = seat_2_score_ADDRESS;
 	add_score(score, addition);
 }
 

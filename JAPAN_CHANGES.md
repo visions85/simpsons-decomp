@@ -121,6 +121,8 @@ The Japanese program is a later build of the same source, tidied:
   up from the table at 7790 with state 5 (`stage_8_end_late_run_steps`); `stage_8_end_run_family` runs the 18
   objects from 4D40 that are on (World: 7 from 5280).
 - `stage_6_end_effect`: no sound AB, another value (0200 to 01B0).
+- Stage 6 has a step more before its closing scene (`stage_6_before_closing_scene`), which runs the events' actor on
+  script 50: the World program has that routine (`unused_events_actor_50`) and never calls it.
 - `story_1_redraw`: a value FFF0 is 0000.
 - `dream_wave_draw_lines`: 0196 is 01A6 (and `dream_wave_straighten`, below).
 
@@ -175,8 +177,12 @@ The Japanese program is a later build of the same source, tidied:
   `boss_ball_fly_out` (a random part in its z speed), `robot_setup` (30 to 20).
 - `hat_goon_throw_release`, `hat_goon_throw_wait`: the goon no longer keeps the hat it threw in field 40, nor
   ends its wait when the hat is gone; the wait is 10 frames (World: 30); `goon_hat_floor_priority` (0201 to 0401).
+  The hat does not come back: `goon_hat_turn_back` and `goon_hat_return` are in the program and no table of the
+  bank has them.
 - `cemetery_umbrella_goon_set_up` (88 to C8), `cemetery_umbrella_goon_float_down`: falls faster (60 for 10), slows
   near the floor and says when it is down (`cemetery_umbrella_goon_descend` does the rest).
+- `wandering_zombie_update` (the kind 97 zombie that rises after a wait, walks and sinks back): its jump table's
+  slot goes to a return. Its eight routines are still in the program and nothing runs them.
 - `gorilla_back_off_end`: takes its target's `shadow_player` bits into its points' field; `knight_fall`: a state 4
   when it is carried.
 

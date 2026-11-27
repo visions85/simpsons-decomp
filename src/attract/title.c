@@ -199,11 +199,11 @@ void coin_title_start(void)
 void coin_title_draw(void)
 {
 	uint32_t zero = 0, negative = 0, overflow = 0, past_99 = 0;
-	uint8_t a = 0, b = 0;
-	uint16_t command = 0, d = 0, ignored16 = 0, place = 0, text_number = 0, u = 0;
-	uint8_t stack = 0;
+	uint8_t credits_bcd = 0, credits_low = 0;
+	uint16_t command = 0, count = 0, ignored16 = 0, place = 0, text_number = 0, u = 0;
+	uint8_t credits_kept = 0;
 	uint8_t discarded_read = 0;
-	uint16_t t1 = 0;
+	uint16_t credits_now = 0;
 
 	if (layer_clear_pending != 0u)
 		return;
@@ -222,21 +222,21 @@ void coin_title_draw(void)
 	}
 	text_number = 0x14u;
 	print_game_text(text_number);
-	t1 = credits;
-	b = (uint8_t)t1;
-	if ((uint16_t)(((uint32_t)(t1 >> 8) << 8) | b) > 0xFFu)
-		b = 0xFFu;
-	stack = b;
+	credits_now = credits;
+	credits_low = (uint8_t)credits_now;
+	if ((uint16_t)(((uint32_t)(credits_now >> 8) << 8) | credits_low) > 0xFFu)
+		credits_low = 0xFFu;
+	credits_kept = credits_low;
 	window_bank = 0x20u;
 	set_lines(window_bank);
-	d = stack;
-	vector_gauges_byte_to_bcd(&d, &past_99);
-	a = (uint8_t)(d >> 8);
+	count = credits_kept;
+	vector_gauges_byte_to_bcd(&count, &past_99);
+	credits_bcd = (uint8_t)(count >> 8);
 	if (past_99)
-		a = 0x99u;
+		credits_bcd = 0x99u;
 	place = 0x2756u;
-	d = (uint32_t)a << 8;
-	print_bcd_digits(place, d);
+	count = (uint32_t)credits_bcd << 8;
+	print_bcd_digits(place, count);
 	layer_a_scroll_x = 0xFF80u;
 	layer_b_scroll_x = 0x80u;
 }

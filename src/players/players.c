@@ -611,11 +611,11 @@ void player_out(uint16_t player, uint16_t slot)
 void player_join(uint16_t player)
 {
 	uint32_t in_high_scores = 0;
-	uint8_t a = 0, b = 0;
-	uint16_t d = 0, y = 0;
+	uint8_t a = 0, b = 0, character = 0, seat_character = 0;
+	uint16_t counters = 0, d = 0;
 	uint8_t stack = 0, stack_2 = 0, stack_3 = 0;
-	uint8_t initial_3 = 0, t4 = 0;
-	uint16_t play_status = 0, pressed = 0, state = 0, pressed_2 = 0, credits_before = 0, credits_left = 0, countdown = 0, state_2 = 0, score = 0, last_score = 0, score_2 = 0, t1 = 0, t2 = 0, initial = 0, t3 = 0, t5 = 0, t6 = 0, t7 = 0, t8 = 0, t9 = 0;
+	uint8_t initial_3 = 0, tries_before = 0;
+	uint16_t play_status = 0, pressed = 0, state = 0, pressed_2 = 0, credits_before = 0, credits_left = 0, countdown = 0, state_2 = 0, score = 0, last_score = 0, score_2 = 0, t1 = 0, t2 = 0, initial = 0, character_address = 0, character_and_bit = 0, cursor_address = 0, t3 = 0, play_status_address = 0, state_address = 0;
 
 	play_status = PLAYER(player)->play_status;
 	mem_write8(play_status, 0u);
@@ -661,9 +661,9 @@ void player_join(uint16_t player)
 			stack = (uint8_t)player;
 			stack_3 = a;
 			t2 = (((uint32_t)(PLAYER(player + 0x1Bu)->score & 0xFFu) << 8u) | PLAYER(player + 0x1Bu)->initial_1);
-			a = mem_read8(t2);
-			new_high_score_player = a;
-			player = player_records[(int8_t)((uint8_t)((uint32_t)a << 1)) / 2];
+			seat_character = mem_read8(t2);
+			new_high_score_player = seat_character;
+			player = player_records[(int8_t)((uint8_t)((uint32_t)seat_character << 1)) / 2];
 			initial = (((uint32_t)PLAYER(player)->initial_1 << 8u) | PLAYER(player)->initial_2);
 			b = (uint8_t)initial;
 			new_high_score = ((uint32_t)(initial >> 8) << 8) | b;
@@ -674,10 +674,10 @@ void player_join(uint16_t player)
 			insert_high_score(d);
 		}
 	}
-	t3 = mem_read16(player + 0x25u);
-	a = mem_read8(t3);
-	stack = a;
-	d = (d & 0xFFu) | ((uint32_t)a << 8);
+	character_address = mem_read16(player + 0x25u);
+	character = mem_read8(character_address);
+	stack = character;
+	d = (d & 0xFFu) | ((uint32_t)character << 8);
 	d = character_bit(d);
 	b = (uint8_t)d;
 	new_high_score = ((uint32_t)stack << 8) | b;
@@ -693,22 +693,22 @@ void player_join(uint16_t player)
 			new_high_score_initial_2 = 1u;
 			new_high_score_initial_1 = 0u;
 		}
-		t4 = new_high_score_initial_3;
-		new_high_score_initial_3 = t4 - 1u;
-	} while (t4 != 1u);
-	t5 = new_high_score;
-	b = t5 | characters_taken;
-	t6 = mem_read16(player + 0x1Du);
-	mem_write8(t6, t5 >> 8);
+		tries_before = new_high_score_initial_3;
+		new_high_score_initial_3 = tries_before - 1u;
+	} while (tries_before != 1u);
+	character_and_bit = new_high_score;
+	b = character_and_bit | characters_taken;
+	cursor_address = mem_read16(player + 0x1Du);
+	mem_write8(cursor_address, character_and_bit >> 8);
 	characters_taken = b;
-	t7 = mem_read16(player + 7u);
-	y = t7;
-	mem_write8(y, 5u);
-	mem_write8(y + 1u, 0u);
-	t8 = mem_read16(player + 0x19u);
-	mem_write8(t8, 1u);
-	t9 = mem_read16(player + 0x17u);
-	mem_write8(t9, 2u);
+	t3 = mem_read16(player + 7u);
+	counters = t3;
+	mem_write8(counters, 5u);
+	mem_write8(counters + 1u, 0u);
+	play_status_address = mem_read16(player + 0x19u);
+	mem_write8(play_status_address, 1u);
+	state_address = mem_read16(player + 0x17u);
+	mem_write8(state_address, 2u);
 }
 
 /* A seat's state 2, on PLAYER SELECT: counts its count down (60 frames each; in the game's first step

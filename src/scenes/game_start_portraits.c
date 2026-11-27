@@ -59,46 +59,46 @@ void game_start_portraits(uint16_t u)
    the seat has taken it. */
 void game_start_join_players(void)
 {
-	uint8_t a = 0;
+	uint8_t character = 0;
 	uint16_t seat_record = 0, slot_credit = 0, x = 0, y = 0;
-	uint8_t stack = 0;
-	uint8_t t1 = 0, t3 = 0, t6 = 0;
-	uint16_t t2 = 0, t4 = 0, t5 = 0;
+	uint8_t seat = 0;
+	uint8_t portraits_left_before = 0, t1 = 0, portrait_alive = 0;
+	uint16_t cursor_place = 0, portrait_offset = 0, state_address = 0;
 
-	stack = 0u;
+	seat = 0u;
 	do
 	{
-		seat_record = game_start_join_players_table[(int8_t)((uint8_t)((uint32_t)stack << 1)) / 2];
+		seat_record = game_start_join_players_table[(int8_t)((uint8_t)((uint32_t)seat << 1)) / 2];
 		player_select_show_cursor(seat_record);
-		stack = stack + 1u;
-	} while (stack != 2u);
+		seat = seat + 1u;
+	} while (seat != 2u);
 	slot_credit = OBJECT_ADDRESS(14);
 	join_bit_or_slots = 4u;
 	do
 	{
 		OBJECT(slot_credit)->type = 0;
 		slot_credit += 0xC0u;
-		t1 = join_bit_or_slots;
-		join_bit_or_slots = t1 - 1u;
-	} while (t1 != 1u);
+		portraits_left_before = join_bit_or_slots;
+		join_bit_or_slots = portraits_left_before - 1u;
+	} while (portraits_left_before != 1u);
 	y = seat_characters_ADDRESS;
 	join_bit_or_slots = 0u;
 	do
 	{
-		t2 = y;
-		y = t2 + 1u;
-		t3 = mem_read8(t2);
-		a = t3;
-		if ((int8_t)t3 >= 0)
+		cursor_place = y;
+		y = cursor_place + 1u;
+		t1 = mem_read8(cursor_place);
+		character = t1;
+		if ((int8_t)t1 >= 0)
 		{
-			t4 = a * 0xC0u;
-			x = OBJECT_ADDRESS(14) + t4;
-			t5 = io_read16(game_start_join_players_table[(int8_t)((uint8_t)((uint32_t)join_bit_or_slots << 1)) / 2] + 6u);
-			if (mem_read8(t5) == 3u)
+			portrait_offset = character * 0xC0u;
+			x = OBJECT_ADDRESS(14) + portrait_offset;
+			state_address = io_read16(game_start_join_players_table[(int8_t)((uint8_t)((uint32_t)join_bit_or_slots << 1)) / 2] + 6u);
+			if (mem_read8(state_address) == 3u)
 			{
 				mem_write8(x + 1u, 2u);
-				t6 = mem_read8(x + 0x31u);
-				if ((int8_t)t6 >= 0)
+				portrait_alive = mem_read8(x + 0x31u);
+				if ((int8_t)portrait_alive >= 0)
 					mem_write8(x + 0x31u, 0u);
 			}
 			else
@@ -181,25 +181,25 @@ void portrait_run(uint16_t object, uint16_t test_player)
 }
 
 /* Sets the portrait and its shadow up from its record */
-void portrait_start(uint16_t object, uint16_t u)
+void portrait_start(uint16_t object, uint16_t record)
 {
-	uint16_t t1 = 0, portrait_x = 0, t2 = 0, t3 = 0, t4 = 0;
+	uint16_t kind_and_animation = 0, portrait_x = 0, portrait_z = 0, shadow_look = 0, shadow_x = 0;
 
 	OBJECT(object)->flags = 0x80u;
-	t1 = mem_read16(u + 2u);
-	OBJECT(object)->kind = t1 >> 8;
-	OBJECT(object)->animation = t1 | 0x80u;
-	portrait_x = mem_read16(u + 4u);
+	kind_and_animation = mem_read16(record + 2u);
+	OBJECT(object)->kind = kind_and_animation >> 8;
+	OBJECT(object)->animation = kind_and_animation | 0x80u;
+	portrait_x = mem_read16(record + 4u);
 	OBJECT(object)->x = portrait_x;
 	OBJECT(object)->y = 0x80u;
-	t2 = mem_read16(u + 6u);
-	OBJECT(object)->z = t2;
+	portrait_z = mem_read16(record + 6u);
+	OBJECT(object)->z = portrait_z;
 	OBJECT(object + 0x60u)->flags = 0u;
-	t3 = mem_read16(u + 8u);
-	OBJECT(object + 0x60u)->kind = (uint8_t)(t3 >> 8u);
-	OBJECT(object + 0x60u)->animation = (uint8_t)t3;
-	t4 = mem_read16(u + 0xAu);
-	OBJECT(object + 0x60u)->x = t4;
+	shadow_look = mem_read16(record + 8u);
+	OBJECT(object + 0x60u)->kind = (uint8_t)(shadow_look >> 8u);
+	OBJECT(object + 0x60u)->animation = (uint8_t)shadow_look;
+	shadow_x = mem_read16(record + 0xAu);
+	OBJECT(object + 0x60u)->x = shadow_x;
 	OBJECT(object + 0x60u)->y = 0x80u;
 	OBJECT(object + 0x60u)->z = 0x58u;
 	OBJECT(object)->portrait.portrait_frame = 0x11u;

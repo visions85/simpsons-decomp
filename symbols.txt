@@ -3490,9 +3490,9 @@ comment job_set_text_colour Job 2: sets the colour job 1 prints in.
 # jobs 3-6: 079326 "LDX #$49D4; LBRA $96FD", 07932C "LDX #$49DC", 079332 "LDX #$49E4", 079338 "LDX #$49EC" (the
 # players' records by player_records: Marge, Homer, Bart, Lisa)
 079326  func  job_add_marge_score
-comment job_add_marge_score Job 3: adds score_additions' entry B to Marge's score (player 1).
+# (tools/port/japan_symbols.txt's comment instead) comment job_add_marge_score Job 3: adds score_additions' entry B to Marge's score (player 1).
 07932C  func  job_add_homer_score
-comment job_add_homer_score Job 4: adds score_additions' entry B to Homer's score (player 2).
+# (tools/port/japan_symbols.txt's comment instead) comment job_add_homer_score Job 4: adds score_additions' entry B to Homer's score (player 2).
 079332  func  job_add_bart_score
 comment job_add_bart_score Job 5: adds score_additions' entry B to Bart's score (player 3).
 079338  func  job_add_lisa_score
@@ -3827,8 +3827,8 @@ comment enemy_hurt_get_up After its time down, the knocked enemy gets up (animat
 4980  var  high_scores[80]  u8
 # the players' scores, BCD words (the score jobs: 079326 "LDX #$49D4", 07932C "LDX #$49DC", 079332 "LDX #$49E4",
 # 079338 "LDX #$49EC"; player_records' field 09)
-49D4  var  marge_score  u16
-49DC  var  homer_score  u16
+# (tools/port/japan_symbols.txt's line instead) 49D4  var  marge_score  u16
+# (tools/port/japan_symbols.txt's line instead) 49DC  var  homer_score  u16
 49E4  var  bart_score  u16
 49EC  var  lisa_score  u16
 # the RAM test's start (0788B8 "STU $5D00"), whether a check failed (078976 "ORB $5D02; STB $5D02"; the restart at
@@ -4808,13 +4808,13 @@ local palette_job_load_sets 07B93B,07B943 x set_table palette_set
 49D0  var  player_variables  u8
 # each player's state (the player records' field 17): end_game clears them (07B1B1 "CLR $49D7; CLR $49DF; CLR $49E7;
 # CLR $49EF")
-49D7  var  marge_state  u8
-49DF  var  homer_state  u8
+# (tools/port/japan_symbols.txt's line instead) 49D7  var  marge_state  u8
+# (tools/port/japan_symbols.txt's line instead) 49DF  var  homer_state  u8
 49E7  var  bart_state  u8
 49EF  var  lisa_state  u8
 # whether each player plays (the player records' field 19): 07B539 "LDA $49F0; CMPA #$02" ... "LDA $49F3"
-49F0  var  marge_play_status  u8
-49F1  var  homer_play_status  u8
+# (tools/port/japan_symbols.txt's line instead) 49F0  var  marge_play_status  u8
+# (tools/port/japan_symbols.txt's line instead) 49F1  var  homer_play_status  u8
 49F2  var  bart_play_status  u8
 49F3  var  lisa_play_status  u8
 # the continue screen's count, BCD seconds (07B4AD "STA $4A1C" 20 as a player's lives run out, 07B59D "LDA #$99; ADDA
@@ -36912,6 +36912,78 @@ local strongbox_raise_floor 03179F t2 columns_to_raise
 local strongbox_restore_floor 0317F9 t2 columns_to_restore
 local strongbox_raise_floor 03174B s2 floor_row_high
 local strongbox_raise_floor 031738,03174B s1 cell_or_column
+
+# ======== work RAM the Japanese program uses for the seats ========
+# The score and the state of 49D0 + 8 n are the seats' here (the first seat's at 49D4 and 49D7, the second's at
+# 49DC and 49DF; the lives and the life at 49D1 and 49D2 + 8 n stay the characters'), and the play status of 49F0
+# and 49F1 too: the World program's names for them are Marge's and Homer's
+49D4  var  seat_1_score  u16
+49DC  var  seat_2_score  u16
+49D7  var  seat_1_state  u8
+49DF  var  seat_2_state  u8
+49F0  var  seat_1_play_status  u8
+49F1  var  seat_2_play_status  u8
+comment job_add_marge_score Job 3: adds score_additions' entry B to the first seat's score (the World program's first player is Marge: the routine keeps its name).
+comment job_add_homer_score Job 4: adds score_additions' entry B to the second seat's score.
+
+# ======== locals of World routines the Japanese program changed ========
+param update_controls d seat
+local update_controls 078D85 t2 character
+local update_controls 078D85 a character
+local update_controls 078DA4 a character_pressed
+local update_controls 078DA9 d pressed_pair
+local update_controls 078D98 t3 character_last
+local update_controls 078DA0 t3 character_last_again
+local bonus_draw_timer 0206A5 b seconds
+local bonus_draw_timer 0206A8 a colour
+local bonus_draw_timer 0206AD,0206CC s5 value_kept
+local bonus_draw_timer 0206BA,0206C6,0206D7,0206E3 d digit_and_colour
+local bonus_draw_timer 0206B2 t2 tens
+local attract 079994 t4 credits_before
+local attract 079997 t2 credits_left
+local attract 0799BC t4 credits_before_2
+local attract 0799BF t2 credits_left_2
+local attract 079969 t4 credits_now
+local attract 079992 d low_byte
+param portrait_start u record
+local portrait_start 05EFA6 t5 kind_and_animation
+local portrait_start 05EFBD t5 portrait_z
+local portrait_start 05EFC6 t5 shadow_look
+local portrait_start 05EFCF t5 shadow_x
+local player_join 07B292 a rank
+local player_join 07B299 a seat_character
+local player_join 07B2B6 a character
+local player_join 07B2B6 t5 character_address
+local player_join 07B2E8 t2 tries_before
+local player_join 07B2ED t4 character_and_bit
+local player_join 07B2F3 t5 cursor_address
+local player_join 07B2F9 t5 counters
+local player_join 07B2F9 y counters
+local player_join 07B305 t5 play_status_address
+local player_join 07B30A t5 state_address
+local game_start_join_players 05EEDA,05EEE7 s1 seat
+local game_start_join_players 05EF00 t2 portraits_left_before
+local game_start_join_players 05EF0B t1 cursor_place
+local game_start_join_players 05EF0B t2 character
+local game_start_join_players 05EF0B a character
+local game_start_join_players 05EF14 t1 portrait_offset
+local game_start_join_players 05EF20 t5 state_address
+local game_start_join_players 05EF33 t3 portrait_alive
+local coin_title_draw 079EBD t4 credits_now
+local coin_title_draw 079EBD,079EC5 b credits_low
+local coin_title_draw 079EC7 s1 credits_kept
+local coin_title_draw 079ED3 a credits_bcd
+local coin_title_draw 079ED8 a credits_bcd
+local coin_title_draw 079ED3,079ED3,079EDE d count
+local apply_settings 07850C s1 settings_low
+local apply_settings 07850C s2 settings_high
+local apply_settings 078512 s3 coinage_kept
+local apply_settings 07850E t1 setting_place
+local apply_settings 078525 t2 slots_left_before
+local apply_settings 07852C t3 slots_mode
+local apply_settings 078501 u coinage_table
+local apply_settings 07852A x settings_again
+local apply_settings 078504,078522 y slot
 
 # ======== lengths of tables of code, worked out by tools/port_world.py ========
 023602  data  code_table_023602  record=2 count=8 code=0    # (World 023683: 8 entries, none before it)

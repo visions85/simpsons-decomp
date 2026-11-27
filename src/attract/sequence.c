@@ -17,9 +17,9 @@
 void attract(uint16_t u)
 {
 	bool L_07995F = false, L_07999D = false, L_0799C5 = false;
-	uint8_t b = 0, d = 0;
+	uint8_t b = 0, low_byte = 0;
 	uint8_t stack = 0;
-	uint16_t credit_count = 0, t1 = 0, t2 = 0, t3 = 0, t4 = 0, slot_2_credit_count = 0, t5 = 0;
+	uint16_t credit_count = 0, credits_before = 0, credits_left = 0, credits_before_2 = 0, credits_left_2 = 0, slot_2_credit_count = 0, credits_now = 0;
 
 	in_attract = 1u;
 	gauges_shown = 0u;
@@ -33,18 +33,18 @@ void attract(uint16_t u)
 			b = players_joined;
 			if ((b & 0x40u) != 0u)
 			{
-				t1 = credits;
-				t2 = t1 - 1u;
-				credits = t2;
+				credits_before = credits;
+				credits_left = credits_before - 1u;
+				credits = credits_left;
 				L_07999D = true;
 			}
 			if (!L_07999D)
 			{
 				if ((b & 0x80u) != 0u)
 				{
-					t3 = credits;
-					t4 = t3 - 1u;
-					credits = t4;
+					credits_before_2 = credits;
+					credits_left_2 = credits_before_2 - 1u;
+					credits = credits_left_2;
 					L_0799C5 = true;
 				}
 				if (!L_0799C5)
@@ -64,8 +64,8 @@ void attract(uint16_t u)
 					seat_characters(0) = 0u;
 					seat_characters(1) = 0xFFu;
 					character_seats(0) = 0u;
-					marge_state = 2u;
-					homer_state = 0u;
+					seat_1_state = 2u;
+					seat_2_state = 0u;
 					AT16(player_variables, -1) = 0u;
 					homer_lives = 0u;
 					bart_lives = 0u;
@@ -97,8 +97,8 @@ void attract(uint16_t u)
 				seat_characters(0) = 0xFFu;
 				seat_characters(1) = 3u;
 				character_seats(3) = 1u;
-				marge_state = 0u;
-				homer_state = 2u;
+				seat_1_state = 0u;
+				seat_2_state = 2u;
 				AT16(player_variables, -1) = 0u;
 				homer_lives = 0u;
 				bart_lives = 0u;
@@ -137,9 +137,9 @@ void attract(uint16_t u)
 	}
 	else if (separate_coin_slots == 0u)
 	{
-		t5 = credits;
-		b = (uint8_t)t5;
-		if (t5 != 0u && mode_step != 8u)
+		credits_now = credits;
+		b = (uint8_t)credits_now;
+		if (credits_now != 0u && mode_step != 8u)
 		{
 			mode_step++;
 			stack = b;
@@ -155,31 +155,31 @@ void attract(uint16_t u)
 	switch ((int8_t)(uint8_t)((uint32_t)mode_step << 1))
 	{
 	case 0:
-		d = b;
-		attract_opening_scene(u, d);
+		low_byte = b;
+		attract_opening_scene(u, low_byte);
 		return;
 	case 2:
 	case 4:
 	case 6:
 	case 8:
-		d = b;
-		attract_demo(u, d);
+		low_byte = b;
+		attract_demo(u, low_byte);
 		return;
 	case 10:
-		d = b;
-		attract_title(u, d);
+		low_byte = b;
+		attract_title(u, low_byte);
 		return;
 	case 12:
-		d = b;
-		attract_high_scores(u, d);
+		low_byte = b;
+		attract_high_scores(u, low_byte);
 		return;
 	case 14:
-		d = b;
-		attract_warning(u, d);
+		low_byte = b;
+		attract_warning(u, low_byte);
 		return;
 	case 16:
-		d = b;
-		attract_coin_title(u, d);
+		low_byte = b;
+		attract_coin_title(u, low_byte);
 		return;
 	}
 }

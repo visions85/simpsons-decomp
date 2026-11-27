@@ -116,6 +116,9 @@ def main():
             if line and not line.startswith("#"):
                 local_places[line.split()[0]] = line.split()[1]
 
+    own_variables = {line.split()[0] for line in own_lines
+                     if len(line.split()) >= 3 and line.split()[1] == "var" and not line.startswith("#")}
+
     lines = world_path.read_text(encoding="utf-8").splitlines()
     # (upstream's own header, up to its first blank line, gives way to this one)
     start = next(k for k, line in enumerate(lines) if not line.startswith("#"))
@@ -127,6 +130,12 @@ def main():
         unmatched = [token for token in PLACE.findall(body) if token not in places]
         comment = PLACE.sub(lambda m: places.get(m.group(0), m.group(0)), comment)
         parts = body.split()
+        if len(parts) >= 3 and parts[1] == "var" and parts[0] in own_variables \
+                and parts[2].split("[")[0] not in own_by_name:
+            # (a work RAM address the Japanese program uses for something else: its own name for it)
+            out.append(f"# (tools/port/japan_symbols.txt's line instead) {line}")
+            counts["replaced"] += 1
+            continue
         if unmatched and len(parts) >= 3 and parts[2].split("[")[0] in own_by_name:
             out.append(f"# (tools/port/japan_symbols.txt's line instead) {line}")
             counts["replaced"] += 1

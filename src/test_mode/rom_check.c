@@ -436,7 +436,7 @@ uint16_t test_print_rom_bad(uint16_t sum, uint16_t place)
    cursors' objects (5280) and the four portraits. */
 void game_start_draw_portraits(uint16_t palette_job)
 {
-	uint16_t ignored16 = 0, ignored16_2 = 0, layer_and_columns = 0, object = 0, portrait_area = 0, request = 0, tile = 0, u = 0, x = 0;
+	uint16_t ignored16 = 0, ignored16_2 = 0, layer_and_columns = 0, object = 0, portrait_area = 0, record = 0, request = 0, tile = 0, x = 0;
 	uint8_t tile_low = 0, tile_high = 0;
 	uint8_t columns_left = 0, rows_left = 0;
 	uint16_t area_record = 0;
@@ -506,8 +506,8 @@ void game_start_draw_portraits(uint16_t palette_job)
 	scratch_f0(3) = 0u;
 	do
 	{
-		u = game_start_draw_portraits_table[(int8_t)((uint8_t)((uint32_t)scratch_f0(3) << 1)) / 2];
-		portrait_start(x, u);
+		record = game_start_draw_portraits_table[(int8_t)((uint8_t)((uint32_t)scratch_f0(3) << 1)) / 2];
+		portrait_start(x, record);
 		x += 0xC0u;
 		scratch_f0(3)++;
 	} while (scratch_f0(3) != 4u);
@@ -524,7 +524,7 @@ void player_select_count(void)
 	uint32_t carry = 0, half_carry = 0;
 	uint8_t a = 0;
 
-	if (marge_state != 2u && homer_state != 2u)
+	if (seat_1_state != 2u && seat_2_state != 2u)
 	{
 		step_subphase++;
 		scene_running = 1u;
