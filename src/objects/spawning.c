@@ -25,8 +25,8 @@ void start_stage_objects(void)
 	set_lines(window_bank);
 	spawn_next = mem_read16(spawn_list_places[(int8_t)((uint8_t)((uint32_t)scene << 1)) / 2]);
 	spawn_stage_objects();
-	run_enemies(0u);
-	run_list_1_objects(ignored16);
+	run_enemies();
+	run_list_1_objects(0u);
 	run_child_objects(ignored16);
 	run_stage_event();
 }

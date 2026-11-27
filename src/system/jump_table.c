@@ -265,15 +265,14 @@ void unused_vector_kind_90_effect(uint16_t object, uint8_t state)
 }
 
 /* Puts in a fireman_goon_effect object at the object's place. */
-uint16_t spawn_kind_90_effect(uint16_t object)
+void spawn_kind_90_effect(uint16_t object)
 {
 	uint32_t slot_found = 0;
-	uint16_t ignored16 = 0, record = 0, u = 0;
+	uint16_t ignored16 = 0, ignored16_2 = 0, record = 0;
 
 	leftover_y = fireman_goon_effect_child_ADDRESS;
 	record = fireman_goon_effect_child_ADDRESS;
-	spawn_child_object(object, record, &u, &ignored16, &slot_found);
-	return u;
+	spawn_child_object(object, record, &ignored16, &ignored16_2, &slot_found);
 }
 
 /* Jumps to enemy_hurt_become_goon. */
@@ -291,11 +290,11 @@ uint16_t vector_goon_setup(uint16_t object)
 
 /* Runs the enemy's shared hit reaction by field action; then, while work RAM 48B8 is under 0500, sends
    it into the pit reaction when there is no floor under it, else stops it at the walls. */
-uint16_t enemy_react_with_pits(uint16_t object)
+void enemy_react_with_pits(uint16_t object)
 {
 	uint32_t negative = 0;
 	uint8_t action_step = 0, floor_cell = 0;
-	uint16_t floor_probe = 0, u = 0;
+	uint16_t floor_probe = 0, ignored16 = 0;
 	uint32_t left_caller = 0;
 	uint8_t action_2 = 0;
 	uint16_t action = 0, cemetery_position = 0;
@@ -305,59 +304,62 @@ uint16_t enemy_react_with_pits(uint16_t object)
 	switch ((int8_t)(uint8_t)((uint32_t)(action >> 8) << 1))
 	{
 	case 0:
-		enemy_flinch_from_behind(object, action_step, &u, &left_caller);
+		enemy_flinch_from_behind(object, action_step, &ignored16, &left_caller);
 		break;
 	case 2:
-		enemy_flinch_kind_12(object, action_step, &u, &left_caller);
+		enemy_flinch_kind_12(object, action_step, &ignored16, &left_caller);
 		break;
 	case 4:
-		enemy_knocked_far_forward(object, action_step, &u, &left_caller);
+		enemy_knocked_far_forward(object, action_step, &ignored16, &left_caller);
 		break;
 	case 6:
-		enemy_knocked_far_back(object, action_step, &u, &left_caller);
+		enemy_knocked_far_back(object, action_step, &ignored16, &left_caller);
 		break;
 	case 8:
-		enemy_get_up(object, action_step, &u, &left_caller);
+		enemy_get_up(object, action_step, &ignored16, &left_caller);
 		break;
 	case 10:
-		enemy_die(object, action_step, &u, &left_caller);
+		enemy_die(object, action_step, &ignored16, &left_caller);
 		break;
 	case 12:
-		enemy_drop(object, action_step, &u, &left_caller);
+		enemy_drop(object, action_step, &ignored16, &left_caller);
 		break;
 	case 14:
-		enemy_sent_flying(object, action_step, &u, &left_caller);
+		enemy_sent_flying(object, action_step, &ignored16, &left_caller);
 		break;
 	case 16:
-		enemy_spin_backward(object, action_step, &u, &left_caller);
+		enemy_spin_backward(object, action_step, &ignored16, &left_caller);
 		break;
 	case 18:
-		enemy_flinch_kind_11(object, action_step, &u, &left_caller);
+		enemy_flinch_kind_11(object, action_step, &ignored16, &left_caller);
 		break;
 	case 20:
-		enemy_defeated_forward(object, action_step, &u, &left_caller);
+		enemy_defeated_forward(object, action_step, &ignored16, &left_caller);
 		break;
 	case 22:
-		enemy_defeated_backward(object, action_step, &u, &left_caller);
+		enemy_defeated_backward(object, action_step, &ignored16, &left_caller);
 		break;
 	case 24:
-		enemy_pit(object, action_step, &u, &left_caller);
+		enemy_pit(object, action_step, &ignored16, &left_caller);
 		break;
 	case 26:
-		enemy_knocked_forward(object, action_step, &u, &left_caller);
+		enemy_knocked_forward(object, action_step, &ignored16, &left_caller);
 		break;
 	case 28:
-		enemy_knocked_back(object, action_step, &u, &left_caller);
+		enemy_knocked_back(object, action_step, &ignored16, &left_caller);
 		break;
 	}
 	if (left_caller != 0u)
-		return u;
+		return;
 	cemetery_position = cemetery_scroll;
 	if (cemetery_position >= 0x500u)
-		return check_floor(object, u);
+	{
+		check_floor(object, ignored16);
+		return;
+	}
 	action_2 = OBJECT(object)->action;
 	if (action_2 == 0xCu)
-		return u;
+		return;
 	floor_probe = 0u;
 	floor_at_offset(object, &floor_probe, &negative);
 	floor_cell = (uint8_t)(floor_probe >> 8);
@@ -366,7 +368,6 @@ uint16_t enemy_react_with_pits(uint16_t object)
 		OBJECT(object)->action = 0xCu;
 		OBJECT(object)->action_step = 0u;
 	}
-	return u;
 }
 
 /* Clears the 6 objects of list 2 (4D40), all but the ones lending their sprites (flags 1), keeping their
@@ -382,10 +383,10 @@ uint16_t clear_child_objects(void)
 
 /* Runs the enemy's shared hit reaction by field action; then, for the actions under 0A, stops it at the
    walls. */
-uint16_t enemy_react_with_walls(uint16_t object)
+void enemy_react_with_walls(uint16_t object)
 {
 	uint8_t action_step = 0;
-	uint16_t u = 0;
+	uint16_t ignored16 = 0;
 	uint32_t left_caller = 0;
 	uint8_t action_2 = 0;
 	uint16_t action = 0;
@@ -395,57 +396,59 @@ uint16_t enemy_react_with_walls(uint16_t object)
 	switch ((int8_t)(uint8_t)((uint32_t)(action >> 8) << 1))
 	{
 	case 0:
-		enemy_flinch_from_behind(object, action_step, &u, &left_caller);
+		enemy_flinch_from_behind(object, action_step, &ignored16, &left_caller);
 		break;
 	case 2:
-		enemy_flinch_kind_12(object, action_step, &u, &left_caller);
+		enemy_flinch_kind_12(object, action_step, &ignored16, &left_caller);
 		break;
 	case 4:
-		enemy_knocked_far_forward(object, action_step, &u, &left_caller);
+		enemy_knocked_far_forward(object, action_step, &ignored16, &left_caller);
 		break;
 	case 6:
-		enemy_knocked_far_back(object, action_step, &u, &left_caller);
+		enemy_knocked_far_back(object, action_step, &ignored16, &left_caller);
 		break;
 	case 8:
-		enemy_get_up(object, action_step, &u, &left_caller);
+		enemy_get_up(object, action_step, &ignored16, &left_caller);
 		break;
 	case 10:
-		enemy_die(object, action_step, &u, &left_caller);
+		enemy_die(object, action_step, &ignored16, &left_caller);
 		break;
 	case 12:
-		enemy_drop(object, action_step, &u, &left_caller);
+		enemy_drop(object, action_step, &ignored16, &left_caller);
 		break;
 	case 14:
-		enemy_sent_flying(object, action_step, &u, &left_caller);
+		enemy_sent_flying(object, action_step, &ignored16, &left_caller);
 		break;
 	case 16:
-		enemy_spin_backward(object, action_step, &u, &left_caller);
+		enemy_spin_backward(object, action_step, &ignored16, &left_caller);
 		break;
 	case 18:
-		enemy_flinch_kind_11(object, action_step, &u, &left_caller);
+		enemy_flinch_kind_11(object, action_step, &ignored16, &left_caller);
 		break;
 	case 20:
-		enemy_defeated_forward(object, action_step, &u, &left_caller);
+		enemy_defeated_forward(object, action_step, &ignored16, &left_caller);
 		break;
 	case 22:
-		enemy_defeated_backward(object, action_step, &u, &left_caller);
+		enemy_defeated_backward(object, action_step, &ignored16, &left_caller);
 		break;
 	case 24:
-		enemy_pit(object, action_step, &u, &left_caller);
+		enemy_pit(object, action_step, &ignored16, &left_caller);
 		break;
 	case 26:
-		enemy_knocked_forward(object, action_step, &u, &left_caller);
+		enemy_knocked_forward(object, action_step, &ignored16, &left_caller);
 		break;
 	case 28:
-		enemy_knocked_back(object, action_step, &u, &left_caller);
+		enemy_knocked_back(object, action_step, &ignored16, &left_caller);
 		break;
 	}
 	if (left_caller != 0u)
-		return u;
+		return;
 	action_2 = OBJECT(object)->action;
 	if (action_2 < 0xAu)
-		return check_floor(object, u);
-	return u;
+	{
+		check_floor(object, ignored16);
+		return;
+	}
 }
 
 /* Jumps to ask_sound_cpu_check. */
@@ -1144,16 +1147,16 @@ void vector_erase_text(uint16_t text)
 
 /* The enemies' hit check: an attack of kind 11 to 14 starts the reaction it calls for, or the defeat
    when the enemy's vitality is gone. */
-uint16_t enemy_take_special_hit_or_fall(uint16_t object, uint16_t object_2)
+void enemy_take_special_hit_or_fall(uint16_t object)
 {
 	uint8_t action = 0;
-	uint16_t u = 0;
+	uint16_t ignored16 = 0;
 	uint32_t left_caller = 0;
 	uint8_t vitality = 0, hit_from_behind = 0, hit = 0;
 
-	enemy_take_hit(object, &object_2, &left_caller);
+	enemy_take_hit(object, &ignored16, &left_caller);
 	if (left_caller != 0u)
-		return object_2;
+		return;
 	vitality = OBJECT(object)->vitality;
 	if (vitality == 0u)
 	{
@@ -1164,27 +1167,25 @@ uint16_t enemy_take_special_hit_or_fall(uint16_t object, uint16_t object_2)
 			action = 0xAu;
 		OBJECT(object)->action = action;
 		OBJECT(object)->action_step = 0u;
-		return object_2;
+		return;
 	}
-	u = enemy_hit_kind_reactions_ADDRESS;
 	hit = OBJECT(object)->hit;
 	switch ((int8_t)(uint8_t)((hit - 0x11u) << 1))
 	{
 	case 0:
 	case 2:
 		enemy_react_to_hit(object);
-		return u;
+		return;
 	case 4:
 		enemy_react_sent_flying(object);
-		return u;
+		return;
 	case 6:
 		enemy_react_knocked_down(object);
-		return u;
+		return;
 	case 8:
 		enemy_react_knocked_far(object);
-		return u;
+		return;
 	}
-	unreachable();
 }
 
 /* Jumps to the routine that queues the scene's music. */
@@ -1284,7 +1285,7 @@ void vector_set_scroll_y(uint16_t scroll_y)
 }
 
 /* Prints the text at U (an address, its characters, '/' a new address, ' */
-uint16_t print_big_text(uint16_t text, uint16_t colour)
+void print_big_text(uint16_t text, uint16_t colour)
 {
 	uint8_t attribute = 0, character = 0;
 	uint16_t d = 0, place = 0;
@@ -1303,7 +1304,7 @@ uint16_t print_big_text(uint16_t text, uint16_t colour)
 			text = character_source + 1u;
 			character = mem_read8(character_source);
 			if (character == 0x23u)
-				return text;
+				return;
 			if (character == 0x2Fu)
 				break;
 			d = ((uint32_t)attribute << 8) | character;
@@ -1311,7 +1312,6 @@ uint16_t print_big_text(uint16_t text, uint16_t colour)
 			place += 2u;
 		}
 	}
-	unreachable();
 }
 
 /* Blanks a text that print_big_text printed, 2 x 2 tiles a character. */

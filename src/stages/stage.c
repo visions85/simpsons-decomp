@@ -15,14 +15,13 @@
    runs until it clears scene_running, then the stage plays; in the attract's demo it is skipped at once */
 uint16_t stage_opening(void)
 {
-	uint16_t u = 0;
 	uint16_t routine_record = 0;
 
 	if (in_attract != 0u)
 	{
 		step_phase++;
-		u = check_collisions();
-		return request_absent_players_palettes(u);
+		check_collisions();
+		return request_absent_players_palettes();
 	}
 	scene_running = 1u;
 	run_child_objects(0u);
@@ -66,12 +65,12 @@ uint16_t stage_opening(void)
 	}
 	if (scene_running != 0u)
 	{
-		u = check_collisions();
-		return request_absent_players_palettes(u);
+		check_collisions();
+		return request_absent_players_palettes();
 	}
 	step_phase++;
-	u = check_collisions();
-	return request_absent_players_palettes(u);
+	check_collisions();
+	return request_absent_players_palettes();
 }
 
 /* A frame of a stage's play: the rank, the hits, the spawns, every object list, the players' objects,
@@ -86,7 +85,7 @@ uint16_t stage_play_frame(void)
 	check_collisions();
 	spawn_stage_objects();
 	run_list_1_objects(ignored16);
-	run_enemies(ignored16);
+	run_enemies();
 	run_child_objects(ignored16);
 	run_stage_event();
 	window_bank = 0x1Cu;
@@ -97,8 +96,8 @@ uint16_t stage_play_frame(void)
 	u = players_update_second_sprites();
 	window_bank = 0x13u;
 	set_lines(window_bank);
-	u = stage_scroll(u);
-	u = request_absent_players_palettes(u);
+	stage_scroll(u);
+	u = request_absent_players_palettes();
 	return game_phase_check(u);
 }
 
@@ -142,12 +141,12 @@ void set_scroll_y(uint16_t scroll_y)
 }
 
 /* Marks the stage over for the players' objects, clears the enemies and moves to the next phase */
-uint16_t stage_over(uint16_t palette_job)
+uint16_t stage_over(void)
 {
 	io_write8(players_stop_request, 1u);
 	clear_enemy_objects();
 	step_phase++;
-	return request_absent_players_palettes(palette_job);
+	return request_absent_players_palettes();
 }
 
 /* A frame of the players leaving the stage: when they are all out the stage's players are noted again,
@@ -163,8 +162,8 @@ void stage_players_exit(uint16_t *p_u, uint32_t *p_players_out)
 	run_child_objects(u);
 	window_bank = 0x1Cu;
 	set_lines(window_bank);
-	u_2 = player_run_all();
-	u_2 = request_absent_players_palettes(u_2);
+	player_run_all();
+	u_2 = request_absent_players_palettes();
 	players_signal = io_read8(players_all_idle);
 	if (players_signal == 0u)
 		players_out = scene_routine_nothing();

@@ -26,7 +26,7 @@ void step_bonus_1(uint16_t u)
 			bonus_1_draw();
 			return;
 		case 4:
-			bonus_1_intro_phase(u);
+			bonus_1_intro_phase();
 			return;
 		case 6:
 			bonus_1_run();
@@ -53,7 +53,7 @@ void step_bonus_1(uint16_t u)
 			stage_2_after_boss();
 			return;
 		case 22:
-			stage_2_closing_scene(u);
+			stage_2_closing_scene();
 			return;
 		case 24:
 			stage_2_end_phase(u);
@@ -77,7 +77,7 @@ void step_bonus_1(uint16_t u)
 			stage_3_forest_cleared();
 			return;
 		case 38:
-			stage_3_forest_over(u);
+			stage_3_forest_over();
 			return;
 		case 40:
 			stage_3_forest_exit();
@@ -98,7 +98,7 @@ void step_bonus_1(uint16_t u)
 			stage_3_cemetery_play();
 			return;
 		case 52:
-			stage_3_cemetery_over(u);
+			stage_3_cemetery_over();
 			return;
 		case 54:
 			stage_3_cemetery_exit();
@@ -122,7 +122,7 @@ void step_bonus_1(uint16_t u)
 			stage_4_play();
 			return;
 		case 68:
-			stage_4_over(u);
+			stage_4_over();
 			return;
 		case 70:
 			stage_4_exit();
@@ -146,7 +146,7 @@ void step_bonus_1(uint16_t u)
 			stage_5_play();
 			return;
 		case 84:
-			stage_5_over(u);
+			stage_5_over();
 			return;
 		case 86:
 			stage_5_exit();
@@ -173,13 +173,13 @@ void step_bonus_1(uint16_t u)
 			stage_6_play();
 			return;
 		case 102:
-			stage_6_over(u);
+			stage_6_over();
 			return;
 		case 104:
 			stage_6_exit();
 			return;
 		case 106:
-			stage_6_before_closing_scene(u);
+			stage_6_before_closing_scene();
 			return;
 		case 108:
 			stage_6_closing_scene(u);
@@ -194,10 +194,10 @@ void step_bonus_1(uint16_t u)
 			bonus_2_draw();
 			return;
 		case 116:
-			bonus_2_intro_phase(u);
+			bonus_2_intro_phase();
 			return;
 		case 118:
-			bonus_2_run(u);
+			bonus_2_run();
 			return;
 		case 120:
 			bonus_2_wait();
@@ -218,7 +218,7 @@ void step_bonus_1(uint16_t u)
 			return;
 		case -74:
 		case -68:
-			game_continue_phase(u);
+			game_continue_phase();
 			return;
 		case -72:
 			game_over_phase(u);
@@ -316,7 +316,7 @@ void step_bonus_1(uint16_t u)
 			stage_1_play();
 			return;
 		case -6:
-			stage_1_over(u);
+			stage_1_over();
 			return;
 		case -4:
 			stage_1_exit();
@@ -376,7 +376,7 @@ void bonus_1_draw(void)
 
 /* A frame of bonus stage 1's instructions (bank 10); when scene_timer runs out or a button skips them,
    the objects are cleared and the bonus stage's area 1 is drawn */
-void bonus_1_intro_phase(uint16_t u)
+void bonus_1_intro_phase(void)
 {
 	uint32_t zero = 0, negative = 0, overflow = 0, skipped = 0;
 	uint8_t b = 0;
@@ -396,8 +396,8 @@ void bonus_1_intro_phase(uint16_t u)
 		{
 			window_bank = 0x10u;
 			set_lines(window_bank);
-			u = bonus_1_intro(u);
-			request_absent_players_palettes(u);
+			bonus_1_intro();
+			request_absent_players_palettes();
 			return;
 		}
 	}
@@ -425,12 +425,10 @@ void bonus_1_intro_phase(uint16_t u)
 /* A frame of bonus stage 1's game, run by bank 10 */
 void bonus_1_run(void)
 {
-	uint16_t u = 0;
-
 	window_bank = 0x10u;
 	set_lines(window_bank);
-	u = bonus_1_contest();
-	request_absent_players_palettes(u);
+	bonus_1_contest();
+	request_absent_players_palettes();
 }
 
 /* Ends bonus stage 1: the sprites cleared and the next step */

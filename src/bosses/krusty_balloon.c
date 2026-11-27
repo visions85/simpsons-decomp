@@ -14,12 +14,11 @@
 /* The krusty balloon, stage 2's boss: checks its hits (krusty_balloon_check_hit), runs its state (field
    02: -3 beaten, -2 knocked up, -1 flinching, 0 coming in, 1 chasing, 2 attacking, 3 throwing, 4
    stomping, 5 waiting for a target), keeps itself inside the arena and draws its 5-piece health gauge. */
-void krusty_balloon(uint16_t *p_object, uint16_t *p_u)
+uint16_t krusty_balloon(uint16_t object)
 {
-	uint16_t object = (uint16_t)*p_object;
 	uint32_t carry = 0;
 	uint8_t state_index = 0;
-	uint16_t shade_step_and_row = 0, state_handlers = 0, u = 0;
+	uint16_t shade_step_and_row = 0, state_handlers = 0;
 	uint8_t state = 0;
 
 	OBJECT(object)->flags |= 0x10u;
@@ -153,11 +152,9 @@ void krusty_balloon(uint16_t *p_object, uint16_t *p_u)
 	}
 	krusty_balloon_keep_in_arena_x(object);
 	krusty_balloon_keep_in_arena_y(object);
-	u = krusty_balloon_gauge_piece_health_by_players_ADDRESS;
 	shade_step_and_row = ((uint32_t)krusty_balloon_gauge_piece_health_by_players[(int8_t)((uint8_t)(player_count - 1u))] << 8) | 1u;
 	boss_shade_by_vitality(object, shade_step_and_row);
-	*p_object = object;
-	*p_u = u;
+	return object;
 }
 
 /* What the krusty balloon throws: when hit stops and bursts; runs its state (field 02: -1 burst, 0

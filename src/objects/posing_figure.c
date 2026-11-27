@@ -200,21 +200,19 @@ void unused_homer_object_rest(uint16_t object)
 
 /* Runs stage 4's kind 8C bystander by its step: it stands changing poses, walks off when the scroll gets
    far enough or when hit; it can be hit and is removed off screen. */
-uint16_t barney_bystander_update(uint16_t object, uint8_t state)
+void barney_bystander_update(uint16_t object, uint8_t state)
 {
 	uint32_t carry = 0;
 	uint8_t state_2 = 0;
-	uint16_t u = 0;
 
 	state_2 = (uint8_t)state;
-	u = unused_kind_8e_watcher_no_op_table_ADDRESS;
 	switch ((int8_t)(uint8_t)((uint32_t)state_2 << 1))
 	{
 	case 0:
-		u = barney_bystander_setup(object);
+		barney_bystander_setup(object);
 		break;
 	case 2:
-		u = barney_bystander_pose(object, u);
+		barney_bystander_pose(object);
 		break;
 	case 4:
 		barney_bystander_turn_away(object);
@@ -231,16 +229,15 @@ uint16_t barney_bystander_update(uint16_t object, uint8_t state)
 		barney_bystander_reel(object);
 		break;
 	case -6:
-		u = barney_bystander_leave(object);
+		barney_bystander_leave(object);
 		break;
 	case -4:
 	case -2:
-		u = barney_bystander_hurt(object);
+		barney_bystander_hurt(object);
 		break;
 	}
-	u = object_take_special_hit(object, u);
+	object_take_special_hit(object, 0u);
 	remove_off_screen(object, carry);
-	return u;
 }
 
 /* Action 19 of the enemies: does nothing. */
@@ -250,26 +247,25 @@ void empty_action_19(void)
 
 /* Runs stage 4's kind 8A object by its step: it brings in a goon on its back, sets it down and runs off;
    it can be hit and is removed off screen. */
-uint16_t woman_in_green_carrier_update(uint16_t object, uint8_t state)
+void woman_in_green_carrier_update(uint16_t object, uint8_t state)
 {
 	uint8_t state_2 = 0;
-	uint16_t u = 0;
+	uint16_t ignored16 = 0;
 
 	state_2 = (uint8_t)state;
-	u = barney_bystander_pose_table_ADDRESS;
 	switch ((int8_t)(uint8_t)((uint32_t)state_2 << 1))
 	{
 	case 0:
-		u = woman_in_green_carrier_setup(object);
+		woman_in_green_carrier_setup(object);
 		break;
 	case 2:
-		u = woman_in_green_carrier_pick_up(object);
+		woman_in_green_carrier_pick_up(object);
 		break;
 	case 4:
-		u = woman_in_green_carrier_carry(object);
+		woman_in_green_carrier_carry(object);
 		break;
 	case 6:
-		u = woman_in_green_carrier_set_down(object);
+		woman_in_green_carrier_set_down(object);
 		break;
 	case 8:
 		woman_in_green_carrier_straighten(object);
@@ -285,68 +281,67 @@ uint16_t woman_in_green_carrier_update(uint16_t object, uint8_t state)
 		break;
 	case -4:
 	case -2:
-		u = woman_in_green_carrier_hurt(object);
+		woman_in_green_carrier_hurt(object);
 		break;
 	}
-	u = object_take_special_hit(object, u);
-	return vector_remove_past_right_edge(object, u);
+	object_take_special_hit(object, 0u);
+	vector_remove_past_right_edge(object, ignored16);
 }
 
 /* Runs a zombie (stage 3) by its step: its setup, its way out of the ground, then the shared enemy steps
    (choosing and running an action, the hit reaction); checks its hits and removes it off screen. */
-uint16_t zombie_update(uint16_t object, uint8_t state)
+void zombie_update(uint16_t object, uint8_t state)
 {
 	uint8_t state_2 = 0;
-	uint16_t u = 0;
+	uint16_t ignored16 = 0;
 
 	state_2 = (uint8_t)state;
 	switch ((int8_t)(uint8_t)((uint32_t)state_2 << 1))
 	{
 	case 0:
-		u = zombie_setup(object);
+		zombie_setup(object);
 		break;
 	case 2:
-		u = zombie_come_out(object);
+		zombie_come_out(object);
 		break;
 	case 4:
-		u = vector_enemy_think(object);
+		vector_enemy_think(object);
 		break;
 	case 6:
-		u = vector_enemy_act(object);
+		vector_enemy_act(object);
 		break;
 	case 8:
-		u = enemy_hurt(object);
+		enemy_hurt(object);
 		break;
 	case 10:
-		u = vector_enemy_climb(object);
+		vector_enemy_climb(object);
 		break;
 	}
-	u = vector_enemy_take_special_hit(object, u);
-	return vector_remove_past_right_edge(object, u);
+	vector_enemy_take_special_hit(object, ignored16);
+	vector_remove_past_right_edge(object, ignored16);
 }
 
 /* Runs stage 3's kind 9A object by its step: it hangs out of sight, drops on a player who comes near and
    climbs back up; when hit it falls; removed off screen. */
-uint16_t ghost_on_rope_update(uint16_t object, uint8_t state)
+void ghost_on_rope_update(uint16_t object, uint8_t state)
 {
 	uint8_t state_2 = 0;
-	uint16_t u = 0;
+	uint16_t ignored16 = 0;
 
 	state_2 = (uint8_t)state;
-	u = unused_zombie_restart_at_animation_end_table_ADDRESS;
 	switch ((int8_t)(uint8_t)((uint32_t)state_2 << 1))
 	{
 	case 0:
-		u = ghost_on_rope_setup(object);
+		ghost_on_rope_setup(object);
 		break;
 	case 2:
 		ghost_on_rope_wait_mode(object);
 		break;
 	case 4:
-		u = ghost_on_rope_watch(object, u);
+		ghost_on_rope_watch(object, 0u);
 		break;
 	case 6:
-		u = ghost_on_rope_drop(object, u);
+		ghost_on_rope_drop(object, 0u);
 		break;
 	case 8:
 		ghost_on_rope_hang(object);
@@ -361,7 +356,7 @@ uint16_t ghost_on_rope_update(uint16_t object, uint8_t state)
 		ghost_on_rope_hurt_flash(object);
 		break;
 	case -44:
-		u = zombie_start_coming_out(object);
+		zombie_start_coming_out(object);
 		break;
 	case -42:
 		zombie_finish_rising(object);
@@ -421,14 +416,14 @@ uint16_t ghost_on_rope_update(uint16_t object, uint8_t state)
 		zombie_swipe_end(object);
 		break;
 	case -4:
-		u = ghost_on_rope_fall(object, u);
+		ghost_on_rope_fall(object, 0u);
 		break;
 	case -2:
-		u = ghost_on_rope_hurt(object);
+		ghost_on_rope_hurt(object);
 		break;
 	}
-	u = object_take_special_hit(object, u);
-	return vector_remove_past_right_edge(object, u);
+	object_take_special_hit(object, ignored16);
+	vector_remove_past_right_edge(object, ignored16);
 }
 
 /* Runs a zombie of the list at 5280 by its step: it waits, rises out of the ground and drifts in the
@@ -810,18 +805,16 @@ uint16_t zombie_burrow_action(uint16_t object, uint8_t step)
 
 /* Runs a kind 8E figure that waits for the screen, throws a shot again and again and runs off when hit,
    by its step; removed off screen. */
-uint16_t belly_dancer_thrower_update(uint16_t object, uint8_t state)
+void belly_dancer_thrower_update(uint16_t object, uint8_t state)
 {
 	uint32_t carry = 0;
 	uint8_t state_2 = 0;
-	uint16_t u = 0;
 
 	state_2 = (uint8_t)state;
-	u = spark_shot_fly_table_ADDRESS;
 	switch ((int8_t)(uint8_t)((uint32_t)state_2 << 1))
 	{
 	case 0:
-		u = belly_dancer_thrower_setup(object);
+		belly_dancer_thrower_setup(object);
 		break;
 	case 2:
 		belly_dancer_thrower_wait(object);
@@ -830,7 +823,7 @@ uint16_t belly_dancer_thrower_update(uint16_t object, uint8_t state)
 		belly_dancer_thrower_wind_up(object);
 		break;
 	case 6:
-		u = belly_dancer_thrower_throw(object, u);
+		belly_dancer_thrower_throw(object);
 		break;
 	case 8:
 		belly_dancer_thrower_follow_through(object);
@@ -851,12 +844,11 @@ uint16_t belly_dancer_thrower_update(uint16_t object, uint8_t state)
 		belly_dancer_thrower_recover(object);
 		break;
 	case -2:
-		u = belly_dancer_thrower_hurt(object);
+		belly_dancer_thrower_hurt(object);
 		break;
 	}
 	belly_dancer_thrower_check_hit(object);
 	remove_off_screen(object, carry);
-	return u;
 }
 
 /* Runs the shot a kind 8E figure throws by its step: it flies left; when it hits something it bursts and
@@ -997,35 +989,35 @@ uint16_t zombie_leap_action(uint16_t object, uint8_t step)
 
 /* Runs a lumberjack (stage 5) by its step: its setup, its jump in, then the shared enemy steps; checks
    its hits and removes it off screen. */
-uint16_t lumberjack_update(uint16_t object, uint8_t state)
+void lumberjack_update(uint16_t object, uint8_t state)
 {
 	uint8_t state_2 = 0;
-	uint16_t u = 0;
+	uint16_t ignored16 = 0;
 
 	state_2 = (uint8_t)state;
 	switch ((int8_t)(uint8_t)((uint32_t)state_2 << 1))
 	{
 	case 0:
-		u = lumberjack_setup(object);
+		lumberjack_setup(object);
 		break;
 	case 2:
-		u = lumberjack_jump_in(object);
+		lumberjack_jump_in(object);
 		break;
 	case 4:
-		u = vector_enemy_think(object);
+		vector_enemy_think(object);
 		break;
 	case 6:
-		u = vector_enemy_act(object);
+		vector_enemy_act(object);
 		break;
 	case 8:
-		u = enemy_hurt(object);
+		enemy_hurt(object);
 		break;
 	case 10:
-		u = vector_enemy_climb(object);
+		vector_enemy_climb(object);
 		break;
 	}
-	u = vector_enemy_take_special_hit(object, u);
-	return vector_remove_past_right_edge(object, u);
+	vector_enemy_take_special_hit(object, ignored16);
+	vector_remove_past_right_edge(object, ignored16);
 }
 
 /* The lumberjack's attack (action 22) by its step: swings of the axe, then a pause. */
@@ -1072,35 +1064,35 @@ uint16_t lumberjack_axe_action(uint16_t object, uint8_t step)
 
 /* Runs a gorilla (stage 5) by its step: its setup, its way in, then the shared enemy steps; checks its
    hits and removes it off screen. */
-uint16_t gorilla_update(uint16_t object, uint8_t state)
+void gorilla_update(uint16_t object, uint8_t state)
 {
 	uint8_t state_2 = 0;
-	uint16_t u = 0;
+	uint16_t ignored16 = 0;
 
 	state_2 = (uint8_t)state;
 	switch ((int8_t)(uint8_t)((uint32_t)state_2 << 1))
 	{
 	case 0:
-		u = gorilla_setup(object);
+		gorilla_setup(object);
 		break;
 	case 2:
-		u = gorilla_come_in(object);
+		gorilla_come_in(object);
 		break;
 	case 4:
-		u = vector_enemy_think(object);
+		vector_enemy_think(object);
 		break;
 	case 6:
-		u = vector_enemy_act(object);
+		vector_enemy_act(object);
 		break;
 	case 8:
-		u = enemy_hurt(object);
+		enemy_hurt(object);
 		break;
 	case 10:
-		u = vector_enemy_climb(object);
+		vector_enemy_climb(object);
 		break;
 	}
-	u = vector_enemy_take_special_hit(object, u);
-	return vector_remove_past_right_edge(object, u);
+	vector_enemy_take_special_hit(object, ignored16);
+	vector_remove_past_right_edge(object, ignored16);
 }
 
 /* The gorilla's close attack (action 26) by its step: a blow on the animation's marked frame. */
@@ -1139,35 +1131,35 @@ uint16_t gorilla_punch_action(uint16_t object, uint8_t step)
 
 /* Runs a zombie that comes out of the ground and takes hold of the players (stage 3) by its step; checks
    its hits and removes it off screen. */
-uint16_t grabbing_zombie_update(uint16_t object, uint8_t state)
+void grabbing_zombie_update(uint16_t object, uint8_t state)
 {
 	uint8_t state_2 = 0;
-	uint16_t u = 0;
+	uint16_t ignored16 = 0;
 
 	state_2 = (uint8_t)state;
 	switch ((int8_t)(uint8_t)((uint32_t)state_2 << 1))
 	{
 	case 0:
-		u = grabbing_zombie_setup(object);
+		grabbing_zombie_setup(object);
 		break;
 	case 2:
-		u = grabbing_zombie_come_out(object);
+		grabbing_zombie_come_out(object);
 		break;
 	case 4:
-		u = vector_enemy_think(object);
+		vector_enemy_think(object);
 		break;
 	case 6:
-		u = vector_enemy_act(object);
+		vector_enemy_act(object);
 		break;
 	case 8:
-		u = enemy_hurt(object);
+		enemy_hurt(object);
 		break;
 	case 10:
-		u = vector_enemy_climb(object);
+		vector_enemy_climb(object);
 		break;
 	}
-	u = vector_enemy_take_special_hit(object, u);
-	return vector_remove_past_right_edge(object, u);
+	vector_enemy_take_special_hit(object, ignored16);
+	vector_remove_past_right_edge(object, ignored16);
 }
 
 /* The grabbing zombie's action 31 by its step: it walks at its player, takes hold of him and holds on
@@ -1248,65 +1240,65 @@ uint16_t gorilla_back_off_action(uint16_t object, uint8_t step)
 
 /* Runs a knight (stage 6) by its step: its setup, its way in, the shared enemy steps, its fall from the
    first form; beaten in its first form (field 44 set) it falls instead of dying. */
-uint16_t knight_update(uint16_t object, uint8_t state)
+void knight_update(uint16_t object, uint8_t state)
 {
 	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint8_t state_2 = 0;
-	uint16_t command = 0, object_2 = 0, u = 0;
+	uint16_t command = 0, ignored16 = 0;
 	uint8_t stack = 0;
 	uint8_t first_form = 0, vitality = 0, state_3 = 0, shadow_player = 0, points = 0;
 	uint16_t hit_by = 0;
 
 	state_2 = (uint8_t)state;
-	u = gorilla_back_off_end_table_ADDRESS;
 	switch ((int8_t)(uint8_t)((uint32_t)state_2 << 1))
 	{
 	case 0:
-		u = knight_setup(object);
+		knight_setup(object);
 		break;
 	case 2:
-		u = knight_come_in(object);
+		knight_come_in(object);
 		break;
 	case 4:
-		u = vector_enemy_think(object);
+		vector_enemy_think(object);
 		break;
 	case 6:
-		u = vector_enemy_act(object);
+		vector_enemy_act(object);
 		break;
 	case 8:
-		u = enemy_hurt(object);
+		enemy_hurt(object);
 		break;
 	case 10:
-		u = vector_enemy_climb(object);
+		vector_enemy_climb(object);
 		break;
 	case 12:
-		u = knight_fall(object, u);
+		knight_fall(object);
 		break;
 	case 14:
 		knight_get_up(object);
 		break;
 	case -2:
-		u = knight_lose_first_form(object);
+		knight_lose_first_form(object);
 		break;
 	}
 	first_form = OBJECT(object)->knight.first_form;
 	if (first_form == 0u)
 	{
-		u = vector_enemy_take_special_hit(object, u);
-		return vector_remove_past_right_edge(object, u);
+		vector_enemy_take_special_hit(object, ignored16);
+		vector_remove_past_right_edge(object, ignored16);
+		return;
 	}
 	vitality = OBJECT(object)->vitality;
 	if (vitality != 0u)
 	{
-		u = vector_enemy_take_special_hit(object, u);
-		return vector_remove_past_right_edge(object, u);
+		vector_enemy_take_special_hit(object, ignored16);
+		vector_remove_past_right_edge(object, ignored16);
+		return;
 	}
 	state_3 = OBJECT(object)->state;
 	if ((int8_t)state_3 >= 0)
 	{
 		hit_by = OBJECT(object)->hit_by;
-		object_2 = hit_by;
-		shadow_player = OBJECT(object_2)->shadow_player;
+		shadow_player = OBJECT(hit_by)->shadow_player;
 		stack = shadow_player & 0x70u;
 		points = OBJECT(object)->points;
 		OBJECT(object)->points = (points & 0x8Fu) | stack;
@@ -1317,10 +1309,11 @@ uint16_t knight_update(uint16_t object, uint8_t state)
 		OBJECT(object)->flags = 0x80u;
 		OBJECT(object)->state = 0xFFu;
 		OBJECT(object)->action_step = 0u;
-		return vector_remove_past_right_edge(object, object_2);
+		vector_remove_past_right_edge(object, ignored16);
+		return;
 	}
-	u = vector_enemy_take_special_hit(object, u);
-	return vector_remove_past_right_edge(object, u);
+	vector_enemy_take_special_hit(object, ignored16);
+	vector_remove_past_right_edge(object, ignored16);
 }
 
 /* The knight's attack (action 3C) by its step: a blow on the animation's marked frame. */
@@ -1348,41 +1341,39 @@ uint16_t knight_strike_action(uint16_t object, uint8_t step)
 
 /* Runs the devil on a cloud (stage 6) by its step: it comes down, circles a player, stops to drop
    lightning and flies off when its time is up; checks its hits. */
-uint16_t cloud_devil_update(uint16_t object, uint8_t state)
+void cloud_devil_update(uint16_t object, uint8_t state)
 {
 	uint8_t state_2 = 0;
-	uint16_t u = 0;
 
 	state_2 = (uint8_t)state;
-	u = lightning_bolt_end_table_ADDRESS;
 	switch ((int8_t)(uint8_t)((uint32_t)state_2 << 1))
 	{
 	case 0:
-		u = cloud_devil_setup(object);
+		cloud_devil_setup(object);
 		break;
 	case 2:
-		u = cloud_devil_come_in(object);
+		cloud_devil_come_in(object);
 		break;
 	case 4:
-		u = cloud_devil_fly(object);
+		cloud_devil_fly(object);
 		break;
 	case 6:
 		cloud_devil_stop_to_shoot(object);
 		break;
 	case 8:
-		u = cloud_devil_drop_bolt(object, u);
+		cloud_devil_drop_bolt(object);
 		break;
 	case 10:
-		u = cloud_devil_resume(object, u);
+		cloud_devil_resume(object);
 		break;
 	case -4:
-		u = cloud_devil_die(object);
+		cloud_devil_die(object);
 		break;
 	case -2:
-		u = cloud_devil_hurt(object);
+		cloud_devil_hurt(object);
 		break;
 	}
-	return object_take_special_hit(object, u);
+	object_take_special_hit(object, 0u);
 }
 
 /* Runs the devil's lightning bolt by its step: it strikes below the cloud with a sound and goes when its

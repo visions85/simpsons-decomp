@@ -396,35 +396,35 @@ uint16_t food_jump_out_update(uint16_t object, uint8_t state)
 }
 
 /* Runs the kind 90 enemy of stage 1 that throws things: its entrance, then the enemies' shared fight. */
-uint16_t fireman_goon_update(uint16_t object, uint8_t state)
+void fireman_goon_update(uint16_t object, uint8_t state)
 {
 	uint8_t state_2 = 0;
-	uint16_t u = 0;
+	uint16_t ignored16 = 0;
 
 	state_2 = (uint8_t)state;
 	switch ((int8_t)(uint8_t)((uint32_t)state_2 << 1))
 	{
 	case 0:
-		u = fireman_goon_setup(object);
+		fireman_goon_setup(object);
 		break;
 	case 2:
-		u = fireman_goon_entrance_steps(object);
+		fireman_goon_entrance_steps(object);
 		break;
 	case 4:
-		u = vector_enemy_think(object);
+		vector_enemy_think(object);
 		break;
 	case 6:
-		u = vector_enemy_act(object);
+		vector_enemy_act(object);
 		break;
 	case 8:
-		u = enemy_hurt(object);
+		enemy_hurt(object);
 		break;
 	case 10:
-		u = vector_enemy_climb(object);
+		vector_enemy_climb(object);
 		break;
 	}
-	u = vector_enemy_take_special_hit(object, u);
-	return vector_remove_past_right_edge(object, u);
+	vector_enemy_take_special_hit(object, ignored16);
+	vector_remove_past_right_edge(object, ignored16);
 }
 
 /* Runs enemy action 08: the kind 90 enemy throws at its target. */
@@ -491,40 +491,39 @@ void empty_object_type_24_handler(void)
 }
 
 /* Runs the kind 98 enemy of Krustyland: its walk out of a door, then the enemies' shared fight. */
-uint16_t one_eared_rabbit_update(uint16_t object, uint8_t state)
+void one_eared_rabbit_update(uint16_t object, uint8_t state)
 {
 	uint8_t state_2 = 0;
-	uint16_t u = 0;
+	uint16_t ignored16 = 0;
 
 	state_2 = (uint8_t)state;
-	u = teacup_goon_hop_wait_table_ADDRESS;
 	switch ((int8_t)(uint8_t)((uint32_t)state_2 << 1))
 	{
 	case 0:
-		u = one_eared_rabbit_start(object);
+		one_eared_rabbit_start(object);
 		break;
 	case 2:
-		u = one_eared_rabbit_entrance_steps(object);
+		one_eared_rabbit_entrance_steps(object);
 		break;
 	case -8:
 	case 4:
 	case 66:
-		u = vector_enemy_think(object);
+		vector_enemy_think(object);
 		break;
 	case -6:
 	case 6:
 	case 68:
-		u = vector_enemy_act(object);
+		vector_enemy_act(object);
 		break;
 	case -4:
 	case 8:
 	case 70:
-		u = enemy_hurt(object);
+		enemy_hurt(object);
 		break;
 	case -2:
 	case 10:
 	case 72:
-		u = vector_enemy_climb(object);
+		vector_enemy_climb(object);
 		break;
 	case -20:
 		teacup_goon_switch_side(object);
@@ -539,11 +538,11 @@ uint16_t one_eared_rabbit_update(uint16_t object, uint8_t state)
 		teacup_goon_charge_hit(object);
 		break;
 	case -12:
-		u = vector_goon_start(object);
+		vector_goon_start(object);
 		break;
 	}
-	u = vector_enemy_take_special_hit(object, u);
-	return vector_remove_past_right_edge(object, u);
+	vector_enemy_take_special_hit(object, ignored16);
+	vector_remove_past_right_edge(object, ignored16);
 }
 
 /* Runs a bystander of stage 1 who flees when the police car stops. */
@@ -697,18 +696,17 @@ uint16_t one_eared_rabbit_strike_update(uint16_t object, uint8_t step)
 }
 
 /* Runs the clown on a ball: its pose until it comes on screen, then the enemies' shared fight. */
-uint16_t clown_on_ball_update(uint16_t object, uint8_t state)
+void clown_on_ball_update(uint16_t object, uint8_t state)
 {
 	uint8_t state_2 = 0;
-	uint16_t u = 0;
+	uint16_t ignored16 = 0;
 	uint8_t state_3 = 0;
 
 	state_2 = (uint8_t)state;
-	u = clown_ball_vanish_table_ADDRESS;
 	switch ((int8_t)(uint8_t)((uint32_t)state_2 << 1))
 	{
 	case 0:
-		u = clown_on_ball_start(object);
+		clown_on_ball_start(object);
 		break;
 	case 2:
 		clown_on_ball_pose(object);
@@ -716,31 +714,34 @@ uint16_t clown_on_ball_update(uint16_t object, uint8_t state)
 	case -70:
 	case -58:
 	case 4:
-		u = vector_enemy_think(object);
+		vector_enemy_think(object);
 		break;
 	case -68:
 	case -56:
 	case 6:
-		u = vector_enemy_act(object);
+		vector_enemy_act(object);
 		break;
 	case -66:
 	case -54:
 	case 8:
-		u = enemy_hurt(object);
+		enemy_hurt(object);
 		break;
 	case -64:
 	case -52:
 	case 10:
-		u = vector_enemy_climb(object);
+		vector_enemy_climb(object);
 		break;
 	}
-	u = vector_enemy_take_special_hit(object, u);
+	vector_enemy_take_special_hit(object, ignored16);
 	state_3 = OBJECT(object)->state;
 	if (state_3 != 4u)
-		return vector_remove_past_right_edge(object, u);
+	{
+		vector_remove_past_right_edge(object, ignored16);
+		return;
+	}
 	OBJECT(object)->enemy_class = 0;
 	OBJECT(object)->entrance_pending = 0u;
-	return vector_remove_past_right_edge(object, u);
+	vector_remove_past_right_edge(object, ignored16);
 }
 
 /* Runs enemy action 1C: the clown on a ball strikes. */
@@ -968,7 +969,7 @@ void empty_object_type_0a_handler(void)
 }
 
 /* Runs the kind 88 enemy of Krustyland: riding round, leaping off, then fighting. */
-uint16_t teacup_goon_update(uint16_t object, uint8_t state)
+void teacup_goon_update(uint16_t object, uint8_t state)
 {
 	uint8_t state_2 = 0;
 	uint16_t arm = 0;
@@ -976,50 +977,49 @@ uint16_t teacup_goon_update(uint16_t object, uint8_t state)
 	uint16_t parent = 0;
 
 	state_2 = (uint8_t)state;
-	arm = teacup_goon_piece_blink_table_ADDRESS;
 	switch ((int8_t)(uint8_t)((uint32_t)state_2 << 1))
 	{
 	case 0:
-		arm = teacup_goon_start(object);
+		teacup_goon_start(object);
 		break;
 	case 2:
-		arm = teacup_goon_wait_ride(object);
+		teacup_goon_wait_ride(object);
 		break;
 	case 4:
-		arm = teacup_goon_shown_on_ride(object);
+		teacup_goon_shown_on_ride(object);
 		break;
 	case 6:
-		arm = teacup_goon_riding(object);
+		teacup_goon_riding(object);
 		break;
 	case 8:
-		arm = teacup_goon_leap_off(object);
+		teacup_goon_leap_off(object);
 		break;
 	case 10:
-		arm = teacup_goon_leap_land(object, arm);
+		teacup_goon_leap_land(object);
 		break;
 	case 12:
-		arm = teacup_goon_ready(object, arm);
+		teacup_goon_ready(object);
 		break;
 	case 14:
-		arm = teacup_goon_ready_wait(object, arm);
+		teacup_goon_ready_wait(object);
 		break;
 	case 16:
-		arm = teacup_goon_fight_steps(object);
+		teacup_goon_fight_steps(object);
 		break;
 	case 18:
-		arm = teacup_goon_hop_land(object, arm);
+		teacup_goon_hop_land(object);
 		break;
 	case 20:
 		teacup_goon_hop_wait(object);
 		break;
 	case -4:
-		arm = teacup_goon_beaten(object);
+		teacup_goon_beaten(object);
 		break;
 	case -2:
-		arm = teacup_goon_hit_steps(object);
+		teacup_goon_hit_steps(object);
 		break;
 	}
-	arm = object_take_special_hit(object, arm);
+	object_take_special_hit(object, 0u);
 	state_3 = OBJECT(object)->state;
 	if (state_3 < 3u)
 	{
@@ -1032,7 +1032,6 @@ uint16_t teacup_goon_update(uint16_t object, uint8_t state)
 			OBJECT(object)->state = 0xFFu;
 		}
 	}
-	return arm;
 }
 
 /* Runs the unseen hub of the Krustyland ride whose arms carry kind 88 enemies. */
@@ -1729,18 +1728,16 @@ uint16_t looping_scenery_leaving_update(uint16_t object, uint8_t state)
 }
 
 /* Unused: runs a kind B7 object that bounces in from the right; no list 0 type E5 is put in. */
-uint16_t unused_kind_b7_update(uint16_t object, uint8_t state)
+void unused_kind_b7_update(uint16_t object, uint8_t state)
 {
 	uint32_t carry = 0;
 	uint8_t state_2 = 0;
-	uint16_t u = 0;
 
 	state_2 = (uint8_t)state;
-	u = looping_scenery_leave_table_ADDRESS;
 	switch ((int8_t)(uint8_t)((uint32_t)state_2 << 1))
 	{
 	case 0:
-		u = unused_kind_b7_start(object);
+		unused_kind_b7_start(object);
 		break;
 	case 2:
 		unused_kind_b7_bounce(object);
@@ -1753,7 +1750,6 @@ uint16_t unused_kind_b7_update(uint16_t object, uint8_t state)
 		break;
 	}
 	remove_off_screen(object, carry);
-	return u;
 }
 
 /* Runs the kind B3 object of stage 7 that takes six hits. */

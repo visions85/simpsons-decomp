@@ -87,9 +87,9 @@ uint16_t dreamland_boss_shadow_update(uint16_t object, uint8_t state)
 }
 
 /* Runs the Dreamland boss (stage 6) by its step. */
-uint16_t dreamland_boss_update(uint16_t object, uint8_t step)
+void dreamland_boss_update(uint16_t object, uint8_t step)
 {
-	return dreamland_boss_run_step(object, step);
+	dreamland_boss_run_step(object, step);
 }
 
 /* Runs a piece of the boss's chain of balls by its step (the base, a link), then keeps it facing as its
@@ -168,23 +168,23 @@ uint16_t dreamland_boss_chain_head_update(uint16_t object, uint8_t state)
 }
 
 /* Runs a kind BB object that puts out a chain of balls and keeps facing the nearest player, by its step. */
-uint16_t chain_holder_update(uint16_t object, uint8_t state)
+void chain_holder_update(uint16_t object, uint8_t state)
 {
 	uint8_t state_2 = 0;
-	uint16_t u = 0;
 
 	state_2 = (uint8_t)state;
-	u = dreamland_boss_shadow_follow_table_ADDRESS;
 	switch ((int8_t)(uint8_t)((uint32_t)state_2 << 1))
 	{
 	case 0:
-		return chain_holder_setup(object);
+		chain_holder_setup(object);
+		return;
 	case 2:
-		return chain_holder_put_out_chain(object, u);
+		chain_holder_put_out_chain(object);
+		return;
 	case 4:
-		return chain_holder_watch(object, u);
+		chain_holder_watch(object);
+		return;
 	}
-	unreachable();
 }
 
 /* Runs a ball the Dreamland boss spits by its step; it bursts when it hits something, and stretches with

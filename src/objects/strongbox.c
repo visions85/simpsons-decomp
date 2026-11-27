@@ -303,53 +303,52 @@ void strongbox_end(uint16_t object)
 
 /* Runs the robot (stage 7) by its step: its setup, the shared enemy steps and its own hit reaction;
    checks its hits, removes it off screen and plays its footsteps while it walks. */
-uint16_t robot_update(uint16_t object, uint8_t state)
+void robot_update(uint16_t object, uint8_t state)
 {
 	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint8_t animation_now = 0, state_2 = 0;
-	uint16_t command = 0, u = 0;
+	uint16_t command = 0, ignored16 = 0;
 	uint8_t state_3 = 0, parameter = 0, animation = 0;
 
 	state_2 = (uint8_t)state;
 	switch ((int8_t)(uint8_t)((uint32_t)state_2 << 1))
 	{
 	case 0:
-		u = robot_setup(object);
+		robot_setup(object);
 		break;
 	case 4:
-		u = vector_enemy_think(object);
+		vector_enemy_think(object);
 		break;
 	case 6:
-		u = vector_enemy_act(object);
+		vector_enemy_act(object);
 		break;
 	case 8:
-		u = robot_hit_reaction(object);
+		robot_hit_reaction(object);
 		break;
 	case 10:
-		u = vector_enemy_climb(object);
+		vector_enemy_climb(object);
 		break;
 	}
-	u = vector_enemy_take_special_hit(object, u);
-	u = vector_remove_past_right_edge(object, u);
+	vector_enemy_take_special_hit(object, ignored16);
+	vector_remove_past_right_edge(object, ignored16);
 	state_3 = OBJECT(object)->state;
 	if (state_3 != 2u)
-		return u;
+		return;
 	parameter = OBJECT(object)->parameter;
 	if (parameter != 3u)
-		return u;
+		return;
 	animation = OBJECT(object)->animation;
 	animation_now = animation;
 	if (animation_now == 0x87u)
 	{
 		command = 0x2700u;
 		vector_queue_sound(command, &zero, &negative, &overflow, &carry);
-		return u;
+		return;
 	}
 	if (animation_now != 0x80u)
-		return u;
+		return;
 	command = 0x2700u;
 	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
-	return u;
 }
 
 /* The robot's action 23 by its step: turned to its player, a shock (animation 92) that puts in sparks by
@@ -586,46 +585,45 @@ uint16_t robot_launch_part_action(uint16_t object, uint8_t step)
 
 /* Runs a ninja (stage 7) by its step: its setup, its way in, the shared enemy steps; when work RAM 187E
    is set it vanishes in smoke; checks its hits and removes it off screen. */
-uint16_t ninja_update(uint16_t object, uint8_t state)
+void ninja_update(uint16_t object, uint8_t state)
 {
 	uint8_t state_2 = 0;
-	uint16_t u = 0;
+	uint16_t ignored16 = 0;
 	uint8_t ninjas_vanish = 0, state_3 = 0;
 
 	state_2 = (uint8_t)state;
-	u = ninja_fighter_setup_table_ADDRESS;
 	switch ((int8_t)(uint8_t)((uint32_t)state_2 << 1))
 	{
 	case 0:
-		u = ninja_setup(object);
+		ninja_setup(object);
 		break;
 	case -22:
 	case -10:
 	case 2:
-		u = ninja_come_in(object);
+		ninja_come_in(object);
 		break;
 	case -20:
 	case -8:
 	case 4:
-		u = vector_enemy_think(object);
+		vector_enemy_think(object);
 		break;
 	case -18:
 	case -6:
 	case 6:
-		u = vector_enemy_act(object);
+		vector_enemy_act(object);
 		break;
 	case -16:
 	case -4:
 	case 8:
-		u = enemy_hurt(object);
+		enemy_hurt(object);
 		break;
 	case -14:
 	case -2:
 	case 10:
-		u = vector_enemy_climb(object);
+		vector_enemy_climb(object);
 		break;
 	case 12:
-		u = ninja_leave(object);
+		ninja_leave(object);
 		break;
 	case 14:
 		ninja_leave_start(object);
@@ -634,14 +632,14 @@ uint16_t ninja_update(uint16_t object, uint8_t state)
 		ninja_leave_end(object);
 		break;
 	case -24:
-		u = ninja_thrower_setup(object);
+		ninja_thrower_setup(object);
 		break;
 	case -12:
-		u = ninja_fighter_setup(object);
+		ninja_fighter_setup(object);
 		break;
 	}
-	u = vector_enemy_take_special_hit(object, u);
-	u = vector_remove_past_right_edge(object, u);
+	vector_enemy_take_special_hit(object, ignored16);
+	vector_remove_past_right_edge(object, ignored16);
 	ninjas_vanish = io_read8(ninjas_dismissed);
 	if (ninjas_vanish != 0u && OBJECT(object)->flags != 0u)
 	{
@@ -657,7 +655,6 @@ uint16_t ninja_update(uint16_t object, uint8_t state)
 			OBJECT(object)->flags = 0x80u;
 		}
 	}
-	return u;
 }
 
 /* The ninjas' action 37 by its step: it crouches for a wait (kind_a1_attack_delays_by_players), then
@@ -1050,48 +1047,47 @@ uint16_t ninja_hop_strike_action(uint16_t object, uint8_t step)
 
 /* Runs a ninja that only fights hand to hand (stage 7) by its step; checks its hits and removes it off
    screen. */
-uint16_t ninja_fighter_update(uint16_t object, uint8_t state)
+void ninja_fighter_update(uint16_t object, uint8_t state)
 {
 	uint8_t state_2 = 0;
-	uint16_t u = 0;
+	uint16_t ignored16 = 0;
 
 	state_2 = (uint8_t)state;
-	u = ninja_thrower_setup_table_ADDRESS;
 	switch ((int8_t)(uint8_t)((uint32_t)state_2 << 1))
 	{
 	case 0:
-		u = ninja_fighter_setup(object);
+		ninja_fighter_setup(object);
 		break;
 	case -10:
 	case 2:
 	case 14:
-		u = ninja_come_in(object);
+		ninja_come_in(object);
 		break;
 	case -8:
 	case 4:
 	case 16:
-		u = vector_enemy_think(object);
+		vector_enemy_think(object);
 		break;
 	case -6:
 	case 6:
 	case 18:
-		u = vector_enemy_act(object);
+		vector_enemy_act(object);
 		break;
 	case -4:
 	case 8:
 	case 20:
-		u = enemy_hurt(object);
+		enemy_hurt(object);
 		break;
 	case -2:
 	case 10:
 	case 22:
-		u = vector_enemy_climb(object);
+		vector_enemy_climb(object);
 		break;
 	case 12:
-		u = ninja_setup(object);
+		ninja_setup(object);
 		break;
 	case 24:
-		u = ninja_leave(object);
+		ninja_leave(object);
 		break;
 	case 26:
 		ninja_leave_start(object);
@@ -1100,11 +1096,11 @@ uint16_t ninja_fighter_update(uint16_t object, uint8_t state)
 		ninja_leave_end(object);
 		break;
 	case -12:
-		u = ninja_thrower_setup(object);
+		ninja_thrower_setup(object);
 		break;
 	}
-	u = vector_enemy_take_special_hit(object, u);
-	return vector_remove_past_right_edge(object, u);
+	vector_enemy_take_special_hit(object, ignored16);
+	vector_remove_past_right_edge(object, ignored16);
 }
 
 /* Runs stage 7's lift that brings two goons down by its step; removed off screen. */
@@ -1371,51 +1367,50 @@ uint16_t robot_scrap_update(uint16_t object, uint8_t state)
 }
 
 /* Runs a ninja that throws stars (stage 7) by its step; checks its hits and removes it off screen. */
-uint16_t ninja_thrower_update(uint16_t object, uint8_t state)
+void ninja_thrower_update(uint16_t object, uint8_t state)
 {
 	uint8_t state_2 = 0;
-	uint16_t u = 0;
+	uint16_t ignored16 = 0;
 
 	state_2 = (uint8_t)state;
-	u = bouncing_prop_land_table_ADDRESS;
 	switch ((int8_t)(uint8_t)((uint32_t)state_2 << 1))
 	{
 	case 0:
-		u = ninja_thrower_setup(object);
+		ninja_thrower_setup(object);
 		break;
 	case 2:
 	case 14:
 	case 26:
-		u = ninja_come_in(object);
+		ninja_come_in(object);
 		break;
 	case 4:
 	case 16:
 	case 28:
-		u = vector_enemy_think(object);
+		vector_enemy_think(object);
 		break;
 	case 6:
 	case 18:
 	case 30:
-		u = vector_enemy_act(object);
+		vector_enemy_act(object);
 		break;
 	case 8:
 	case 20:
 	case 32:
-		u = enemy_hurt(object);
+		enemy_hurt(object);
 		break;
 	case 10:
 	case 22:
 	case 34:
-		u = vector_enemy_climb(object);
+		vector_enemy_climb(object);
 		break;
 	case 12:
-		u = ninja_fighter_setup(object);
+		ninja_fighter_setup(object);
 		break;
 	case 24:
-		u = ninja_setup(object);
+		ninja_setup(object);
 		break;
 	case 36:
-		u = ninja_leave(object);
+		ninja_leave(object);
 		break;
 	case 38:
 		ninja_leave_start(object);
@@ -1424,75 +1419,74 @@ uint16_t ninja_thrower_update(uint16_t object, uint8_t state)
 		ninja_leave_end(object);
 		break;
 	}
-	u = vector_enemy_take_special_hit(object, u);
-	return vector_remove_past_right_edge(object, u);
+	vector_enemy_take_special_hit(object, ignored16);
+	vector_remove_past_right_edge(object, ignored16);
 }
 
 /* Runs a walking donut (stage 6) by its step: its setup, its way in, the shared enemy steps; checks its
    hits and removes it off screen. */
-uint16_t donut_update(uint16_t object, uint8_t state)
+void donut_update(uint16_t object, uint8_t state)
 {
 	uint8_t state_2 = 0;
-	uint16_t u = 0;
+	uint16_t ignored16 = 0;
 
 	state_2 = (uint8_t)state;
 	switch ((int8_t)(uint8_t)((uint32_t)state_2 << 1))
 	{
 	case 0:
-		u = donut_setup(object);
+		donut_setup(object);
 		break;
 	case 2:
-		u = donut_come_in(object);
+		donut_come_in(object);
 		break;
 	case 4:
-		u = vector_enemy_think(object);
+		vector_enemy_think(object);
 		break;
 	case 6:
-		u = vector_enemy_act(object);
+		vector_enemy_act(object);
 		break;
 	case 8:
-		u = enemy_hurt(object);
+		enemy_hurt(object);
 		break;
 	case 10:
-		u = vector_enemy_climb(object);
+		vector_enemy_climb(object);
 		break;
 	}
-	u = vector_enemy_take_special_hit(object, u);
-	return vector_remove_past_right_edge(object, u);
+	vector_enemy_take_special_hit(object, ignored16);
+	vector_remove_past_right_edge(object, ignored16);
 }
 
 /* Runs the flying kind B8 thrower (stage 6) by its step; checks its hits. */
-uint16_t flying_saxophone_update(uint16_t object, uint8_t state)
+void flying_saxophone_update(uint16_t object, uint8_t state)
 {
 	uint8_t state_2 = 0;
-	uint16_t u = 0;
 
 	state_2 = (uint8_t)state;
 	switch ((int8_t)(uint8_t)((uint32_t)state_2 << 1))
 	{
 	case 0:
-		u = flying_saxophone_setup(object);
+		flying_saxophone_setup(object);
 		break;
 	case 2:
-		u = flying_saxophone_come_in(object);
+		flying_saxophone_come_in(object);
 		break;
 	case 4:
-		u = flying_saxophone_fly(object);
+		flying_saxophone_fly(object);
 		break;
 	case 6:
-		u = flying_saxophone_volley(object);
+		flying_saxophone_volley(object);
 		break;
 	case 8:
-		u = flying_saxophone_single_throw(object);
+		flying_saxophone_single_throw(object);
 		break;
 	case -4:
-		u = flying_saxophone_die(object);
+		flying_saxophone_die(object);
 		break;
 	case -2:
-		u = flying_saxophone_hurt(object);
+		flying_saxophone_hurt(object);
 		break;
 	}
-	return object_take_special_hit(object, u);
+	object_take_special_hit(object, 0u);
 }
 
 /* The robot's action 39 by its step: it steps forward with a shock (animation 9D) that puts in sparks by

@@ -765,7 +765,7 @@ uint16_t burns_shot_run(uint16_t shot, uint8_t state)
 
 /* The part the robot holds out in front of it (4F80 type EA): kept 48 in front of the robot while it
    holds it, gone after. */
-uint16_t burns_held_part_run(uint16_t part)
+void burns_held_part_run(uint16_t part)
 {
 	uint8_t attributes = 0;
 	uint16_t holder = 0;
@@ -778,7 +778,7 @@ uint16_t burns_held_part_run(uint16_t part)
 	if (holding_part == 0u)
 	{
 		OBJECT(part)->flags = 0u;
-		return holder;
+		return;
 	}
 	held_part_dx = 0x30;
 	attributes_2 = OBJECT(holder)->attributes;
@@ -797,7 +797,6 @@ uint16_t burns_held_part_run(uint16_t part)
 	OBJECT(part)->y_speed = y_speed;
 	animation_flags = OBJECT(part)->animation_flags;
 	OBJECT(part)->animation_flags = animation_flags | 0x80u;
-	return holder;
 }
 
 /* Mr. Burns out of his beaten robot (5280 type E2, kind D3): runs his step. */

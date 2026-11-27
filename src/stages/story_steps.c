@@ -44,7 +44,7 @@ void step_story_1(uint16_t u)
 			stage_1_play();
 			return;
 		case 16:
-			stage_1_over(u);
+			stage_1_over();
 			return;
 		case 18:
 			stage_1_exit();
@@ -59,7 +59,7 @@ void step_story_1(uint16_t u)
 			bonus_1_draw();
 			return;
 		case 26:
-			bonus_1_intro_phase(u);
+			bonus_1_intro_phase();
 			return;
 		case 28:
 			bonus_1_run();
@@ -86,7 +86,7 @@ void step_story_1(uint16_t u)
 			stage_2_after_boss();
 			return;
 		case 44:
-			stage_2_closing_scene(u);
+			stage_2_closing_scene();
 			return;
 		case 46:
 			stage_2_end_phase(u);
@@ -110,7 +110,7 @@ void step_story_1(uint16_t u)
 			stage_3_forest_cleared();
 			return;
 		case 60:
-			stage_3_forest_over(u);
+			stage_3_forest_over();
 			return;
 		case 62:
 			stage_3_forest_exit();
@@ -131,7 +131,7 @@ void step_story_1(uint16_t u)
 			stage_3_cemetery_play();
 			return;
 		case 74:
-			stage_3_cemetery_over(u);
+			stage_3_cemetery_over();
 			return;
 		case 76:
 			stage_3_cemetery_exit();
@@ -155,7 +155,7 @@ void step_story_1(uint16_t u)
 			stage_4_play();
 			return;
 		case 90:
-			stage_4_over(u);
+			stage_4_over();
 			return;
 		case 92:
 			stage_4_exit();
@@ -179,7 +179,7 @@ void step_story_1(uint16_t u)
 			stage_5_play();
 			return;
 		case 106:
-			stage_5_over(u);
+			stage_5_over();
 			return;
 		case 108:
 			stage_5_exit();
@@ -206,7 +206,7 @@ void step_story_1(uint16_t u)
 			stage_6_play();
 			return;
 		case 124:
-			stage_6_over(u);
+			stage_6_over();
 			return;
 		case 126:
 			break;
@@ -218,7 +218,7 @@ void step_story_1(uint16_t u)
 			return;
 		case -52:
 		case -46:
-			game_continue_phase(u);
+			game_continue_phase();
 			return;
 		case -50:
 			game_over_phase(u);
@@ -326,7 +326,7 @@ void story_1_run(uint16_t u)
 	u = stage_scroll(u);
 	window_bank = 0x13u;
 	set_lines(window_bank);
-	u = story_1(u);
+	story_1(u);
 	if (scene_running == 0u)
 	{
 		game_step++;
@@ -334,7 +334,7 @@ void story_1_run(uint16_t u)
 		step_subphase = 0u;
 		step_countdown = 0u;
 	}
-	request_absent_players_palettes(u);
+	request_absent_players_palettes();
 }
 
 /* Step 5, the second story: only sets the step's scene and moves on; the story plays in the next stage's

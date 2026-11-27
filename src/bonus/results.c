@@ -71,50 +71,38 @@ void bonus_show_go(void)
 
 /* The bonuses' results by their state: the places one after the other, then the points counted up; carry
    when done. */
-void bonus_results(uint16_t *p_box, uint32_t *p_results_done)
+uint32_t bonus_results(void)
 {
-	uint16_t box = (uint16_t)*p_box;
-	uint32_t results_done = *p_results_done;
 	uint8_t state_number = 0;
 
 	state_number = io_read8(bonus_results_state);
 	switch ((int8_t)(uint8_t)((uint32_t)state_number << 1))
 	{
 	case 0:
-		bonus_results_start(&box, &results_done);
-		break;
+		return bonus_results_start();
 	case 2:
-		bonus_results_first(&box, &results_done);
-		break;
+		return bonus_results_first();
 	case 4:
-		bonus_results_second(&box, &results_done);
-		break;
+		return bonus_results_second();
 	case 6:
-		bonus_results_third(&box, &results_done);
-		break;
+		return bonus_results_third();
 	case 8:
-		bonus_results_fourth(&box, &results_done);
-		break;
+		return bonus_results_fourth();
 	case 10:
-		bonus_results_wait(&box, &results_done);
-		break;
+		return bonus_results_wait();
 	case 12:
-		bonus_results_wait_count(&box, &results_done);
-		break;
+		return bonus_results_wait_count();
 	case 14:
-		bonus_results_count_points(&box, &results_done);
-		break;
+		return bonus_results_count_points();
 	}
-	*p_box = box;
-	*p_results_done = results_done;
+	unreachable();
 }
 
 /* The bonuses' results: prepares the four result boxes, then ranks the winners. */
-void bonus_results_start(uint16_t *p_u, uint32_t *p_results_done)
+uint32_t bonus_results_start(void)
 {
-	uint32_t results_done = *p_results_done;
 	uint8_t a = 0, b = 0;
-	uint16_t d = 0, object = 0, u = 0;
+	uint16_t d = 0, object = 0;
 	uint8_t stack = 0;
 	uint8_t old_boxes_placed = 0;
 	uint16_t t1 = 0;
@@ -141,137 +129,100 @@ void bonus_results_start(uint16_t *p_u, uint32_t *p_results_done)
 	io_write8(results_place, 1u);
 	old_boxes_placed = io_read8(results_boxes_placed);
 	io_write8(results_boxes_placed, 0u);
-	*p_u = u;
-	bonus_results_first(p_u, &results_done);
-	*p_results_done = results_done;
+	return bonus_results_first();
 }
 
 /* The bonuses' results: puts the winners (first place sign). */
-void bonus_results_first(uint16_t *p_u, uint32_t *p_results_done)
+uint32_t bonus_results_first(void)
 {
-	uint32_t results_done = *p_results_done;
-	uint16_t sign_kind = 0, u = 0;
+	uint16_t sign_kind = 0;
 
 	sign_kind = 0xE8Bu;
 	bonus_results_place_next(sign_kind);
-	*p_u = u;
-	bonus_results_animate(p_u, &results_done);
-	*p_results_done = results_done;
+	return bonus_results_animate();
 }
 
 /* The bonuses' results: after a wait, puts the players in second place. */
-void bonus_results_second(uint16_t *p_u, uint32_t *p_results_done)
+uint32_t bonus_results_second(void)
 {
-	uint32_t results_done = *p_results_done;
-	uint16_t sign_kind = 0, u = 0;
+	uint16_t sign_kind = 0;
 	uint8_t results_frames_left = 0, expired_frames = 0;
 
 	results_frames_left = io_read8(bonus_results_timer);
 	io_write8(bonus_results_timer, results_frames_left - 1u);
 	if (results_frames_left != 1u)
-		bonus_results_animate(&u, &results_done);
-	else
-	{
-		expired_frames = io_read8(bonus_results_timer);
-		io_write8(bonus_results_timer, expired_frames + 1u);
-		sign_kind = 0xE8Cu;
-		bonus_results_place_next(sign_kind);
-		bonus_results_animate(&u, &results_done);
-	}
-	*p_u = u;
-	*p_results_done = results_done;
+		return bonus_results_animate();
+	expired_frames = io_read8(bonus_results_timer);
+	io_write8(bonus_results_timer, expired_frames + 1u);
+	sign_kind = 0xE8Cu;
+	bonus_results_place_next(sign_kind);
+	return bonus_results_animate();
 }
 
 /* The bonuses' results: after a wait, puts the players in third place. */
-void bonus_results_third(uint16_t *p_u, uint32_t *p_results_done)
+uint32_t bonus_results_third(void)
 {
-	uint32_t results_done = *p_results_done;
-	uint16_t sign_kind = 0, u = 0;
+	uint16_t sign_kind = 0;
 	uint8_t results_frames_left = 0, expired_frames = 0;
 
 	results_frames_left = io_read8(bonus_results_timer);
 	io_write8(bonus_results_timer, results_frames_left - 1u);
 	if (results_frames_left != 1u)
-		bonus_results_animate(&u, &results_done);
-	else
-	{
-		expired_frames = io_read8(bonus_results_timer);
-		io_write8(bonus_results_timer, expired_frames + 1u);
-		sign_kind = 0xE8Du;
-		bonus_results_place_next(sign_kind);
-		bonus_results_animate(&u, &results_done);
-	}
-	*p_u = u;
-	*p_results_done = results_done;
+		return bonus_results_animate();
+	expired_frames = io_read8(bonus_results_timer);
+	io_write8(bonus_results_timer, expired_frames + 1u);
+	sign_kind = 0xE8Du;
+	bonus_results_place_next(sign_kind);
+	return bonus_results_animate();
 }
 
 /* The bonuses' results: after a wait, puts the players in fourth place. */
-void bonus_results_fourth(uint16_t *p_u, uint32_t *p_results_done)
+uint32_t bonus_results_fourth(void)
 {
-	uint32_t results_done = *p_results_done;
-	uint16_t sign_kind = 0, u = 0;
+	uint16_t sign_kind = 0;
 	uint8_t results_frames_left = 0, expired_frames = 0;
 
 	results_frames_left = io_read8(bonus_results_timer);
 	io_write8(bonus_results_timer, results_frames_left - 1u);
 	if (results_frames_left != 1u)
-		bonus_results_animate(&u, &results_done);
-	else
-	{
-		expired_frames = io_read8(bonus_results_timer);
-		io_write8(bonus_results_timer, expired_frames + 1u);
-		sign_kind = 0xE8Eu;
-		bonus_results_place_next(sign_kind);
-		bonus_results_animate(&u, &results_done);
-	}
-	*p_u = u;
-	*p_results_done = results_done;
+		return bonus_results_animate();
+	expired_frames = io_read8(bonus_results_timer);
+	io_write8(bonus_results_timer, expired_frames + 1u);
+	sign_kind = 0xE8Eu;
+	bonus_results_place_next(sign_kind);
+	return bonus_results_animate();
 }
 
 /* The bonuses' results: waits before counting the points. */
-void bonus_results_wait(uint16_t *p_u, uint32_t *p_results_done)
+uint32_t bonus_results_wait(void)
 {
-	uint32_t results_done = *p_results_done;
-	uint16_t u = 0;
 	uint8_t results_frames_left = 0;
 
 	results_frames_left = io_read8(bonus_results_timer);
 	io_write8(bonus_results_timer, results_frames_left - 1u);
 	if (results_frames_left != 1u)
-		bonus_results_animate(&u, &results_done);
-	else
-	{
-		io_write16(bonus_results_state, 0x63Cu);
-		bonus_results_animate(&u, &results_done);
-	}
-	*p_u = u;
-	*p_results_done = results_done;
+		return bonus_results_animate();
+	io_write16(bonus_results_state, 0x63Cu);
+	return bonus_results_animate();
 }
 
 /* The bonuses' results: a last short wait before the points. */
-void bonus_results_wait_count(uint16_t *p_u, uint32_t *p_results_done)
+uint32_t bonus_results_wait_count(void)
 {
-	uint32_t results_done = *p_results_done;
-	uint16_t u = 0;
 	uint8_t results_frames_left = 0;
 
 	results_frames_left = io_read8(bonus_results_timer);
 	io_write8(bonus_results_timer, results_frames_left - 1u);
 	if (results_frames_left != 1u)
-		bonus_results_animate(&u, &results_done);
-	else
-	{
-		io_write16(bonus_results_state, 0x704u);
-		bonus_results_animate(&u, &results_done);
-	}
-	*p_u = u;
-	*p_results_done = results_done;
+		return bonus_results_animate();
+	io_write16(bonus_results_state, 0x704u);
+	return bonus_results_animate();
 }
 
 /* The bonuses' results: types each box's text, makes the newly placed ones hop and reads the places. */
-void bonus_results_animate(uint16_t *p_box, uint32_t *p_results_done)
+uint32_t bonus_results_animate(void)
 {
-	uint32_t results_done = *p_results_done;
+	uint32_t results_done = 0;
 	uint8_t hop = 0, z_speed = 0;
 	uint16_t box = 0;
 	uint8_t blocked = 0, blocked_2 = 0, hop_2 = 0, hop_3 = 0, boxes_left_before = 0;
@@ -306,19 +257,16 @@ void bonus_results_animate(uint16_t *p_box, uint32_t *p_results_done)
 	} while (boxes_left_before != 1u);
 	bonus_results_read_places();
 	results_done = 0u;
-	*p_box = box;
-	*p_results_done = results_done;
+	return results_done;
 }
 
 /* The bonuses' results: counts each player's points up on its box with a tick sound, a sound when it is
    done; carry when all are. */
-void bonus_results_count_points(uint16_t *p_box, uint32_t *p_results_done)
+uint32_t bonus_results_count_points(void)
 {
-	uint16_t box = (uint16_t)*p_box;
-	uint32_t results_done = *p_results_done;
-	uint32_t zero = 0, negative = 0, overflow = 0;
+	uint32_t zero = 0, negative = 0, overflow = 0, results_done = 0;
 	uint8_t a = 0, b = 0, players_done = 0, points_shown = 0;
-	uint16_t box_x = 0, command = 0, d = 0, number = 0, x = 0, y = 0;
+	uint16_t box = 0, box_x = 0, command = 0, d = 0, number = 0, object = 0, x = 0, y = 0;
 	uint8_t stack = 0, stack_2 = 0;
 	uint8_t results_frames_left = 0, points_shown_2 = 0, target_dy = 0, target_dy_2 = 0, look = 0, per_kind = 0, t1 = 0;
 	uint16_t t2 = 0;
@@ -326,104 +274,103 @@ void bonus_results_count_points(uint16_t *p_box, uint32_t *p_results_done)
 	results_frames_left = io_read8(bonus_results_timer);
 	io_write8(bonus_results_timer, results_frames_left - 1u);
 	if (results_frames_left != 1u)
-		results_done = 0u;
-	else
 	{
-		io_write8(bonus_results_timer, 4u);
-		box = OBJECT_ADDRESS(14);
-		results_counts_done = 0u;
-		a = 0u;
-		do
+		results_done = 0u;
+		return results_done;
+	}
+	io_write8(bonus_results_timer, 4u);
+	box = OBJECT_ADDRESS(14);
+	results_counts_done = 0u;
+	a = 0u;
+	do
+	{
+		stack = a;
+		d = ((uint32_t)a << 8) | 9u;
+		d = bonus_place_times(d);
+		a = (uint8_t)(d >> 8);
+		b = (uint8_t)d;
+		x = 0x2410u + (((uint32_t)a << 8) | b);
+		points_shown_2 = OBJECT(box)->bonus_results.points_shown;
+		points_shown = points_shown_2 + 1u;
+		if (points_shown == (uint8_t)OBJECT(box - 0x540u)->type)
 		{
-			stack = a;
-			d = ((uint32_t)a << 8) | 9u;
-			d = bonus_place_times(d);
-			a = (uint8_t)(d >> 8);
-			b = (uint8_t)d;
-			x = 0x2410u + (((uint32_t)a << 8) | b);
-			points_shown_2 = OBJECT(box)->bonus_results.points_shown;
-			points_shown = points_shown_2 + 1u;
-			if (points_shown == (uint8_t)OBJECT(box - 0x540u)->type)
+			results_counts_done++;
+			target_dy = (uint8_t)(OBJECT(box)->target_dy >> 8u);
+			if (target_dy == 0u)
 			{
-				results_counts_done++;
-				target_dy = (uint8_t)(OBJECT(box)->target_dy >> 8u);
-				if (target_dy == 0u)
-				{
-					command = 0xA01u;
-					vector_queue_sound(command, &zero, &negative, &overflow, &results_done);
-					target_dy_2 = (uint8_t)(OBJECT(box)->target_dy >> 8u);
-					OBJECT(box)->target_dy = (OBJECT(box)->target_dy & 0xFFu) | ((target_dy_2 + 1u & 0xFFu) << 8u);
-				}
+				command = 0xA01u;
+				vector_queue_sound(command, &zero, &negative, &overflow, &results_done);
+				target_dy_2 = (uint8_t)(OBJECT(box)->target_dy >> 8u);
+				OBJECT(box)->target_dy = (OBJECT(box)->target_dy & 0xFFu) | ((target_dy_2 + 1u & 0xFFu) << 8u);
 			}
-			else
-			{
-				OBJECT(box)->bonus_results.points_shown = points_shown;
-				results_print_place = x;
-				number = ((uint32_t)points_shown << 8) | b;
-				bonus_results_print_number(number);
-				mem_write8(x + 3u, 0u);
-				look = OBJECT(box)->bonus_results.look;
-				if (look == 3u)
-				{
-					d = 1u;
-					bonus_add_score(box, d);
-				}
-			}
-			box += 0xC0u;
-			a = stack + 1u;
-		} while (a != 4u);
-		d = 0x801u;
-		vector_queue_sound(d, &zero, &negative, &overflow, &results_done);
-		players_done = results_counts_done;
-		bonus_results_read_places();
-		if (players_done == 4u)
-		{
-			a = 0u;
-			box = OBJECT_ADDRESS(14);
-			do
-			{
-				per_kind = OBJECT(box)->per_kind_45;
-				if (per_kind == 1u && bonus_seconds != 0u)
-				{
-					t1 = (uint8_t)OBJECT(box)->target_dy;
-					if (t1 == 3u)
-					{
-						stack = a;
-						d = (d & 0xFFu) | ((uint32_t)a << 8);
-						d = bonus_place_x(d);
-						a = (uint8_t)(d >> 8);
-						b = (uint8_t)d;
-						box_x = 0x78u + (((uint32_t)a << 8) | b);
-						unk_48FA = 0x2640u;
-						y = bonus_results_read_places_table_ADDRESS;
-						bonus_results_draw_box(box_x, y, box);
-						d = ((uint32_t)stack << 8) | 9u;
-						d = bonus_place_times(d);
-						a = (uint8_t)(d >> 8);
-						b = (uint8_t)d;
-						x = 0x2711u + (((uint32_t)a << 8) | b);
-						b = bonus_seconds;
-						t2 = x;
-						io_write8(t2, b);
-						stack_2 = ((((uint32_t)b << 1) << 1) << 1) << 1;
-						b = (((bonus_frames >> 1) >> 1) >> 1) >> 1;
-						mem_write8(t2 + 1u, b);
-						d = b | stack_2;
-						bonus_add_score(box, d);
-						a = stack;
-					}
-				}
-				box += 0xC0u;
-				a++;
-			} while (a != 4u);
-			io_write16(bonus_results_state, 0u);
-			results_done = 1u;
 		}
 		else
-			results_done = 0u;
+		{
+			OBJECT(box)->bonus_results.points_shown = points_shown;
+			results_print_place = x;
+			number = ((uint32_t)points_shown << 8) | b;
+			bonus_results_print_number(number);
+			mem_write8(x + 3u, 0u);
+			look = OBJECT(box)->bonus_results.look;
+			if (look == 3u)
+			{
+				d = 1u;
+				bonus_add_score(box, d);
+			}
+		}
+		box += 0xC0u;
+		a = stack + 1u;
+	} while (a != 4u);
+	d = 0x801u;
+	vector_queue_sound(d, &zero, &negative, &overflow, &results_done);
+	players_done = results_counts_done;
+	bonus_results_read_places();
+	if (players_done != 4u)
+	{
+		results_done = 0u;
+		return results_done;
 	}
-	*p_box = box;
-	*p_results_done = results_done;
+	a = 0u;
+	object = OBJECT_ADDRESS(14);
+	do
+	{
+		per_kind = OBJECT(object)->per_kind_45;
+		if (per_kind == 1u && bonus_seconds != 0u)
+		{
+			t1 = (uint8_t)OBJECT(object)->target_dy;
+			if (t1 == 3u)
+			{
+				stack = a;
+				d = (d & 0xFFu) | ((uint32_t)a << 8);
+				d = bonus_place_x(d);
+				a = (uint8_t)(d >> 8);
+				b = (uint8_t)d;
+				box_x = 0x78u + (((uint32_t)a << 8) | b);
+				unk_48FA = 0x2640u;
+				y = bonus_results_read_places_table_ADDRESS;
+				bonus_results_draw_box(box_x, y, object);
+				d = ((uint32_t)stack << 8) | 9u;
+				d = bonus_place_times(d);
+				a = (uint8_t)(d >> 8);
+				b = (uint8_t)d;
+				x = 0x2711u + (((uint32_t)a << 8) | b);
+				b = bonus_seconds;
+				t2 = x;
+				io_write8(t2, b);
+				stack_2 = ((((uint32_t)b << 1) << 1) << 1) << 1;
+				b = (((bonus_frames >> 1) >> 1) >> 1) >> 1;
+				mem_write8(t2 + 1u, b);
+				d = b | stack_2;
+				bonus_add_score(object, d);
+				a = stack;
+			}
+		}
+		object += 0xC0u;
+		a++;
+	} while (a != 4u);
+	io_write16(bonus_results_state, 0u);
+	results_done = 1u;
+	return results_done;
 }
 
 /* The bonuses' results: keeps the four players' places (for bonus 1's flight waits). */
@@ -546,7 +493,7 @@ void bonus_results_place_next(uint16_t sign_kind)
 
 /* The bonuses: keeps the row of the players' portraits (an absent player's sign instead) at the given
    place. */
-uint16_t bonus_show_player_portraits(void)
+void bonus_show_player_portraits(void)
 {
 	uint8_t a = 0, b = 0, look = 0, old_look = 0;
 	uint16_t d = 0, kind = 0, object = 0, portrait = 0, x = 0;
@@ -632,7 +579,6 @@ uint16_t bonus_show_player_portraits(void)
 		t7 = stack_8;
 		a = t7 - 1u;
 	} while (t7 != 1u);
-	return portrait;
 }
 
 /* Keeps one portrait of the bonuses' row: the object Y at the place and with the look it is given. */
@@ -832,30 +778,27 @@ void bonus_results_print_number(uint16_t number)
 }
 
 /* The bonuses: the number of the first player in the game. */
-void bonus_first_player_in_game(uint16_t *p_u, uint16_t *p_first_player, uint32_t *p_no_player)
+void bonus_first_player_in_game(uint16_t *p_first_player, uint32_t *p_no_player)
 {
 	uint32_t no_player = *p_no_player;
 	uint8_t player_bits = 0;
-	uint16_t first_player = 0, u = 0;
+	uint16_t first_player = 0;
 	uint8_t bits_before = 0, slots_left_before = 0, first_player_number = 0;
 
 	player_bits = players_playing;
 	first_player_slots_left = 4u;
-	u = OBJECT_ADDRESS(0);
 	do
 	{
 		bits_before = player_bits;
 		player_bits = bits_before >> 1;
 		if (bits_before & 1u)
 			break;
-		u += 0xC0u;
 		slots_left_before = first_player_slots_left;
 		first_player_slots_left = slots_left_before - 1u;
 	} while (slots_left_before != 1u);
 	first_player_number = 4u - first_player_slots_left;
 	no_player = first_player_number >> 7;
 	first_player = ((uint32_t)first_player_number << 8) | player_bits;
-	*p_u = u;
 	*p_first_player = first_player;
 	*p_no_player = no_player;
 }

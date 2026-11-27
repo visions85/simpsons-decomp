@@ -35,7 +35,7 @@ void step_stage_2(uint16_t u)
 		stage_2_after_boss();
 		return;
 	case 12:
-		stage_2_closing_scene(u);
+		stage_2_closing_scene();
 		return;
 	case 14:
 		stage_2_end_phase(u);
@@ -59,7 +59,7 @@ void step_stage_2(uint16_t u)
 		stage_3_forest_cleared();
 		return;
 	case 28:
-		stage_3_forest_over(u);
+		stage_3_forest_over();
 		return;
 	case 30:
 		stage_3_forest_exit();
@@ -80,7 +80,7 @@ void step_stage_2(uint16_t u)
 		stage_3_cemetery_play();
 		return;
 	case 42:
-		stage_3_cemetery_over(u);
+		stage_3_cemetery_over();
 		return;
 	case 44:
 		stage_3_cemetery_exit();
@@ -104,7 +104,7 @@ void step_stage_2(uint16_t u)
 		stage_4_play();
 		return;
 	case 58:
-		stage_4_over(u);
+		stage_4_over();
 		return;
 	case 60:
 		stage_4_exit();
@@ -128,7 +128,7 @@ void step_stage_2(uint16_t u)
 		stage_5_play();
 		return;
 	case 74:
-		stage_5_over(u);
+		stage_5_over();
 		return;
 	case 76:
 		stage_5_exit();
@@ -155,13 +155,13 @@ void step_stage_2(uint16_t u)
 		stage_6_play();
 		return;
 	case 92:
-		stage_6_over(u);
+		stage_6_over();
 		return;
 	case 94:
 		stage_6_exit();
 		return;
 	case 96:
-		stage_6_before_closing_scene(u);
+		stage_6_before_closing_scene();
 		return;
 	case 98:
 		stage_6_closing_scene(u);
@@ -176,10 +176,10 @@ void step_stage_2(uint16_t u)
 		bonus_2_draw();
 		return;
 	case 106:
-		bonus_2_intro_phase(u);
+		bonus_2_intro_phase();
 		return;
 	case 108:
-		bonus_2_run(u);
+		bonus_2_run();
 		return;
 	case 110:
 		bonus_2_wait();
@@ -203,7 +203,7 @@ void step_stage_2(uint16_t u)
 		stage_7_play();
 		return;
 	case 124:
-		stage_7_over(u);
+		stage_7_over();
 		return;
 	case 126:
 		stage_7_exit();
@@ -283,30 +283,30 @@ void stage_2_play(void)
 void stage_2_after_boss(void)
 {
 	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
-	uint16_t command = 0, ignored16 = 0, layer_and_columns = 0, u = 0;
+	uint16_t command = 0, ignored16 = 0, ignored16_2 = 0, layer_and_columns = 0;
 
 	layer_b_offset_x = 0u - (camera_x - 0x680u);
 	map_area = 1u;
 	layer_and_columns = 0x13Cu;
-	draw_layer_columns(layer_and_columns, &ignored16, &u);
+	draw_layer_columns(layer_and_columns, &ignored16, &ignored16_2);
 	command = 0x4F00u;
 	queue_sound(command, &zero, &negative, &overflow, &carry);
-	stage_over(u);
+	stage_over();
 }
 
 /* Stage 2's closing story script for the actor (bank 1F) until it clears scene_running */
-void stage_2_closing_scene(uint16_t u)
+void stage_2_closing_scene(void)
 {
 	scene_running = 1u;
 	window_bank = 0x1Fu;
 	set_lines(window_bank);
-	u = story_stage_2_end(u);
+	story_stage_2_end();
 	if (scene_running == 0u)
 	{
 		scene_running = 1u;
 		step_phase++;
 	}
-	request_absent_players_palettes(u);
+	request_absent_players_palettes();
 }
 
 /* Stage 2's end, the players walking off (bank 12), which a button skips after F0 frames; then the next

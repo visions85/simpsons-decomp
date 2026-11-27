@@ -434,7 +434,7 @@ uint16_t test_print_rom_bad(uint16_t sum, uint16_t place)
 
 /* Draws PLAYER SELECT's screen: palettes, scene 80 and each portrait's colours; then sets up the two
    cursors' objects (5280) and the four portraits. */
-uint16_t game_start_draw_portraits(uint16_t palette_job)
+void game_start_draw_portraits(uint16_t palette_job)
 {
 	uint16_t ignored16 = 0, ignored16_2 = 0, layer_and_columns = 0, object = 0, portrait_area = 0, request = 0, tile = 0, u = 0, x = 0;
 	uint8_t tile_low = 0, tile_high = 0;
@@ -514,13 +514,12 @@ uint16_t game_start_draw_portraits(uint16_t palette_job)
 	scene_timer = (scene_timer & 0xFFu) | 0x1000u;
 	step_timer &= 0xFFu;
 	step_subphase++;
-	return u;
 }
 
 /* The game's first step while a seat is on PLAYER SELECT: counts the page's seconds, shown in both
    seats' counts, and when they run out presses both seats' buttons for them; with no seat choosing any
    more, goes on. */
-uint16_t player_select_count(uint16_t u)
+void player_select_count(void)
 {
 	uint32_t carry = 0, half_carry = 0;
 	uint8_t a = 0;
@@ -529,7 +528,7 @@ uint16_t player_select_count(uint16_t u)
 	{
 		step_subphase++;
 		scene_running = 1u;
-		return u;
+		return;
 	}
 	step_timer = (step_timer & 0xFFu) | (((uint8_t)(step_timer >> 8u) + 1u & 0xFFu) << 8u);
 	if ((uint8_t)(step_timer >> 8u) >= 0x3Cu)
@@ -546,11 +545,11 @@ uint16_t player_select_count(uint16_t u)
 			unk_4A35 = 0x10u;
 			step_subphase++;
 			scene_running = 1u;
-			return u;
+			return;
 		}
 	}
 	a = (uint8_t)(scene_timer >> 8u);
 	unk_4A00 = a;
 	unk_4A07 = a;
-	return game_start_join_players();
+	game_start_join_players();
 }

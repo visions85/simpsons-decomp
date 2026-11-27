@@ -32,18 +32,16 @@ uint16_t fat_goon_setup(uint16_t object)
 }
 
 /* Sets up the plain fat goon (with less life when its spawn's state is set) and lets it fight at once. */
-uint16_t fat_goon_start(uint16_t object)
+void fat_goon_start(uint16_t object)
 {
-	uint16_t u = 0;
 	uint8_t parameter = 0;
 
-	u = fat_goon_setup(object);
+	fat_goon_setup(object);
 	parameter = OBJECT(object)->parameter;
 	if (parameter != 0u)
 		OBJECT(object)->vitality = 8u;
 	OBJECT(object)->parameter = 0u;
 	OBJECT(object)->state = 2u;
-	return u;
 }
 
 /* Unused: turns the object into a fat goon: its setup and behaviour, its old target's side given back,
@@ -73,53 +71,40 @@ void unused_become_fat_goon(uint16_t enemy)
 }
 
 /* Sets a fat goon up with the grabbing behaviour. */
-uint16_t fat_goon_grabber_setup(uint16_t object)
+void fat_goon_grabber_setup(uint16_t object)
 {
-	uint16_t behaviour = 0;
-
 	fat_goon_base_setup(object);
-	behaviour = 0x765Au;
 	OBJECT(object)->behaviour = 0x765Au;
-	return behaviour;
 }
 
 /* Sets up the grabbing fat goon and lets it fight at once. */
-uint16_t fat_goon_grabber_start(uint16_t object)
+void fat_goon_grabber_start(uint16_t object)
 {
-	uint16_t u = 0;
 	uint8_t parameter = 0;
 
-	u = fat_goon_grabber_setup(object);
+	fat_goon_grabber_setup(object);
 	fat_goon_weaken(object);
 	parameter = OBJECT(object)->parameter;
 	if (parameter != 0u)
 		OBJECT(object)->vitality = 8u;
 	OBJECT(object)->parameter = 0u;
 	OBJECT(object)->state = 2u;
-	return u;
 }
 
 /* Sets a fat goon up with the striking behaviour. */
-uint16_t fat_goon_puncher_setup(uint16_t object)
+void fat_goon_puncher_setup(uint16_t object)
 {
-	uint16_t behaviour = 0;
-
 	fat_goon_base_setup(object);
-	behaviour = 0x76B2u;
 	OBJECT(object)->behaviour = 0x76B2u;
-	return behaviour;
 }
 
 /* Sets up the striking fat goon and lets it fight at once. */
-uint16_t fat_goon_puncher_start(uint16_t object)
+void fat_goon_puncher_start(uint16_t object)
 {
-	uint16_t u = 0;
-
-	u = fat_goon_puncher_setup(object);
+	fat_goon_puncher_setup(object);
 	fat_goon_weaken(object);
 	OBJECT(object)->parameter = 0u;
 	OBJECT(object)->state = 2u;
-	return u;
 }
 
 /* Sets a fat goon up without a behaviour: its sprite, hit box and life, facing the nearest player. */
@@ -149,69 +134,53 @@ void fat_goon_weaken(uint16_t object)
 }
 
 /* Sets a fat goon up with the grabbing and body-slamming behaviour. */
-uint16_t fat_goon_jumper_setup(uint16_t object)
+void fat_goon_jumper_setup(uint16_t object)
 {
-	uint16_t behaviour = 0;
-
 	fat_goon_base_setup(object);
-	behaviour = 0x770Au;
 	OBJECT(object)->behaviour = 0x770Au;
-	return behaviour;
 }
 
 /* Sets up the grabbing and body-slamming fat goon and lets it fight at once. */
-uint16_t fat_goon_jumper_start(uint16_t object)
+void fat_goon_jumper_start(uint16_t object)
 {
-	uint16_t u = 0;
-
-	u = fat_goon_jumper_setup(object);
+	fat_goon_jumper_setup(object);
 	fat_goon_weaken(object);
 	OBJECT(object)->parameter = 0u;
 	OBJECT(object)->state = 2u;
-	return u;
 }
 
 /* Sets the kind 85 fighter up on a fat goon's setup: its own sprites and a behaviour of heavy strikes
    only. */
-uint16_t kind_85_setup(uint16_t object)
+void kind_85_setup(uint16_t object)
 {
-	uint16_t behaviour = 0;
-
 	fat_goon_base_setup(object);
 	fat_goon_weaken(object);
 	OBJECT(object)->points = 3u;
 	OBJECT(object)->kind = 0x85u;
-	behaviour = 0x7762u;
 	OBJECT(object)->behaviour = 0x7762u;
-	return behaviour;
 }
 
 /* Sets up the kind 85 fighter and lets it fight at once. */
-uint16_t kind_85_start(uint16_t object)
+void kind_85_start(uint16_t object)
 {
-	uint16_t u = 0;
-
-	u = kind_85_setup(object);
+	kind_85_setup(object);
 	fat_goon_weaken(object);
 	OBJECT(object)->parameter = 0u;
 	OBJECT(object)->state = 2u;
-	return u;
 }
 
 /* Sets up the fat goon that stands still (animation B3) out of play. */
-uint16_t fat_goon_waiting_start(uint16_t object)
+void fat_goon_waiting_start(uint16_t object)
 {
-	uint16_t u = 0;
 	uint8_t state = 0;
 
-	u = fat_goon_setup(object);
+	fat_goon_setup(object);
 	OBJECT(object)->animation = 0xB3u;
 	OBJECT(object)->entrance_pending = 1u;
 	OBJECT(object)->parameter = 0u;
 	OBJECT(object)->retarget_time = 0x10u;
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;
-	return u;
 }
 
 /* Keeps the standing fat goon out of play until it is hit or comes past x 0100, then lets it fight. */
@@ -237,53 +206,50 @@ void fat_goon_waiting(uint16_t object)
 }
 
 /* Sets up the dropping fat goon, shown at once. */
-uint16_t fat_goon_drop_start(uint16_t object)
+void fat_goon_drop_start(uint16_t object)
 {
-	uint16_t u = 0;
 	uint8_t state = 0;
 
-	u = fat_goon_setup(object);
+	fat_goon_setup(object);
 	OBJECT(object)->flags = 0x80u;
 	OBJECT(object)->attributes = 0x20u;
 	OBJECT(object)->animation = 0xB3u;
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;
-	return u;
 }
 
 /* Runs the dropping fat goon's route by its substep. */
-uint16_t fat_goon_drop_route_update(uint16_t object)
+void fat_goon_drop_route_update(uint16_t object)
 {
-	uint16_t u = 0;
 	uint8_t action_step = 0;
 
 	for (;;)
 	{
-		u = fat_goon_drop_route_update_table_ADDRESS;
 		action_step = OBJECT(object)->action_step;
 		switch ((int8_t)(uint8_t)((uint32_t)action_step << 1))
 		{
 		case 0:
 			fat_goon_drop_fall(object);
-			return u;
+			return;
 		case 2:
-			return fat_goon_drop_take_route(object, u);
+			fat_goon_drop_take_route(object);
+			return;
 		case 4:
 			fat_goon_drop_walk_up_left(object);
-			return u;
+			return;
 		case 6:
 		case 16:
 			fat_goon_drop_walk_to_floor(object);
-			return u;
+			return;
 		case 8:
 			fat_goon_drop_walk_right(object);
-			return u;
+			return;
 		case 10:
 			fat_goon_drop_stop(object);
-			return u;
+			return;
 		case 12:
 			fat_goon_drop_fall_again(object);
-			return u;
+			return;
 		case 14:
 			break;
 		case -82:
@@ -296,7 +262,8 @@ uint16_t fat_goon_drop_route_update(uint16_t object)
 		case 50:
 		case 98:
 		case 114:
-			return vector_enemy_think(object);
+			vector_enemy_think(object);
+			return;
 		case -80:
 		case -62:
 		case -50:
@@ -307,7 +274,8 @@ uint16_t fat_goon_drop_route_update(uint16_t object)
 		case 52:
 		case 100:
 		case 116:
-			return vector_enemy_act(object);
+			vector_enemy_act(object);
+			return;
 		case -78:
 		case -60:
 		case -48:
@@ -318,7 +286,8 @@ uint16_t fat_goon_drop_route_update(uint16_t object)
 		case 54:
 		case 102:
 		case 118:
-			return vector_enemy_react(object);
+			vector_enemy_react(object);
+			return;
 		case -76:
 		case -58:
 		case -46:
@@ -329,21 +298,23 @@ uint16_t fat_goon_drop_route_update(uint16_t object)
 		case 56:
 		case 104:
 		case 120:
-			return vector_enemy_climb(object);
+			vector_enemy_climb(object);
+			return;
 		case -24:
-			return fat_goon_waiting_start(object);
+			fat_goon_waiting_start(object);
+			return;
 		case -22:
 			fat_goon_waiting(object);
-			return u;
+			return;
 		case -12:
-			return fat_goon_drop_start(object);
+			fat_goon_drop_start(object);
+			return;
 		case -10:
 			continue;
 		}
 		break;
 	}
 	fat_goon_drop_walk_up(object);
-	return u;
 }
 
 /* Starts the fat goon falling for 96 frames. */
@@ -359,9 +330,10 @@ void fat_goon_drop_fall(uint16_t object)
 
 /* When the fall ends, takes its route by its spawn's state: the substep to go on with, the floor to walk
    to, the wait. */
-uint16_t fat_goon_drop_take_route(uint16_t object, uint16_t fat_goon_drop_route)
+void fat_goon_drop_take_route(uint16_t object)
 {
 	uint8_t floor = 0;
+	uint16_t fat_goon_drop_route = 0;
 	uint8_t timer = 0, parameter = 0, wait = 0;
 	uint16_t next_step = 0;
 
@@ -380,7 +352,6 @@ uint16_t fat_goon_drop_take_route(uint16_t object, uint16_t fat_goon_drop_route)
 		wait = FAT_GOON_DROP_ROUTE(fat_goon_drop_route)->wait;
 		OBJECT(object)->fat_goon_drop.route_wait = wait;
 	}
-	return fat_goon_drop_route;
 }
 
 /* Starts the fat goon walking up and to the left. */
@@ -482,34 +453,33 @@ void fat_goon_drop_walk_up(uint16_t object)
 }
 
 /* Runs the steps of the fat goon that walks up onto any floor, by its substep. */
-uint16_t fat_goon_entrance_to_floor_steps(uint16_t object)
+void fat_goon_entrance_to_floor_steps(uint16_t object)
 {
-	uint16_t u = 0;
 	uint8_t action_step = 0;
 
 	for (;;)
 	{
-		u = fat_goon_entrance_to_floor_steps_table_ADDRESS;
 		action_step = OBJECT(object)->action_step;
 		switch ((int8_t)(uint8_t)((uint32_t)action_step << 1))
 		{
 		case 0:
 			fat_goon_entrance_show(object);
-			return u;
+			return;
 		case 2:
 		case 50:
 			fat_goon_entrance_walk_out(object);
-			return u;
+			return;
 		case 4:
 			fat_goon_reach_any_floor(object);
-			return u;
+			return;
 		case 6:
 		case 54:
 			fat_goon_entrance_end(object);
-			return u;
+			return;
 		case -12:
 		case 8:
-			return fat_goon_entrance_start(object);
+			fat_goon_entrance_start(object);
+			return;
 		case 10:
 			break;
 		case -120:
@@ -523,7 +493,8 @@ uint16_t fat_goon_entrance_to_floor_steps(uint16_t object)
 		case 60:
 		case 76:
 		case 102:
-			return vector_enemy_think(object);
+			vector_enemy_think(object);
+			return;
 		case -118:
 		case -100:
 		case -88:
@@ -535,7 +506,8 @@ uint16_t fat_goon_entrance_to_floor_steps(uint16_t object)
 		case 62:
 		case 78:
 		case 104:
-			return vector_enemy_act(object);
+			vector_enemy_act(object);
+			return;
 		case -116:
 		case -98:
 		case -86:
@@ -547,7 +519,8 @@ uint16_t fat_goon_entrance_to_floor_steps(uint16_t object)
 		case 64:
 		case 80:
 		case 106:
-			return vector_enemy_react(object);
+			vector_enemy_react(object);
+			return;
 		case -114:
 		case -96:
 		case -84:
@@ -559,13 +532,14 @@ uint16_t fat_goon_entrance_to_floor_steps(uint16_t object)
 		case 66:
 		case 82:
 		case 108:
-			return vector_enemy_climb(object);
+			vector_enemy_climb(object);
+			return;
 		case -10:
 			continue;
 		}
 		break;
 	}
-	return fat_goon_entrance_steps(object);
+	fat_goon_entrance_steps(object);
 }
 
 /* Shows the fat goon with sprite priority 1 (field 09 bits 4-5). */
@@ -604,16 +578,14 @@ void fat_goon_reach_any_floor(uint16_t object)
 }
 
 /* Sets up the entering fat goon: its wait and attributes by its spawn's state. */
-uint16_t fat_goon_entrance_start(uint16_t object)
+void fat_goon_entrance_start(uint16_t object)
 {
-	uint16_t u = 0;
 	uint8_t parameter = 0, state = 0;
 	uint16_t wait = 0;
 
 	fat_goon_setup(object);
 	OBJECT(object)->flags = 0x80u;
 	OBJECT(object)->animation = 0x91u;
-	u = fat_goon_entrances_ADDRESS;
 	parameter = OBJECT(object)->parameter;
 	wait = (((uint32_t)fat_goon_entrances[(int8_t)((uint32_t)parameter << 1) / 2].wait << 8u) | fat_goon_entrances[(int8_t)((uint32_t)parameter << 1) / 2].attributes);
 	OBJECT(object)->fat_goon_entrance.entrance_wait = wait >> 8;
@@ -621,45 +593,44 @@ uint16_t fat_goon_entrance_start(uint16_t object)
 	OBJECT(object)->timer = 8u;
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;
-	return u;
 }
 
 /* Runs the steps of the fat goon stepping out onto the ground, by its substep. */
-uint16_t fat_goon_entrance_steps(uint16_t object)
+void fat_goon_entrance_steps(uint16_t object)
 {
-	uint16_t u = 0;
 	uint8_t action_step = 0;
 
-	u = fat_goon_entrance_steps_table_ADDRESS;
 	action_step = OBJECT(object)->action_step;
 	switch ((int8_t)(uint8_t)((uint32_t)action_step << 1))
 	{
 	case 0:
 		fat_goon_entrance_appear(object);
-		return u;
+		return;
 	case 2:
 		fat_goon_entrance_pose(object);
-		return u;
+		return;
 	case 4:
 		fat_goon_entrance_pose_end(object);
-		return u;
+		return;
 	case -42:
 	case 6:
 		fat_goon_entrance_walk_out(object);
-		return u;
+		return;
 	case 8:
 	case 112:
 		fat_goon_reach_ground(object);
-		return u;
+		return;
 	case -38:
 	case 10:
 	case 114:
 		fat_goon_entrance_end(object);
-		return u;
+		return;
 	case 12:
-		return fat_goon_walk_in_start(object);
+		fat_goon_walk_in_start(object);
+		return;
 	case 14:
-		return fat_goon_walk_in_steps(object);
+		fat_goon_walk_in_steps(object);
+		return;
 	case -122:
 	case -102:
 	case -90:
@@ -670,7 +641,8 @@ uint16_t fat_goon_entrance_steps(uint16_t object)
 	case 58:
 	case 86:
 	case 120:
-		return vector_enemy_think(object);
+		vector_enemy_think(object);
+		return;
 	case -120:
 	case -100:
 	case -88:
@@ -681,7 +653,8 @@ uint16_t fat_goon_entrance_steps(uint16_t object)
 	case 60:
 	case 88:
 	case 122:
-		return vector_enemy_act(object);
+		vector_enemy_act(object);
+		return;
 	case -118:
 	case -98:
 	case -86:
@@ -692,7 +665,8 @@ uint16_t fat_goon_entrance_steps(uint16_t object)
 	case 62:
 	case 90:
 	case 124:
-		return vector_enemy_react(object);
+		vector_enemy_react(object);
+		return;
 	case -128:
 	case -116:
 	case -96:
@@ -704,24 +678,30 @@ uint16_t fat_goon_entrance_steps(uint16_t object)
 	case 64:
 	case 92:
 	case 126:
-		return vector_enemy_climb(object);
+		vector_enemy_climb(object);
+		return;
 	case 24:
 		fat_goon_walk_in_go(object);
-		return u;
+		return;
 	case 26:
-		return fat_goon_walk_in_end(object, u);
+		fat_goon_walk_in_end(object, 0u);
+		return;
 	case 28:
-		return fat_goon_from_back_start(object);
+		fat_goon_from_back_start(object);
+		return;
 	case 30:
-		return fat_goon_from_back_steps(object);
+		fat_goon_from_back_steps(object);
+		return;
 	case 40:
-		return fat_goon_from_back_place(object);
+		fat_goon_from_back_place(object);
+		return;
 	case 42:
-		return fat_goon_from_back_walk(object, u);
+		fat_goon_from_back_walk(object, 0u);
+		return;
 	case 44:
-		return fat_goon_from_back_wait(object, u);
+		fat_goon_from_back_wait(object, 0u);
+		return;
 	}
-	unreachable();
 }
 
 /* Shows the fat goon; without a pose in its spawn's state it goes straight to walking out. */
@@ -1457,7 +1437,7 @@ void fat_goon_entrance_end(uint16_t object)
 }
 
 /* Sets up the hidden fat goon: its wait, its floor wait and the direction and speed it comes in by. */
-uint16_t fat_goon_delayed_start(uint16_t object)
+void fat_goon_delayed_start(uint16_t object)
 {
 	uint16_t delayed_start = 0;
 	uint8_t state = 0, attributes = 0, parameter = 0;
@@ -1479,64 +1459,68 @@ uint16_t fat_goon_delayed_start(uint16_t object)
 	OBJECT(object)->fat_goon_delayed.direction = (uint8_t)(direction >> 8u);
 	OBJECT(object)->fat_goon_delayed.speed = (uint8_t)direction;
 	OBJECT(object)->parameter = 0u;
-	return delayed_start;
 }
 
 /* Runs the delayed fat goon's steps by its substep. */
-uint16_t fat_goon_delayed_steps(uint16_t object)
+void fat_goon_delayed_steps(uint16_t object)
 {
-	uint16_t steps = 0;
 	uint8_t action_step = 0;
 
-	steps = fat_goon_delayed_step_handlers_ADDRESS;
 	action_step = OBJECT(object)->action_step;
 	switch ((int8_t)(uint8_t)((uint32_t)action_step << 1))
 	{
 	case 0:
 		fat_goon_delayed_appear(object);
-		return steps;
+		return;
 	case -102:
 	case 2:
 		fat_goon_reach_ground(object);
-		return steps;
+		return;
 	case -100:
 	case 4:
 		fat_goon_entrance_end(object);
-		return steps;
+		return;
 	case 6:
-		return fat_goon_descent_start(object);
+		fat_goon_descent_start(object);
+		return;
 	case 8:
-		return fat_goon_descent_steps(object);
+		fat_goon_descent_steps(object);
+		return;
 	case -94:
 	case -78:
 	case -52:
 	case -24:
 	case 10:
-		return vector_enemy_think(object);
+		vector_enemy_think(object);
+		return;
 	case -92:
 	case -76:
 	case -50:
 	case -22:
 	case 12:
-		return vector_enemy_act(object);
+		vector_enemy_act(object);
+		return;
 	case -90:
 	case -74:
 	case -48:
 	case -20:
 	case 14:
-		return vector_enemy_react(object);
+		vector_enemy_react(object);
+		return;
 	case -88:
 	case -72:
 	case -46:
 	case -18:
 	case 16:
-		return vector_enemy_climb(object);
+		vector_enemy_climb(object);
+		return;
 	case 18:
-		return fat_goon_descent_fall(object, steps);
+		fat_goon_descent_fall(object, 0u);
+		return;
 	case 20:
-		return fat_goon_descent_land(object, steps);
+		fat_goon_descent_land(object, 0u);
+		return;
 	}
-	unreachable();
 }
 
 /* When its wait runs out, shows the fat goon and starts it moving by its direction and speed. */
@@ -1729,9 +1713,8 @@ uint16_t fat_goon_descent_land(uint16_t object, uint16_t u)
 }
 
 /* Sets up the fat goon coming in from a side of the cemetery, walking in. */
-uint16_t fat_goon_jump_in_start(uint16_t object)
+void fat_goon_jump_in_start(uint16_t object)
 {
-	uint16_t u = 0;
 	uint8_t parameter = 0, parameter_2 = 0, state = 0;
 	uint16_t first_x = 0, goon_x = 0, x_speed = 0, scroll_z_speed = 0;
 
@@ -1742,7 +1725,7 @@ uint16_t fat_goon_jump_in_start(uint16_t object)
 	if ((int8_t)parameter_2 < 0)
 		OBJECT(object)->vitality = 1u;
 	OBJECT(object)->parameter = 0u;
-	u = fat_goon_puncher_setup(object);
+	fat_goon_puncher_setup(object);
 	OBJECT(object)->flags = 0x80u;
 	OBJECT(object)->attributes = 0x20u;
 	OBJECT(object)->animation = 0x90u;
@@ -1758,42 +1741,45 @@ uint16_t fat_goon_jump_in_start(uint16_t object)
 	face_movement(object);
 	scroll_z_speed = cemetery_scroll_speed;
 	OBJECT(object)->z_speed = scroll_z_speed;
-	return u;
 }
 
 /* Runs the steps of the fat goon jumping in, by its substep. */
-uint16_t fat_goon_jump_in_steps(uint16_t object)
+void fat_goon_jump_in_steps(uint16_t object)
 {
-	uint16_t u = 0;
 	uint8_t action_step = 0;
 
-	u = fat_goon_jump_in_steps_table_ADDRESS;
 	action_step = OBJECT(object)->action_step;
 	switch ((int8_t)(uint8_t)((uint32_t)action_step << 1))
 	{
 	case 0:
 		fat_goon_jump_in_jump(object);
-		return u;
+		return;
 	case 2:
-		return fat_goon_jump_in_land(object, u);
+		fat_goon_jump_in_land(object);
+		return;
 	case 4:
-		return fat_goon_from_below_start(object);
+		fat_goon_from_below_start(object);
+		return;
 	case 6:
-		return fat_goon_from_below_steps(object);
+		fat_goon_from_below_steps(object);
+		return;
 	case -12:
 	case 8:
-		return vector_enemy_think(object);
+		vector_enemy_think(object);
+		return;
 	case -10:
 	case 10:
-		return vector_enemy_act(object);
+		vector_enemy_act(object);
+		return;
 	case -8:
 	case 12:
-		return enemy_react_with_pits(object);
+		enemy_react_with_pits(object);
+		return;
 	case -6:
 	case 14:
-		return vector_enemy_climb(object);
+		vector_enemy_climb(object);
+		return;
 	}
-	unreachable();
 }
 
 /* Walks in until there is floor ahead, then jumps onto it. */
@@ -1827,23 +1813,21 @@ void fat_goon_jump_in_jump(uint16_t object)
 }
 
 /* Lands, then finds the nearest player and fights. */
-uint16_t fat_goon_jump_in_land(uint16_t object, uint16_t u)
+void fat_goon_jump_in_land(uint16_t object)
 {
 	uint32_t landed = 0;
 
 	landed = vector_apply_gravity(object);
 	if (landed == 0u)
-		return u;
+		return;
 	OBJECT(object)->flags = 0xC0u;
-	u = vector_choose_nearest_player(object);
+	vector_choose_nearest_player(object);
 	OBJECT(object)->state = 2u;
-	return u;
 }
 
 /* Sets up the fat goon under the cemetery's floor, at the x its spawn's state picks. */
-uint16_t fat_goon_from_below_start(uint16_t object)
+void fat_goon_from_below_start(uint16_t object)
 {
-	uint16_t u = 0;
 	uint8_t parameter = 0, attributes = 0, state = 0;
 	uint16_t first_x = 0, goon_x = 0, scroll_z_speed = 0;
 
@@ -1852,7 +1836,7 @@ uint16_t fat_goon_from_below_start(uint16_t object)
 	OBJECT(object)->x = first_x;
 	OBJECT(object)->parameter = 0u;
 	OBJECT(object)->z = 0xFF80u;
-	u = fat_goon_grabber_setup(object);
+	fat_goon_grabber_setup(object);
 	OBJECT(object)->flags = 0x80u;
 	OBJECT(object)->attributes = 0x20u;
 	OBJECT(object)->animation = 0x86u;
@@ -1867,30 +1851,29 @@ uint16_t fat_goon_from_below_start(uint16_t object)
 	OBJECT(object)->z_speed = scroll_z_speed;
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;
-	return u;
 }
 
 /* Runs the steps of the fat goon coming up from below, by its substep. */
-uint16_t fat_goon_from_below_steps(uint16_t object)
+void fat_goon_from_below_steps(uint16_t object)
 {
-	uint16_t u = 0;
 	uint8_t action_step = 0;
 
-	u = fat_goon_from_below_steps_table_ADDRESS;
 	action_step = OBJECT(object)->action_step;
 	switch ((int8_t)(uint8_t)((uint32_t)action_step << 1))
 	{
 	case 0:
 		fat_goon_from_below_rise(object);
-		return u;
+		return;
 	case 2:
-		return fat_goon_from_below_land(object, u);
+		fat_goon_from_below_land(object);
+		return;
 	case 4:
-		return cleared_wave_start(object);
+		cleared_wave_start(object);
+		return;
 	case 6:
-		return cleared_wave_wait(object, u);
+		cleared_wave_wait(object);
+		return;
 	}
-	unreachable();
 }
 
 /* Rises until out of the floor, then jumps out forward. */
@@ -1926,15 +1909,14 @@ void fat_goon_from_below_rise(uint16_t object)
 }
 
 /* Lands, then finds the nearest player and fights. */
-uint16_t fat_goon_from_below_land(uint16_t object, uint16_t u)
+void fat_goon_from_below_land(uint16_t object)
 {
 	uint32_t landed = 0;
 
 	landed = vector_apply_gravity(object);
 	if (landed == 0u)
-		return u;
+		return;
 	OBJECT(object)->flags = 0xC0u;
-	u = vector_choose_nearest_player(object);
+	vector_choose_nearest_player(object);
 	OBJECT(object)->state = 2u;
-	return u;
 }

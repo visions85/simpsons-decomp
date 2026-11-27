@@ -12,13 +12,13 @@
 #include "game.h"
 
 /* Unused: sets the kind B7 object moving left; state 0 only slides. */
-uint16_t unused_kind_b7_start(uint16_t object)
+void unused_kind_b7_start(uint16_t object)
 {
-	uint16_t u = 0;
+	uint16_t setup = 0;
 	uint8_t parameter = 0, state = 0;
 
-	u = unused_kind_b7_setup_ADDRESS;
-	vector_object_setup(object, u);
+	setup = unused_kind_b7_setup_ADDRESS;
+	vector_object_setup(object, setup);
 	OBJECT(object)->flags = 0xC8u;
 	OBJECT(object)->floor_z = 0u;
 	OBJECT(object)->x_speed = -0x200;
@@ -27,10 +27,9 @@ uint16_t unused_kind_b7_start(uint16_t object)
 	{
 		state = OBJECT(object)->state;
 		OBJECT(object)->state = state + 1u;
-		return u;
+		return;
 	}
 	OBJECT(object)->state = 3u;
-	return u;
 }
 
 /* Unused: falls and bounces high with sound 2000. */

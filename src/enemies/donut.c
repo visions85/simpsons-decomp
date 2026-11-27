@@ -13,9 +13,9 @@
 
 /* Sets the donut up with its behaviour donut_behaviour, turned to its player: with state bit 7 it stays
    hidden for its way in, otherwise it fights at once. */
-uint16_t donut_setup(uint16_t object)
+void donut_setup(uint16_t object)
 {
-	uint16_t nearest_player = 0, setup = 0, u = 0;
+	uint16_t nearest_player = 0, setup = 0;
 	uint8_t parameter = 0, state = 0;
 
 	setup = donut_object_setup_ADDRESS;
@@ -23,7 +23,6 @@ uint16_t donut_setup(uint16_t object)
 	nearest_player = vector_choose_nearest_player(object);
 	vector_measure_target(object, nearest_player);
 	OBJECT(object)->donut.vanishes = 1u;
-	u = 0x7D12u;
 	OBJECT(object)->behaviour = 0x7D12u;
 	OBJECT(object)->retarget_time = 0x10u;
 	parameter = OBJECT(object)->parameter;
@@ -31,68 +30,62 @@ uint16_t donut_setup(uint16_t object)
 	{
 		OBJECT(object)->parameter = 0u;
 		OBJECT(object)->state = 2u;
-		return u;
+		return;
 	}
 	OBJECT(object)->flags = 4u;
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;
-	return u;
 }
 
 /* The donut's way in, by field 29 (kind_b7_entrances gives where it starts). */
-uint16_t donut_come_in(uint16_t object)
+void donut_come_in(uint16_t object)
 {
-	uint16_t u = 0;
 	uint8_t action_step = 0;
 
-	u = donut_come_in_table_ADDRESS;
 	action_step = OBJECT(object)->action_step;
 	switch ((int8_t)(uint8_t)((uint32_t)action_step << 1))
 	{
 	case 0:
-		return donut_choose_entrance(object);
+		donut_choose_entrance(object);
+		return;
 	case 2:
 		donut_fall_in_start(object);
-		return u;
+		return;
 	case 4:
 		donut_fly_across(object);
-		return u;
+		return;
 	case 6:
 		donut_fly_into_distance(object);
-		return u;
+		return;
 	case 8:
 		donut_drop_down(object);
-		return u;
+		return;
 	case 10:
 		donut_drop_slow(object);
-		return u;
+		return;
 	case 12:
 		donut_land(object);
-		return u;
+		return;
 	case 14:
 		donut_walk_in(object);
-		return u;
+		return;
 	case 16:
 		donut_walk_in_end(object);
-		return u;
+		return;
 	}
-	unreachable();
 }
 
 /* Takes the donut's wait and the step its way in starts at from kind_b7_entrances. */
-uint16_t donut_choose_entrance(uint16_t object)
+void donut_choose_entrance(uint16_t object)
 {
-	uint16_t u = 0;
 	uint8_t parameter = 0;
 	uint16_t wait = 0;
 
-	u = kind_b7_entrances_ADDRESS;
 	parameter = OBJECT(object)->parameter;
 	wait = (((uint32_t)kind_b7_entrances[(int8_t)((uint32_t)parameter << 1) / 2].wait << 8u) | kind_b7_entrances[(int8_t)((uint32_t)parameter << 1) / 2].step);
 	OBJECT(object)->timer = wait >> 8;
 	OBJECT(object)->action_step = wait;
 	OBJECT(object)->parameter = 0u;
-	return u;
 }
 
 /* Places the donut, big (zoom 6060), at x 00E0 for its way in. */

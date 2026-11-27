@@ -12,7 +12,7 @@
 #include "game.h"
 
 /* Story 1, the opening: runs its part; carry set when a part has ended and the next one starts. */
-uint16_t story_1(uint16_t u)
+void story_1(uint16_t u)
 {
 	uint16_t scene_steps = 0;
 	uint8_t scene_step = 0, part_done = 0, discarded_read = 0, old_scene_state = 0, discarded_read_2 = 0;
@@ -43,7 +43,7 @@ uint16_t story_1(uint16_t u)
 		story_1_rise_start();
 		break;
 	case 14:
-		u = story_1_rise_slow_down(u);
+		story_1_rise_slow_down(u);
 		break;
 	case 16:
 		story_1_rise_coast();
@@ -124,7 +124,7 @@ uint16_t story_1(uint16_t u)
 		story_1_smithers_collide(scene_steps);
 		break;
 	case 80:
-		u = story_1_smithers_drop(scene_steps, u);
+		story_1_smithers_drop(scene_steps, u);
 		break;
 	case 82:
 		story_1_smithers_run_off(scene_steps);
@@ -171,14 +171,13 @@ uint16_t story_1(uint16_t u)
 	}
 	part_done = io_read8(scene_wait);
 	if (part_done == 0u)
-		return u;
+		return;
 	discarded_read = io_read8(scene_wait);
 	io_write8(scene_wait, 0u);
 	old_scene_state = io_read8(scene_state);
 	io_write8(scene_state, old_scene_state + 1u);
 	discarded_read_2 = io_read8(scene_substate);
 	io_write8(scene_substate, 0u);
-	return u;
 }
 
 /* Story 1's first part: the stage 1 street (scene 82) drawn, its palettes, sounds 9100 and 4600, and two

@@ -13,7 +13,7 @@
 
 /* Sets up the hidden kind 90 enemy, out of play: its x and facing, its wait and its throws by its
    spawn's state. */
-uint16_t fireman_goon_setup(uint16_t object)
+void fireman_goon_setup(uint16_t object)
 {
 	uint8_t attributes = 0, start_x_high = 0, start_x_low = 0;
 	uint16_t fireman_goon_start = 0, setup = 0;
@@ -57,40 +57,38 @@ uint16_t fireman_goon_setup(uint16_t object)
 	OBJECT(object)->parameter = 0u;
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;
-	return fireman_goon_start;
 }
 
 /* Runs the kind 90 enemy's entrance by its substep. */
-uint16_t fireman_goon_entrance_steps(uint16_t object)
+void fireman_goon_entrance_steps(uint16_t object)
 {
-	uint16_t u = 0;
 	uint8_t action_step = 0;
 
-	u = fireman_goon_entrance_steps_table_ADDRESS;
 	action_step = OBJECT(object)->action_step;
 	switch ((int8_t)(uint8_t)((uint32_t)action_step << 1))
 	{
 	case 0:
-		return fireman_goon_wait_camera(object, u);
+		fireman_goon_wait_camera(object, 0u);
+		return;
 	case 2:
 		fireman_goon_walk_out(object);
-		return u;
+		return;
 	case 4:
 		fireman_goon_find_floor(object);
-		return u;
+		return;
 	case 6:
 		fireman_goon_land(object);
-		return u;
+		return;
 	case 8:
 		fireman_goon_throw_wind_up(object);
-		return u;
+		return;
 	case 10:
-		return fireman_goon_throw(object, u);
+		fireman_goon_throw(object, 0u);
+		return;
 	case 12:
 		fireman_goon_throw_end(object);
-		return u;
+		return;
 	}
-	unreachable();
 }
 
 /* Waits for the camera to reach 03D0, then shows the enemy in play facing the nearest player. */

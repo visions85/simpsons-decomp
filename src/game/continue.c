@@ -12,10 +12,12 @@
 #include "game.h"
 
 /* The game's continue phase: the objects frozen, the players' handling and the continue screen */
-void game_continue_phase(uint16_t u)
+void game_continue_phase(void)
 {
+	uint16_t u = 0;
+
 	objects_frozen = 1u;
-	u = request_absent_players_palettes(u);
+	u = request_absent_players_palettes();
 	game_phase_check(u);
 }
 

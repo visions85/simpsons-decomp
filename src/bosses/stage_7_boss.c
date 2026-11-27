@@ -13,12 +13,11 @@
 
 /* Runs stage 7's boss each frame: reacts to a hit, runs its state, keeps it inside its area, sends its
    helpers and draws its health gauge. */
-void stage_7_boss_update(uint16_t *p_object, uint16_t *p_u)
+uint16_t stage_7_boss_update(uint16_t object)
 {
-	uint16_t object = (uint16_t)*p_object;
 	uint32_t state_top_bit = 0;
 	uint8_t state = 0;
-	uint16_t boss_states = 0, step_and_row = 0, u = 0;
+	uint16_t boss_states = 0, step_and_row = 0;
 	uint8_t state_2 = 0;
 
 	stage_7_boss_check_hit(object);
@@ -131,11 +130,9 @@ void stage_7_boss_update(uint16_t *p_object, uint16_t *p_u)
 	stage_7_boss_keep_in_x(object);
 	stage_7_boss_keep_in_y(object);
 	object = stage_7_boss_order_throws(object);
-	u = stage_7_boss_gauge_piece_health_by_players_ADDRESS;
 	step_and_row = ((uint32_t)stage_7_boss_gauge_piece_health_by_players[(int8_t)((uint8_t)(player_count - 1u))] << 8) | 4u;
 	boss_shade_by_vitality(object, step_and_row);
-	*p_object = object;
-	*p_u = u;
+	return object;
 }
 
 /* Stage 7's boss beaten (state FD), by its step. */

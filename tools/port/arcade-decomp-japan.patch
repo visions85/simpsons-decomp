@@ -112,3 +112,23 @@ index 6916cda..9469843 100644
          after = self.table_after(base)
          if after is None:
              return None
+diff --git a/konami_cpu/decompile.py b/konami_cpu/decompile.py
+index 19d13a8..83c790d 100644
+--- a/konami_cpu/decompile.py
++++ b/konami_cpu/decompile.py
+@@ -375,6 +375,15 @@ def analyse(program, built):
+     caller_exits_consumed(built, exiting)
+     flow = dataflow.Program(built, program.analysis, interrupt_handlers(program), signatures.CONTEXT)
+     signatures.OPEN = open_entries(program, built)
++    # symbols.txt's unread lines: a register a function reads before setting it only on a path the game never takes is
++    # no parameter of it (signatures.UNREAD)
++    known = disassemble.load_names(SYMBOLS, REGISTERS)
++    by_name = {name: entry for entry, name in program.names.items()}
++    signatures.UNREAD = {}
++    for function_name, index in sorted(known.unread):
++        if function_name not in by_name:
++            raise SystemExit(f"{SYMBOLS.name}: an unread line for '{function_name}', which is no function")
++        signatures.UNREAD.setdefault(by_name[function_name], set()).add(index)
+     flow.declared = declared_results(program, signatures.OPEN)
+     flow.solve()
+     # (with CARRIED, the registers that can carry something are never taken for put back: a PUSHS Y ... PULLS Y around

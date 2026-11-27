@@ -13,32 +13,34 @@
 
 /* Runs bonus 1's contest by the scene's state: the players' portraits along the bottom, then the start,
    the blowing, the result and the flight of the balloons. */
-uint16_t bonus_1_contest(void)
+void bonus_1_contest(void)
 {
-	uint16_t d = 0, u = 0;
+	uint16_t d = 0;
 	uint8_t state_number = 0;
 
 	bonus_draw_x = 0x7Cu;
 	bonus_draw_y = 0x98u;
 	portrait_animation = 0x10u;
-	u = bonus_show_player_portraits();
+	bonus_show_player_portraits();
 	d = bonus_1_zoom_players();
 	state_number = io_read8(scene_state);
 	switch ((int8_t)(uint8_t)((uint32_t)state_number << 1))
 	{
 	case 0:
-		return bonus_1_contest_start();
+		bonus_1_contest_start();
+		return;
 	case 2:
-		return bonus_1_contest_play();
+		bonus_1_contest_play();
+		return;
 	case 4:
-		return bonus_1_finish(u, (uint8_t)d);
+		bonus_1_finish((uint8_t)d);
+		return;
 	}
-	unreachable();
 }
 
 /* Runs bonus 2's contest by its state (from 3 on): the players' set up, the countdown, the yelling, the
    results and the end. */
-uint16_t bonus_2_contest(uint16_t u)
+void bonus_2_contest(void)
 {
 	uint8_t state_number = 0;
 	uint8_t read_state = 0;
@@ -54,32 +56,38 @@ uint16_t bonus_2_contest(uint16_t u)
 	{
 	case 0:
 		bonus_2_start_music();
-		return u;
+		return;
 	case 2:
-		return bonus_2_intro_set_up(u);
+		bonus_2_intro_set_up();
+		return;
 	case 4:
-		return bonus_2_intro_try();
+		bonus_2_intro_try();
+		return;
 	case 6:
-		return bonus_2_set_up();
+		bonus_2_set_up();
+		return;
 	case 8:
-		return bonus_2_countdown();
+		bonus_2_countdown();
+		return;
 	case 10:
-		return bonus_2_yell();
+		bonus_2_yell();
+		return;
 	case 12:
-		return bonus_2_results();
+		bonus_2_results();
+		return;
 	case 14:
-		return bonus_2_end();
+		bonus_2_end();
+		return;
 	}
-	unreachable();
 }
 
 /* Runs stage 1's boss, the wrestler, each frame: reacts to a hit, runs its state, keeps it inside its
    fighting area and draws its health gauge. */
-uint16_t wrestler_update(uint16_t object, uint16_t state)
+void wrestler_update(uint16_t object, uint16_t state)
 {
 	uint32_t carry = 0;
 	uint8_t b = 0, d = 0, state_offset = 0;
-	uint16_t state_table = 0, step_and_row = 0, u = 0;
+	uint16_t state_table = 0, step_and_row = 0;
 	uint8_t state_2 = 0;
 
 	state = wrestler_check_hit(object, (uint8_t)state);
@@ -200,15 +208,13 @@ uint16_t wrestler_update(uint16_t object, uint16_t state)
 		break;
 	}
 	wrestler_keep_in_area(object);
-	u = wrestler_gauge_piece_health_by_players_ADDRESS;
 	step_and_row = (uint32_t)wrestler_gauge_piece_health_by_players[(int8_t)((uint8_t)(player_count - 1u))] << 8;
 	boss_shade_by_vitality(object, step_and_row);
-	return u;
 }
 
 /* Runs bonus 1's introduction: the title, the camera's pan and a character showing how to blow up the
    balloon. */
-uint16_t bonus_1_intro(uint16_t u)
+void bonus_1_intro(void)
 {
 	uint16_t bonus_number = 0;
 	uint8_t state_number = 0;
@@ -220,18 +226,19 @@ uint16_t bonus_1_intro(uint16_t u)
 	{
 	case 0:
 		bonus_1_intro_pan();
-		return u;
+		return;
 	case 2:
-		return bonus_1_intro_set_up();
+		bonus_1_intro_set_up();
+		return;
 	case 4:
-		return bonus_1_intro_show_how();
+		bonus_1_intro_show_how();
+		return;
 	}
-	unreachable();
 }
 
 /* Runs bonus 2's introduction by its state (0 to 2): the music, the title and the camera's pan, then the
    first player in the game trying it out. */
-uint16_t bonus_2_intro(uint16_t u)
+void bonus_2_intro(void)
 {
 	uint8_t state_number = 0;
 
@@ -240,23 +247,29 @@ uint16_t bonus_2_intro(uint16_t u)
 	{
 	case 0:
 		bonus_2_start_music();
-		return u;
+		return;
 	case 2:
-		return bonus_2_intro_set_up(u);
+		bonus_2_intro_set_up();
+		return;
 	case 4:
-		return bonus_2_intro_try();
+		bonus_2_intro_try();
+		return;
 	case 6:
-		return bonus_2_set_up();
+		bonus_2_set_up();
+		return;
 	case 8:
-		return bonus_2_countdown();
+		bonus_2_countdown();
+		return;
 	case 10:
-		return bonus_2_yell();
+		bonus_2_yell();
+		return;
 	case 12:
-		return bonus_2_results();
+		bonus_2_results();
+		return;
 	case 14:
-		return bonus_2_end();
+		bonus_2_end();
+		return;
 	}
-	unreachable();
 }
 
 /* Runs a speech balloon (kind B0) by its state: put beside its speaker, then carried along with it until
@@ -303,14 +316,14 @@ void bonus_1_intro_pan(void)
 
 /* Bonus 1's introduction: puts the players' bonus objects and shows the first player in the game alone
    in the middle, the others hidden. */
-uint16_t bonus_1_intro_set_up(void)
+void bonus_1_intro_set_up(void)
 {
-	uint16_t balloon = 0, u = 0, x = 0, z = 0;
+	uint16_t balloon = 0, ignored16 = 0, x = 0, z = 0;
 	uint8_t in_game = 0, state_number = 0;
 	uint16_t flyer = 0, middle_part = 0, blower = 0;
 
 	bonus_keep_backdrop();
-	bonus_mark_players_in_game(&x, &u);
+	x = bonus_mark_players_in_game();
 	bonus_1_put_players(x);
 	balloon = OBJECT_ADDRESS(0);
 	intro_player_number = 0u;
@@ -333,7 +346,7 @@ uint16_t bonus_1_intro_set_up(void)
 		{
 			state_number = io_read8(scene_state);
 			io_write8(scene_state, state_number + 1u);
-			return u;
+			return;
 		}
 	}
 	OBJECT(balloon)->attributes = 0x30u;
@@ -342,8 +355,7 @@ uint16_t bonus_1_intro_set_up(void)
 	OBJECT(balloon)->x = 0x9Cu;
 	OBJECT(balloon)->y = 0xE8u;
 	z = 0x28u;
-	bonus_1_intro_place_parts(z, &balloon, &u);
-	return u;
+	bonus_1_intro_place_parts(z, &balloon, &ignored16);
 }
 
 /* bonus_1_intro_set_up from its first part's height (D) on, entered on its own in the Japanese program. */
@@ -403,9 +415,9 @@ void bonus_1_intro_place_parts(uint16_t z, uint16_t *p_balloon, uint16_t *p_plac
 
 /* Bonus 1's introduction: the shown player blows its balloon by itself, a press every 4 frames, while
    the button hints blink. */
-uint16_t bonus_1_intro_show_how(void)
+void bonus_1_intro_show_how(void)
 {
-	uint16_t bonus_player = 0, player_balloon = 0, player_number = 0, u = 0;
+	uint16_t bonus_player = 0, player_balloon = 0, player_number = 0, record = 0;
 	uint16_t saved_bonus_player = 0, saved_player_balloon = 0;
 	uint8_t shown_player_number = 0, t1 = 0;
 	uint16_t object = 0;
@@ -423,15 +435,14 @@ uint16_t bonus_1_intro_show_how(void)
 	saved_player_balloon = player_balloon;
 	bonus_1_press_sound();
 	player_balloon = saved_player_balloon;
-	u = saved_bonus_player;
+	record = saved_bonus_player;
 	t1 = io_read8(scene_shared_value);
 	player_number = (uint32_t)t1 << 8;
-	bonus_1_blow(player_balloon, u, player_number);
-	return u;
+	bonus_1_blow(player_balloon, record, player_number);
 }
 
 /* Bonus 1's contest, first state: runs its start by the sub-state. */
-uint16_t bonus_1_contest_start(void)
+void bonus_1_contest_start(void)
 {
 	uint8_t step_number = 0;
 
@@ -440,18 +451,19 @@ uint16_t bonus_1_contest_start(void)
 	switch ((int8_t)(uint8_t)((uint32_t)step_number << 1))
 	{
 	case 0:
-		return bonus_1_contest_set_up();
+		bonus_1_contest_set_up();
+		return;
 	case 2:
-		return bonus_1_contest_ready();
+		bonus_1_contest_ready();
+		return;
 	}
-	unreachable();
 }
 
 /* Bonus 1's contest: sets the timer to 10 seconds, marks the players in the game, gives the absent
    players their press rates and puts everyone's balloon and its parts. */
-uint16_t bonus_1_contest_set_up(void)
+void bonus_1_contest_set_up(void)
 {
-	uint16_t ignored16 = 0, ignored16_2 = 0, u = 0, x = 0;
+	uint16_t x = 0;
 	uint8_t old_marge_presses = 0, old_homer_presses = 0, old_bart_presses = 0, old_lisa_presses = 0, step_number = 0;
 
 	old_marge_presses = io_read8(bonus_1_presses);
@@ -463,26 +475,24 @@ uint16_t bonus_1_contest_set_up(void)
 	old_lisa_presses = io_read8(scene_layer_b_speed);
 	io_write8(scene_layer_b_speed, 0u);
 	bonus_seconds = 0x10u;
-	bonus_mark_players_in_game(&ignored16, &ignored16_2);
-	bonus_1_set_absent_rates(&x, &u);
+	bonus_mark_players_in_game();
+	x = bonus_1_set_absent_rates();
 	bonus_1_put_players(x);
 	io_write8(scene_wait, 0x60u);
 	step_number = io_read8(scene_substate);
 	io_write8(scene_substate, step_number + 1u);
-	return u;
 }
 
 /* Bonus 1's contest: shows the READY sign for 96 frames while the balloons stay as they are. */
-uint16_t bonus_1_contest_ready(void)
+void bonus_1_contest_ready(void)
 {
-	uint16_t u = 0;
 	uint8_t ready_frames = 0, state_number = 0, old_step = 0;
 
 	bonus_show_ready();
 	bonus_1_blow_all();
 	bonus_draw_x = 0xB8u;
 	bonus_draw_y = 0xB8u;
-	u = bonus_draw_sign();
+	bonus_draw_sign();
 	bonus_draw_x += 0x28u;
 	bonus_draw_timer();
 	ready_frames = io_read8(scene_wait);
@@ -494,29 +504,27 @@ uint16_t bonus_1_contest_ready(void)
 		old_step = io_read8(scene_substate);
 		io_write8(scene_substate, 0u);
 	}
-	return u;
 }
 
 /* Bonus 1's contest, while it lasts: takes everyone's presses (the absent players' by their rates),
    blows the balloons and runs the sub-state. */
-uint16_t bonus_1_contest_play(void)
+void bonus_1_contest_play(void)
 {
-	uint16_t u = 0;
 	uint8_t step_number = 0;
 
 	bonus_1_take_presses();
 	bonus_1_absent_presses();
-	u = bonus_1_blow_all();
+	bonus_1_blow_all();
 	step_number = io_read8(scene_substate);
 	switch ((int8_t)(uint8_t)((uint32_t)step_number << 1))
 	{
 	case 0:
 		bonus_1_start_music();
-		return u;
+		return;
 	case 2:
-		return bonus_1_blow_until_done();
+		bonus_1_blow_until_done();
+		return;
 	}
-	unreachable();
 }
 
 /* Bonus 1's contest: starts its music (sound 8900). */
@@ -533,11 +541,11 @@ void bonus_1_start_music(void)
 
 /* Bonus 1's contest: shows GO and counts the time down; when a balloon is full or the time is up, stops
    the balloons and keeps each player's result (from its balloon's size) for the ranking. */
-uint16_t bonus_1_blow_until_done(void)
+void bonus_1_blow_until_done(void)
 {
 	uint32_t contest_over = 0;
 	uint8_t a = 0, animation = 0;
-	uint16_t balloon = 0, blower = 0, middle_part = 0, u = 0;
+	uint16_t balloon = 0, blower = 0, middle_part = 0;
 	uint8_t balloon_count = 0;
 	uint8_t in_game = 0, state_number = 0, old_step = 0;
 	uint16_t sign_x = 0, t1 = 0, blower_2 = 0, middle_part_2 = 0, t2 = 0, size = 0, size_over_minimum = 0;
@@ -551,12 +559,12 @@ uint16_t bonus_1_blow_until_done(void)
 		{
 			bonus_draw_x = 0xB8u;
 			bonus_draw_y = 0xB8u;
-			u = bonus_draw_sign();
+			bonus_draw_sign();
 			sign_x = bonus_draw_x;
 			t1 = sign_x + 0x28u;
 			bonus_draw_x = t1;
 			bonus_draw_timer();
-			return u;
+			return;
 		}
 	}
 	balloon = OBJECT_ADDRESS(0);
@@ -575,10 +583,9 @@ uint16_t bonus_1_blow_until_done(void)
 		OBJECT(middle_part)->animation = 0x81u;
 		a = io_read8(players_stop_request + (int8_t)balloon_count);
 		t2 = a * 0xC0u;
-		u = OBJECT_ADDRESS(0) + t2;
 		size = OBJECT(balloon)->bonus_1.size;
 		size_over_minimum = size - 0xA0u;
-		mem_write8(u + 1u, size_over_minimum >> 2);
+		mem_write8(0x4A41u + t2, size_over_minimum >> 2);
 		balloon += 0xC0u;
 		balloon_count = balloon_count + 1u;
 	} while (balloon_count != 4u);
@@ -586,12 +593,11 @@ uint16_t bonus_1_blow_until_done(void)
 	io_write8(scene_state, state_number + 1u);
 	old_step = io_read8(scene_substate);
 	io_write8(scene_substate, 0u);
-	return u;
 }
 
 /* Bonus 1's end: runs it by the sub-state: the music, the results, the small balloons topped up and the
    flight. */
-uint16_t bonus_1_finish(uint16_t u, uint8_t d)
+void bonus_1_finish(uint8_t d)
 {
 	uint8_t step_offset = 0;
 	uint16_t d_2 = 0;
@@ -603,19 +609,21 @@ uint16_t bonus_1_finish(uint16_t u, uint8_t d)
 	{
 	case 0:
 		bonus_1_finish_music();
-		return u;
+		return;
 	case 2:
-		return bonus_1_results(u);
+		bonus_1_results();
+		return;
 	case 4:
-		return bonus_1_top_up_balloons();
+		bonus_1_top_up_balloons();
+		return;
 	case 6:
-		return bonus_1_fly_away();
+		bonus_1_fly_away();
+		return;
 	case 8:
 		d_2 = (d & 0xFFu) | ((uint32_t)step_offset << 8);
 		bonus_1_end(d_2);
-		return u;
+		return;
 	}
-	unreachable();
 }
 
 /* Bonus 1's end: starts the results' music (sound 8800). */
@@ -632,7 +640,7 @@ void bonus_1_finish_music(void)
 
 /* Bonus 1's end: shows the results; when they are done, marks the players whose balloon is too small and
    gives each a wait before its flight by its place. */
-uint16_t bonus_1_results(uint16_t box)
+void bonus_1_results(void)
 {
 	uint32_t results_done = 0;
 	uint8_t a = 0, animation = 0;
@@ -642,9 +650,9 @@ uint16_t bonus_1_results(uint16_t box)
 	uint8_t too_small = 0, in_game = 0, step_number = 0;
 	uint16_t size = 0, blower_2 = 0, middle_part = 0;
 
-	bonus_results(&box, &results_done);
+	results_done = bonus_results();
 	if (results_done == 0u)
-		return box;
+		return;
 	balloon = OBJECT_ADDRESS(0);
 	places = results_places_ADDRESS;
 	wait_place = scene_palette_effect;
@@ -681,16 +689,15 @@ uint16_t bonus_1_results(uint16_t box)
 	} while (player_counter != 4u);
 	step_number = io_read8(scene_substate);
 	io_write8(scene_substate, step_number + 1u);
-	return places;
 }
 
 /* Bonus 1's end: the balloons too small blow up by themselves until big enough to fly, then a sound
    (AD00). */
-uint16_t bonus_1_top_up_balloons(void)
+void bonus_1_top_up_balloons(void)
 {
 	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint8_t animation = 0;
-	uint16_t balloon = 0, blower = 0, bonus_player = 0, command = 0, middle_part = 0, player_number = 0, u = 0;
+	uint16_t balloon = 0, blower = 0, bonus_player = 0, command = 0, middle_part = 0, player_number = 0;
 	uint8_t player_counter = 0;
 	uint8_t too_small = 0, in_game = 0, still_too_small = 0, step_number = 0;
 	uint16_t size = 0, blower_2 = 0, middle_part_2 = 0;
@@ -740,12 +747,11 @@ uint16_t bonus_1_top_up_balloons(void)
 		step_number = io_read8(scene_substate);
 		io_write8(scene_substate, step_number + 1u);
 	}
-	u = bonus_1_press_sound();
-	return u;
+	bonus_1_press_sound();
 }
 
 /* Bonus 1's end: after each player's wait, runs its balloon's flight; goes on when all four are gone. */
-uint16_t bonus_1_fly_away(void)
+void bonus_1_fly_away(void)
 {
 	uint16_t player_object = 0, wait_place = 0;
 	uint8_t player_counter = 0;
@@ -777,7 +783,6 @@ uint16_t bonus_1_fly_away(void)
 		step_number = io_read8(scene_substate);
 		io_write8(scene_substate, step_number + 1u);
 	}
-	return wait_place;
 }
 
 /* Bonus 1's last state: gives the winner its health and goes on to the step's next part. */
@@ -790,22 +795,21 @@ void bonus_1_end(uint16_t d)
 }
 
 /* Bonus 1: blows each player's balloon by its presses. */
-uint16_t bonus_1_blow_all(void)
+void bonus_1_blow_all(void)
 {
-	uint16_t player_number = 0, player_object = 0, u = 0;
+	uint16_t player_number = 0, player_object = 0, record = 0;
 
 	bonus_1_press_sound();
 	player_object = OBJECT_ADDRESS(0);
 	blowing_player_number = 0u;
 	do
 	{
-		u = bonus_1_player_records[(int8_t)((uint8_t)((uint32_t)blowing_player_number << 1)) / 2];
+		record = bonus_1_player_records[(int8_t)((uint8_t)((uint32_t)blowing_player_number << 1)) / 2];
 		player_number = (uint32_t)blowing_player_number << 8;
-		player_object = bonus_1_blow(player_object, u, player_number);
+		player_object = bonus_1_blow(player_object, record, player_number);
 		player_object += 0xC0u;
 		blowing_player_number++;
 	} while (blowing_player_number != 4u);
-	return u;
 }
 
 /* Bonus 1: one player's balloon: a press makes it grow for 16 frames, else it shrinks; its zoom follows
@@ -1586,9 +1590,9 @@ void bonus_1_take_presses(void)
 
 /* Bonus 1: gives each absent player a press rate (frames between presses) for its balloon to blow by
    itself. */
-void bonus_1_set_absent_rates(uint16_t *p_player_object, uint16_t *p_bonus_player)
+uint16_t bonus_1_set_absent_rates(void)
 {
-	uint16_t bonus_player = 0, player_object = 0;
+	uint16_t player_object = 0;
 	uint8_t player_counter = 0, record_index = 0;
 	uint8_t player_in_game = 0, press_rate = 0;
 	uint16_t object = 0;
@@ -1598,8 +1602,7 @@ void bonus_1_set_absent_rates(uint16_t *p_player_object, uint16_t *p_bonus_playe
 	record_index = random_number & 3u;
 	do
 	{
-		bonus_player = bonus_1_player_records[record_index & 0x7Fu];
-		object = BONUS_PLAYER(bonus_player)->object;
+		object = BONUS_PLAYER(bonus_1_player_records[record_index & 0x7Fu])->object;
 		player_object = object;
 		player_in_game = OBJECT(player_object)->bonus_1.in_game;
 		if ((int8_t)player_in_game < 0)
@@ -1617,8 +1620,7 @@ void bonus_1_set_absent_rates(uint16_t *p_player_object, uint16_t *p_bonus_playe
 		record_index = (record_index + 1u) & 3u;
 		player_counter = player_counter + 1u;
 	} while (player_counter != 4u);
-	*p_player_object = player_object;
-	*p_bonus_player = bonus_player;
+	return player_object;
 }
 
 /* Bonus 1: the absent players press by themselves, one press each so many frames. */
@@ -1656,7 +1658,7 @@ void bonus_1_absent_presses(void)
 }
 
 /* Bonus 1: plays the press sound (2900) when a player in the game presses, at most once each 32 frames. */
-uint16_t bonus_1_press_sound(void)
+void bonus_1_press_sound(void)
 {
 	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint8_t presses = 0;
@@ -1693,12 +1695,11 @@ uint16_t bonus_1_press_sound(void)
 			vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 		}
 	}
-	return record;
 }
 
 /* The bonuses: marks each character's bonus object with the seat that plays it (seat_characters), FF for
    a character no one plays. */
-void bonus_mark_players_in_game(uint16_t *p_balloon, uint16_t *p_u)
+uint16_t bonus_mark_players_in_game(void)
 {
 	uint8_t a = 0;
 	uint16_t balloon = 0, u = 0;
@@ -1722,8 +1723,7 @@ void bonus_mark_players_in_game(uint16_t *p_balloon, uint16_t *p_u)
 		t1 = (uint8_t)unk_48F6;
 		unk_48F6 = (unk_48F6 & 0xFF00u) | (t1 - 1u & 0xFFu);
 	} while (t1 != 1u);
-	*p_balloon = balloon;
-	*p_u = u;
+	return balloon;
 }
 
 /* Bonus 1: has the 4 players' objects drawn zoomed (by their balloon's size). */

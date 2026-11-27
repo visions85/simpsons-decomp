@@ -12,7 +12,7 @@
 #include "game.h"
 
 /* Runs the game start's portraits screen and counts the players' presses */
-uint16_t game_start_portraits(uint16_t u)
+void game_start_portraits(uint16_t u)
 {
 	uint16_t subphase_steps = 0;
 
@@ -21,23 +21,23 @@ uint16_t game_start_portraits(uint16_t u)
 	switch ((int8_t)(uint8_t)((uint32_t)step_subphase << 1))
 	{
 	case 0:
-		u = game_start_draw_portraits(u);
+		game_start_draw_portraits(u);
 		break;
 	case 2:
-		u = player_select_count(u);
+		player_select_count();
 		break;
 	case 4:
-		u = game_start_join_players();
+		game_start_join_players();
 		break;
 	case 6:
 		portrait_start(subphase_steps, u);
 		break;
 	case 8:
 	case 18:
-		u = portrait_animate(subphase_steps, u);
+		portrait_animate(subphase_steps, u);
 		break;
 	case 10:
-		u = portrait_live(subphase_steps, u);
+		portrait_live(subphase_steps, u);
 		break;
 	case 12:
 		portrait_first_frames(subphase_steps);
@@ -49,16 +49,15 @@ uint16_t game_start_portraits(uint16_t u)
 		portrait_wait_animation(subphase_steps);
 		break;
 	case 20:
-		u = portrait_come_alive(subphase_steps, u);
+		portrait_come_alive(subphase_steps, u);
 		break;
 	}
-	return u;
 }
 
 /* PLAYER SELECT's frame for the portraits: shows each seat's cursor (player_select_show_cursor), clears
    the four portraits' step, then sets the step of the portrait each seat's cursor is on: 1, or 2 once
    the seat has taken it. */
-uint16_t game_start_join_players(void)
+void game_start_join_players(void)
 {
 	uint8_t a = 0;
 	uint16_t slot_credit = 0, x = 0, y = 0;
@@ -107,11 +106,11 @@ uint16_t game_start_join_players(void)
 		}
 		join_bit_or_slots++;
 	} while (join_bit_or_slots != 2u);
-	return game_start_run_portraits();
+	game_start_run_portraits();
 }
 
 /* Runs the four portrait objects */
-uint16_t game_start_run_portraits(void)
+void game_start_run_portraits(void)
 {
 	uint16_t object = 0, test_player = 0;
 
@@ -121,12 +120,11 @@ uint16_t game_start_run_portraits(void)
 	do
 	{
 		test_player = game_start_draw_portraits_table[(int8_t)((uint8_t)((uint32_t)scratch_f0(1) << 1)) / 2];
-		test_player = portrait_run(object, test_player);
+		portrait_run(object, test_player);
 		object += 0xC0u;
 		portrait_player_bit = (uint32_t)portrait_player_bit << 1;
 		scratch_f0(1)++;
 	} while (scratch_f0(1) != 4u);
-	return test_player;
 }
 
 /* Shows a seat's cursor object under the portrait of the character it is on (the x by character from
@@ -150,7 +148,7 @@ void player_select_show_cursor(uint16_t x)
 }
 
 /* Runs a portrait by its step */
-uint16_t portrait_run(uint16_t object, uint16_t test_player)
+void portrait_run(uint16_t object, uint16_t test_player)
 {
 	uint8_t step = 0;
 
@@ -159,25 +157,27 @@ uint16_t portrait_run(uint16_t object, uint16_t test_player)
 	{
 	case 0:
 		portrait_start(object, test_player);
-		return test_player;
+		return;
 	case 2:
 	case 12:
-		return portrait_animate(object, test_player);
+		portrait_animate(object, test_player);
+		return;
 	case 4:
-		return portrait_live(object, test_player);
+		portrait_live(object, test_player);
+		return;
 	case 6:
 		portrait_first_frames(object);
-		return test_player;
+		return;
 	case 8:
 		portrait_blink_now_and_then(object);
-		return test_player;
+		return;
 	case 10:
 		portrait_wait_animation(object);
-		return test_player;
+		return;
 	case 14:
-		return portrait_come_alive(object, test_player);
+		portrait_come_alive(object, test_player);
+		return;
 	}
-	unreachable();
 }
 
 /* Sets the portrait and its shadow up from its record */

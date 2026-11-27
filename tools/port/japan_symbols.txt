@@ -510,3 +510,9 @@ local test_ram_bytes 078911 t1 watchdog_read
 local test_ram_bytes 07891D t1 watchdog_read_2
 local test_ram_bytes 078930 t1 watchdog_read_3
 local test_sum_tile_rom 05EC64 t1 watchdog_read
+
+# ======== registers a routine takes on a path the game never runs ========
+# request_absent_players_palettes asks for palette effects (palette_request with kind 2, request_palette_effect); only
+# kind 1 (request_palette_effect_in_slot) reads the caller's palette job in U. Without this line U is a parameter of
+# every routine that leads here, the stages' steps and what they call among them
+unread request_absent_players_palettes u

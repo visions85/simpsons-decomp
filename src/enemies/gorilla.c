@@ -13,9 +13,9 @@
 
 /* Sets the gorilla up with its behaviour gorilla_behaviour, turned to its player: state 0 joins the
    fight at once, the others come in first, out of the enemy count. */
-uint16_t gorilla_setup(uint16_t object)
+void gorilla_setup(uint16_t object)
 {
-	uint16_t nearest_player = 0, setup = 0, u = 0;
+	uint16_t nearest_player = 0, setup = 0;
 	uint8_t parameter = 0, state = 0;
 
 	setup = gorilla_object_setup_ADDRESS;
@@ -23,7 +23,6 @@ uint16_t gorilla_setup(uint16_t object)
 	nearest_player = vector_choose_nearest_player(object);
 	vector_measure_target(object, nearest_player);
 	OBJECT(object)->gorilla.vanishes = 1u;
-	u = 0x7BAFu;
 	OBJECT(object)->behaviour = 0x7BAFu;
 	OBJECT(object)->retarget_time = 0x10u;
 	parameter = OBJECT(object)->parameter;
@@ -31,58 +30,55 @@ uint16_t gorilla_setup(uint16_t object)
 	{
 		OBJECT(object)->parameter = 0u;
 		OBJECT(object)->state = 2u;
-		return u;
+		return;
 	}
 	OBJECT(object)->enemy_class = -1;
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;
-	return u;
 }
 
 /* The gorilla's way in, by field 29: the steps its entrance (gorilla_entrances) starts it at. */
-uint16_t gorilla_come_in(uint16_t object)
+void gorilla_come_in(uint16_t object)
 {
-	uint16_t u = 0;
 	uint8_t action_step = 0;
 
-	u = gorilla_come_in_table_ADDRESS;
 	action_step = OBJECT(object)->action_step;
 	switch ((int8_t)(uint8_t)((uint32_t)action_step << 1))
 	{
 	case 0:
-		return gorilla_entrance_setup(object);
+		gorilla_entrance_setup(object);
+		return;
 	case 2:
 		gorilla_wait_for_place(object);
-		return u;
+		return;
 	case 4:
 		gorilla_step_forward(object);
-		return u;
+		return;
 	case 6:
 	case 14:
 	case 22:
 		gorilla_reach_floor(object);
-		return u;
+		return;
 	case 8:
 		gorilla_walk_right_in(object);
-		return u;
+		return;
 	case 10:
 	case 18:
 		gorilla_stop(object);
-		return u;
+		return;
 	case 12:
 	case 20:
 		gorilla_turn_to_front(object);
-		return u;
+		return;
 	case 16:
 		gorilla_walk_left_in(object);
-		return u;
+		return;
 	}
-	unreachable();
 }
 
 /* Takes the gorilla's flags, the x it comes to, the step it starts at (hidden with bit 7) and its
    animation from gorilla_entrances. */
-uint16_t gorilla_entrance_setup(uint16_t object)
+void gorilla_entrance_setup(uint16_t object)
 {
 	uint8_t action_step = 0;
 	uint16_t entrance = 0;
@@ -107,7 +103,6 @@ uint16_t gorilla_entrance_setup(uint16_t object)
 	OBJECT(object)->action_step = action_step;
 	animation = GORILLA_ENTRANCE(entrance)->animation;
 	OBJECT(object)->animation = animation;
-	return entrance;
 }
 
 /* Waits for the scroll to bring the gorilla to its x, then plays animation 93 for 16 frames. */

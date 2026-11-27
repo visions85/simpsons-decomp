@@ -12,48 +12,52 @@
 #include "game.h"
 
 /* The knight beaten in its first form, by field 29: it falls and comes back as its fighting kind. */
-uint16_t knight_lose_first_form(uint16_t object)
+void knight_lose_first_form(uint16_t object)
 {
-	uint16_t u = 0;
 	uint8_t action_step = 0;
 
 	for (;;)
 	{
-		u = knight_lose_first_form_table_ADDRESS;
 		action_step = OBJECT(object)->action_step;
 		switch ((int8_t)(uint8_t)((uint32_t)action_step << 1))
 		{
 		case 0:
-			return knight_fall(object, u);
+			knight_fall(object);
+			return;
 		case 2:
 			break;
 		case -14:
 			continue;
 		case -12:
-			return knight_setup(object);
+			knight_setup(object);
+			return;
 		case -10:
-			return knight_come_in(object);
+			knight_come_in(object);
+			return;
 		case -8:
-			return vector_enemy_think(object);
+			vector_enemy_think(object);
+			return;
 		case -6:
-			return vector_enemy_act(object);
+			vector_enemy_act(object);
+			return;
 		case -4:
-			return enemy_hurt(object);
+			enemy_hurt(object);
+			return;
 		case -2:
-			return vector_enemy_climb(object);
+			vector_enemy_climb(object);
+			return;
 		}
 		break;
 	}
 	knight_get_up(object);
-	return u;
 }
 
 /* Pulls the beaten knight down; when it lands, puts in what it leaves behind (4D40 type 09) and plays
    animation 88. */
-uint16_t knight_fall(uint16_t object, uint16_t target_player)
+void knight_fall(uint16_t object)
 {
 	uint32_t landed = 0;
-	uint16_t ignored16 = 0, ignored16_2 = 0, ignored16_3 = 0;
+	uint16_t ignored16 = 0, ignored16_2 = 0, ignored16_3 = 0, target_player = 0;
 	uint8_t carried = 0, action_step = 0, fighting_kind = 0;
 	uint16_t target = 0;
 
@@ -61,7 +65,7 @@ uint16_t knight_fall(uint16_t object, uint16_t target_player)
 	OBJECT(object)->y_speed = 0;
 	landed = vector_apply_gravity(object);
 	if (landed == 0u)
-		return target_player;
+		return;
 	leftover_y = knight_fall_child_ADDRESS;
 	vector_spawn_child(object, &ignored16, &ignored16_2, &ignored16_3, &landed);
 	target = OBJECT(object)->target;
@@ -73,7 +77,7 @@ uint16_t knight_fall(uint16_t object, uint16_t target_player)
 		OBJECT(object)->animation = 0x88u;
 		action_step = OBJECT(object)->action_step;
 		OBJECT(object)->action_step = action_step + 1u;
-		return target_player;
+		return;
 	}
 	OBJECT(object)->state = 4u;
 	OBJECT(object)->action = 0u;
@@ -82,7 +86,6 @@ uint16_t knight_fall(uint16_t object, uint16_t target_player)
 	OBJECT(object)->knight.first_form = 0u;
 	fighting_kind = OBJECT(object)->knight.fighting_kind;
 	OBJECT(object)->kind = fighting_kind;
-	return target_player;
 }
 
 /* When that animation ends, the knight takes its fighting kind (field 50) with one vitality point and
@@ -109,7 +112,7 @@ void knight_get_up(uint16_t object)
 
 /* Sets the knight up with its behaviour knight_behaviour in its first form: with state bit 7 hidden,
    with the entrance kind, wait, fighting kind and x from knight_entrances; otherwise fighting at once. */
-uint16_t knight_setup(uint16_t object)
+void knight_setup(uint16_t object)
 {
 	uint8_t a = 0, timer = 0, variant = 0;
 	uint16_t entrance = 0, setup = 0;
@@ -142,7 +145,7 @@ uint16_t knight_setup(uint16_t object)
 		}
 		OBJECT(object)->parameter = 0u;
 		OBJECT(object)->state = 2u;
-		return entrance;
+		return;
 	}
 	OBJECT(object)->flags = 4u;
 	parameter_3 = OBJECT(object)->parameter;
@@ -164,71 +167,65 @@ uint16_t knight_setup(uint16_t object)
 	OBJECT(object)->x = start_x;
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;
-	return entrance;
 }
 
 /* The knight's way in, by field 29 (knight_entrance_styles gives where it starts). */
-uint16_t knight_come_in(uint16_t object)
+void knight_come_in(uint16_t object)
 {
-	uint16_t u = 0;
 	uint8_t action_step = 0;
 
-	u = knight_come_in_table_ADDRESS;
 	action_step = OBJECT(object)->action_step;
 	switch ((int8_t)(uint8_t)((uint32_t)action_step << 1))
 	{
 	case 0:
-		return knight_choose_entrance(object);
+		knight_choose_entrance(object);
+		return;
 	case 2:
 		knight_jump_in(object);
-		return u;
+		return;
 	case 4:
 	case 16:
 		knight_jump_rise(object);
-		return u;
+		return;
 	case 6:
 	case 18:
 		knight_jump_land(object);
-		return u;
+		return;
 	case 8:
 		knight_walk_in_start(object);
-		return u;
+		return;
 	case 10:
 		knight_walk_in(object);
-		return u;
+		return;
 	case 12:
 		knight_walk_in_end(object);
-		return u;
+		return;
 	case 14:
 		knight_jump_in_straight(object);
-		return u;
+		return;
 	case 20:
 		knight_leap_in(object);
-		return u;
+		return;
 	case 22:
 		knight_leap_rise(object);
-		return u;
+		return;
 	case 24:
 		knight_leap_land(object);
-		return u;
+		return;
 	}
-	unreachable();
 }
 
 /* Takes the step the knight's way in starts at and its slowdown from knight_entrance_styles. */
-uint16_t knight_choose_entrance(uint16_t object)
+void knight_choose_entrance(uint16_t object)
 {
-	uint16_t knight_entrance_style = 0;
 	uint8_t parameter = 0;
 	uint16_t step = 0;
 
 	parameter = OBJECT(object)->parameter;
-	knight_entrance_style = knight_entrance_styles_ADDRESS + (int8_t)((uint32_t)parameter << 1);
-	step = (((uint32_t)KNIGHT_ENTRANCE_STYLE(knight_entrance_style)->step << 8u) | KNIGHT_ENTRANCE_STYLE(knight_entrance_style)->slowdown);
+	step = (((uint32_t)knight_entrance_styles[(int8_t)((uint32_t)parameter << 1) / 2].step << 8u) | knight_entrance_styles[(int8_t)((uint32_t)parameter << 1) / 2].slowdown);
 	OBJECT(object)->action_step = step >> 8;
 	OBJECT(object)->knight.entrance_slowdown = step & 0xFFu;
 	OBJECT(object)->parameter = 0u;
-	return knight_entrance_style;
 }
 
 /* After its wait, the knight jumps in from the front, big (zoom 8080), with a sound. */

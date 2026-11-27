@@ -13,30 +13,30 @@
 
 /* The plain goon's handler (enemy type 0): runs its state (starting, thinking, attacking, its hit
    reactions, climbing), then takes any hit and leaves when it walks off the screen. */
-uint16_t enemy_goon_run(uint16_t object, uint8_t state)
+void enemy_goon_run(uint16_t object, uint8_t state)
 {
-	uint16_t u = 0;
+	uint16_t ignored16 = 0;
 
 	switch ((int8_t)(uint8_t)((uint32_t)state << 1))
 	{
 	case 0:
-		u = enemy_goon_enter(object);
+		enemy_goon_enter(object);
 		break;
 	case 4:
-		u = enemy_think(object);
+		enemy_think(object);
 		break;
 	case 6:
-		u = enemy_attack(object);
+		enemy_attack(object);
 		break;
 	case 8:
-		u = enemy_hit_reaction(object);
+		enemy_hit_reaction(object);
 		break;
 	case 10:
-		u = enemy_climb(object);
+		enemy_climb(object);
 		break;
 	}
-	u = enemy_check_hit(object, u);
-	return enemy_remove_off_screen(object, u);
+	enemy_check_hit(object, ignored16);
+	enemy_remove_off_screen(object, ignored16);
 }
 
 /* Sets the object up as a goon: its setup, facing left, with walk animations by direction, the nearest

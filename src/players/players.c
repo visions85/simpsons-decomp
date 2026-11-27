@@ -13,7 +13,7 @@
 
 /* Runs the four players' objects with their controls and records, adding their y scroll requests; at a
    stage's end, once all four stand idle, says so in 184E and removes the objects they carry. */
-uint16_t player_run_all(void)
+void player_run_all(void)
 {
 	uint8_t idle_players = 0, players_left = 0;
 	uint16_t bit_and_number = 0, controls = 0, held_object = 0, player = 0, player_2 = 0, record = 0;
@@ -53,11 +53,11 @@ uint16_t player_run_all(void)
 	buttons_now = player_controls(12);
 	pressed_buttons = player_controls(14);
 	controls = ((uint32_t)buttons_now << 8) | pressed_buttons;
-	held_object = OBJECT_ADDRESS(6);
+	player = OBJECT_ADDRESS(6);
 	record = lisa_lives_ADDRESS;
 	io_write16(running_player_values, lisa_lives_ADDRESS);
 	bit_and_number = 0x803u;
-	player_run(record, controls, held_object, bit_and_number);
+	player_run(record, controls, player, bit_and_number);
 	last_all_idle = io_read8(players_all_idle);
 	io_write8(players_all_idle, 0u);
 	stage_is_over = io_read8(players_stop_request);
@@ -66,7 +66,7 @@ uint16_t player_run_all(void)
 		idle_count = io_read8(players_idle_count);
 		idle_players = idle_count;
 		if (idle_players != 4u)
-			return held_object;
+			return;
 		io_write8(players_all_idle, idle_players);
 		player_2 = OBJECT_ADDRESS(0);
 		players_left = 4u;
@@ -88,7 +88,6 @@ uint16_t player_run_all(void)
 			players_left = players_before - 1u;
 		} while (players_before != 1u);
 	}
-	return held_object;
 }
 
 /* Runs one player: when its record says it has not entered yet, sets it up afresh (full life unless it

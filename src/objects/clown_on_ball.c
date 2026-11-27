@@ -149,7 +149,7 @@ void clown_ball_vanish(uint16_t object)
 }
 
 /* Sets up the clown on a ball: fighting at once, or posing out of play by its spawn's state. */
-uint16_t clown_on_ball_start(uint16_t object)
+void clown_on_ball_start(uint16_t object)
 {
 	uint8_t pose_number = 0;
 	uint16_t clown_pose = 0, setup = 0;
@@ -169,7 +169,7 @@ uint16_t clown_on_ball_start(uint16_t object)
 	{
 		OBJECT(object)->parameter = 0u;
 		OBJECT(object)->state = 2u;
-		return clown_pose;
+		return;
 	}
 	clown_pose += (int8_t)((uint32_t)pose_number << 1);
 	OBJECT(object)->animation = CLOWN_POSE(clown_pose)->animation;
@@ -181,7 +181,6 @@ uint16_t clown_on_ball_start(uint16_t object)
 	OBJECT(object)->enemy_class = -1;
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;
-	return clown_pose;
 }
 
 /* Poses until it comes left of x 00E0, then fights. */

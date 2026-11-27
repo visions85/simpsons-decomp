@@ -12,10 +12,10 @@
 #include "game.h"
 
 /* Runs one of stage 3's two bosses by its state */
-uint16_t stage_3_boss(uint16_t object, uint16_t enemy_handlers)
+void stage_3_boss(uint16_t object)
 {
 	uint32_t partner_ready = 0;
-	uint16_t states = 0, u = 0;
+	uint16_t ignored16 = 0, states = 0;
 	uint8_t phase = 0;
 
 	OBJECT(object)->damage = 0u;
@@ -26,87 +26,104 @@ uint16_t stage_3_boss(uint16_t object, uint16_t enemy_handlers)
 	{
 	case 0:
 		leftover_y = states;
-		return stage_3_boss_start(object, enemy_handlers);
+		stage_3_boss_start(object, 0u);
+		return;
 	case 2:
 		leftover_y = states;
 		stage_3_boss_enter(object);
-		return enemy_handlers;
+		return;
 	case 4:
 		leftover_y = states;
-		return stage_3_boss_arrive(object, enemy_handlers);
+		stage_3_boss_arrive(object, 0u);
+		return;
 	case 6:
 		leftover_y = states;
-		return stage_3_boss_wait(object, enemy_handlers);
+		stage_3_boss_wait(object, 0u);
+		return;
 	case 8:
-		return stage_3_boss_walk(object, enemy_handlers);
+		stage_3_boss_walk(object, 0u);
+		return;
 	case 10:
 		leftover_y = states;
-		return stage_3_boss_leap(object, enemy_handlers);
+		stage_3_boss_leap(object, 0u);
+		return;
 	case 12:
-		return stage_3_boss_attack(object, enemy_handlers);
+		stage_3_boss_attack(object, 0u);
+		return;
 	case 14:
 	case 28:
-		return stage_3_boss_strike(object, enemy_handlers);
+		stage_3_boss_strike(object, 0u);
+		return;
 	case 16:
-		return stage_3_boss_follow_up(object, enemy_handlers);
+		stage_3_boss_follow_up(object, 0u);
+		return;
 	case 18:
-		return stage_3_boss_reach_partner(object);
+		stage_3_boss_reach_partner(object);
+		return;
 	case 20:
-		return stage_3_boss_follow_partner(object);
+		stage_3_boss_follow_partner(object);
+		return;
 	case 22:
 		leftover_y = states;
-		return stage_3_boss_join(object, enemy_handlers);
+		stage_3_boss_join(object, 0u);
+		return;
 	case 24:
 		leftover_y = states;
 		stage_3_boss_jump_on(object);
-		return enemy_handlers;
+		return;
 	case 26:
-		return stage_3_boss_together(object, enemy_handlers);
+		stage_3_boss_together(object, 0u);
+		return;
 	case 30:
 		leftover_y = states;
-		stage_3_boss_partner_ready(object, &u, &partner_ready);
-		return u;
+		stage_3_boss_partner_ready(object, &ignored16, &partner_ready);
+		return;
 	case 32:
-		return stage_3_boss_pause(object, enemy_handlers);
+		stage_3_boss_pause(object, 0u);
+		return;
 	case 34:
 		leftover_y = states;
-		return stage_3_boss_flinch(object, enemy_handlers);
+		stage_3_boss_flinch(object, 0u);
+		return;
 	case 36:
 		leftover_y = states;
-		return stage_3_boss_knocked(object, enemy_handlers);
+		stage_3_boss_knocked(object, 0u);
+		return;
 	case 38:
 		leftover_y = states;
 		stage_3_boss_down(object);
-		return enemy_handlers;
+		return;
 	case 40:
 		leftover_y = states;
 		stage_3_boss_defeated(object);
-		return enemy_handlers;
+		return;
 	case 42:
-		return stage_3_boss_push(object, enemy_handlers);
+		stage_3_boss_push(object, 0u);
+		return;
 	case -16:
 	case -14:
 	case -12:
 		leftover_y = states;
 		hurry_up_enter(object);
-		return enemy_handlers;
+		return;
 	case -10:
 	case -8:
 		leftover_y = states;
-		return hurry_up_next_player(object);
+		hurry_up_next_player(object);
+		return;
 	case -6:
 		leftover_y = states;
-		return hurry_up_go_to_player(object);
+		hurry_up_go_to_player(object);
+		return;
 	case -4:
 		leftover_y = states;
 		hurry_up_hit(object);
-		return enemy_handlers;
+		return;
 	case -2:
 		leftover_y = states;
 		hurry_up_vanish(object);
-		return enemy_handlers;
+		return;
 	}
-	unreachable();
 }
 
 /* Sets a boss up; the first puts in the second and links them */

@@ -52,7 +52,7 @@ void step_portraits(uint16_t u)
 			stage_1_play();
 			return;
 		case 22:
-			stage_1_over(u);
+			stage_1_over();
 			return;
 		case 24:
 			stage_1_exit();
@@ -67,7 +67,7 @@ void step_portraits(uint16_t u)
 			bonus_1_draw();
 			return;
 		case 32:
-			bonus_1_intro_phase(u);
+			bonus_1_intro_phase();
 			return;
 		case 34:
 			bonus_1_run();
@@ -94,7 +94,7 @@ void step_portraits(uint16_t u)
 			stage_2_after_boss();
 			return;
 		case 50:
-			stage_2_closing_scene(u);
+			stage_2_closing_scene();
 			return;
 		case 52:
 			stage_2_end_phase(u);
@@ -118,7 +118,7 @@ void step_portraits(uint16_t u)
 			stage_3_forest_cleared();
 			return;
 		case 66:
-			stage_3_forest_over(u);
+			stage_3_forest_over();
 			return;
 		case 68:
 			stage_3_forest_exit();
@@ -139,7 +139,7 @@ void step_portraits(uint16_t u)
 			stage_3_cemetery_play();
 			return;
 		case 80:
-			stage_3_cemetery_over(u);
+			stage_3_cemetery_over();
 			return;
 		case 82:
 			stage_3_cemetery_exit();
@@ -163,7 +163,7 @@ void step_portraits(uint16_t u)
 			stage_4_play();
 			return;
 		case 96:
-			stage_4_over(u);
+			stage_4_over();
 			return;
 		case 98:
 			stage_4_exit();
@@ -187,7 +187,7 @@ void step_portraits(uint16_t u)
 			stage_5_play();
 			return;
 		case 112:
-			stage_5_over(u);
+			stage_5_over();
 			return;
 		case 114:
 			stage_5_exit();
@@ -217,7 +217,7 @@ void step_portraits(uint16_t u)
 			return;
 		case -46:
 		case -40:
-			game_continue_phase(u);
+			game_continue_phase();
 			return;
 		case -44:
 			game_over_phase(u);
@@ -318,13 +318,13 @@ void portraits_run(uint16_t u)
 	scene_running = 0u;
 	window_bank = 0x2Fu;
 	set_lines(window_bank);
-	u = game_start_portraits(u);
+	game_start_portraits(u);
 	if (scene_running != 0u)
 	{
 		step_timer = (step_timer & 0xFFu) | 0x4000u;
 		step_phase++;
 	}
-	request_absent_players_palettes(u);
+	request_absent_players_palettes();
 }
 
 /* The portraits' last 64 frames after a player has pressed */
@@ -334,24 +334,24 @@ void portraits_wait(uint16_t u)
 
 	window_bank = 0x2Fu;
 	set_lines(window_bank);
-	u = game_start_portraits(u);
+	game_start_portraits(u);
 	wait_before = (uint8_t)(step_timer >> 8u);
 	step_timer = (step_timer & 0xFFu) | ((wait_before - 1u & 0xFFu) << 8u);
 	if (wait_before != 1u)
 	{
-		request_absent_players_palettes(u);
+		request_absent_players_palettes();
 		return;
 	}
-	portraits_end(u);
+	portraits_end();
 }
 
 /* Ends the portraits: step_timer cleared and the game's next step (story 1), with the players' handling */
-void portraits_end(uint16_t palette_job)
+void portraits_end(void)
 {
 	step_timer = 0u;
 	game_step++;
 	step_phase = 0u;
 	step_subphase = 0u;
 	step_countdown = 0u;
-	request_absent_players_palettes(palette_job);
+	request_absent_players_palettes();
 }

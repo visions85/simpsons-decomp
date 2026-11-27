@@ -26,11 +26,11 @@ void bonus_2_start_music(void)
 
 /* Bonus 2's introduction: the title and the camera's pan, then the first player in the game is put in
    the middle to show how it goes. */
-uint16_t bonus_2_intro_set_up(uint16_t object)
+void bonus_2_intro_set_up(void)
 {
 	uint32_t no_player = 0, pan_done = 0;
 	uint8_t player_number = 0;
-	uint16_t amount = 0, bonus_number = 0, field_offset = 0, first_player = 0;
+	uint16_t amount = 0, bonus_number = 0, field_offset = 0, first_player = 0, object = 0;
 	uint8_t walk_distance_high = 0, walk_distance_low = 0;
 	uint8_t state_number = 0;
 	uint16_t first_player_x = 0;
@@ -39,15 +39,15 @@ uint16_t bonus_2_intro_set_up(uint16_t object)
 	bonus_title(bonus_number);
 	pan_done = bonus_pan();
 	if (pan_done == 0u)
-		return object;
+		return;
 	bonus_keep_backdrop();
-	bonus_first_player_in_game(&object, &first_player, &no_player);
+	bonus_first_player_in_game(&first_player, &no_player);
 	player_number = (uint8_t)(first_player >> 8);
 	if (no_player)
 	{
 		state_number = io_read8(bonus_2_state);
 		io_write8(bonus_2_state, state_number + 1u);
-		return object;
+		return;
 	}
 	bonus_2_player_number = player_number;
 	bonus_2_player_bits = 0xFu;
@@ -66,7 +66,6 @@ uint16_t bonus_2_intro_set_up(uint16_t object)
 	OBJECT(object)->attributes = 0x30u;
 	state_number = io_read8(bonus_2_state);
 	io_write8(bonus_2_state, state_number + 1u);
-	return object;
 }
 
 /* Bonus 2: adds an amount to a field of a player's object and of its two partners. */
@@ -84,7 +83,7 @@ void bonus_2_move_player(uint16_t amount, uint16_t player, uint16_t field_offset
 }
 
 /* Bonus 2's introduction: the shown player reacts to the first player's presses while the hints blink. */
-uint16_t bonus_2_intro_try(void)
+void bonus_2_intro_try(void)
 {
 	uint32_t level_full = 0;
 	uint16_t bonus_number = 0, controls_and_bit = 0, player = 0, player_vars = 0;
@@ -97,11 +96,10 @@ uint16_t bonus_2_intro_try(void)
 	player_vars = player_variables_ADDRESS;
 	controls_and_bit = (uint32_t)player_controls(2) << 8;
 	bonus_2_player(player_vars, player, &controls_and_bit, &level_full);
-	return player;
 }
 
 /* Bonus 2's contest: puts the four players, shows READY and sets the timer to 10 seconds. */
-uint16_t bonus_2_set_up(void)
+void bonus_2_set_up(void)
 {
 	uint32_t carry = 0;
 	uint16_t ignored16 = 0, player_object = 0;
@@ -126,7 +124,7 @@ uint16_t bonus_2_set_up(void)
 	bonus_seconds = 0x10u;
 	bonus_draw_sign();
 	bonus_draw_timer();
-	return bonus_2_show_portraits();
+	bonus_2_show_portraits();
 }
 
 /* Bonus 2: puts a player's portrait, its level meter and the sign beside it (another one for an absent
@@ -165,7 +163,7 @@ void bonus_2_put_player(uint16_t player)
 
 /* Bonus 2's contest: waits 100 frames with the players reacting, then starts the music (8A00) and the
    yelling. */
-uint16_t bonus_2_countdown(void)
+void bonus_2_countdown(void)
 {
 	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0, ignored16 = 0;
@@ -175,16 +173,19 @@ uint16_t bonus_2_countdown(void)
 	bonus_2_frames_left = io_read8(bonus_2_timer);
 	io_write8(bonus_2_timer, bonus_2_frames_left - 1u);
 	if (bonus_2_frames_left != 1u)
-		return bonus_2_show_portraits();
+	{
+		bonus_2_show_portraits();
+		return;
+	}
 	command = 0x8A00u;
 	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	io_write8(bonus_2_state, 5u);
-	return bonus_2_show_portraits();
+	bonus_2_show_portraits();
 }
 
 /* Bonus 2's contest: the players yell to fill their levels while the time runs; when a level is full or
    the time is up, the results' music. */
-uint16_t bonus_2_yell(void)
+void bonus_2_yell(void)
 {
 	uint32_t zero = 0, negative = 0, overflow = 0, contest_over = 0;
 	uint16_t command = 0, ignored16 = 0;
@@ -196,7 +197,8 @@ uint16_t bonus_2_yell(void)
 		command = 0x8800u;
 		vector_queue_sound(command, &zero, &negative, &overflow, &contest_over);
 		io_write16(bonus_2_state, 0x628u);
-		return bonus_2_show_portraits();
+		bonus_2_show_portraits();
+		return;
 	}
 	contest_over = bonus_timer_tick();
 	if (contest_over)
@@ -204,19 +206,20 @@ uint16_t bonus_2_yell(void)
 		command = 0x8800u;
 		vector_queue_sound(command, &zero, &negative, &overflow, &contest_over);
 		io_write16(bonus_2_state, 0x628u);
-		return bonus_2_show_portraits();
+		bonus_2_show_portraits();
+		return;
 	}
 	bonus_draw_x = 0xE0u;
 	bonus_draw_y = 0xB8u;
 	bonus_draw_timer();
-	return bonus_2_show_portraits();
+	bonus_2_show_portraits();
 }
 
 /* Bonus 2's end: shows the results; when they are done, the players take their end pose. */
-uint16_t bonus_2_results(void)
+void bonus_2_results(void)
 {
 	uint32_t results_done = 0;
-	uint16_t ignored16 = 0, ignored16_2 = 0;
+	uint16_t ignored16 = 0;
 	uint8_t bonus_2_frames_left = 0, frames_before = 0, tested_frames = 0;
 
 	bonus_2_frames_left = io_read8(bonus_2_timer);
@@ -226,7 +229,7 @@ uint16_t bonus_2_results(void)
 		io_write8(bonus_2_timer, frames_before - 1u);
 	}
 	bonus_2_all_players(&ignored16, &results_done);
-	bonus_results(&ignored16_2, &results_done);
+	results_done = bonus_results();
 	if (results_done)
 	{
 		tested_frames = io_read8(bonus_2_timer);
@@ -236,11 +239,11 @@ uint16_t bonus_2_results(void)
 		OBJECT(OBJECT_ADDRESS(4))->parameter = 6u;
 		OBJECT(OBJECT_ADDRESS(6))->parameter = 6u;
 	}
-	return bonus_2_show_portraits();
+	bonus_2_show_portraits();
 }
 
 /* Bonus 2's last state: after a wait, gives the winner its health and goes on to the step's next part. */
-uint16_t bonus_2_end(void)
+void bonus_2_end(void)
 {
 	uint32_t carry = 0;
 	uint16_t d = 0;
@@ -250,24 +253,24 @@ uint16_t bonus_2_end(void)
 	bonus_2_frames_left = io_read8(bonus_2_timer);
 	io_write8(bonus_2_timer, bonus_2_frames_left - 1u);
 	if (bonus_2_frames_left != 1u)
-		return bonus_2_show_portraits();
+	{
+		bonus_2_show_portraits();
+		return;
+	}
 	bonus_no_reward();
 	step_phase++;
 	step_subphase = (uint8_t)(d >> 8u);
 	step_countdown = (uint8_t)d;
-	return bonus_2_show_portraits();
+	bonus_2_show_portraits();
 }
 
 /* Bonus 2: shows the players' portraits along the bottom. */
-uint16_t bonus_2_show_portraits(void)
+void bonus_2_show_portraits(void)
 {
-	uint16_t u = 0;
-
 	bonus_draw_x = 0x78u;
 	bonus_draw_y = 0xA8u;
 	portrait_animation = 0x90u;
-	u = bonus_show_player_portraits();
-	return u;
+	bonus_show_player_portraits();
 }
 
 /* Bonus 2: runs each player's reactions with its presses (carry: one has filled its level). */
@@ -770,11 +773,11 @@ uint16_t bonus_2_place_meter(uint16_t player)
 
 /* Prints the bonus games' sign, the big text at 7D6D of bank 10. The World program's two routines for it
    do nothing. */
-uint16_t bonus_draw_sign(void)
+void bonus_draw_sign(void)
 {
 	uint16_t colour = 0, text = 0;
 
 	text = bonus_draw_sign_table_ADDRESS;
 	colour = 0u;
-	return print_big_text(text, colour);
+	print_big_text(text, colour);
 }

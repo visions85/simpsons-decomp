@@ -50,7 +50,7 @@ void game_mode_frame(void)
 		break;
 	case 4:
 	case 10:
-		game_continue_phase(u);
+		game_continue_phase();
 		break;
 	case 6:
 		game_over_phase(u);
@@ -149,7 +149,7 @@ void game_mode_frame(void)
 		stage_1_play();
 		break;
 	case 72:
-		stage_1_over(u);
+		stage_1_over();
 		break;
 	case 74:
 		stage_1_exit();
@@ -164,7 +164,7 @@ void game_mode_frame(void)
 		bonus_1_draw();
 		break;
 	case 82:
-		bonus_1_intro_phase(u);
+		bonus_1_intro_phase();
 		break;
 	case 84:
 		bonus_1_run();
@@ -191,7 +191,7 @@ void game_mode_frame(void)
 		stage_2_after_boss();
 		break;
 	case 100:
-		stage_2_closing_scene(u);
+		stage_2_closing_scene();
 		break;
 	case 102:
 		stage_2_end_phase(u);
@@ -215,7 +215,7 @@ void game_mode_frame(void)
 		stage_3_forest_cleared();
 		break;
 	case 116:
-		stage_3_forest_over(u);
+		stage_3_forest_over();
 		break;
 	case 118:
 		stage_3_forest_exit();
@@ -336,7 +336,7 @@ void game_start_phase(uint16_t u)
 			stage_1_play();
 			return;
 		case 60:
-			stage_1_over(u);
+			stage_1_over();
 			return;
 		case 62:
 			stage_1_exit();
@@ -351,7 +351,7 @@ void game_start_phase(uint16_t u)
 			bonus_1_draw();
 			return;
 		case 70:
-			bonus_1_intro_phase(u);
+			bonus_1_intro_phase();
 			return;
 		case 72:
 			bonus_1_run();
@@ -378,7 +378,7 @@ void game_start_phase(uint16_t u)
 			stage_2_after_boss();
 			return;
 		case 88:
-			stage_2_closing_scene(u);
+			stage_2_closing_scene();
 			return;
 		case 90:
 			stage_2_end_phase(u);
@@ -402,7 +402,7 @@ void game_start_phase(uint16_t u)
 			stage_3_forest_cleared();
 			return;
 		case 104:
-			stage_3_forest_over(u);
+			stage_3_forest_over();
 			return;
 		case 106:
 			stage_3_forest_exit();
@@ -423,7 +423,7 @@ void game_start_phase(uint16_t u)
 			stage_3_cemetery_play();
 			return;
 		case 118:
-			stage_3_cemetery_over(u);
+			stage_3_cemetery_over();
 			return;
 		case 120:
 			stage_3_cemetery_exit();
@@ -443,7 +443,7 @@ void game_start_phase(uint16_t u)
 			return;
 		case -8:
 		case -2:
-			game_continue_phase(u);
+			game_continue_phase();
 			return;
 		case -6:
 			game_over_phase(u);
@@ -591,7 +591,7 @@ void game_run_step(uint16_t u)
 			stage_1_play();
 			return;
 		case 56:
-			stage_1_over(u);
+			stage_1_over();
 			return;
 		case 58:
 			stage_1_exit();
@@ -606,7 +606,7 @@ void game_run_step(uint16_t u)
 			bonus_1_draw();
 			return;
 		case 66:
-			bonus_1_intro_phase(u);
+			bonus_1_intro_phase();
 			return;
 		case 68:
 			bonus_1_run();
@@ -633,7 +633,7 @@ void game_run_step(uint16_t u)
 			stage_2_after_boss();
 			return;
 		case 84:
-			stage_2_closing_scene(u);
+			stage_2_closing_scene();
 			return;
 		case 86:
 			stage_2_end_phase(u);
@@ -657,7 +657,7 @@ void game_run_step(uint16_t u)
 			stage_3_forest_cleared();
 			return;
 		case 100:
-			stage_3_forest_over(u);
+			stage_3_forest_over();
 			return;
 		case 102:
 			stage_3_forest_exit();
@@ -678,7 +678,7 @@ void game_run_step(uint16_t u)
 			stage_3_cemetery_play();
 			return;
 		case 114:
-			stage_3_cemetery_over(u);
+			stage_3_cemetery_over();
 			return;
 		case 116:
 			stage_3_cemetery_exit();
@@ -704,7 +704,7 @@ void game_run_step(uint16_t u)
 			continue;
 		case -12:
 		case -6:
-			game_continue_phase(u);
+			game_continue_phase();
 			return;
 		case -10:
 			game_over_phase(u);
@@ -775,9 +775,9 @@ uint16_t end_game(void)
 }
 
 /* For each of the four characters not in the game, requests palette set 4D plus its number. */
-uint16_t request_absent_players_palettes(uint16_t palette_job)
+uint16_t request_absent_players_palettes(void)
 {
-	uint16_t request = 0;
+	uint16_t palette_job = 0, request = 0;
 	uint16_t t1 = 0;
 
 	scratch_f0(0) = 0u;

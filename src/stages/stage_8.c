@@ -41,13 +41,13 @@ void step_stage_8(uint16_t u)
 		stage_8_story(u);
 		return;
 	case 16:
-		stage_8_robot_entrance(u);
+		stage_8_robot_entrance();
 		return;
 	case 18:
 		stage_8_final_fight();
 		return;
 	case 20:
-		stage_8_over(u);
+		stage_8_over();
 		return;
 	case 22:
 		stage_8_exit();
@@ -98,7 +98,7 @@ void step_stage_8(uint16_t u)
 		stage_2_after_boss();
 		return;
 	case -120:
-		stage_2_closing_scene(u);
+		stage_2_closing_scene();
 		return;
 	case -118:
 		stage_2_end_phase(u);
@@ -122,7 +122,7 @@ void step_stage_8(uint16_t u)
 		stage_3_forest_cleared();
 		return;
 	case -104:
-		stage_3_forest_over(u);
+		stage_3_forest_over();
 		return;
 	case -102:
 		stage_3_forest_exit();
@@ -143,7 +143,7 @@ void step_stage_8(uint16_t u)
 		stage_3_cemetery_play();
 		return;
 	case -90:
-		stage_3_cemetery_over(u);
+		stage_3_cemetery_over();
 		return;
 	case -88:
 		stage_3_cemetery_exit();
@@ -167,7 +167,7 @@ void step_stage_8(uint16_t u)
 		stage_4_play();
 		return;
 	case -74:
-		stage_4_over(u);
+		stage_4_over();
 		return;
 	case -72:
 		stage_4_exit();
@@ -191,7 +191,7 @@ void step_stage_8(uint16_t u)
 		stage_5_play();
 		return;
 	case -58:
-		stage_5_over(u);
+		stage_5_over();
 		return;
 	case -56:
 		stage_5_exit();
@@ -218,13 +218,13 @@ void step_stage_8(uint16_t u)
 		stage_6_play();
 		return;
 	case -40:
-		stage_6_over(u);
+		stage_6_over();
 		return;
 	case -38:
 		stage_6_exit();
 		return;
 	case -36:
-		stage_6_before_closing_scene(u);
+		stage_6_before_closing_scene();
 		return;
 	case -34:
 		stage_6_closing_scene(u);
@@ -239,10 +239,10 @@ void step_stage_8(uint16_t u)
 		bonus_2_draw();
 		return;
 	case -26:
-		bonus_2_intro_phase(u);
+		bonus_2_intro_phase();
 		return;
 	case -24:
-		bonus_2_run(u);
+		bonus_2_run();
 		return;
 	case -22:
 		bonus_2_wait();
@@ -266,7 +266,7 @@ void step_stage_8(uint16_t u)
 		stage_7_play();
 		return;
 	case -8:
-		stage_7_over(u);
+		stage_7_over();
 		return;
 	case -6:
 		stage_7_exit();
@@ -365,8 +365,8 @@ void stage_8_opening(void)
 	{
 		window_bank = 0x13u;
 		set_lines(window_bank);
-		u = stage_scroll(u);
-		request_absent_players_palettes(u);
+		stage_scroll(u);
+		request_absent_players_palettes();
 		return;
 	}
 	stage_part++;
@@ -381,8 +381,8 @@ void stage_8_opening(void)
 	u = draw_layer_columns_with_floor_map(layer_and_columns);
 	window_bank = 0x13u;
 	set_lines(window_bank);
-	u = stage_scroll(u);
-	request_absent_players_palettes(u);
+	stage_scroll(u);
+	request_absent_players_palettes();
 }
 
 /* A frame of stage 8's first part; when boss_arrived is set the music moves to the stage's next part */
@@ -425,24 +425,26 @@ void stage_8_story(uint16_t u)
 	u = run_child_objects(u);
 	window_bank = 0x13u;
 	set_lines(window_bank);
-	u = stage_scroll(u);
-	request_absent_players_palettes(u);
+	stage_scroll(u);
+	request_absent_players_palettes();
 }
 
 /* Stage 8 while Mr. Burns' robot comes in: only three object lists run (boss_arrived moves the music on)
    until it moves the phase on */
-void stage_8_robot_entrance(uint16_t u)
+void stage_8_robot_entrance(void)
 {
+	uint16_t ignored16 = 0;
+
 	if (boss_arrived != 0u)
 	{
 		boss_arrived = 0u;
 		stage_part++;
 		play_stage_music();
 	}
-	u = run_list_1_objects(u);
-	u = run_enemies(u);
-	u = run_child_objects(u);
-	request_absent_players_palettes(u);
+	run_list_1_objects(0u);
+	run_enemies();
+	run_child_objects(ignored16);
+	request_absent_players_palettes();
 }
 
 /* A frame of stage 8's fight with Mr. Burns' robot; boss_arrived moves the music to the next part */
@@ -458,9 +460,9 @@ void stage_8_final_fight(void)
 }
 
 /* Stage 8 over: the enemies cleared */
-void stage_8_over(uint16_t palette_job)
+void stage_8_over(void)
 {
-	stage_over(palette_job);
+	stage_over();
 }
 
 /* Stage 8's players leaving */
@@ -487,8 +489,8 @@ void stage_8_closing_scene(void)
 		step_phase++;
 	window_bank = 0x13u;
 	set_lines(window_bank);
-	u = stage_scroll(u);
-	request_absent_players_palettes(u);
+	stage_scroll(u);
+	request_absent_players_palettes();
 }
 
 /* Only two object lists run, until one of their objects moves the phase on */

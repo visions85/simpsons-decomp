@@ -177,7 +177,7 @@ void wandering_zombie_remove_when_gone(void)
 /* Sets a zombie up: with field 30 bit 7 it comes in at once with the behaviour zombie_behaviour, turned
    to its player; otherwise it stays hidden and takes its next state, flags and behaviour from
    object_18_behaviours. */
-uint16_t zombie_setup(uint16_t object)
+void zombie_setup(uint16_t object)
 {
 	uint16_t choice = 0, nearest_player = 0, setup = 0;
 	uint8_t parameter = 0, parameter_2 = 0, attributes = 0, state_2 = 0;
@@ -194,7 +194,7 @@ uint16_t zombie_setup(uint16_t object)
 		vector_measure_target(object, nearest_player);
 		OBJECT(object)->parameter = 0u;
 		OBJECT(object)->state = 2u;
-		return nearest_player;
+		return;
 	}
 	OBJECT(object)->flags = 4u;
 	parameter_2 = OBJECT(object)->parameter;
@@ -208,106 +208,108 @@ uint16_t zombie_setup(uint16_t object)
 	OBJECT(object)->behaviour = behaviour;
 	state_2 = OBJECT(object)->state;
 	OBJECT(object)->state = state_2 + 1u;
-	return choice;
 }
 
 /* The zombie's way in, by field 28: rising out of the ground (or walking in as kind 97) until it joins
    the fight. */
-uint16_t zombie_come_out(uint16_t object)
+void zombie_come_out(uint16_t object)
 {
-	uint16_t u = 0;
 	uint8_t action = 0;
 
-	u = zombie_come_out_table_ADDRESS;
 	action = OBJECT(object)->action;
 	switch ((int8_t)(uint8_t)((uint32_t)action << 1))
 	{
 	case 0:
-		return zombie_start_coming_out(object);
+		zombie_start_coming_out(object);
+		return;
 	case 2:
 		zombie_finish_rising(object);
-		return u;
+		return;
 	case 4:
 		zombie_finish_climbing(object);
-		return u;
+		return;
 	case 6:
 		zombie_remove_when_sunk(object);
-		return u;
+		return;
 	case 8:
 		zombie_walk_in(object);
-		return u;
+		return;
 	case 10:
 		zombie_burrow_start(object);
-		return u;
+		return;
 	case 12:
 		zombie_burrow_move(object);
-		return u;
+		return;
 	case 14:
 		zombie_burrow_surface(object);
-		return u;
+		return;
 	case 16:
 		zombie_burrow_end(object);
-		return u;
+		return;
 	case 18:
 		zombie_leap_start(object);
-		return u;
+		return;
 	case 20:
 		zombie_leap_take_off(object);
-		return u;
+		return;
 	case 22:
 		zombie_leap_rise(object);
-		return u;
+		return;
 	case 24:
 		zombie_leap_fall(object);
-		return u;
+		return;
 	case 26:
 		zombie_leap_turn(object);
-		return u;
+		return;
 	case 28:
 		zombie_leap_end(object);
-		return u;
+		return;
 	case 30:
 		zombie_swipe_start(object);
-		return u;
+		return;
 	case 32:
 		zombie_swipe_hit(object);
-		return u;
+		return;
 	case 34:
 		zombie_swipe_recover(object);
-		return u;
+		return;
 	case 36:
 		zombie_swipe_step_back(object);
-		return u;
+		return;
 	case 38:
 		zombie_swipe_end(object);
-		return u;
+		return;
 	case 40:
-		return ghost_on_rope_fall(object, u);
+		ghost_on_rope_fall(object, 0u);
+		return;
 	case 42:
-		return ghost_on_rope_hurt(object);
+		ghost_on_rope_hurt(object);
+		return;
 	case 44:
-		return ghost_on_rope_setup(object);
+		ghost_on_rope_setup(object);
+		return;
 	case 46:
 		ghost_on_rope_wait_mode(object);
-		return u;
+		return;
 	case 48:
-		return ghost_on_rope_watch(object, u);
+		ghost_on_rope_watch(object, 0u);
+		return;
 	case 50:
-		return ghost_on_rope_drop(object, u);
+		ghost_on_rope_drop(object, 0u);
+		return;
 	case 52:
 		ghost_on_rope_hang(object);
-		return u;
+		return;
 	case 54:
 		ghost_on_rope_climb(object);
-		return u;
+		return;
 	case 56:
 		ghost_on_rope_hurt_start(object);
-		return u;
+		return;
 	case 58:
 		ghost_on_rope_hurt_flash(object);
-		return u;
+		return;
 	}
-	unreachable();
 }
 
 /* Starts the zombie's way in: either walking in from the side's edge with kind 97's walk, or rising out

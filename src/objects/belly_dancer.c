@@ -99,51 +99,50 @@ void belly_dancer_thrower_check_hit(uint16_t object)
 }
 
 /* The thrower when hit (step FF), by field 29: it runs off. */
-uint16_t belly_dancer_thrower_hurt(uint16_t object)
+void belly_dancer_thrower_hurt(uint16_t object)
 {
-	uint16_t u = 0;
 	uint8_t action_step = 0;
 
 	for (;;)
 	{
-		u = belly_dancer_thrower_hurt_table_ADDRESS;
 		action_step = OBJECT(object)->action_step;
 		switch ((int8_t)(uint8_t)((uint32_t)action_step << 1))
 		{
 		case 0:
 			belly_dancer_thrower_run_off(object);
-			return u;
+			return;
 		case 2:
 			belly_dancer_thrower_running();
-			return u;
+			return;
 		case 4:
 			belly_dancer_thrower_stagger(object);
-			return u;
+			return;
 		case 6:
 			break;
 		case -14:
 			continue;
 		case -12:
-			return belly_dancer_thrower_setup(object);
+			belly_dancer_thrower_setup(object);
+			return;
 		case -10:
 			belly_dancer_thrower_wait(object);
-			return u;
+			return;
 		case -8:
 			belly_dancer_thrower_wind_up(object);
-			return u;
+			return;
 		case -6:
-			return belly_dancer_thrower_throw(object, u);
+			belly_dancer_thrower_throw(object);
+			return;
 		case -4:
 			belly_dancer_thrower_follow_through(object);
-			return u;
+			return;
 		case -2:
 			belly_dancer_thrower_repeat(object);
-			return u;
+			return;
 		}
 		break;
 	}
 	belly_dancer_thrower_recover(object);
-	return u;
 }
 
 /* Sends the hit thrower running off to the right. */
@@ -193,7 +192,7 @@ void unused_kind_8e_thrower_run_step(uint16_t object)
 		belly_dancer_thrower_wind_up(object);
 		return;
 	case -10:
-		belly_dancer_thrower_throw(object, 0u);
+		belly_dancer_thrower_throw(object);
 		return;
 	case -8:
 		belly_dancer_thrower_follow_through(object);
@@ -234,18 +233,17 @@ void belly_dancer_thrower_recover(uint16_t object)
 }
 
 /* Sets the thrower up facing left. */
-uint16_t belly_dancer_thrower_setup(uint16_t object)
+void belly_dancer_thrower_setup(uint16_t object)
 {
-	uint16_t u = 0;
+	uint16_t setup = 0;
 	uint8_t attributes = 0, state = 0;
 
-	u = belly_dancer_thrower_object_setup_ADDRESS;
-	vector_object_setup(object, u);
+	setup = belly_dancer_thrower_object_setup_ADDRESS;
+	vector_object_setup(object, setup);
 	attributes = OBJECT(object)->attributes;
 	OBJECT(object)->attributes = attributes | 0x40u;
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;
-	return u;
 }
 
 /* Waits for the scroll to bring the thrower on the screen. */
@@ -273,22 +271,21 @@ void belly_dancer_thrower_wind_up(uint16_t object)
 }
 
 /* On the throw's marked frame, puts in the shot. */
-uint16_t belly_dancer_thrower_throw(uint16_t object, uint16_t u)
+void belly_dancer_thrower_throw(uint16_t object)
 {
 	uint32_t carry = 0;
-	uint16_t child_object = 0, u_2 = 0;
+	uint16_t child_object = 0, ignored16 = 0;
 	uint8_t animation_flags = 0, state = 0;
 
 	animation_flags = OBJECT(object)->animation_flags;
 	if ((animation_flags & 2u) == 0u)
-		return u;
+		return;
 	leftover_y = belly_dancer_thrower_throw_child_ADDRESS;
 	child_object = belly_dancer_thrower_throw_child_ADDRESS;
-	spawn_list_2_child(object, child_object, &u_2, &carry);
+	spawn_list_2_child(object, child_object, &ignored16, &carry);
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;
 	belly_dancer_thrower_follow_through(object);
-	return u_2;
 }
 
 /* When the throw ends, plays the thrower's animation 81. */

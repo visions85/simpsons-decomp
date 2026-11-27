@@ -392,44 +392,44 @@ void unused_kind_8e_watcher_no_op(void)
 }
 
 /* The bystander leaving (step FD), by field 28. */
-uint16_t barney_bystander_leave(uint16_t object)
+void barney_bystander_leave(uint16_t object)
 {
-	uint16_t u = 0;
 	uint8_t action = 0;
 
 	for (;;)
 	{
-		u = barney_bystander_leave_table_ADDRESS;
 		action = OBJECT(object)->action;
 		switch ((int8_t)(uint8_t)((uint32_t)action << 1))
 		{
 		case 0:
 			barney_bystander_turn_away(object);
-			return u;
+			return;
 		case 2:
 		case 8:
 			barney_bystander_walk_off(object);
-			return u;
+			return;
 		case 4:
 		case 10:
 			barney_bystander_walking();
-			return u;
+			return;
 		case 6:
 			break;
 		case -10:
 			continue;
 		case -8:
 		case -6:
-			return barney_bystander_hurt(object);
+			barney_bystander_hurt(object);
+			return;
 		case -4:
-			return barney_bystander_setup(object);
+			barney_bystander_setup(object);
+			return;
 		case -2:
-			return barney_bystander_pose(object, u);
+			barney_bystander_pose(object);
+			return;
 		}
 		break;
 	}
 	barney_bystander_reel(object);
-	return u;
 }
 
 /* Stops the bystander and plays its turning animation. */
@@ -445,14 +445,12 @@ void barney_bystander_turn_away(uint16_t object)
 }
 
 /* The bystander when hit (steps FE, FF), by field 28: it reels and walks off. */
-uint16_t barney_bystander_hurt(uint16_t object)
+void barney_bystander_hurt(uint16_t object)
 {
-	uint16_t u = 0;
 	uint8_t action = 0;
 
 	for (;;)
 	{
-		u = barney_bystander_hurt_table_ADDRESS;
 		action = OBJECT(object)->action;
 		switch ((int8_t)(uint8_t)((uint32_t)action << 1))
 		{
@@ -461,28 +459,30 @@ uint16_t barney_bystander_hurt(uint16_t object)
 		case -4:
 		case 2:
 			barney_bystander_walk_off(object);
-			return u;
+			return;
 		case -2:
 		case 4:
 			barney_bystander_walking();
-			return u;
+			return;
 		case -16:
-			return barney_bystander_leave(object);
+			barney_bystander_leave(object);
+			return;
 		case -14:
 		case -12:
 			continue;
 		case -10:
-			return barney_bystander_setup(object);
+			barney_bystander_setup(object);
+			return;
 		case -8:
-			return barney_bystander_pose(object, u);
+			barney_bystander_pose(object);
+			return;
 		case -6:
 			barney_bystander_turn_away(object);
-			return u;
+			return;
 		}
 		break;
 	}
 	barney_bystander_reel(object);
-	return u;
 }
 
 /* Stops the hit bystander with the hit sound and its hurt animation. */
@@ -522,31 +522,29 @@ void barney_bystander_walking(void)
 }
 
 /* Sets the bystander up facing left, out of the enemy count. */
-uint16_t barney_bystander_setup(uint16_t object)
+void barney_bystander_setup(uint16_t object)
 {
-	uint16_t u = 0;
+	uint16_t setup = 0;
 	uint8_t state = 0;
 
-	u = barney_bystander_object_setup_ADDRESS;
-	vector_object_setup(object, u);
+	setup = barney_bystander_object_setup_ADDRESS;
+	vector_object_setup(object, setup);
 	OBJECT(object)->attributes = 0x40u;
 	OBJECT(object)->enemy_class = -1;
 	OBJECT(object)->entrance_pending = 0xFFu;
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;
-	return u;
 }
 
 /* Every 128 frames shows the bystander's next pose from barney_animations; when the scroll reaches 0270
    it leaves (step FD). */
-uint16_t barney_bystander_pose(uint16_t object, uint16_t u)
+void barney_bystander_pose(uint16_t object)
 {
 	uint8_t pose = 0, pose_2 = 0;
 	uint16_t camera_position = 0;
 
 	if ((frame_count & 0x7Fu) == 0u)
 	{
-		u = barney_animations_ADDRESS;
 		pose = OBJECT(object)->barney_bystander.pose;
 		OBJECT(object)->barney_bystander.pose = pose + 1u;
 		pose_2 = OBJECT(object)->barney_bystander.pose;
@@ -559,48 +557,48 @@ uint16_t barney_bystander_pose(uint16_t object, uint16_t u)
 		OBJECT(object)->state = 0xFDu;
 		OBJECT(object)->action = 0u;
 	}
-	return u;
 }
 
 /* The carrier when hit or when it has set its goon down (steps FE, FF), by field 28: it runs off. */
-uint16_t woman_in_green_carrier_hurt(uint16_t object)
+void woman_in_green_carrier_hurt(uint16_t object)
 {
-	uint16_t u = 0;
 	uint8_t action = 0;
 
 	for (;;)
 	{
-		u = woman_in_green_carrier_hurt_table_ADDRESS;
 		action = OBJECT(object)->action;
 		switch ((int8_t)(uint8_t)((uint32_t)action << 1))
 		{
 		case 0:
 			woman_in_green_carrier_run_off(object);
-			return u;
+			return;
 		case 2:
 			break;
 		case -16:
 		case -14:
 			continue;
 		case -12:
-			return woman_in_green_carrier_setup(object);
+			woman_in_green_carrier_setup(object);
+			return;
 		case -10:
-			return woman_in_green_carrier_pick_up(object);
+			woman_in_green_carrier_pick_up(object);
+			return;
 		case -8:
-			return woman_in_green_carrier_carry(object);
+			woman_in_green_carrier_carry(object);
+			return;
 		case -6:
-			return woman_in_green_carrier_set_down(object);
+			woman_in_green_carrier_set_down(object);
+			return;
 		case -4:
 			woman_in_green_carrier_straighten(object);
-			return u;
+			return;
 		case -2:
 			woman_in_green_carrier_done(object);
-			return u;
+			return;
 		}
 		break;
 	}
 	woman_in_green_carrier_running();
-	return u;
 }
 
 /* Sends the carrier running off to the right. */
@@ -621,23 +619,22 @@ void woman_in_green_carrier_running(void)
 }
 
 /* Sets the carrier up out of the enemy count, coming in from the right. */
-uint16_t woman_in_green_carrier_setup(uint16_t object)
+void woman_in_green_carrier_setup(uint16_t object)
 {
-	uint16_t u = 0;
+	uint16_t setup = 0;
 	uint8_t enemy_class = 0, state = 0;
 
-	u = woman_in_green_carrier_object_setup_ADDRESS;
-	vector_object_setup(object, u);
+	setup = woman_in_green_carrier_object_setup_ADDRESS;
+	vector_object_setup(object, setup);
 	enemy_class = OBJECT(object)->enemy_class;
 	OBJECT(object)->enemy_class = enemy_class - 1u;
 	OBJECT(object)->x_speed = -0x200;
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;
-	return u;
 }
 
 /* Puts in the goon it carries (5280 type 17) and walks in with it; with no free slot it runs off. */
-uint16_t woman_in_green_carrier_pick_up(uint16_t object)
+void woman_in_green_carrier_pick_up(uint16_t object)
 {
 	uint32_t slot_found = 0;
 	uint16_t carried_goon = 0, ignored16 = 0, ignored16_2 = 0;
@@ -649,7 +646,7 @@ uint16_t woman_in_green_carrier_pick_up(uint16_t object)
 	{
 		OBJECT(object)->state = 0xFEu;
 		OBJECT(object)->action = 0u;
-		return carried_goon;
+		return;
 	}
 	OBJECT(object)->woman_in_green_carrier.carried_goon = carried_goon;
 	OBJECT(object)->timer = 0x40u;
@@ -659,12 +656,11 @@ uint16_t woman_in_green_carrier_pick_up(uint16_t object)
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;
 	face_movement(object);
-	return carried_goon;
 }
 
 /* Keeps the goon on the carrier's back while it walks in; when its walk is over it stops; if the goon is
    hit the carrier lets it go. */
-uint16_t woman_in_green_carrier_carry(uint16_t object)
+void woman_in_green_carrier_carry(uint16_t object)
 {
 	uint16_t carried_goon = 0;
 	uint8_t state = 0, animation_flags = 0, timer = 0, state_2 = 0;
@@ -676,7 +672,7 @@ uint16_t woman_in_green_carrier_carry(uint16_t object)
 	if ((int8_t)state < 0)
 	{
 		OBJECT(object)->state = 5u;
-		return carried_goon;
+		return;
 	}
 	carried_goon_3 = OBJECT(object)->woman_in_green_carrier.carried_goon;
 	carried_goon = carried_goon_3;
@@ -700,11 +696,10 @@ uint16_t woman_in_green_carrier_carry(uint16_t object)
 		state_2 = OBJECT(object)->state;
 		OBJECT(object)->state = state_2 + 1u;
 	}
-	return carried_goon;
 }
 
 /* Plays the carrier setting the goon down and lets the goon fight (its step 2). */
-uint16_t woman_in_green_carrier_set_down(uint16_t object)
+void woman_in_green_carrier_set_down(uint16_t object)
 {
 	uint16_t carried_goon = 0;
 	uint8_t state = 0;
@@ -716,7 +711,6 @@ uint16_t woman_in_green_carrier_set_down(uint16_t object)
 	OBJECT(carried_goon)->state = 2u;
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;
-	return carried_goon;
 }
 
 /* When that animation ends, plays animation 83. */

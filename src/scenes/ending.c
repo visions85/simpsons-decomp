@@ -468,7 +468,7 @@ void step_ending(uint16_t u)
 		stage_3_cemetery_play();
 		return;
 	case -120:
-		stage_3_cemetery_over(u);
+		stage_3_cemetery_over();
 		return;
 	case -118:
 		stage_3_cemetery_exit();
@@ -492,7 +492,7 @@ void step_ending(uint16_t u)
 		stage_4_play();
 		return;
 	case -104:
-		stage_4_over(u);
+		stage_4_over();
 		return;
 	case -102:
 		stage_4_exit();
@@ -516,7 +516,7 @@ void step_ending(uint16_t u)
 		stage_5_play();
 		return;
 	case -88:
-		stage_5_over(u);
+		stage_5_over();
 		return;
 	case -86:
 		stage_5_exit();
@@ -543,13 +543,13 @@ void step_ending(uint16_t u)
 		stage_6_play();
 		return;
 	case -70:
-		stage_6_over(u);
+		stage_6_over();
 		return;
 	case -68:
 		stage_6_exit();
 		return;
 	case -66:
-		stage_6_before_closing_scene(u);
+		stage_6_before_closing_scene();
 		return;
 	case -64:
 		stage_6_closing_scene(u);
@@ -564,10 +564,10 @@ void step_ending(uint16_t u)
 		bonus_2_draw();
 		return;
 	case -56:
-		bonus_2_intro_phase(u);
+		bonus_2_intro_phase();
 		return;
 	case -54:
-		bonus_2_run(u);
+		bonus_2_run();
 		return;
 	case -52:
 		bonus_2_wait();
@@ -591,7 +591,7 @@ void step_ending(uint16_t u)
 		stage_7_play();
 		return;
 	case -38:
-		stage_7_over(u);
+		stage_7_over();
 		return;
 	case -36:
 		stage_7_exit();
@@ -627,13 +627,13 @@ void step_ending(uint16_t u)
 		stage_8_story(u);
 		return;
 	case -14:
-		stage_8_robot_entrance(u);
+		stage_8_robot_entrance();
 		return;
 	case -12:
 		stage_8_final_fight();
 		return;
 	case -10:
-		stage_8_over(u);
+		stage_8_over();
 		return;
 	case -8:
 		stage_8_exit();

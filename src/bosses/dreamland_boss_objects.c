@@ -306,22 +306,21 @@ uint16_t dreamland_boss_shadow_follow(uint16_t object)
 }
 
 /* Sets the kind BB chain holder up with a 128 frames' wait. */
-uint16_t chain_holder_setup(uint16_t object)
+void chain_holder_setup(uint16_t object)
 {
-	uint16_t u = 0;
+	uint16_t setup = 0;
 	uint8_t state = 0;
 
-	u = chain_holder_object_setup_ADDRESS;
-	vector_object_setup(object, u);
+	setup = chain_holder_object_setup_ADDRESS;
+	vector_object_setup(object, setup);
 	OBJECT(object)->timer = 0x80u;
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;
-	return u;
 }
 
 /* Counts the wait down, then sets direct page 7C and puts out its chain of balls (4F80 type FF), held by
    it. */
-uint16_t chain_holder_put_out_chain(uint16_t object, uint16_t u)
+void chain_holder_put_out_chain(uint16_t object)
 {
 	uint32_t slot_found = 0;
 	uint16_t chain = 0, ignored16 = 0, ignored16_2 = 0;
@@ -330,7 +329,7 @@ uint16_t chain_holder_put_out_chain(uint16_t object, uint16_t u)
 	timer = OBJECT(object)->timer;
 	OBJECT(object)->timer = timer - 1u;
 	if (timer != 1u)
-		return u;
+		return;
 	boss_arrived = 1u;
 	leftover_y = chain_holder_put_out_chain_child_ADDRESS;
 	vector_spawn_child(object, &ignored16, &chain, &ignored16_2, &slot_found);
@@ -338,18 +337,18 @@ uint16_t chain_holder_put_out_chain(uint16_t object, uint16_t u)
 		OBJECT(chain)->target = object;
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;
-	return chain;
 }
 
 /* Every 256 frames starts its animation again and faces the nearest player. */
-uint16_t chain_holder_watch(uint16_t object, uint16_t nearest_player)
+void chain_holder_watch(uint16_t object)
 {
 	uint8_t attributes = 0;
+	uint16_t nearest_player = 0;
 	uint8_t animation = 0;
 	uint16_t holder_x = 0, player_x = 0;
 
 	if ((uint8_t)frame_count != 0u)
-		return nearest_player;
+		return;
 	animation = OBJECT(object)->animation;
 	OBJECT(object)->animation = animation | 0x80u;
 	nearest_player = vector_choose_nearest_player(object);
@@ -360,7 +359,6 @@ uint16_t chain_holder_watch(uint16_t object, uint16_t nearest_player)
 	else
 		attributes = 0u;
 	OBJECT(object)->attributes = attributes;
-	return nearest_player;
 }
 
 /* Turns the chain's piece over when its holder (field 38) turns. */

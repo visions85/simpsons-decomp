@@ -199,10 +199,13 @@ As of 27-11-2026:
 
 ## Notes on the tools
 
-- Two fixes in the shared core (`tools/core`, the arcade-decomp submodule) that the Japanese program needs, kept here
+- Three fixes in the shared core (`tools/core`, the arcade-decomp submodule) that the Japanese program needs, kept here
   as `tools/port/arcade-decomp-japan.patch` (`git -C tools/core apply ../port/arcade-decomp-japan.patch` in a new
   clone): an indexed read of work RAM printed without parentheses around an index that ends in a shift (`RAM8(base +
   x >> 1)`, which C reads as the whole sum shifted), and a family's own table read through a pointer whose address
-  the code works out. Neither changes what the World program's C says.
+  the code works out; and `unread` lines of `symbols.txt` taken into the 053248's decompiler, which read them
+  and did nothing with them (a register a routine takes only on a path the game never runs is no parameter: one
+  such line, for `request_absent_players_palettes`, keeps U from being a parameter and a result of some 360
+  routines). None changes what the World program's C says.
 - `tools/decompile.py` takes some 8 minutes and 4.6 GB here; it writes nothing when a function fails, so check that it
   ended well before building.

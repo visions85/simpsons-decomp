@@ -13,9 +13,9 @@
 
 /* Sets the lumberjack up with its behaviour lumberjack_behaviour, turned to its player: state 0 joins
    the fight at once, the others jump in first. */
-uint16_t lumberjack_setup(uint16_t object)
+void lumberjack_setup(uint16_t object)
 {
-	uint16_t nearest_player = 0, setup = 0, u = 0;
+	uint16_t nearest_player = 0, setup = 0;
 	uint8_t parameter = 0, attributes = 0, state = 0;
 
 	setup = lumberjack_object_setup_ADDRESS;
@@ -23,7 +23,6 @@ uint16_t lumberjack_setup(uint16_t object)
 	nearest_player = vector_choose_nearest_player(object);
 	vector_measure_target(object, nearest_player);
 	OBJECT(object)->lumberjack.vanishes = 1u;
-	u = 0x7B57u;
 	OBJECT(object)->behaviour = 0x7B57u;
 	OBJECT(object)->retarget_time = 0x10u;
 	parameter = OBJECT(object)->parameter;
@@ -31,56 +30,54 @@ uint16_t lumberjack_setup(uint16_t object)
 	{
 		OBJECT(object)->parameter = 0u;
 		OBJECT(object)->state = 2u;
-		return u;
+		return;
 	}
 	OBJECT(object)->flags = 0x80u;
 	attributes = OBJECT(object)->attributes;
 	OBJECT(object)->attributes = (attributes & 0xCFu) | 0x20u;
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;
-	return u;
 }
 
 /* The lumberjack's way in, by field 29: a walk, then a jump down into the stage. */
-uint16_t lumberjack_jump_in(uint16_t object)
+void lumberjack_jump_in(uint16_t object)
 {
-	uint16_t u = 0;
 	uint8_t action_step = 0;
 
-	u = lumberjack_jump_in_table_ADDRESS;
 	action_step = OBJECT(object)->action_step;
 	switch ((int8_t)(uint8_t)((uint32_t)action_step << 1))
 	{
 	case 0:
 		lumberjack_walk_in(object);
-		return u;
+		return;
 	case 2:
 		lumberjack_jump_down(object);
-		return u;
+		return;
 	case 4:
 		lumberjack_land(object);
-		return u;
+		return;
 	case 6:
 		lumberjack_axe_start(object);
-		return u;
+		return;
 	case 8:
 		lumberjack_axe_swing(object);
-		return u;
+		return;
 	case 10:
 		lumberjack_axe_recover(object);
-		return u;
+		return;
 	case 12:
 		enemy_end_action_with_animation(object);
-		return u;
+		return;
 	case 14:
-		return lumberjack_axe_rest(object, u);
+		lumberjack_axe_rest(object, 0u);
+		return;
 	case 16:
-		return lumberjack_axe_pause(object, u);
+		lumberjack_axe_pause(object, 0u);
+		return;
 	case 18:
 		lumberjack_axe_wait(object);
-		return u;
+		return;
 	}
-	unreachable();
 }
 
 /* Walks the lumberjack in toward its player for 96 frames. */

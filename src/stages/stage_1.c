@@ -34,7 +34,7 @@ void step_stage_1(uint16_t u)
 			stage_1_play();
 			return;
 		case 10:
-			stage_1_over(u);
+			stage_1_over();
 			return;
 		case 12:
 			stage_1_exit();
@@ -49,7 +49,7 @@ void step_stage_1(uint16_t u)
 			bonus_1_draw();
 			return;
 		case 20:
-			bonus_1_intro_phase(u);
+			bonus_1_intro_phase();
 			return;
 		case 22:
 			bonus_1_run();
@@ -76,7 +76,7 @@ void step_stage_1(uint16_t u)
 			stage_2_after_boss();
 			return;
 		case 38:
-			stage_2_closing_scene(u);
+			stage_2_closing_scene();
 			return;
 		case 40:
 			stage_2_end_phase(u);
@@ -100,7 +100,7 @@ void step_stage_1(uint16_t u)
 			stage_3_forest_cleared();
 			return;
 		case 54:
-			stage_3_forest_over(u);
+			stage_3_forest_over();
 			return;
 		case 56:
 			stage_3_forest_exit();
@@ -121,7 +121,7 @@ void step_stage_1(uint16_t u)
 			stage_3_cemetery_play();
 			return;
 		case 68:
-			stage_3_cemetery_over(u);
+			stage_3_cemetery_over();
 			return;
 		case 70:
 			stage_3_cemetery_exit();
@@ -145,7 +145,7 @@ void step_stage_1(uint16_t u)
 			stage_4_play();
 			return;
 		case 84:
-			stage_4_over(u);
+			stage_4_over();
 			return;
 		case 86:
 			stage_4_exit();
@@ -169,7 +169,7 @@ void step_stage_1(uint16_t u)
 			stage_5_play();
 			return;
 		case 100:
-			stage_5_over(u);
+			stage_5_over();
 			return;
 		case 102:
 			stage_5_exit();
@@ -196,13 +196,13 @@ void step_stage_1(uint16_t u)
 			stage_6_play();
 			return;
 		case 118:
-			stage_6_over(u);
+			stage_6_over();
 			return;
 		case 120:
 			stage_6_exit();
 			return;
 		case 122:
-			stage_6_before_closing_scene(u);
+			stage_6_before_closing_scene();
 			return;
 		case 124:
 			stage_6_closing_scene(u);
@@ -217,7 +217,7 @@ void step_stage_1(uint16_t u)
 			return;
 		case -58:
 		case -52:
-			game_continue_phase(u);
+			game_continue_phase();
 			return;
 		case -56:
 			game_over_phase(u);
@@ -377,9 +377,9 @@ void stage_1_play(void)
 }
 
 /* Stage 1 over: the enemies cleared */
-void stage_1_over(uint16_t palette_job)
+void stage_1_over(void)
 {
-	stage_over(palette_job);
+	stage_over();
 }
 
 /* Stage 1's players leaving */
@@ -412,8 +412,8 @@ void stage_1_end_phase(uint16_t u)
 		u_2 = check_collisions();
 		window_bank = 0x13u;
 		set_lines(window_bank);
-		u_2 = stage_scroll(u_2);
-		request_absent_players_palettes(u_2);
+		stage_scroll(u_2);
+		request_absent_players_palettes();
 		return;
 	}
 	command = 0u;
@@ -426,6 +426,6 @@ void stage_1_end_phase(uint16_t u)
 	u_2 = check_collisions();
 	window_bank = 0x13u;
 	set_lines(window_bank);
-	u_2 = stage_scroll(u_2);
-	request_absent_players_palettes(u_2);
+	stage_scroll(u_2);
+	request_absent_players_palettes();
 }

@@ -80,14 +80,13 @@ void story_follower(uint16_t *p_object, uint16_t *p_object_2)
 }
 
 /* Runs stage 2's closing story on the actor at 5640 */
-uint16_t story_stage_2_end(uint16_t object_2)
+void story_stage_2_end(void)
 {
-	uint16_t object = 0;
+	uint16_t ignored16 = 0, object = 0;
 
 	object = OBJECT_ADDRESS(32);
 	OBJECT(OBJECT_ADDRESS(32))->story_actor.script_number = 0x2Cu;
-	story_actor_run(&object, &object_2);
-	return object_2;
+	story_actor_run(&object, &ignored16);
 }
 
 /* Unused: a slot of the stories' bank that does nothing. */
@@ -271,14 +270,13 @@ void stage_6_events(void)
 }
 
 /* Unused: runs the stage's events object (list 3's) as a story actor on script 50. */
-uint16_t unused_events_actor_50(uint16_t object_2)
+void unused_events_actor_50(void)
 {
-	uint16_t object = 0;
+	uint16_t ignored16 = 0, object = 0;
 
 	object = OBJECT_ADDRESS(32);
 	OBJECT(OBJECT_ADDRESS(32))->parameter = 0x50u;
-	story_actor_run(&object, &object_2);
-	return object_2;
+	story_actor_run(&object, &ignored16);
 }
 
 /* Stage 3's cemetery events: the actor at 5640 on its script */
