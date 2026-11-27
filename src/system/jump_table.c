@@ -111,8 +111,9 @@ void vector_print_text(uint16_t colour, uint16_t *p_x, uint16_t *p_text)
 	print_text(colour, p_x, p_text);
 }
 
-/* Unused: jumps to print_hex_byte (only an unused debug display calls it). */
-void unused_vector_print_hex_byte(uint16_t place, uint16_t value)
+/* print_hex_byte from the banks: the Japanese program prints the two zeros after a score with it (the
+   World program never calls it). */
+void vector_print_hex_byte(uint16_t place, uint16_t value)
 {
 	print_hex_byte(place, value);
 }

@@ -494,7 +494,7 @@ void test_io_check_page(uint16_t d)
 	}
 }
 
-/* Prints the I/O page, with the start buttons' row when the game has them */
+/* Opens the I/O page (the World program's start buttons' row is gone). */
 uint32_t test_io_check_open(uint16_t tiles)
 {
 	uint16_t text_number = 0;

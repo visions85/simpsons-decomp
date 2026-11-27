@@ -11,7 +11,7 @@
  */
 #include "game.h"
 
-/* Prints a player's score in its quarter */
+/* Prints a seat's score in its gauge, two zeros after it; blanks for no score. */
 void gauge_print_score(uint16_t gauge_player)
 {
 	uint8_t a = 0, b = 0;
@@ -48,7 +48,7 @@ void gauge_print_score(uint16_t gauge_player)
 	print_bcd_word(x, value);
 	place = stack + 4u;
 	value = 0u;
-	unused_vector_print_hex_byte(place, value);
+	vector_print_hex_byte(place, value);
 }
 
 /* Draws a player's quarter by its status: playing, continue count, game over or waiting */
@@ -206,7 +206,8 @@ void gauges_byte_to_bcd(uint16_t *p_bcd_powers, uint16_t *p_value, uint32_t *p_p
 	*p_past_99 = past_99;
 }
 
-/* Moves the health gauge one step toward the player's health and draws its four tiles */
+/* Moves the health gauge one step toward the character's life and draws its four tiles: up to three bars
+   one over the other, each in its colour. */
 uint16_t gauge_draw_health(uint16_t gauge_player, uint16_t player_counters)
 {
 	uint32_t gauge_at_health = 0, gauge_above_health = 0;

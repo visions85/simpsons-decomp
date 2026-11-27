@@ -11,8 +11,9 @@
  */
 #include "game.h"
 
-/* The game's state 1, at each frame: with no credits runs the attract's scene (a coin skips to its scene
-   5), with credits starts the game (state 2). */
+/* The game's state 1, at each frame: runs the attract's scene (a coin skips to its scene 8); a seat's
+   start button with a credit takes the credit, puts the seat on PLAYER SELECT with its cursor on its
+   first character (the first seat's on character 0, the second's on 3) and starts the game (state 2). */
 void attract(uint16_t u)
 {
 	bool L_07995F = false, L_07999D = false, L_0799C5 = false;

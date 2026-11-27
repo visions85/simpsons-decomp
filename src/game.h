@@ -3768,7 +3768,7 @@ void face_target(uint16_t object);
 void vector_enemy_leave_side(uint16_t object, uint16_t target);
 void unused_vector_enemy_leave_side(uint16_t object, uint16_t target);
 void vector_print_text(uint16_t colour, uint16_t *p_x, uint16_t *p_text);
-void unused_vector_print_hex_byte(uint16_t place, uint16_t value);
+void vector_print_hex_byte(uint16_t place, uint16_t value);
 void vector_object_setup(uint16_t object, uint16_t setup);
 void unused_vector_no_op_1(void);
 uint32_t vector_apply_gravity(uint16_t object);

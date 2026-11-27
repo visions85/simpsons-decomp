@@ -432,7 +432,8 @@ uint16_t test_print_rom_bad(uint16_t sum, uint16_t place)
 	return d;
 }
 
-/* Draws the portraits' screen: palettes, scene 80 and each portrait's colours */
+/* Draws PLAYER SELECT's screen: palettes, scene 80 and each portrait's colours; then sets up the two
+   cursors' objects (5280) and the four portraits. */
 uint16_t game_start_draw_portraits(uint16_t palette_job)
 {
 	uint16_t ignored16 = 0, ignored16_2 = 0, layer_and_columns = 0, object = 0, portrait_area = 0, request = 0, tile = 0, u = 0, x = 0;

@@ -1529,7 +1529,7 @@ void player_start_swing_6(uint16_t player, uint8_t use_index_2)
 	player_start_move(move_hit, player, d);
 }
 
-/* Starts swinging its weapon (6 or 7): the state and animation by its kind, hit 0813. */
+/* Starts swinging its weapon with sound 1E: the state and animation by its kind, hit 0C15. */
 void player_start_swing(uint16_t player, uint8_t use_index_2)
 {
 	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
@@ -2075,7 +2075,7 @@ void player_swing_6(uint16_t player)
 	player_attack_move(spark_height, player);
 }
 
-/* Swinging weapon 7, with sound 1E at its hit frame. */
+/* Swinging weapon 7 (its sound is player_start_swing's here). */
 void player_swing_7(uint16_t player)
 {
 	uint16_t y = 0;

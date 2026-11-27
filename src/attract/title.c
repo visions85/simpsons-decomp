@@ -195,7 +195,7 @@ void coin_title_start(void)
 }
 
 /* Once the layers are clear, clears the scores, the sound and the objects and draws the title with its
-   two halves apart */
+   two halves apart; with shared credits prints the credits' text and their count (99 at most). */
 void coin_title_draw(void)
 {
 	uint32_t zero = 0, negative = 0, overflow = 0, past_99 = 0;
@@ -241,7 +241,8 @@ void coin_title_draw(void)
 	layer_b_scroll_x = 0x80u;
 }
 
-/* Makes INSERT COIN blink: printed or erased every 32 frames by frame_count */
+/* Makes the coin title's text blink, printed or erased every 32 frames by frame_count: INSERT COIN, or
+   with a credit in the text after it. */
 void coin_title_blink(void)
 {
 	uint8_t erase = 0;

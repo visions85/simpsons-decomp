@@ -287,8 +287,8 @@ void step_portraits(uint16_t u)
 	stage_6_opening();
 }
 
-/* Starts the portraits: the sprites and the tile layers cleared, their palettes, the scroll and
-   step_timer set to 32 seconds */
+/* Starts the portraits: the sprites and the tile layers cleared, their palettes and the scroll. No time
+   limit here: PLAYER SELECT counts its own. */
 void portraits_start(uint16_t palette_job)
 {
 	uint16_t job = 0, request = 0, scroll_x = 0, scroll_y = 0;
@@ -309,8 +309,8 @@ void portraits_start(uint16_t palette_job)
 	step_phase++;
 }
 
-/* A frame of the portraits: the players join; when one has pressed, a short wait follows (none with
-   separate coin slots), and when step_timer runs out everyone with a credit is made to join */
+/* A frame of the portraits, PLAYER SELECT's screen: the seats join and choose. The World program's
+   limit, and its forced join when it runs out, are gone. */
 void portraits_run(uint16_t u)
 {
 	if (layer_clear_pending != 0u)

@@ -1559,7 +1559,7 @@ uint16_t bonus_1_place_part(uint16_t d)
 	return object;
 }
 
-/* Bonus 1: copies each player in the game's newly pressed controls into its bonus record. */
+/* Bonus 1: copies each seat's newly pressed controls into the bonus record of the character it plays. */
 void bonus_1_take_presses(void)
 {
 	uint8_t a = 0;
@@ -1696,7 +1696,8 @@ uint16_t bonus_1_press_sound(void)
 	return record;
 }
 
-/* Bonus 1: marks each player's object with whether the player is in the game. */
+/* The bonuses: marks each character's bonus object with the seat that plays it (seat_characters), FF for
+   a character no one plays. */
 void bonus_mark_players_in_game(uint16_t *p_object, uint16_t *p_u)
 {
 	uint8_t a = 0;
@@ -1759,7 +1760,8 @@ uint32_t bonus_pan(void)
 	unreachable();
 }
 
-/* The bonuses' introduction: shows the title's object and starts the camera's pan. */
+/* The bonuses' introduction: arranges the characters by seat (bonus_arrange_players) and starts the
+   camera's pan. */
 uint32_t bonus_pan_start(void)
 {
 	uint32_t pan_done = 0;

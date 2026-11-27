@@ -55,7 +55,9 @@ uint16_t game_start_portraits(uint16_t u)
 	return u;
 }
 
-/* Marks in 485B the players who join (pressing, or with free play set up) */
+/* PLAYER SELECT's frame for the portraits: shows each seat's cursor (player_select_show_cursor), clears
+   the four portraits' step, then sets the step of the portrait each seat's cursor is on: 1, or 2 once
+   the seat has taken it. */
 uint16_t game_start_join_players(void)
 {
 	uint8_t a = 0;
@@ -322,7 +324,8 @@ uint16_t portrait_live(uint16_t object, uint16_t u)
 	return portrait_come_alive(object, u);
 }
 
-/* Animates the portrait coming alive, then its colours and its voice */
+/* Coming alive, once its character is taken: its colours (two palette requests), its animation's step,
+   and field 31 set to FF. No voice here. */
 uint16_t portrait_come_alive(uint16_t object, uint16_t u)
 {
 	uint16_t request = 0, test_player_again = 0, u_2 = 0;

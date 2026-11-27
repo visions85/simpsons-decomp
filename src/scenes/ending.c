@@ -674,7 +674,7 @@ void ending_setup(void)
 }
 
 /* A frame of the ending (the family, the staff roll), run by bank 11 until it clears scene_running; then
-   the tile layers' clear queued */
+   sound command 92 and the step's part 3, the name entry. */
 void ending_run(uint16_t u)
 {
 	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;

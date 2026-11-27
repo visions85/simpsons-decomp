@@ -329,7 +329,8 @@ uint16_t heavy_obstacle_hit_steps(uint16_t object)
 	return action_handlers;
 }
 
-/* Turns the object into a smash (kind 9C, animation A2) with sound 6C00, hurting the enemies it touches. */
+/* Turns the object into an explosion (kind 9E, animation 87) with sound 6C00; obstacle_smash_blast puts
+   its hit box out at the animation's mark. */
 void obstacle_smash(uint16_t object)
 {
 	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;

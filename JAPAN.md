@@ -132,6 +132,14 @@ table's address and the Japanese one would (`table_lengths.txt`); the rest are i
   family's run; the cemetery's obstacle leaves at the left outside scene 4.
 - The bonus games give no health to their winners (the World routine's call reaches an RTS).
 - The test mode's COIN SETTING has a page for the second mechanism; the EEPROM's delay reads the watchdog.
+- What the changed World routines do differently, one by one, is in [JAPAN_CHANGES.md](JAPAN_CHANGES.md). The
+  ones a player sees: a credit alone does not start a game, the seat's start button does; the scores are printed
+  with two zeros after them; food fills the life past one bar, up to three (the gauge draws them one over the
+  other, each in its colour), a title card sets it to one full bar; the bosses no longer react by the vitality they
+  lost since their last reaction, nor mark their wind-ups in their flags; a goon no longer keeps track of the hat
+  it threw; the swing of the second weapon has its sound at its start; two coin slots and a service coin.
+- The Japanese program is also a tidier build of the same source: some 95 routines differ only in how they say the
+  same thing (`CLRD` for `LDD #$0000`, a jump for a call and a return, lines several routines had made one).
 - The boot: a short wait after the FIRQ's, the watchdog read inside the ROM test's adding loop; a copyright text in
   bank 10.
 - Some 45 constants (speeds, waits, places): `build/port/report.txt` lists the RAM operands, `functions.txt` the
@@ -177,7 +185,10 @@ As of 27-11-2026:
       waits for its `file` line
 - [ ] The comments of `symbols.txt` are the World program's: the places they quote are moved where matched, the CPU
       addresses in their quotes are not
-- [ ] The 212 changed functions read one by one against the World's (what each change does)
+- [x] The changed functions read one by one against the World's ([JAPAN_CHANGES.md](JAPAN_CHANGES.md)): the 304
+      that are not the same, what each does differently, and the World descriptions that no longer held written
+      again (27, in `tools/port/japan_symbols.txt`). The match takes 16-bit values of 6000 and up for program
+      addresses; those were compared in every matched pair of instructions too (three more changes)
 - [ ] The window (`simpsons`) played: it builds; its keys are still the four players'
 - [ ] Upstream's other checks on the Japanese program (`check_structure.py`, `noise_report.py`, `coverage.py`,
       `rom_in_executables.py`) and its README

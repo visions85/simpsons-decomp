@@ -2705,8 +2705,7 @@ void hat_goon_throw_start(uint16_t object)
 	face_target(object);
 }
 
-/* Action 06, step 1: at the animation's event throws its hat (list 2 type 02) and keeps it in field 40;
-   no room, done. */
+/* Action 06, step 1: at the animation's event throws its hat (list 2 type 02); no room, done. */
 uint16_t hat_goon_throw_release(uint16_t object, uint16_t hat)
 {
 	uint32_t child_placed = 0;
@@ -2731,7 +2730,7 @@ uint16_t hat_goon_throw_release(uint16_t object, uint16_t hat)
 	return hat;
 }
 
-/* Action 06, step 2: done once the hat is gone; after 30 frames catches it (animation AC). */
+/* Action 06, step 2: after its 10 frames catches its hat (animation AC). */
 void hat_goon_throw_wait(uint16_t object)
 {
 	uint8_t timer = 0, action_step = 0;

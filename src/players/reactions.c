@@ -408,8 +408,8 @@ void player_eat_food_on_button(uint16_t x, uint16_t object)
 	player_eat_food(x, object);
 }
 
-/* Food (strength F9-FC): its life goes up by pickup_vitality (at most 28), to the partner with less life
-   when teamed, with its voice and a balloon; it picks it up (state 1D). */
+/* Food (strength F9-FC): its life goes up by pickup_vitality (at most 78, three bars of the gauge), to
+   the partner with less life when teamed, with its voice and a balloon; it picks it up (state 1D). */
 void player_eat_food(uint16_t x, uint16_t player)
 {
 	uint32_t same_vitality = 0, less_vitality = 0;

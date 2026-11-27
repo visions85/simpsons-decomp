@@ -169,8 +169,8 @@ void high_scores_end(void)
 	step_countdown = 0u;
 }
 
-/* The high score table: prints five entries, numbered from the given place: place, initials, score and
-   the player's little animated face. */
+/* The high score table: prints five entries, numbered from the given place: place, initials, score with
+   two zeros after it and the player's little animated face. */
 void high_scores_print_entries(uint16_t entry, uint16_t first_place)
 {
 	uint32_t carry = 0, half_carry = 0;

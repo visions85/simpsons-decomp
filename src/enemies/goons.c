@@ -6383,8 +6383,8 @@ uint16_t cemetery_umbrella_goon_set_up(uint16_t object)
 	return u;
 }
 
-/* Its entrance (state 1): floats down (a sixth of the gravity); landing, can be hit, animation A2, and
-   goes to choosing. */
+/* Floats down, slowing near the floor; landed, it is on the floor and can be hit, and the carry says so
+   (cemetery_umbrella_goon_descend goes on from there). */
 uint32_t cemetery_umbrella_goon_float_down(uint16_t object)
 {
 	uint32_t carry = 0;

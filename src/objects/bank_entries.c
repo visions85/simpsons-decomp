@@ -344,18 +344,18 @@ void unused_show_debug_values(void)
 	t1 = io_read8(list_1_objects_in_play);
 	place = unused_debug_tile_places[0];
 	value = (uint32_t)t1 << 8;
-	unused_vector_print_hex_byte(place, value);
+	vector_print_hex_byte(place, value);
 	object_1a_level_shown = io_read8(dreamland_boss_phase_vitality);
 	place = unused_debug_tile_places[1];
 	value = (uint32_t)object_1a_level_shown << 8;
-	unused_vector_print_hex_byte(place, value);
+	vector_print_hex_byte(place, value);
 	camera_x_now = camera_x;
 	shown_scroll_x = camera_x_now + 0x150u;
 	debug_value = shown_scroll_x;
 	place = unused_debug_tile_places[2];
 	value = (uint32_t)debug_value_high << 8;
-	unused_vector_print_hex_byte(place, value);
+	vector_print_hex_byte(place, value);
 	place = unused_debug_tile_places[3];
 	value = (uint32_t)debug_value_low << 8;
-	unused_vector_print_hex_byte(place, value);
+	vector_print_hex_byte(place, value);
 }

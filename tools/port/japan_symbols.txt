@@ -435,3 +435,36 @@ comment story_actor_mark An operation of the Japanese program's own: the actor's
 02C61D  func  carried_obstacle_open
 031839  func  strongbox_shake_back
 031848  func  strongbox_shake_up
+
+# ======== World routines the Japanese program changed: their descriptions here ========
+# (JAPAN_CHANGES.md has every changed routine; these are the ones whose World description no longer holds)
+drop unused_vector_print_hex_byte
+0780A8  func  vector_print_hex_byte
+comment vector_print_hex_byte print_hex_byte from the banks: the Japanese program prints the two zeros after a score with it (the World program never calls it).
+param vector_print_hex_byte d value
+comment attract The game's state 1, at each frame: runs the attract's scene (a coin skips to its scene 8); a seat's start button with a credit takes the credit, puts the seat on PLAYER SELECT with its cursor on its first character (the first seat's on character 0, the second's on 3) and starts the game (state 2).
+comment player_join A seat that may join: its start button with a credit takes the credit (a new seat's last score goes into the high scores first), puts its cursor on the first character not taken or playing, and the seat goes on to choose (player_select). The lives and the life are given once it has chosen.
+comment player_playing A seat playing: when its character's lives run out the character is free again (characters_taken, seats_playing, the seat's cursor none) and its continue's countdown starts at 20 seconds, which the continue screen shows; with separate coin slots its slot's coins add lives
+comment game_start_join_players PLAYER SELECT's frame for the portraits: shows each seat's cursor (player_select_show_cursor), clears the four portraits' step, then sets the step of the portrait each seat's cursor is on: 1, or 2 once the seat has taken it.
+comment game_start_draw_portraits Draws PLAYER SELECT's screen: palettes, scene 80 and each portrait's colours; then sets up the two cursors' objects (5280) and the four portraits.
+comment portraits_start Starts the portraits: the sprites and the tile layers cleared, their palettes and the scroll. No time limit here: PLAYER SELECT counts its own.
+comment portraits_run A frame of the portraits, PLAYER SELECT's screen: the seats join and choose. The World program's limit, and its forced join when it runs out, are gone.
+comment portrait_come_alive Coming alive, once its character is taken: its colours (two palette requests), its animation's step, and field 31 set to FF. No voice here.
+comment test_io_check_open Opens the I/O page (the World program's start buttons' row is gone).
+comment bonus_mark_players_in_game The bonuses: marks each character's bonus object with the seat that plays it (seat_characters), FF for a character no one plays.
+comment bonus_pan_start The bonuses' introduction: arranges the characters by seat (bonus_arrange_players) and starts the camera's pan.
+comment bonus_1_take_presses Bonus 1: copies each seat's newly pressed controls into the bonus record of the character it plays.
+comment name_entry_rank_players The name entry: orders the two seats by their scores (49D4, 49DC), best first.
+comment coin_title_draw Once the layers are clear, clears the scores, the sound and the objects and draws the title with its two halves apart; with shared credits prints the credits' text and their count (99 at most).
+comment coin_title_blink Makes the coin title's text blink, printed or erased every 32 frames by frame_count: INSERT COIN, or with a credit in the text after it.
+comment ending_run A frame of the ending (the family, the staff roll), run by bank 11 until it clears scene_running; then sound command 92 and the step's part 3, the name entry.
+comment cemetery_umbrella_goon_float_down Floats down, slowing near the floor; landed, it is on the floor and can be hit, and the carry says so (cemetery_umbrella_goon_descend goes on from there).
+comment player_start_swing Starts swinging its weapon with sound 1E: the state and animation by its kind, hit 0C15.
+comment player_swing_7 Swinging weapon 7 (its sound is player_start_swing's here).
+comment player_eat_food Food (strength F9-FC): its life goes up by pickup_vitality (at most 78, three bars of the gauge), to the partner with less life when teamed, with its voice and a balloon; it picks it up (state 1D).
+comment obstacle_smash Turns the object into an explosion (kind 9E, animation 87) with sound 6C00; obstacle_smash_blast puts its hit box out at the animation's mark.
+comment hat_goon_throw_release Action 06, step 1: at the animation's event throws its hat (list 2 type 02); no room, done.
+comment hat_goon_throw_wait Action 06, step 2: after its 10 frames catches its hat (animation AC).
+comment gauge_print_score Prints a seat's score in its gauge, two zeros after it; blanks for no score.
+comment gauge_draw_health Moves the health gauge one step toward the character's life and draws its four tiles: up to three bars one over the other, each in its colour.
+comment high_scores_print_entries The high score table: prints five entries, numbered from the given place: place, initials, score with two zeros after it and the player's little animated face.

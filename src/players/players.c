@@ -606,9 +606,9 @@ void player_out(uint16_t player, uint16_t slot)
 	}
 }
 
-/* A player who may join: start or a button with a credit gives it its lives, its place in
-   players_in_game and a full life; a new player's last score goes into the high scores first; then it
-   plays */
+/* A seat that may join: its start button with a credit takes the credit (a new seat's last score goes
+   into the high scores first), puts its cursor on the first character not taken or playing, and the seat
+   goes on to choose (player_select). The lives and the life are given once it has chosen. */
 void player_join(uint16_t player)
 {
 	uint32_t in_high_scores = 0;
@@ -908,8 +908,9 @@ uint16_t character_bit(uint16_t d)
 	return d_2;
 }
 
-/* A player playing: when its lives run out it leaves players_in_game and its continue's countdown starts
-   at 20 seconds, which the continue screen shows; with separate coin slots its slot's coins add lives */
+/* A seat playing: when its character's lives run out the character is free again (characters_taken,
+   seats_playing, the seat's cursor none) and its continue's countdown starts at 20 seconds, which the
+   continue screen shows; with separate coin slots its slot's coins add lives */
 void player_playing(uint16_t player, uint16_t slot)
 {
 	uint8_t new_lives = 0;

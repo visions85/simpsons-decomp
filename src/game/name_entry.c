@@ -131,7 +131,7 @@ void name_entry_set_up(uint16_t *p_object, uint32_t *p_carry)
 			high_score_entry_2 = NAME_ENTRY_PLAYER(name_entry_player + 0x19u)->high_score_entry;
 			place = high_score_entry_2 + 4u;
 			value = 0u;
-			unused_vector_print_hex_byte(place, value);
+			vector_print_hex_byte(place, value);
 			entry = ((uint32_t)stack_2 << 8) | stack;
 			place_x = NAME_ENTRY_PLAYER(name_entry_player)->place_x;
 			sprite_text_x = place_x;
@@ -488,7 +488,7 @@ void name_entry_save(uint16_t *p_ranked, uint32_t *p_done)
 	*p_done = done;
 }
 
-/* The name entry: orders the four players by their scores, best first. */
+/* The name entry: orders the two seats by their scores (49D4, 49DC), best first. */
 void name_entry_rank_players(void)
 {
 	uint16_t u = 0;
