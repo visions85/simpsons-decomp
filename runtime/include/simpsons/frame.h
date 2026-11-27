@@ -31,12 +31,20 @@
 #include <stdbool.h>
 #include <stdint.h>
 
+#ifdef SIMPSONS_JAPAN
+/* simpsons2pj's: the same instructions, moved (tools/port_world.py) */
+#define SIMPSONS_FRAME_WAIT    0x84B5u    /* BMI $84A0: the main loop finds no job */
+#define SIMPSONS_BOOT_WAIT     0x8317u    /* BNE $8314: the boot waits for the FIRQ */
+#define SIMPSONS_SWITCH_WAIT   0x8371u    /* BEQ $836B: the boot waits for the test switch to be let go */
+#define SIMPSONS_FIRQ_POINT    0x8A8Du    /* LBEQ $8B78: the IRQ handler takes the DMA's FIRQ after it */
+#else
 #define SIMPSONS_FRAME_WAIT    0x89D1u    /* BMI $89BC: the main loop finds no job */
-#define SIMPSONS_JOB_QUEUE     0x4942u    /* the pointer to the next job (4944-497F) */
 #define SIMPSONS_BOOT_WAIT     0x8817u    /* BNE $8814: the boot waits for the FIRQ */
-#define SIMPSONS_BOOT_FLAG     0x4856u    /* direct page 56, which the FIRQ handler clears */
 #define SIMPSONS_SWITCH_WAIT   0x8882u    /* BEQ $887C: the boot waits for the test switch to be let go */
 #define SIMPSONS_FIRQ_POINT    0x8F7Au    /* LBEQ $9054: the IRQ handler takes the DMA's FIRQ after it */
+#endif
+#define SIMPSONS_JOB_QUEUE     0x4942u    /* the pointer to the next job (4944-497F) */
+#define SIMPSONS_BOOT_FLAG     0x4856u    /* direct page 56, which the FIRQ handler clears */
 
 /* True when the instruction at 'pc' (the fixed program's) is a wait for the next frame that finds nothing to do */
 static inline bool simpsons_frame_idle(uint16_t pc)

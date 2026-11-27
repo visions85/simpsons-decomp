@@ -3,7 +3,7 @@
  *    Description: the attract's high score table
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    11-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -40,6 +40,7 @@ void high_scores_clear_sprites(void)
    its sound (0700). */
 void high_scores_show_first(void)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0, entry = 0, first_place = 0;
 	uint8_t wait_left = 0;
 
@@ -54,7 +55,7 @@ void high_scores_show_first(void)
 	io_write8(tile_chip_scroll_control, 3u);
 	scene_timer = (scene_timer & 0xFFu) | 0x8000u;
 	command = 0x700u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	game_step++;
 }
 
@@ -62,6 +63,7 @@ void high_scores_show_first(void)
    clears them. */
 void high_scores_wave_out(void)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint8_t control = 0, height = 0, wave = 0;
 	uint16_t command = 0, line_scroll = 0, sprite = 0;
 	uint8_t wait_left = 0, discarded_read = 0, rows_left = 0;
@@ -72,7 +74,7 @@ void high_scores_wave_out(void)
 	if (wait_left == 1u)
 	{
 		command = 0u;
-		vector_queue_sound(command);
+		vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 		discarded_read = io_read8(tile_chip_scroll_control);
 		io_write8(tile_chip_scroll_control, 0u);
 		vector_clear_sprites();
@@ -115,6 +117,7 @@ void high_scores_wave_out(void)
 /* The attract's high score table: shows places 6 to 10; when its time is up, starts the wavy exit. */
 void high_scores_show_second(void)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0, entry = 0, first_place = 0;
 	uint8_t wait_left = 0;
 
@@ -129,7 +132,7 @@ void high_scores_show_second(void)
 	io_write8(tile_chip_scroll_control, 3u);
 	scene_timer = (scene_timer & 0xFFu) | 0x8000u;
 	command = 0x700u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	game_step++;
 }
 
@@ -174,8 +177,8 @@ void high_scores_print_entries(uint16_t entry, uint16_t first_place)
 	uint8_t icon_frame = 0, place = 0, tens = 0;
 	uint16_t entry_icon = 0, icons = 0, letter_and_colour = 0, sprite = 0;
 	uint8_t saved_entry_low = 0, saved_entry_high = 0, digits_low_then_icon = 0, digits_high_then_sprite_low = 0, sprite_high = 0;
-	uint8_t place_tens = 0, initials_to_print = 0, digits_left = 0, entries_left = 0;
-	uint16_t place_tens_x = 0, x_after_tens = 0, initial_at = 0, initial_x = 0, x_after_initial = 0, score_at = 0, bcd_score = 0, digits = 0, digits_shifted = 0, stored_digits = 0, digit_x = 0, x_after_digit = 0, entry_y = 0, next_entry_y = 0;
+	uint8_t place_tens = 0, initials_to_print = 0, digits_left = 0, t3 = 0, entries_left = 0;
+	uint16_t place_tens_x = 0, x_after_tens = 0, initial_at = 0, initial_x = 0, x_after_initial = 0, score_at = 0, bcd_score = 0, digits = 0, digits_shifted = 0, stored_digits = 0, digit_x = 0, x_after_digit = 0, t1 = 0, t2 = 0, entry_y = 0, next_entry_y = 0;
 
 	sprite = 0x2000u;
 	table_place = first_place >> 8;
@@ -212,7 +215,7 @@ void high_scores_print_entries(uint16_t entry, uint16_t first_place)
 			initials_to_print = table_characters_left;
 			table_characters_left = initials_to_print - 1u;
 		} while (initials_to_print != 1u);
-		sprite_text_x = 0xE0u;
+		sprite_text_x = 0xECu;
 		table_characters_left = 4u;
 		score_at = entry;
 		entry_icon = score_at + 2u;
@@ -239,7 +242,18 @@ void high_scores_print_entries(uint16_t entry, uint16_t first_place)
 			digits_left = table_characters_left;
 			table_characters_left = digits_left - 1u;
 		} while (digits_left != 1u);
-		sprite_text_x = 0x128u;
+		digits_low_then_icon = 2u;
+		do
+		{
+			letter_and_colour = 0x3000u;
+			sprite = print_sprite_letter(sprite, letter_and_colour);
+			t1 = sprite_text_x;
+			t2 = t1 + 0x10u;
+			sprite_text_x = t2;
+			t3 = digits_low_then_icon;
+			digits_low_then_icon = t3 - 1u;
+		} while (t3 != 1u);
+		sprite_text_x = 0xA8u;
 		digits_low_then_icon = mem_read8(entry_icon);
 		icons = high_score_icons_ADDRESS;
 		sprite_high = sprite >> 8;
@@ -302,7 +316,7 @@ uint16_t put_sprite(uint16_t sprite, uint16_t colour)
 	board_control = control;
 	io_write8(board_control_register, control);
 	io_write8(sprite, saved_flags | 0x80u);
-	mem_write16(sprite + 0xCu, colour | 0x20u);
+	mem_write16(sprite + 0xCu, 0x200u | colour | 0x20u);
 	sprite_code = sprite_text_code;
 	mem_write16(sprite + 2u, sprite_code);
 	sprite_x = sprite_text_x;
@@ -318,15 +332,16 @@ uint16_t put_sprite(uint16_t sprite, uint16_t colour)
 	return sprite;
 }
 
-/* The attract's high score step, by mode_phase */
-void attract_high_scores(uint16_t u)
+/* Starts the high score screen: queues the tile layers' clear, sets the background colour, the scroll
+   and the palettes */
+void high_scores_start(uint16_t u, uint8_t d)
 {
 	for (;;)
 	{
 		switch ((int8_t)(uint8_t)((uint32_t)mode_phase << 1))
 		{
 		case 0:
-			high_scores_start(u);
+			sub_079D52(u);
 			return;
 		case 2:
 			high_scores_draw_background();
@@ -338,7 +353,7 @@ void attract_high_scores(uint16_t u)
 			high_scores_close(u);
 			return;
 		case 8:
-			warning_skip(u);
+			sub_079E10(u);
 			return;
 		case 10:
 			warning_first_page();
@@ -350,29 +365,32 @@ void attract_high_scores(uint16_t u)
 			warning_end(u);
 			return;
 		case 16:
-			coin_title_start();
+			sub_079E8D();
 			return;
 		case 18:
 			coin_title_draw();
 			return;
 		case 20:
 			break;
-		case -32:
-			attract_opening_scene(u);
+		case -38:
+			attract_opening_scene(u, d);
 			return;
+		case -36:
+		case -34:
+		case -32:
 		case -30:
-			attract_demo(u);
+			attract_demo(u, d);
 			return;
 		case -28:
-			attract_title(u);
+			attract_title(u, d);
 			return;
 		case -26:
 			continue;
 		case -24:
-			attract_warning(u);
+			warning_start(u, d);
 			return;
 		case -22:
-			attract_coin_title(u);
+			attract_coin_title(u, d);
 			return;
 		case -20:
 			attract_clear_screen();
@@ -381,7 +399,7 @@ void attract_high_scores(uint16_t u)
 			attract_wait_clear();
 			return;
 		case -16:
-			attract_opening_run(u);
+			attract_opening_run(u, d);
 			return;
 		case -14:
 			attract_next_scene();
@@ -410,9 +428,7 @@ void attract_high_scores(uint16_t u)
 	coin_title_blink();
 }
 
-/* Starts the high score screen: queues the tile layers' clear, sets the background colour, the scroll
-   and the palettes */
-void high_scores_start(uint16_t palette_job)
+void sub_079D52(uint16_t palette_job)
 {
 	uint16_t job = 0, request = 0;
 

@@ -1,6 +1,7 @@
 """
 Name:        simpsons_rom.py
-Description: MAME 'simpsons' ROM set (The Simpsons, 4 Players World, set 1) and its regions
+Description: MAME's 'simpsons' (4 Players World, set 1) and 'simpsons2pj' (2 Players Japan) ROM sets and their
+             regions
 Version:     0.1.0
 Created:     05-11-2026
 Modified:    05-11-2026
@@ -15,14 +16,24 @@ banks of 8 KB, which the CPU's bank lines select. The sound Z80 sees 0x0000-0x7F
 a window onto a 16 KB bank of the rest of its ROM.
 """
 import hashlib
+import os
 import zipfile
 import zlib
 from pathlib import Path
 
-SET_NAME = "simpsons"
+# The set the tools work on: this repository's symbols.txt and src/ are simpsons2pj's (2 Players Japan);
+# SIMPSONS_SET=simpsons (4 Players World, set 1) reads upstream's set, which tools/port_world.py compares it with (its
+# symbols.txt and src/ are upstream's: git show upstream/main:symbols.txt). Every chip is known by
+# the name it has in the World set (its role on the board, what the tools index the files by); a set's own MAME
+# names are in SET_FILE_NAMES.
+SETS = {
+    "simpsons": "The Simpsons (simpsons, 4 Players World, set 1)",
+    "simpsons2pj": "The Simpsons (simpsons2pj, 2 Players Japan)",
+}
+DEFAULT_SET = "simpsons2pj"
 
-# MAME name -> (crc32, sha1, size)
-ROM_FILES = {
+# role (the World set's MAME name) -> (crc32, sha1, size)
+_WORLD_FILES = {
     "072-g02.16c": ("580ce1d6", "5b07fb8e8041e1663980aa35d853fdc13b22dac5", 0x020000),
     "072-g01.17c": ("9f843def", "858432b59101b0577c5cec6ac0c7c20ab0780c9a", 0x020000),
     "072-j13.13c": ("aade2abd", "10f178d5ed399b4866266e075d91ca3db26798f8", 0x020000),
@@ -38,6 +49,37 @@ ROM_FILES = {
     "072-d04.1d": ("78778013", "edbd6d83b0d1a20df39bb160b92395586fa3c32d", 0x040000),
     "simpsons.12c.nv": ("ec3f0449", "da35b98cd10bfabe9df3ede05462fabeb0e01ca9", 0x000080),
 }
+# ROM_START( simpsons2pj ): the four program chips, the sound program (simpsons2p's 072-g03.6g) and the EEPROM differ;
+# the graphics and the samples are the World set's
+_JAPAN_OWN = {
+    "072-g02.16c": ("072-s02.16c", "265f7a47", "d39c19a5e303f822313409343b209947f4c47ae4", 0x020000),
+    "072-g01.17c": ("072-t01.17c", "91de5c2d", "1e18a5585ed821ec7cda69bdcdbfa4e6c71455c6", 0x020000),
+    "072-j13.13c": ("072-213.13c", "b326a9ae", "f222c33f2e8b306f2f0ef6f0da9febbf8219e1a4", 0x020000),
+    "072-j12.15c": ("072-212.15c", "584d9d37", "61b9df4dfb323b7284894e5e1eb9d713ebf64721", 0x020000),
+    "072-e03.6g": ("072-g03.6g", "76c1850c", "9047c6b26c4e33c74eb7400a807d3d9f206f7bbe", 0x020000),
+    "simpsons.12c.nv": ("simpsons2pj.12c.nv", "3550a54e", "370cd40a12c471b3b6690ecbdde9c7979bc2a652", 0x000080),
+}
+SET_TABLES = {
+    "simpsons": (dict(_WORLD_FILES), {role: role for role in _WORLD_FILES}),
+    "simpsons2pj": ({**_WORLD_FILES, **{role: own[1:] for role, own in _JAPAN_OWN.items()}},
+                    {**{role: role for role in _WORLD_FILES}, **{role: own[0] for role, own in _JAPAN_OWN.items()}}),
+}
+
+SET_NAME = os.environ.get("SIMPSONS_SET", DEFAULT_SET)
+if SET_NAME not in SETS:
+    raise SystemExit(f"SIMPSONS_SET={SET_NAME}: not one of " + ", ".join(SETS))
+SET_TITLE = SETS[SET_NAME]
+JAPAN = SET_NAME == "simpsons2pj"
+ROM_FILES, SET_FILE_NAMES = SET_TABLES[SET_NAME]
+
+
+def set_folder(source, set_name=None):
+    """rom/ holding a folder named after the set (rom/simpsons2pj/) reads that folder."""
+    source = Path(source)
+    set_name = set_name or SET_NAME
+    if source.is_dir() and (source / set_name).is_dir():
+        return source / set_name
+    return source
 
 # The maincpu region: 512 KB, four chips one after another (64 banks of 8 KB)
 PROGRAM_AREAS = [
@@ -68,7 +110,9 @@ def read_files(source):
         with zipfile.ZipFile(source) as archive:
             for entry in archive.infolist():
                 if not entry.is_dir():
-                    contents[Path(entry.filename).name] = archive.read(entry)
+                    # MAME's merged .zip keeps its clones' files in folders (simpsons2pj/072-s02.16c)
+                    name = Path(entry.filename).name
+                    contents[entry.filename if name in contents else name] = archive.read(entry)
         return contents
     for path in sorted(source.iterdir()):
         if path.is_file():
@@ -76,41 +120,48 @@ def read_files(source):
     return contents
 
 
-def identify_set(source):
+def identify_set(source, set_name=None):
     """Return ({mame_name: bytes}, [report lines]), matching every file by its hashes. A folder that holds
-    none of the set's files loose is read through the first .zip in it that does."""
-    found, report = _identify(source)
+    none of the set's files loose is read through the first .zip in it that does, and rom/ holding a folder
+    named after the set through that folder."""
+    set_name = set_name or SET_NAME
+    source = set_folder(source, set_name)
+    found, report = _identify(source, set_name)
     if not found and Path(source).is_dir():
         for archive in sorted(Path(source).glob("*.zip")):
-            found, report = _identify(archive)
+            found, report = _identify(archive, set_name)
             if found:
                 break
     return found, report
 
 
-def _identify(source):
-    by_crc = {crc: name for name, (crc, _, _) in ROM_FILES.items()}
+def _identify(source, set_name):
+    files, names = SET_TABLES[set_name]
+    by_crc = {crc: name for name, (crc, _, _) in files.items()}
     found = {}
     report = []
     for original_name, data in read_files(source).items():
         crc = format(zlib.crc32(data) & 0xFFFFFFFF, "08x")
         mame_name = by_crc.get(crc)
-        if mame_name and ROM_FILES[mame_name][1] == hashlib.sha1(data).hexdigest():
+        if mame_name and files[mame_name][1] == hashlib.sha1(data).hexdigest():
             found[mame_name] = data
-            report.append(f"OK      {original_name:20} = {mame_name}")
+            report.append(f"OK      {original_name:20} = {names[mame_name]}")
         else:
             report.append(f"--      {original_name:20} not part of the set (crc {crc})")
-    for mame_name in sorted(set(ROM_FILES) - set(found)):
-        report.append(f"MISSING {mame_name}")
+    for mame_name in sorted(set(files) - set(found)):
+        report.append(f"MISSING {names[mame_name]}")
     return found, report
 
 
-def load_set(source):
+def load_set(source, set_name=None):
     """Like identify_set, but stops when a file is missing."""
-    found, _ = identify_set(source)
-    missing = sorted(set(ROM_FILES) - set(found))
+    set_name = set_name or SET_NAME
+    files, names = SET_TABLES[set_name]
+    found, _ = identify_set(source, set_name)
+    missing = sorted(set(files) - set(found))
     if missing:
-        raise SystemExit(f"The '{SET_NAME}' ROM set is incomplete. Missing: " + ", ".join(missing))
+        raise SystemExit(f"The '{set_name}' ROM set is incomplete. Missing: "
+                         + ", ".join(names[name] for name in missing))
     return found
 
 

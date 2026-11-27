@@ -3,7 +3,7 @@
  *    Description: Krustyland's doors and booths, props, the cemetery's pieces
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    22-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -250,7 +250,7 @@ void krustyland_door_wait_camera(uint16_t object)
    players play. */
 uint16_t krustyland_door_open(uint16_t object, uint16_t released_child)
 {
-	uint32_t carry = 0;
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint8_t players_needed = 0, timer = 0;
 	uint16_t command = 0, ignored16 = 0, release = 0;
 	uint8_t timer_2 = 0, enemies = 0, list_ended = 0, state = 0, state_2 = 0;
@@ -267,7 +267,7 @@ uint16_t krustyland_door_open(uint16_t object, uint16_t released_child)
 		return released_child;
 	}
 	command = 0x1400u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	OBJECT(object)->animation = 0xA3u;
 	release_2 = OBJECT(object)->krustyland_door.release;
 	release = release_2;
@@ -374,6 +374,7 @@ void caged_gorilla_leaper_idle(void)
 /* When its bear starts off, leaps away with sound 5C00. */
 uint16_t caged_gorilla_leaper_jump(uint16_t object)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0, object_2 = 0;
 	uint8_t state = 0, state_2 = 0;
 	uint16_t parent = 0;
@@ -384,7 +385,7 @@ uint16_t caged_gorilla_leaper_jump(uint16_t object)
 	if (state != 3u)
 		return object_2;
 	command = 0x5C00u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	OBJECT(object)->floor_z = 0u;
 	OBJECT(object)->x_speed = 0x80;
 	OBJECT(object)->y_speed = -0x100;
@@ -398,11 +399,11 @@ uint16_t caged_gorilla_leaper_jump(uint16_t object)
 /* Falls; on landing plays sound 5D00 and stops. */
 void caged_gorilla_leaper_fall(uint16_t object)
 {
-	uint32_t landed = 0;
-	uint16_t command = 0, ignored16 = 0;
+	uint32_t zero = 0, negative = 0, overflow = 0, landed = 0;
+	uint16_t command = 0;
 	uint8_t timer = 0, state = 0;
 
-	vector_apply_gravity(object, &ignored16, &landed);
+	landed = vector_apply_gravity(object);
 	if (landed == 0u)
 	{
 		timer = OBJECT(object)->timer;
@@ -412,7 +413,7 @@ void caged_gorilla_leaper_fall(uint16_t object)
 		return;
 	}
 	command = 0x5D00u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &landed);
 	OBJECT(object)->x_speed = 0;
 	OBJECT(object)->y_speed = 0;
 	OBJECT(object)->flags = 0xC0u;
@@ -650,6 +651,7 @@ uint16_t dream_ball_fling_start(uint16_t object)
 /* Shrinks the piece as it flies; after 64 frames it vanishes with sound 2000. */
 void dream_ball_fling_shrink(uint16_t object)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0, zoom_x = 0;
 	uint8_t timer = 0;
 	uint16_t zoom_x_2 = 0;
@@ -667,7 +669,7 @@ void dream_ball_fling_shrink(uint16_t object)
 	if (timer != 1u)
 		return;
 	command = 0x2000u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	OBJECT(object)->flags = 0u;
 }
 

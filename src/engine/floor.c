@@ -3,7 +3,7 @@
  *    Description: the floor map (work RAM 4000): the cell under an object or where its speeds take it
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    11-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by

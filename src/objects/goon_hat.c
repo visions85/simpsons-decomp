@@ -3,7 +3,7 @@
  *    Description: the hat a goon with a hat throws
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    11-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -29,7 +29,7 @@ uint16_t goon_hat_burst_steps(uint16_t object)
 
 	for (;;)
 	{
-		steps = 0x7F2Fu;
+		steps = goon_hat_burst_steps_table_ADDRESS;
 		action_step = OBJECT(object)->action_step;
 		switch ((int8_t)(uint8_t)((uint32_t)action_step << 1))
 		{
@@ -45,11 +45,6 @@ uint16_t goon_hat_burst_steps(uint16_t object)
 		case 8:
 			return goon_hat_throw_start(object);
 		case 10:
-			goon_hat_turn_back(object);
-			return steps;
-		case 12:
-			return goon_hat_return(object, steps);
-		case 14:
 			break;
 		}
 		break;
@@ -126,56 +121,56 @@ void goon_hat_done(void)
 }
 
 /* After 32 frames turns the hat back towards its thrower. */
-void goon_hat_turn_back(uint16_t object)
+void goon_hat_turn_back(uint16_t x)
 {
-	uint8_t timer = 0, flight = 0, state = 0;
-	uint16_t x_speed = 0;
+	uint8_t t1 = 0, t2 = 0, t4 = 0;
+	uint16_t t3 = 0;
 
-	timer = OBJECT(object)->timer;
-	OBJECT(object)->timer = timer - 1u;
-	if (timer != 1u)
+	t1 = mem_read8(x + 0x3Bu);
+	mem_write8(x + 0x3Bu, t1 - 1u);
+	if (t1 != 1u)
 		return;
-	OBJECT(object)->timer = 0x20u;
-	flight = OBJECT(object)->goon_hat.flight;
-	if (flight == 0u)
+	mem_write8(x + 0x3Bu, 0x20u);
+	t2 = mem_read8(x + 0x31u);
+	if (t2 == 0u)
 	{
-		OBJECT(object)->state = 3u;
+		mem_write8(x + 2u, 3u);
 		return;
 	}
-	x_speed = OBJECT(object)->x_speed;
-	OBJECT(object)->x_speed = 0u - x_speed;
-	state = OBJECT(object)->state;
-	OBJECT(object)->state = state + 1u;
-	face_movement(object);
+	t3 = mem_read16(x + 0xFu);
+	mem_write16(x + 0xFu, 0u - t3);
+	t4 = mem_read8(x + 2u);
+	mem_write8(x + 2u, t4 + 1u);
+	face_movement(x);
 }
 
 /* Flies back; when its time runs out it goes away unless its thrower still throws. */
-uint16_t goon_hat_return(uint16_t object, uint16_t thrower)
+void goon_hat_return(uint16_t x)
 {
-	uint8_t flight = 0, timer = 0, state = 0, state_2 = 0;
-	uint16_t parent = 0;
+	uint16_t thrower = 0;
+	uint8_t t1 = 0, t2 = 0, state = 0, t4 = 0;
+	uint16_t t3 = 0;
 
-	flight = OBJECT(object)->goon_hat.flight;
-	if (flight == 0u)
+	t1 = mem_read8(x + 0x31u);
+	if (t1 == 0u)
 	{
-		OBJECT(object)->state = 3u;
-		return thrower;
+		mem_write8(x + 2u, 3u);
+		return;
 	}
-	timer = OBJECT(object)->timer;
-	OBJECT(object)->timer = timer - 1u;
-	if (timer != 1u)
-		return thrower;
-	parent = OBJECT(object)->parent;
-	thrower = parent;
+	t2 = mem_read8(x + 0x3Bu);
+	mem_write8(x + 0x3Bu, t2 - 1u);
+	if (t2 != 1u)
+		return;
+	t3 = mem_read16(x + 0x40u);
+	thrower = t3;
 	state = OBJECT(thrower)->state;
 	if (state != 4u)
 	{
-		OBJECT(object)->flags = 0u;
-		return thrower;
+		mem_write8(x, 0u);
+		return;
 	}
-	state_2 = OBJECT(object)->state;
-	OBJECT(object)->state = state_2 + 1u;
-	return thrower;
+	t4 = mem_read8(x + 2u);
+	mem_write8(x + 2u, t4 + 1u);
 }
 
 /* Ends the hat's flight once its thrower is back at its throwing step. */

@@ -3,7 +3,7 @@
  *    Description: the Dreamland boss's balls, their trail, its shadow, its chain and the kind BB chain holder
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    11-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -14,6 +14,7 @@
 /* Stops the ball that has hit something and bursts it with a sound. */
 void boss_ball_burst(uint16_t object)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 	uint8_t state = 0;
 
@@ -22,7 +23,7 @@ void boss_ball_burst(uint16_t object)
 	OBJECT(object)->y_speed = 0;
 	OBJECT(object)->z_speed = 0;
 	command = 0x6C00u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	OBJECT(object)->kind = 4u;
 	OBJECT(object)->animation = 0x80u;
 	state = OBJECT(object)->state;
@@ -33,6 +34,7 @@ void boss_ball_burst(uint16_t object)
    sound, aimed at the nearest player. */
 uint16_t boss_ball_setup(uint16_t object)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0, nearest_player = 0, setup = 0, start = 0;
 	uint8_t attributes = 0, time = 0, attributes_2 = 0, state = 0;
 	uint16_t x_speed = 0;
@@ -57,7 +59,7 @@ uint16_t boss_ball_setup(uint16_t object)
 		OBJECT(object)->boss_ball.heading = 0x80u;
 	}
 	command = 0x1D00u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	nearest_player = vector_choose_nearest_player(object);
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;
@@ -71,7 +73,7 @@ uint16_t boss_ball_fly_out(uint16_t object, uint16_t target_player)
 	uint8_t angle = 0, timer = 0;
 	uint16_t direction = 0, ignored16 = 0, ignored16_2 = 0, ignored16_3 = 0;
 	uint8_t timer_2 = 0, heading = 0, state = 0, timer_3 = 0;
-	uint16_t target = 0, target_2 = 0, player_x = 0, ball_x = 0, dx = 0, x_difference = 0, distance = 0, z_speed = 0, raised_z_speed = 0;
+	uint16_t target = 0, target_2 = 0, player_x = 0, ball_x = 0, dx = 0, x_difference = 0, distance = 0, z_speed = 0, t1 = 0;
 
 	timer_2 = OBJECT(object)->timer;
 	OBJECT(object)->timer = timer_2 - 1u;
@@ -108,8 +110,8 @@ uint16_t boss_ball_fly_out(uint16_t object, uint16_t target_player)
 	if (distance >= 0x20u)
 	{
 		z_speed = OBJECT(object)->z_speed;
-		raised_z_speed = z_speed + 0x40u;
-		OBJECT(object)->z_speed = raised_z_speed;
+		t1 = (random_number & 0x3Fu) + z_speed;
+		OBJECT(object)->z_speed = t1;
 	}
 	return target_player;
 }
@@ -166,7 +168,7 @@ uint16_t boss_ball_home_in(uint16_t object, uint16_t states)
 /* Pulls the ball down; where it lands, or when its time is up, it bursts with its hit box and a sound. */
 uint16_t boss_ball_land(uint16_t object, uint16_t u)
 {
-	uint32_t negative = 0, landed = 0;
+	uint32_t zero = 0, negative = 0, overflow = 0, landed = 0;
 	uint16_t command = 0, floor_cell = 0, ignored16 = 0, ignored16_2 = 0;
 	uint8_t state = 0, timer = 0, timer_2 = 0;
 	uint16_t z_speed = 0;
@@ -184,7 +186,7 @@ uint16_t boss_ball_land(uint16_t object, uint16_t u)
 			OBJECT(object)->y_speed = 0;
 			OBJECT(object)->z_speed = 0;
 			command = 0x6C00u;
-			vector_queue_sound(command);
+			vector_queue_sound(command, &zero, &negative, &overflow, &landed);
 			OBJECT(object)->kind = 4u;
 			OBJECT(object)->animation = 0x80u;
 			state = OBJECT(object)->state;
@@ -210,7 +212,7 @@ uint16_t boss_ball_land(uint16_t object, uint16_t u)
 	OBJECT(object)->y_speed = 0;
 	OBJECT(object)->z_speed = 0;
 	command = 0x6C00u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &landed);
 	OBJECT(object)->kind = 4u;
 	OBJECT(object)->animation = 0x80u;
 	state = OBJECT(object)->state;
@@ -304,21 +306,22 @@ uint16_t dreamland_boss_shadow_follow(uint16_t object)
 }
 
 /* Sets the kind BB chain holder up with a 128 frames' wait. */
-void chain_holder_setup(uint16_t object)
+uint16_t chain_holder_setup(uint16_t object)
 {
-	uint16_t setup = 0;
+	uint16_t u = 0;
 	uint8_t state = 0;
 
-	setup = chain_holder_object_setup_ADDRESS;
-	vector_object_setup(object, setup);
+	u = chain_holder_object_setup_ADDRESS;
+	vector_object_setup(object, u);
 	OBJECT(object)->timer = 0x80u;
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;
+	return u;
 }
 
 /* Counts the wait down, then sets direct page 7C and puts out its chain of balls (4F80 type FF), held by
    it. */
-void chain_holder_put_out_chain(uint16_t object)
+uint16_t chain_holder_put_out_chain(uint16_t object, uint16_t u)
 {
 	uint32_t slot_found = 0;
 	uint16_t chain = 0, ignored16 = 0, ignored16_2 = 0;
@@ -327,7 +330,7 @@ void chain_holder_put_out_chain(uint16_t object)
 	timer = OBJECT(object)->timer;
 	OBJECT(object)->timer = timer - 1u;
 	if (timer != 1u)
-		return;
+		return u;
 	boss_arrived = 1u;
 	leftover_y = chain_holder_put_out_chain_child_ADDRESS;
 	vector_spawn_child(object, &ignored16, &chain, &ignored16_2, &slot_found);
@@ -335,18 +338,18 @@ void chain_holder_put_out_chain(uint16_t object)
 		OBJECT(chain)->target = object;
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;
+	return chain;
 }
 
 /* Every 256 frames starts its animation again and faces the nearest player. */
-void chain_holder_watch(uint16_t object)
+uint16_t chain_holder_watch(uint16_t object, uint16_t nearest_player)
 {
 	uint8_t attributes = 0;
-	uint16_t nearest_player = 0;
 	uint8_t animation = 0;
 	uint16_t holder_x = 0, player_x = 0;
 
 	if ((uint8_t)frame_count != 0u)
-		return;
+		return nearest_player;
 	animation = OBJECT(object)->animation;
 	OBJECT(object)->animation = animation | 0x80u;
 	nearest_player = vector_choose_nearest_player(object);
@@ -357,6 +360,7 @@ void chain_holder_watch(uint16_t object)
 	else
 		attributes = 0u;
 	OBJECT(object)->attributes = attributes;
+	return nearest_player;
 }
 
 /* Turns the chain's piece over when its holder (field 38) turns. */
@@ -412,11 +416,12 @@ void dreamland_boss_chain_pop(uint16_t object)
 /* Bursts the piece with a sound. */
 void dreamland_boss_chain_pop_start(uint16_t object)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 	uint8_t action_step = 0;
 
 	command = 0x6C00u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	OBJECT(object)->flags = 0x80u;
 	OBJECT(object)->kind = 0xD1u;
 	OBJECT(object)->animation = 0x85u;
@@ -780,7 +785,7 @@ void dreamland_boss_chain_head_setup(uint16_t object)
 	OBJECT(object)->attributes = (attributes & 0xCFu) | 0x10u;
 	OBJECT(object)->enemy_class = -1;
 	OBJECT(object)->dreamland_boss_chain_head.path_loops = 2u;
-	OBJECT(object)->dreamland_boss_chain_head.path = 0x79F3u;
+	OBJECT(object)->dreamland_boss_chain_head.path = 0x7938u;
 	parameter = OBJECT(object)->parameter;
 	box_y_offset = object_1a_chain_links[(int8_t)((uint32_t)parameter << 1) / 2].box_y_offset;
 	OBJECT(object)->box_dy = box_y_offset;
@@ -791,7 +796,7 @@ void dreamland_boss_chain_head_setup(uint16_t object)
 	OBJECT(object)->dreamland_boss_chain_head.holder_attributes = attributes_2;
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;
-	leftover_y = 0x79F3u;
+	leftover_y = 0x7938u;
 }
 
 /* Moves the head along its path: each record a direction and a distance (mirrored as its holder faces)
@@ -903,6 +908,7 @@ void dreamland_boss_chain_head_choose_lash(uint16_t object)
 /* Counts the wait down, then makes the head able to hit and hurt, with a sound. */
 void dreamland_boss_chain_head_lash(uint16_t object)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 	uint8_t timer = 0, attributes = 0, state = 0;
 
@@ -918,7 +924,7 @@ void dreamland_boss_chain_head_lash(uint16_t object)
 	OBJECT(object)->attributes = attributes | 0x83u;
 	OBJECT(object)->animation_flags = 0x80u;
 	command = 0x6700u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;
 	dreamland_boss_chain_head_follow_path(object);
@@ -928,6 +934,7 @@ void dreamland_boss_chain_head_lash(uint16_t object)
    path. */
 void dreamland_boss_chain_head_withdraw(uint16_t object)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 	uint8_t lash_time = 0, sound_time = 0, lash_time_2 = 0, attributes = 0;
 
@@ -936,7 +943,7 @@ void dreamland_boss_chain_head_withdraw(uint16_t object)
 	if (lash_time == sound_time)
 	{
 		command = 0x6A00u;
-		vector_queue_sound(command);
+		vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	}
 	lash_time_2 = OBJECT(object)->dreamland_boss_chain_head.lash_time;
 	OBJECT(object)->dreamland_boss_chain_head.lash_time = lash_time_2 - 1u;
@@ -956,8 +963,9 @@ void dreamland_boss_chain_head_withdraw(uint16_t object)
 /* Puts the head on the path that pulls it back in (object_1a_dive_path). */
 void dreamland_boss_chain_head_retract(uint16_t object)
 {
+	OBJECT(object)->flags = 0x80u;
 	OBJECT(object)->dreamland_boss_chain_head.path_loops = 0xFFu;
-	OBJECT(object)->dreamland_boss_chain_head.path = 0x7D72u;
+	OBJECT(object)->dreamland_boss_chain_head.path = 0x7CB7u;
 	OBJECT(object)->state = 1u;
 	dreamland_boss_chain_head_follow_path(object);
 }
@@ -1040,4 +1048,359 @@ void chain_link_offset(uint16_t direction_and_distance)
 	direction = quarter;
 	if (quarter != 0u && direction != 0xC0u)
 		chain_link_dx = 0u - chain_link_dx;
+}
+
+uint16_t sub_0354BD(uint16_t object)
+{
+	uint32_t negative = 0;
+	uint8_t a = 0;
+	uint16_t d = 0, setup = 0, u = 0;
+	uint8_t parameter = 0, t2 = 0, attributes = 0, t3 = 0, parameter_2 = 0, parameter_3 = 0, state = 0;
+	uint16_t t1 = 0;
+
+	setup = chain_link_offset_table_5_ADDRESS;
+	vector_object_setup(object, setup);
+	OBJECT(object)->flags = 0x88u;
+	parameter = OBJECT(object)->parameter;
+	u = 0x7F34u + (int8_t)(((uint32_t)parameter << 1) << 1);
+	t1 = DATA16(u);
+	OBJECT(object)->kind = (uint8_t)(t1 >> 8u);
+	OBJECT(object)->animation = (uint8_t)t1;
+	t2 = mem_read8(u + 2u);
+	OBJECT(object)->per_kind_3E = t2;
+	attributes = OBJECT(object)->attributes;
+	t3 = mem_read8(u + 3u);
+	OBJECT(object)->attributes = (attributes & 0x30u) | t3;
+	OBJECT(object)->z_speed = 0x600;
+	parameter_2 = OBJECT(object)->parameter;
+	if (parameter_2 != 0xEu)
+	{
+		d = 0u;
+		vector_floor_at_offset(object, &d, &negative);
+		a = (uint8_t)(d >> 8);
+		OBJECT(object)->floor_z = (OBJECT(object)->floor_z & 0xFF00u) | ((((a & 0xFu) << 1) << 1) << 1 & 0xFFu);
+	}
+	else
+	{
+		OBJECT(object)->floor_z = 0u;
+		OBJECT(object)->attributes = 0x10u;
+		OBJECT(object)->x_speed = 0x400;
+	}
+	u = chain_link_offset_table_ADDRESS;
+	parameter_3 = OBJECT(object)->parameter;
+	OBJECT(object)->parameter = chain_link_offset_table[(int8_t)parameter_3];
+	state = OBJECT(object)->state;
+	OBJECT(object)->state = state + 1u;
+	return u;
+}
+
+void sub_035520(uint16_t object)
+{
+	uint32_t zero = 0, negative = 0, overflow = 0, landed = 0;
+	uint16_t command = 0;
+	uint8_t per_kind_3E = 0;
+
+	landed = vector_apply_gravity(object);
+	if (landed == 0u)
+		return;
+	OBJECT(object)->x_speed = 0;
+	command = 0x2000u;
+	vector_queue_sound(command, &zero, &negative, &overflow, &landed);
+	per_kind_3E = OBJECT(object)->per_kind_3E;
+	OBJECT(object)->type = per_kind_3E;
+	OBJECT(object)->state = 0u;
+	OBJECT(object)->action = 0u;
+	OBJECT(object)->action_step = 0u;
+}
+
+uint16_t sub_035547(uint16_t object)
+{
+	uint8_t carried = 0;
+	uint16_t setup = 0, u = 0;
+	uint8_t parameter = 0, state = 0;
+
+	setup = chain_link_offset_table_5_ADDRESS;
+	vector_object_setup(object, setup);
+	OBJECT(object)->attributes = 0x10u;
+	u = chain_link_offset_table_3_ADDRESS;
+	parameter = OBJECT(object)->parameter;
+	carried = chain_link_offset_table_3[(int8_t)parameter];
+	OBJECT(object)->carried = carried;
+	if (carried != 0u)
+		OBJECT(object)->flags = 0x40u;
+	state = OBJECT(object)->state;
+	OBJECT(object)->state = state + 1u;
+	sub_035567(object);
+	return u;
+}
+
+void sub_035567(uint16_t object)
+{
+	uint8_t parameter = 0;
+
+	parameter = OBJECT(object)->parameter;
+}
+
+uint16_t sub_035572(uint16_t object)
+{
+	uint16_t u = 0;
+	uint8_t action_step = 0;
+
+	u = chain_link_offset_table_6_ADDRESS;
+	action_step = OBJECT(object)->action_step;
+	switch ((int8_t)(uint8_t)((uint32_t)action_step << 1))
+	{
+	case 0:
+		return sub_03557B(object);
+	case 2:
+		sub_0355AB(object);
+		return u;
+	case 4:
+	case 6:
+		return sub_0355D5(object);
+	case 8:
+		return sub_0355C1(object);
+	case 10:
+		sub_0355D4();
+		return u;
+	}
+	unreachable();
+}
+
+uint16_t sub_03557B(uint16_t object)
+{
+	uint32_t zero = 0, negative = 0, overflow = 0, slot_found = 0;
+	uint16_t command = 0, ignored16 = 0, ignored16_2 = 0, object_2 = 0;
+	uint8_t carried = 0, parameter = 0, action_step = 0;
+
+	OBJECT(object)->flags = 0x80u;
+	carried = OBJECT(object)->carried;
+	if (carried != 0u)
+	{
+		OBJECT(object)->kind = 4u;
+		OBJECT(object)->animation = 0x80u;
+	}
+	else
+	{
+		OBJECT(object)->kind = 0x12u;
+		OBJECT(object)->animation = 0x98u;
+	}
+	command = 0x1C00u;
+	vector_queue_sound(command, &zero, &negative, &overflow, &slot_found);
+	leftover_y = chain_link_offset_table_4_ADDRESS;
+	vector_spawn_child(object, &ignored16, &object_2, &ignored16_2, &slot_found);
+	if (slot_found)
+	{
+		parameter = OBJECT(object)->parameter;
+		OBJECT(object_2)->parameter = parameter;
+	}
+	action_step = OBJECT(object)->action_step;
+	OBJECT(object)->action_step = action_step + 1u;
+	return object_2;
+}
+
+void sub_0355AB(uint16_t object)
+{
+	uint8_t animation_flags = 0;
+
+	animation_flags = OBJECT(object)->animation_flags;
+	if (animation_flags & 1u)
+		OBJECT(object)->flags = 0u;
+}
+
+uint16_t sub_0355C1(uint16_t object)
+{
+	uint16_t u = 0;
+	uint8_t state = 0;
+
+	u = chain_link_offset_table_5_ADDRESS;
+	vector_object_setup(object, u);
+	OBJECT(object)->flags = 0x40u;
+	OBJECT(object)->attributes = 0x10u;
+	state = OBJECT(object)->state;
+	OBJECT(object)->state = state + 1u;
+	sub_0355D4();
+	return u;
+}
+
+void sub_0355D4(void)
+{
+}
+
+uint16_t sub_0355D5(uint16_t object)
+{
+	uint16_t u = 0;
+	uint8_t parameter = 0;
+
+	u = chain_link_offset_table_13_ADDRESS;
+	parameter = OBJECT(object)->parameter;
+	switch ((int8_t)(uint8_t)((uint32_t)parameter << 1))
+	{
+	case 0:
+		return sub_0355DE(object);
+	case 2:
+		return sub_0355EC(object);
+	case 4:
+		return sub_0355FA(object);
+	case 6:
+	case 8:
+		return sub_035616(object);
+	case 10:
+		return sub_035629(object);
+	case 12:
+		return sub_03563D(object, u);
+	case 14:
+		sub_035671();
+		return u;
+	case 16:
+		sub_03561F(object);
+		return u;
+	case 18:
+		sub_035520(object);
+		return u;
+	}
+	unreachable();
+}
+
+uint16_t sub_0355DE(uint16_t object)
+{
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
+	uint16_t command = 0, ignored16 = 0, ignored16_2 = 0, ignored16_3 = 0, u = 0;
+
+	leftover_y = chain_link_offset_table_8_ADDRESS;
+	vector_spawn_child(object, &ignored16, &ignored16_2, &ignored16_3, &carry);
+	leftover_y = chain_link_offset_table_9_ADDRESS;
+	vector_spawn_child(object, &ignored16, &u, &ignored16_3, &carry);
+	command = 0x1C00u;
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
+	OBJECT(object)->flags = 0u;
+	return u;
+}
+
+uint16_t sub_0355EC(uint16_t object)
+{
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
+	uint16_t command = 0, ignored16 = 0, ignored16_2 = 0, ignored16_3 = 0, u = 0;
+
+	leftover_y = chain_link_offset_table_10_ADDRESS;
+	vector_spawn_child(object, &ignored16, &ignored16_2, &ignored16_3, &carry);
+	leftover_y = chain_link_offset_table_11_ADDRESS;
+	vector_spawn_child(object, &ignored16, &u, &ignored16_3, &carry);
+	command = 0x1C00u;
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
+	OBJECT(object)->flags = 0u;
+	return u;
+}
+
+uint16_t sub_0355FA(uint16_t object)
+{
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
+	uint16_t command = 0, ignored16 = 0, ignored16_2 = 0, u = 0;
+
+	leftover_y = chain_link_offset_table_12_ADDRESS;
+	vector_spawn_child(object, &ignored16, &u, &ignored16_2, &carry);
+	command = 0x1C00u;
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
+	OBJECT(object)->flags = 0u;
+	return u;
+}
+
+uint16_t sub_035616(uint16_t object)
+{
+	uint16_t u = 0;
+	uint8_t action_step = 0;
+
+	for (;;)
+	{
+		u = chain_link_offset_table_15_ADDRESS;
+		action_step = OBJECT(object)->action_step;
+		switch ((int8_t)(uint8_t)((uint32_t)action_step << 1))
+		{
+		case 0:
+			sub_03561F(object);
+			return u;
+		case 2:
+			break;
+		case -16:
+			return sub_0355DE(object);
+		case -14:
+			return sub_0355EC(object);
+		case -12:
+			return sub_0355FA(object);
+		case -10:
+		case -8:
+			continue;
+		case -6:
+			return sub_035629(object);
+		case -4:
+			return sub_03563D(object, u);
+		case -2:
+			sub_035671();
+			return u;
+		}
+		break;
+	}
+	sub_035520(object);
+	return u;
+}
+
+void sub_03561F(uint16_t object)
+{
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
+	uint16_t command = 0;
+	uint8_t action_step = 0;
+
+	command = 0x1C00u;
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
+	action_step = OBJECT(object)->action_step;
+	OBJECT(object)->action_step = action_step + 1u;
+}
+
+uint16_t sub_035629(uint16_t object)
+{
+	uint16_t u = 0;
+	uint8_t state = 0;
+
+	u = chain_link_offset_table_16_ADDRESS;
+	vector_object_setup(object, u);
+	OBJECT(object)->flags = 0x80u;
+	OBJECT(object)->attributes = 0x10u;
+	state = OBJECT(object)->state;
+	OBJECT(object)->state = state + 1u;
+	return u;
+}
+
+uint16_t sub_03563D(uint16_t object, uint16_t u)
+{
+	uint32_t negative = 0;
+	uint8_t a = 0, animation = 0;
+	uint16_t d = 0, u_2 = 0;
+	uint8_t animation_flags = 0, parameter = 0, state = 0;
+
+	animation_flags = OBJECT(object)->animation_flags;
+	if ((animation_flags & 1u) == 0u)
+	{
+		sub_035671();
+		return u;
+	}
+	OBJECT(object)->flags = 0xC0u;
+	OBJECT(object)->kind = 9u;
+	u_2 = chain_link_offset_table_17_ADDRESS;
+	parameter = OBJECT(object)->parameter;
+	animation = chain_link_offset_table_17[(int8_t)parameter];
+	OBJECT(object)->animation = animation;
+	OBJECT(object)->parameter = animation & 0x7Fu;
+	OBJECT(object)->per_kind_3E = 0x27u;
+	d = 0u;
+	vector_floor_at_offset(object, &d, &negative);
+	a = (uint8_t)(d >> 8);
+	OBJECT(object)->floor_z = (OBJECT(object)->floor_z & 0xFF00u) | ((((a & 0xFu) << 1) << 1) << 1 & 0xFFu);
+	state = OBJECT(object)->state;
+	OBJECT(object)->state = state + 1u;
+	sub_035671();
+	return u_2;
+}
+
+void sub_035671(void)
+{
 }

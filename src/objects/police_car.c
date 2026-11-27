@@ -3,7 +3,7 @@
  *    Description: the police car that drives into stage 1 and stage 2
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    11-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -57,11 +57,12 @@ uint16_t police_car_hit_steps(uint16_t object)
 /* Plays sound 6300 and the car's hit animation. */
 void police_car_hit(uint16_t object)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 	uint8_t action_step = 0;
 
 	command = 0x6300u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	OBJECT(object)->animation = 0x85u;
 	action_step = OBJECT(object)->action_step;
 	OBJECT(object)->action_step = action_step + 1u;
@@ -323,6 +324,7 @@ uint16_t police_car_door_open(uint16_t object, uint16_t states)
 /* When the door's animation ends, takes it away with sound 2200. */
 void police_car_door_vanish(uint16_t object)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 	uint8_t animation_flags = 0;
 
@@ -331,5 +333,5 @@ void police_car_door_vanish(uint16_t object)
 		return;
 	OBJECT(object)->flags = 0u;
 	command = 0x2200u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 }

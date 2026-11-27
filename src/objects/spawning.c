@@ -3,7 +3,7 @@
  *    Description: the stage's spawns by the scroll, the free-slot search, child objects, the enemy limit
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    11-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -13,7 +13,7 @@
 
 /* At a stage's start: points the spawns at the scene's spawn list, puts in the spawns already due, and
    runs the four object lists once. */
-uint32_t start_stage_objects(uint32_t left_caller)
+void start_stage_objects(void)
 {
 	uint16_t ignored16 = 0;
 	uint8_t old_enemy_count = 0;
@@ -25,11 +25,10 @@ uint32_t start_stage_objects(uint32_t left_caller)
 	set_lines(window_bank);
 	spawn_next = mem_read16(spawn_list_places[(int8_t)((uint8_t)((uint32_t)scene << 1)) / 2]);
 	spawn_stage_objects();
-	left_caller = run_enemies(left_caller);
-	run_list_1_objects(&ignored16, &left_caller);
+	run_enemies(0u);
+	run_list_1_objects(ignored16);
 	run_child_objects(ignored16);
 	run_stage_event();
-	return left_caller;
 }
 
 /* Puts in every spawn of the scene's list the camera has reached (its x within 336 pixels past the

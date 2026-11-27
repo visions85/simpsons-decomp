@@ -24,7 +24,7 @@ import simpsons_rom as rom  # noqa: E402,F401
 
 ROOT = Path(__file__).resolve().parents[1]
 GAME = "The Simpsons (arcade, Konami 1991)"     # in the generated files' headers
-ROM_SET_TITLE = "The Simpsons (simpsons, 4 Players World, set 1)"
+ROM_SET_TITLE = rom.SET_TITLE
 CPU = "053248"                                  # Konami's 6809-derived CPU (MAME's konami_cpu_device)
 BINARY = "simpsons"                             # its executables: simpsons_game_headless, simpsons_headless
 GUARD = "SIMPSONS"                              # the generated headers' include guards: SIMPSONS_GAME_H...
@@ -43,19 +43,30 @@ BANK_SHADOW = 0x0E
 TRANSLATOR = "konami_cpu.translate"
 FRAME_WAITS = (0x0789D1, 0x078817, 0x078882)
 FIRQ_POINT = 0x078F7A
+if rom.JAPAN:
+    # simpsons2pj's (tools/port_world.py: the same instructions, moved): 0784B5 BMI $84A0, 078317 BNE $8314, 078371
+    # BEQ $836B; the IRQ handler's LBEQ $8B78 at 078A8D
+    FRAME_WAITS = (0x0784B5, 0x078317, 0x078371)
+    FIRQ_POINT = 0x078A8D
 # The game's code the board puts its own in place of (runtime/src/board_code.c): where it starts, the board's function,
 # and where the game's code goes on after it. The boot's ROM test adds up the program's chips, which the game does not
 # have: the board gives the sums the program keeps for good chips.
 REPLACED_CODE = {0x078E68: ("sum_rom_bytes", 0x078E7A)}
+if rom.JAPAN:
+    # simpsons2pj's loop also reads the watchdog (TST $1FCA) when U comes to 4000, at its top (07894C CMPU #$4000):
+    # the board's function does too
+    REPLACED_CODE = {0x07894C: ("sum_rom_bytes", 0x078967)}
 # The direct page: the boot sets it to 48 at 07871B (LDA #$48; PUSHS A; PULLS DP), before any instruction reads through
 # it, and nothing changes it after (an interrupt's RTI pulls the 48 it pushed): <$xx is the work RAM at 48xx
 DIRECT_PAGE = 0x48
-DIRECT_PAGE_SET = 0x07871B
+DIRECT_PAGE_SET = 0x07821B if rom.JAPAN else 0x07871B
 
 # The decompiled program (tools/decompile.py: konami_cpu/decompile.py; it runs on runtime/src/game_program.c): the
 # frame waits by name (simpsons/frame.h), and when src/ was first written
 DECOMPILER = "konami_cpu.decompile"
 FRAME_WAIT_NAMES = {0x89D1: "SIMPSONS_FRAME_WAIT", 0x8817: "SIMPSONS_BOOT_WAIT", 0x8882: "SIMPSONS_SWITCH_WAIT"}
+if rom.JAPAN:
+    FRAME_WAIT_NAMES = {0x84B5: "SIMPSONS_FRAME_WAIT", 0x8317: "SIMPSONS_BOOT_WAIT", 0x8371: "SIMPSONS_SWITCH_WAIT"}
 DECOMPILED = "06-11-2026"
 # The noise meter (tools/noise_report.py): the 053248's registers, which the C names its values after until a line
 # names them (a, b, d, x, y, u), and the names made of an address (sub_078E68, unused_020686) counted as such
@@ -130,7 +141,7 @@ RECORDS_BEFORE = 1
 # the data the fixed program reads in the window of a bank it chose by a table, whatever the bank: the sprite engine
 # (079AE9) reads the animation set index at 6000 of the bank animation_sets gives the object's kind (079B11 "LDB ,U+;
 # STB <$0E; SETLN <$0E", 079B3E "LDU #$6000; CLRA; LDU D,U")
-WINDOW_ELEMENTS = {0x079AE9: {0x6000: "animation_set_index"}}
+WINDOW_ELEMENTS = {(0x0795E6 if rom.JAPAN else 0x079AE9): {0x6000: "animation_set_index"}}
 # The objects: 0x60 bytes each, 33 of them one after another from 4A40 (symbols.txt's struct object): the 4 players'
 # (4A40 + C0 x player, each with its partner at +60: 07D30C "LDU #$4A40") and the 4 lists the objects' dispatchers run
 # (object_lists, 07EFF8: 4D40 x 6, 4F80 x 8, 5280 x 10, 5640 x 1, each list right after the one before). The

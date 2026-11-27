@@ -3,7 +3,7 @@
  *    Description: the records' handlers and the chips: the YM2151's registers, patches, volumes, pitches, keys, LFO and pan; the K053260's voices
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    11-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the Z80 sound program decompiled into C by
@@ -24,7 +24,7 @@ void stop_channel(uint16_t channel)
 	z80_block(48);
 	CHANNEL(channel)->sound = 0u;
 	CHANNEL(channel)->priority = 0u;
-	handler = channel_idle_ADDRESS;
+	handler = 0xCC3u;
 	set_channel_handler(handler, channel);
 }
 
@@ -99,7 +99,7 @@ void load_patch(uint16_t patch, uint16_t channel)
 	uint16_t fm_write = 0;
 
 	z80_block(36);
-	if (CHANNEL(channel)->chip_channel >= 8u)
+	if (z80_read8((uint16_t)(channel + 0x40u)) >= 8u)
 	{
 		pcm_load_patch(patch, channel);
 		return;
@@ -110,7 +110,7 @@ void load_patch(uint16_t patch, uint16_t channel)
 	fast_release(channel);
 	z80_block(50);
 	connection = FM_PATCH(patch)->connection;
-	CHANNEL(channel)->connection = connection;
+	z80_write8((uint16_t)(channel + 0x46u), connection);
 	fm_write = 0x2000u | connection;
 	write_fm_channel_register(fm_write, channel);
 	z80_block(37);
@@ -119,7 +119,7 @@ void load_patch(uint16_t patch, uint16_t channel)
 	write_fm_channel_register(fm_write, channel);
 	z80_block(69);
 	patch++;
-	CHANNEL(channel)->m1_total_level = FM_PATCH(patch - 0x2u)->m1_total_level;
+	z80_write8((uint16_t)(channel + 0x47u), FM_PATCH(patch - 0x2u)->m1_total_level);
 	patch++;
 	fm_write = 0x8000u | FM_PATCH(patch - 0x3u)->m1_attack;
 	write_fm_channel_register(fm_write, channel);
@@ -134,7 +134,7 @@ void load_patch(uint16_t patch, uint16_t channel)
 	z80_block(56);
 	patch++;
 	m1_release = FM_PATCH(patch - 0x6u)->m1_release;
-	CHANNEL(channel)->m1_release = m1_release;
+	z80_write8((uint16_t)(channel + 0x4Bu), m1_release);
 	fm_write = 0xE000u | m1_release;
 	write_fm_channel_register(fm_write, channel);
 	z80_block(37);
@@ -143,7 +143,7 @@ void load_patch(uint16_t patch, uint16_t channel)
 	write_fm_channel_register(fm_write, channel);
 	z80_block(69);
 	patch++;
-	CHANNEL(channel)->c1_total_level = FM_PATCH(patch - 0x8u)->c1_total_level;
+	z80_write8((uint16_t)(channel + 0x48u), FM_PATCH(patch - 0x8u)->c1_total_level);
 	patch++;
 	fm_write = 0x9000u | FM_PATCH(patch - 0x9u)->c1_attack;
 	write_fm_channel_register(fm_write, channel);
@@ -158,7 +158,7 @@ void load_patch(uint16_t patch, uint16_t channel)
 	z80_block(56);
 	patch++;
 	c1_release = FM_PATCH(patch - 0xCu)->c1_release;
-	CHANNEL(channel)->c1_release = c1_release;
+	z80_write8((uint16_t)(channel + 0x4Cu), c1_release);
 	fm_write = 0xF000u | c1_release;
 	write_fm_channel_register(fm_write, channel);
 	z80_block(37);
@@ -167,7 +167,7 @@ void load_patch(uint16_t patch, uint16_t channel)
 	write_fm_channel_register(fm_write, channel);
 	z80_block(69);
 	patch++;
-	CHANNEL(channel)->m2_total_level = FM_PATCH(patch - 0xEu)->m2_total_level;
+	z80_write8((uint16_t)(channel + 0x49u), FM_PATCH(patch - 0xEu)->m2_total_level);
 	patch++;
 	fm_write = 0x8800u | FM_PATCH(patch - 0xFu)->m2_attack;
 	write_fm_channel_register(fm_write, channel);
@@ -182,7 +182,7 @@ void load_patch(uint16_t patch, uint16_t channel)
 	z80_block(56);
 	patch++;
 	m2_release = FM_PATCH(patch - 0x12u)->m2_release;
-	CHANNEL(channel)->m2_release = m2_release;
+	z80_write8((uint16_t)(channel + 0x4Du), m2_release);
 	fm_write = 0xE800u | m2_release;
 	write_fm_channel_register(fm_write, channel);
 	z80_block(37);
@@ -191,7 +191,7 @@ void load_patch(uint16_t patch, uint16_t channel)
 	write_fm_channel_register(fm_write, channel);
 	z80_block(69);
 	patch++;
-	CHANNEL(channel)->c2_total_level = FM_PATCH(patch - 0x14u)->c2_total_level;
+	z80_write8((uint16_t)(channel + 0x4Au), FM_PATCH(patch - 0x14u)->c2_total_level);
 	patch++;
 	fm_write = 0x9800u | FM_PATCH(patch - 0x15u)->c2_attack;
 	write_fm_channel_register(fm_write, channel);
@@ -205,7 +205,7 @@ void load_patch(uint16_t patch, uint16_t channel)
 	write_fm_channel_register(fm_write, channel);
 	z80_block(56);
 	c2_release = FM_PATCH(patch - 0x17u)->c2_release;
-	CHANNEL(channel)->c2_release = c2_release;
+	z80_write8((uint16_t)(channel + 0x4Eu), c2_release);
 	fm_write = 0xF800u | c2_release;
 	write_fm_channel_register(fm_write, channel);
 	z80_block(10);
@@ -222,32 +222,32 @@ void pcm_load_patch(uint16_t patch, uint16_t channel)
 	uint16_t saved_patch = 0;
 
 	z80_block(255);
-	keys = pcm_keys & CHANNEL(channel)->pcm.key_mask;
-	pcm_keys = keys;
+	keys = unk_F3C3 & z80_read8((uint16_t)(channel + 0x4Cu));
+	unk_F3C3 = keys;
 	z80_write8(PCM_FC28, keys);
 	saved_patch = patch;
 	sample_entry = PCM_PATCH(patch)->sample * 2u * 2u * 2u + samples_ADDRESS;
-	move_block(sample_entry, CHANNEL(channel)->pcm.registers, 7u, 1u);
-	modes = pcm_modes & CHANNEL(channel)->pcm.kadpcm_mask;
+	move_block(sample_entry, z80_read16((uint16_t)(channel + 0x4Au)), 7u, 1u);
+	modes = unk_F3C4 & z80_read8((uint16_t)(channel + 0x4Eu));
 	if (SAMPLE(sample_entry)->kadpcm & 1u)
 	{
 		z80_block(19);
-		modes |= CHANNEL(channel)->pcm.kadpcm_bit;
+		modes |= z80_read8((uint16_t)(channel + 0x4Fu));
 	}
 	z80_block(110);
-	pcm_modes = modes;
+	unk_F3C4 = modes;
 	z80_write8(PCM_FC2A, modes);
 	pcm_patch = saved_patch + 1u;
-	CHANNEL(channel)->pcm.level = PCM_PATCH(pcm_patch - 0x1u)->level;
-	CHANNEL(channel)->pcm.decay_step = PCM_PATCH(pcm_patch - 0x1u)->decay_step;
+	z80_write8((uint16_t)(channel + 0x46u), PCM_PATCH(pcm_patch - 0x1u)->level);
+	z80_write8((uint16_t)(channel + 0x47u), PCM_PATCH(pcm_patch - 0x1u)->decay_step);
 	update_volume(channel);
 }
 
 /* The record's volume (an attenuation: 0 the loudest, 7F silent), then update_volume. */
-void set_volume(uint16_t channel, uint8_t volume)
+void set_volume(uint16_t channel, uint8_t a)
 {
 	z80_block(19);
-	CHANNEL(channel)->volume = volume;
+	z80_write8((uint16_t)(channel + 0x45u), a);
 	update_volume(channel);
 }
 
@@ -255,7 +255,7 @@ void set_volume(uint16_t channel, uint8_t volume)
    the carriers' (carrier_masks, by the algorithm in connection); on the K053260, pcm_update_volume. */
 void update_volume(uint16_t channel)
 {
-	uint8_t c1_total_level = 0, c2_total_level = 0, m1_total_level = 0, m2_total_level = 0;
+	uint8_t decay = 0, decay_step = 0, level = 0, m2_total_level = 0;
 	uint16_t carriers = 0, fm_write = 0;
 
 	z80_block(36);
@@ -265,22 +265,22 @@ void update_volume(uint16_t channel)
 		return;
 	}
 	z80_block(108);
-	carriers = carrier_masks[CHANNEL(channel)->connection & 7u];
-	m1_total_level = CHANNEL(channel)->m1_total_level;
+	carriers = carrier_masks[CHANNEL(channel)->pcm.level & 7u];
+	decay_step = CHANNEL(channel)->pcm.decay_step;
 	fm_write = 0x6000u;
-	carriers = write_operator_level(fm_write, carriers, channel, m1_total_level);
+	carriers = write_operator_level(fm_write, carriers, channel, decay_step);
 	z80_block(43);
 	m2_total_level = CHANNEL(channel)->m2_total_level;
 	fm_write = 0x6800u;
 	carriers = write_operator_level(fm_write, carriers, channel, m2_total_level);
 	z80_block(43);
-	c1_total_level = CHANNEL(channel)->c1_total_level;
+	decay = CHANNEL(channel)->pcm.decay;
 	fm_write = 0x7000u;
-	carriers = write_operator_level(fm_write, carriers, channel, c1_total_level);
+	carriers = write_operator_level(fm_write, carriers, channel, decay);
 	z80_block(26);
-	c2_total_level = CHANNEL(channel)->c2_total_level;
+	level = (uint8_t)CHANNEL(channel)->pcm.registers;
 	fm_write = 0x7800u;
-	write_operator_level(fm_write, carriers, channel, c2_total_level);
+	write_operator_level(fm_write, carriers, channel, level);
 }
 
 /* One operator's total level: the volume added (at most 7F) when the carriers' mask says it is a
@@ -357,7 +357,7 @@ void set_pitch(uint16_t pitch, uint16_t channel)
 	uint8_t unwrapped_note = 0;
 
 	z80_block(36);
-	if (CHANNEL(channel)->chip_channel >= 8u)
+	if (z80_read8((uint16_t)(channel + 0x40u)) >= 8u)
 	{
 		pcm_set_pitch(pitch, channel);
 		return;
@@ -382,29 +382,29 @@ void set_pitch(uint16_t pitch, uint16_t channel)
 /* A K053260 voice's pitch registers. */
 void pcm_set_pitch(uint16_t pitch, uint16_t channel)
 {
-	uint16_t registers = 0, voice_pitch = 0;
+	uint16_t hl = 0, voice_pitch = 0;
 
 	z80_block(72);
 	voice_pitch = pitch;
-	registers = CHANNEL(channel)->pcm.registers;
-	z80_write16(registers, voice_pitch);
+	hl = z80_read16((uint16_t)(channel + 0x4Au));
+	z80_write16(hl, voice_pitch);
 }
 
 /* Keys the record's channel on: on the YM2151 its four operators; on the K053260, pcm_key_on. */
 void key_on(uint16_t channel)
 {
-	uint8_t chip_channel = 0;
+	uint8_t a = 0;
 	uint16_t fm_write = 0;
 
 	z80_block(36);
-	chip_channel = CHANNEL(channel)->chip_channel;
-	if (chip_channel >= 8u)
+	a = z80_read8((uint16_t)(channel + 0x40u));
+	if (a >= 8u)
 	{
 		pcm_key_on(channel);
 		return;
 	}
 	z80_block(28);
-	fm_write = 0x800u | chip_channel | 0x78u;
+	fm_write = 0x800u | a | 0x78u;
 	write_fm_register(fm_write);
 }
 
@@ -416,41 +416,41 @@ void pcm_key_on(uint16_t channel)
 	uint8_t keys = 0;
 
 	z80_block(37);
-	if ((pcm_keyed & CHANNEL(channel)->pcm.key_bit) != 0u)
+	if ((unk_F3C7 & z80_read8((uint16_t)(channel + 0x4Du))) != 0u)
 	{
 		z80_cycles(6);
 		return;
 	}
 	z80_block(165);
-	keys = pcm_keys & CHANNEL(channel)->pcm.key_mask;
-	pcm_keys = keys;
+	keys = unk_F3C3 & z80_read8((uint16_t)(channel + 0x4Cu));
+	unk_F3C3 = keys;
 	z80_write8(PCM_FC28, keys);
-	pcm_keyed |= CHANNEL(channel)->pcm.key_bit;
-	keys = pcm_keys | CHANNEL(channel)->pcm.key_bit;
-	pcm_keys = keys;
+	unk_F3C7 |= z80_read8((uint16_t)(channel + 0x4Du));
+	keys = unk_F3C3 | z80_read8((uint16_t)(channel + 0x4Du));
+	unk_F3C3 = keys;
 	z80_write8(NMI_ARM_FA00, keys);
 	z80_halt();
 	z80_block(42);
 	z80_write8(PCM_FC28, keys);
-	CHANNEL(channel)->pcm.decay = 0u;
+	z80_write8((uint16_t)(channel + 0x48u), 0u);
 	update_volume(channel);
 }
 
 /* Keys the record's channel off: on the YM2151 its four operators; on the K053260, pcm_key_off. */
 void key_off(uint16_t channel)
 {
-	uint8_t chip_channel = 0;
+	uint8_t a = 0;
 	uint16_t fm_write = 0;
 
 	z80_block(36);
-	chip_channel = CHANNEL(channel)->chip_channel;
-	if (chip_channel >= 8u)
+	a = z80_read8((uint16_t)(channel + 0x40u));
+	if (a >= 8u)
 	{
 		pcm_key_off(channel);
 		return;
 	}
 	z80_block(21);
-	fm_write = 0x800u | chip_channel;
+	fm_write = 0x800u | a;
 	write_fm_register(fm_write);
 }
 
@@ -458,13 +458,13 @@ void key_off(uint16_t channel)
 void pcm_key_off(uint16_t channel)
 {
 	z80_block(37);
-	if ((pcm_keyed & CHANNEL(channel)->pcm.key_bit) == 0u)
+	if ((unk_F3C7 & z80_read8((uint16_t)(channel + 0x4Du))) == 0u)
 	{
 		z80_cycles(6);
 		return;
 	}
 	z80_block(55);
-	pcm_keyed &= CHANNEL(channel)->pcm.key_mask;
+	unk_F3C7 &= z80_read8((uint16_t)(channel + 0x4Cu));
 }
 
 /* On the YM2151 the four operators' release at its fastest; on the K053260, pcm_fast_release. */
@@ -473,7 +473,7 @@ void fast_release(uint16_t channel)
 	uint16_t fm_write = 0;
 
 	z80_block(36);
-	if (CHANNEL(channel)->chip_channel >= 8u)
+	if (z80_read8((uint16_t)(channel + 0x40u)) >= 8u)
 	{
 		pcm_fast_release(channel);
 		return;
@@ -496,7 +496,7 @@ void fast_release(uint16_t channel)
 void pcm_fast_release(uint16_t channel)
 {
 	z80_block(29);
-	CHANNEL(channel)->pcm.decay = 0x7Fu;
+	z80_write8((uint16_t)(channel + 0x48u), 0x7Fu);
 }
 
 /* Unused: puts a YM2151 channel's release rates back as its patch had them (after fast_release). */
@@ -548,7 +548,7 @@ void set_lfo_am_depth(uint8_t depth)
    nothing on the K053260. */
 void set_channel_pm_sensitivity(uint16_t channel, uint8_t sensitivity)
 {
-	uint8_t bits = 0, lfo_sensitivity = 0;
+	uint8_t a = 0, bits = 0;
 	uint16_t fm_write = 0;
 
 	z80_block(58);
@@ -557,15 +557,15 @@ void set_channel_pm_sensitivity(uint16_t channel, uint8_t sensitivity)
 	sensitivity = ((uint32_t)sensitivity << 1) | (sensitivity >> 7);
 	sensitivity = ((uint32_t)sensitivity << 1) | (sensitivity >> 7);
 	bits = ((uint32_t)sensitivity << 1) | (sensitivity >> 7);
-	if (CHANNEL(channel)->chip_channel >= 8u)
+	if (z80_read8((uint16_t)(channel + 0x40u)) >= 8u)
 	{
 		z80_cycles(6);
 		return;
 	}
 	z80_block(70);
-	lfo_sensitivity = (CHANNEL(channel)->lfo_sensitivity & 3u) | bits;
-	CHANNEL(channel)->lfo_sensitivity = lfo_sensitivity;
-	fm_write = 0x3800u | lfo_sensitivity;
+	a = (z80_read8((uint16_t)(channel + 0x4Fu)) & 3u) | bits;
+	z80_write8((uint16_t)(channel + 0x4Fu), a);
+	fm_write = 0x3800u | a;
 	write_fm_channel_register(fm_write, channel);
 }
 
@@ -573,20 +573,20 @@ void set_channel_pm_sensitivity(uint16_t channel, uint8_t sensitivity)
    nothing on the K053260. */
 void set_channel_am_sensitivity(uint16_t channel, uint8_t sensitivity)
 {
-	uint8_t bits = 0, lfo_sensitivity = 0;
+	uint8_t a = 0, bits = 0;
 	uint16_t fm_write = 0;
 
 	z80_block(42);
 	bits = sensitivity & 3u;
-	if (CHANNEL(channel)->chip_channel >= 8u)
+	if (z80_read8((uint16_t)(channel + 0x40u)) >= 8u)
 	{
 		z80_cycles(6);
 		return;
 	}
 	z80_block(70);
-	lfo_sensitivity = (CHANNEL(channel)->lfo_sensitivity & 0x70u) | bits;
-	CHANNEL(channel)->lfo_sensitivity = lfo_sensitivity;
-	fm_write = 0x3800u | lfo_sensitivity;
+	a = (z80_read8((uint16_t)(channel + 0x4Fu)) & 0x70u) | bits;
+	z80_write8((uint16_t)(channel + 0x4Fu), a);
+	fm_write = 0x3800u | a;
 	write_fm_channel_register(fm_write, channel);
 }
 
@@ -615,52 +615,52 @@ void set_lfo_waveform(uint8_t waveform)
    pcm_pans_2. */
 void set_pan(uint16_t channel, uint8_t pan)
 {
-	uint8_t bits = 0, chip_channel = 0, connection = 0, pans = 0;
+	uint8_t a = 0, bits = 0, pans = 0;
 	uint16_t fm_write = 0;
 
 	z80_block(40);
 	bits = pan;
-	chip_channel = CHANNEL(channel)->chip_channel;
-	if (chip_channel >= 8u)
+	a = z80_read8((uint16_t)(channel + 0x40u));
+	if (a >= 8u)
 	{
 		z80_block(10);
-		if (chip_channel == 8u)
+		if (a == 8u)
 		{
 			z80_block(60);
-			pans = (pcm_pans_1 & 0x38u) | bits;
-			pcm_pans_1 = pans;
+			pans = (unk_F3C5 & 0x38u) | bits;
+			unk_F3C5 = pans;
 			z80_write8(PCM_FC2C, pans);
 			return;
 		}
 		z80_block(17);
-		if (chip_channel == 9u)
+		if (a == 9u)
 		{
 			z80_block(84);
-			pans = (pcm_pans_1 & 7u) | ((((uint32_t)bits << 1) << 1) << 1);
-			pcm_pans_1 = pans;
+			pans = (unk_F3C5 & 7u) | ((((uint32_t)bits << 1) << 1) << 1);
+			unk_F3C5 = pans;
 			z80_write8(PCM_FC2C, pans);
 			return;
 		}
 		z80_block(17);
-		if (chip_channel == 0xAu)
+		if (a == 0xAu)
 		{
 			z80_block(60);
-			pans = (pcm_pans_2 & 0x38u) | bits;
-			pcm_pans_2 = pans;
+			pans = (unk_F3C6 & 0x38u) | bits;
+			unk_F3C6 = pans;
 			z80_write8(PCM_FC2D, pans);
 			return;
 		}
 		z80_block(84);
-		pans = (pcm_pans_2 & 7u) | ((((uint32_t)bits << 1) << 1) << 1);
-		pcm_pans_2 = pans;
+		pans = (unk_F3C6 & 7u) | ((((uint32_t)bits << 1) << 1) << 1);
+		unk_F3C6 = pans;
 		z80_write8(PCM_FC2D, pans);
 		return;
 	}
 	z80_block(86);
 	bits = (bits >> 1) | ((uint32_t)bits << 7);
-	connection = (CHANNEL(channel)->connection & 0x3Fu) | (bits >> 1) | ((uint32_t)bits << 7);
-	CHANNEL(channel)->connection = connection;
-	fm_write = 0x2000u | connection;
+	a = (z80_read8((uint16_t)(channel + 0x46u)) & 0x3Fu) | (bits >> 1) | ((uint32_t)bits << 7);
+	z80_write8((uint16_t)(channel + 0x46u), a);
+	fm_write = 0x2000u | a;
 	write_fm_channel_register(fm_write, channel);
 }
 
@@ -681,14 +681,14 @@ void noise_off(uint16_t channel)
 }
 
 /* Unused: on FM_7, the YM2151's noise on at the frequency given (register 0F). */
-void noise_on(uint16_t channel, uint8_t noise_frequency)
+void noise_on(uint16_t ix, uint8_t noise_frequency)
 {
 	uint8_t noise = 0;
 	uint16_t fm_write = 0;
 
 	z80_block(42);
 	noise = noise_frequency | 0x80u;
-	if (CHANNEL(channel)->chip_channel != 7u)
+	if (z80_read8((uint16_t)(ix + 0x40u)) != 7u)
 	{
 		z80_cycles(6);
 		return;
@@ -703,18 +703,18 @@ void noise_on(uint16_t channel, uint8_t noise_frequency)
 uint32_t pcm_voice_playing(uint16_t channel)
 {
 	uint32_t voice_ended = 0;
-	uint8_t chip_channel = 0;
+	uint8_t a = 0;
 
 	z80_block(31);
-	chip_channel = CHANNEL(channel)->chip_channel;
-	voice_ended = (uint8_t)(chip_channel - 8u) == 0u;
-	if (chip_channel < 8u)
+	a = z80_read8((uint16_t)(channel + 0x40u));
+	voice_ended = (uint8_t)(a - 8u) == 0u;
+	if (a < 8u)
 	{
 		z80_cycles(6);
 		return voice_ended;
 	}
 	z80_block(42);
-	voice_ended = (z80_read8(PCM_FC29) & CHANNEL(channel)->pcm.key_bit) == 0u;
+	voice_ended = (z80_read8(PCM_FC29) & z80_read8((uint16_t)(channel + 0x4Du))) == 0u;
 	return voice_ended;
 }
 
@@ -726,8 +726,8 @@ uint8_t next_pointer_byte(void)
 	uint16_t pointer = 0;
 
 	z80_block(53);
-	pointer = byte_pointer;
+	pointer = unk_F3C8;
 	value = z80_read8(pointer);
-	byte_pointer = IN_PAGE(pointer, (uint8_t)(pointer + 1u));
+	unk_F3C8 = IN_PAGE(pointer, (uint8_t)(pointer + 1u));
 	return value;
 }

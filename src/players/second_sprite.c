@@ -3,7 +3,7 @@
  *    Description: each player's second sprite (balloons, thrown things)
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    22-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -76,7 +76,7 @@ void player_second_sprite_run(uint16_t object)
 	switch ((int8_t)(uint8_t)((uint32_t)parameter << 1))
 	{
 	case 0:
-	case 22:
+	case 26:
 		player_update_class(object);
 		return;
 	case 2:
@@ -101,6 +101,8 @@ void player_second_sprite_run(uint16_t object)
 		player_second_sprite_fly(object);
 		return;
 	case 16:
+	case 22:
+	case 24:
 		player_second_sprite_throw_fast(object);
 		return;
 	case 18:
@@ -109,10 +111,10 @@ void player_second_sprite_run(uint16_t object)
 	case 20:
 		player_second_sprite_throw_slow(object);
 		return;
-	case 24:
+	case 28:
 		player_second_sprite_overhead(object);
 		return;
-	case 26:
+	case 30:
 		player_second_sprite_off(object);
 		return;
 	}
@@ -167,7 +169,7 @@ void player_second_sprite_throw_fast(uint16_t object)
 	uint16_t damage = 0, x_speed = 0;
 
 	OBJECT(object + 0x60u)->flags = 0xC0u;
-	damage = 0x411u;
+	damage = 0xC11u;
 	x_speed = 0xA00u;
 	player_second_sprite_throw(x_speed, object, damage);
 }
@@ -179,7 +181,7 @@ void player_second_sprite_throw_slow(uint16_t object)
 
 	OBJECT(object + 0x60u)->flags = 0xC8u;
 	damage = 0x811u;
-	x_speed = 0x300u;
+	x_speed = 0x600u;
 	player_second_sprite_throw(x_speed, object, damage);
 }
 

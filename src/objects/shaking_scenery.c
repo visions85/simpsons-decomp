@@ -3,7 +3,7 @@
  *    Description: the scenery that shakes when hit, and what falls off it
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    11-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -90,10 +90,9 @@ uint16_t shaken_object_wait(uint16_t object)
 void shaken_object_fall(uint16_t object)
 {
 	uint32_t landed = 0;
-	uint16_t ignored16 = 0;
 	uint8_t state = 0;
 
-	vector_apply_gravity(object, &ignored16, &landed);
+	landed = vector_apply_gravity(object);
 	if (landed)
 	{
 		OBJECT(object)->flags = 0x88u;
@@ -108,9 +107,9 @@ void shaken_object_fall(uint16_t object)
 uint16_t shaken_object_land(uint16_t object, uint16_t states)
 {
 	uint32_t negative = 0, carry = 0;
-	uint16_t chaser = 0, child_object = 0, floor_cell = 0, ignored16 = 0;
+	uint16_t chaser = 0, child_object = 0, floor_cell = 0;
 
-	vector_apply_gravity(object, &ignored16, &carry);
+	carry = vector_apply_gravity(object);
 	if (carry == 0u)
 		return states;
 	OBJECT(object)->x_speed = 0;
@@ -313,11 +312,12 @@ uint16_t shaking_scenery_shake_steps(uint16_t object)
 /* Plays sound 4800 and the shake's first animation. */
 void shaking_scenery_shake(uint16_t object)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 	uint8_t shake_animation = 0, action_step = 0;
 
 	command = 0x4800u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	shake_animation = OBJECT(object)->shaking_scenery.shake_animation_1;
 	OBJECT(object)->animation = shake_animation;
 	action_step = OBJECT(object)->action_step;
@@ -327,6 +327,7 @@ void shaking_scenery_shake(uint16_t object)
 /* After the first animation, the second; at its mark, sound 0C01. */
 void shaking_scenery_shake_second(uint16_t object)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 	uint8_t animation_flags = 0, shake_animation = 0, action_step = 0, animation_flags_2 = 0;
 
@@ -343,7 +344,7 @@ void shaking_scenery_shake_second(uint16_t object)
 	if ((animation_flags_2 & 2u) == 0u)
 		return;
 	command = 0xC01u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 }
 
 /* After the second animation, the third. */
@@ -473,7 +474,7 @@ uint16_t shaking_scenery_hit_steps(uint16_t object)
 /* Lets out the next food of its pattern (sound 1C00); after the fifth it can take no more. */
 uint16_t shaking_scenery_drop_food(uint16_t object)
 {
-	uint32_t slot_found = 0;
+	uint32_t zero = 0, negative = 0, overflow = 0, slot_found = 0;
 	uint8_t food_parameter = 0, pattern_byte = 0;
 	uint16_t command = 0, food = 0, food_data = 0, ignored16 = 0;
 	uint8_t standing_animation = 0, action = 0, food_left = 0, food_left_2 = 0, food_flags = 0;
@@ -484,7 +485,7 @@ uint16_t shaking_scenery_drop_food(uint16_t object)
 	if (slot_found == 0u)
 	{
 		command = 0x1C00u;
-		vector_queue_sound(command);
+		vector_queue_sound(command, &zero, &negative, &overflow, &slot_found);
 		standing_animation = OBJECT(object)->shaking_scenery.standing_animation;
 		OBJECT(object)->animation = standing_animation + 1u;
 		OBJECT(object)->timer = 0x20u;
@@ -513,7 +514,7 @@ uint16_t shaking_scenery_drop_food(uint16_t object)
 	hit_by = OBJECT(object)->hit_by;
 	OBJECT(food)->behaviour = hit_by;
 	command = 0x1C00u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &slot_found);
 	standing_animation = OBJECT(object)->shaking_scenery.standing_animation;
 	OBJECT(object)->animation = standing_animation + 1u;
 	OBJECT(object)->timer = 0x20u;
@@ -538,4 +539,13 @@ void shaking_scenery_recover(uint16_t object)
 		OBJECT(object)->flags = 0xC0u;
 		OBJECT(object)->action = 0u;
 	}
+}
+
+void sub_02D51E(uint16_t object)
+{
+	uint8_t animation_flags = 0;
+
+	animation_flags = OBJECT(object)->animation_flags;
+	if (animation_flags & 1u)
+		OBJECT(object)->flags = 0u;
 }

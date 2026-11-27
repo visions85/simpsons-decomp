@@ -3,7 +3,7 @@
  *    Description: the bomb the goons throw
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    11-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -18,7 +18,7 @@ uint16_t goon_bomb(uint16_t object, uint8_t state)
 	uint16_t state_handlers = 0;
 
 	state_2 = (uint8_t)state;
-	state_handlers = 0x7F49u;
+	state_handlers = hat_goon_throw_end_table_ADDRESS;
 	switch ((int8_t)(uint8_t)((uint32_t)state_2 << 1))
 	{
 	case 0:
@@ -56,7 +56,7 @@ uint16_t goon_bomb_broken(uint16_t object)
 
 	for (;;)
 	{
-		step_handlers = 0x7F51u;
+		step_handlers = goon_bomb_broken_table_ADDRESS;
 		action_step = OBJECT(object)->action_step;
 		switch ((int8_t)(uint8_t)((uint32_t)action_step << 1))
 		{
@@ -120,6 +120,8 @@ uint16_t goon_bomb_set_up(uint16_t object)
 	vector_object_setup(object, setup);
 	OBJECT(object)->z_speed = 0x200;
 	OBJECT(object)->x_speed = 0x200;
+	if ((uint8_t)frame_count & 1u)
+		OBJECT(object)->x_speed = 0x400;
 	parent = OBJECT(object)->parent;
 	object_2 = parent;
 	attributes = OBJECT(object_2)->attributes;
@@ -138,11 +140,11 @@ uint16_t goon_bomb_set_up(uint16_t object)
    sound 6F00. */
 void goon_bomb_fly(uint16_t object)
 {
-	uint32_t carry = 0;
-	uint16_t command = 0, ignored16 = 0;
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
+	uint16_t command = 0;
 	uint8_t state = 0;
 
-	vector_apply_gravity(object, &ignored16, &carry);
+	carry = vector_apply_gravity(object);
 	if (carry == 0u)
 		return;
 	OBJECT(object)->x_speed = 0;
@@ -154,7 +156,7 @@ void goon_bomb_fly(uint16_t object)
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;
 	command = 0x6F00u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 }
 
 /* Exploding (state 2): its flags back to 80, then waits for the explosion's end. */

@@ -82,7 +82,8 @@ enum
 /* The inputs, as MAME's ports have them: every bit active low but the EEPROM's */
 enum
 {
-	SIMPSONS_COIN1 = 0x01, SIMPSONS_COIN2 = 0x02, SIMPSONS_COIN3 = 0x04, SIMPSONS_COIN4 = 0x08
+	SIMPSONS_COIN1 = 0x01, SIMPSONS_COIN2 = 0x02, SIMPSONS_COIN3 = 0x04, SIMPSONS_COIN4 = 0x08,
+	SIMPSONS_SERVICE1 = 0x10       /* 1F80 bit 4: the 2 Players cabinets' service coin (MAME's simpsn2p ports) */
 };
 enum
 {

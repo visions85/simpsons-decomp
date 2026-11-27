@@ -1,0 +1,114 @@
+diff --git a/decompiler/emit.py b/decompiler/emit.py
+index 26591f2..6918b45 100644
+--- a/decompiler/emit.py
++++ b/decompiler/emit.py
+@@ -1327,7 +1327,9 @@ class FunctionWriter:
+     def slot_name(self, node):
+         if node.offset == 0:
+             if self.entry not in self.emitter.needs_return_address:
+-                raise EmitError(f"{self.function.name}: reads its return address")
++                origin = getattr(self.current, "origin", None)
++                where = f" (at {origin:06X})" if isinstance(origin, int) else ""
++                raise EmitError(f"{self.function.name}: reads its return address{where}")
+             return "return_address"
+         if node.offset > 0:
+             raise EmitError(f"{self.function.name}: reads its caller's stack at {node.offset:+d}")
+@@ -1370,7 +1372,8 @@ class FunctionWriter:
+             return f"{memory.ROM_MACRO}{bits}({self.printer.any(field[2]).text})", False, False
+         if field is not None and field[0] == "global":
+             # through a pointer to a variable: as the variable
+-            own = self.own_variable(field[1], bits)
++            # (an address the code works out, a table's base plus an index: an element of the family's own table)
++            own = self.own_variable(field[1], bits) if isinstance(field[1], int) else self.own_element(field[1], bits)
+             return own if own is not None else self.emitter.memory.access(field[1], bits, self.exact, indexed=True)
+         if field is not None:
+             text, signed = self.field_access(field, bits)
+@@ -1405,6 +1408,8 @@ class FunctionWriter:
+         items = self.emitter.memory.scoped.get(self.global_family) if self.global_family else None
+         if not items:
+             return None
++        if not isinstance(address, int):
++            return None     # (an address the code works out: own_element's)
+         item = items.get(address)
+         if item is not None and item.bits == bits:
+             return (f"{item.name}[0]" if item.indexed else item.name), item.signed, True
+diff --git a/decompiler/memory.py b/decompiler/memory.py
+index 6916cda..9469843 100644
+--- a/decompiler/memory.py
++++ b/decompiler/memory.py
+@@ -408,6 +408,21 @@ class Memory:
+             return name if byte == 0 and bits == array.bits else cprint.part(bits, name, byte, array.bits)
+         return None
+ 
++    @staticmethod
++    def summand(text):
++        """'text' as it can follow a '+': in parentheses when an operator that binds less than '+' is at its top
++        level (a shift, a bitwise operation, a comparison, ?:), which "base + x >> 1" would give the base too"""
++        depth = 0
++        for position, character in enumerate(text):
++            if character in "([":
++                depth += 1
++            elif character in ")]":
++                depth -= 1
++            elif depth == 0 and (character in "&|^?" or text.startswith(("<<", ">>", "==", "!=", "<=", ">=", "< ", "> "),
++                                                                           position)):
++                return f"({text})"
++        return text
++
+     def access(self, address, bits, index_text, indexed=False):
+         """C for an access of 'bits' at 'address' (an IR expression): (text, signed, is RAM) or None. The
+         text is an lvalue for work RAM and an rvalue for the ROM. 'index_text' prints an index. With
+@@ -466,7 +481,7 @@ class Memory:
+         if base == VARIABLES and isinstance(loaded, ir.Load):
+             # R25 plus an offset the code reads from a table (direction_to_player_offsets): the variable
+             # that many bytes into the variables
+-            return f"RAM{bits}(GAME_VARIABLES + {index_text(rest)})", False, True
++            return f"RAM{bits}(GAME_VARIABLES + {self.summand(index_text(rest))})", False, True
+         if base not in items:
+             found = self.element(items, base)
+             following = items.get(base + bits // 8)
+@@ -479,21 +494,21 @@ class Memory:
+             # an index from an element of an array past its first (the scrolls of the second tile layer)
+             array, number, byte = found
+             if byte == 0 and index is not None and array.bits == bits:
+-                return self.indexed_text(items, array, f"{number} + {index_text(index)}"), array.signed, lvalue
++                return self.indexed_text(items, array, f"{number} + {self.summand(index_text(index))}"), array.signed, lvalue
+             narrow = element_index(rest, array.bits) if byte == 0 and array.bits < bits and lvalue else None
+             if narrow is not None:
+                 # several elements at once, as the original's one wider access (AS32(video_registers[32 +
+                 # index * 2u]): two halfword registers cleared together)
+-                return cprint.part(bits, self.indexed_text(items, array, f"{number} + {index_text(narrow)}"), 0,
++                return cprint.part(bits, self.indexed_text(items, array, f"{number} + {self.summand(index_text(narrow))}"), 0,
+                                    array.bits), False, lvalue
+             if LOADED_TABLES and not lvalue:
+-                return f"TABLE{bits}({array.name}, 0x{base - array.address:X}u + {index_text(rest)})", False, False
++                return f"TABLE{bits}({array.name}, 0x{base - array.address:X}u + {self.summand(index_text(rest))})", False, False
+             macro = (ram_macro if lvalue else ROM_MACRO) + str(bits)
+-            return f"{macro}({array.name}_ADDRESS + 0x{base - array.address:X}u + {index_text(rest)})", False, lvalue
++            return f"{macro}({array.name}_ADDRESS + 0x{base - array.address:X}u + {self.summand(index_text(rest))})", False, lvalue
+         item = items[base]
+         if base == VARIABLES:
+             macro = (ram_macro if lvalue else ROM_MACRO) + str(bits)
+-            return f"{macro}(GAME_VARIABLES + {index_text(rest)})", False, lvalue
++            return f"{macro}(GAME_VARIABLES + {self.summand(index_text(rest))})", False, lvalue
+         if index is not None and item.bits == bits:
+             return self.indexed_text(items, item, index_text(index)), item.signed, lvalue
+         if LOADED_TABLES and not lvalue:
+@@ -501,7 +516,7 @@ class Memory:
+             return f"TABLE{bits}({item.name}, {index_text(rest)})", False, False
+         macro = (ram_macro if lvalue else ROM_MACRO) + str(bits)
+         start = "GAME_VARIABLES" if base == VARIABLES else f"{item.name}_ADDRESS"
+-        return f"{macro}({start} + {index_text(rest)})", False, lvalue
++        return f"{macro}({start} + {self.summand(index_text(rest))})", False, lvalue
+ 
+     def named_read(self, base, rest, bits, index, index_text):
+         """C for a read of a loaded table at 'base' plus 'rest' that access() finds no element for (UNBOUNDED_READS):
+@@ -516,7 +531,7 @@ class Memory:
+             outer = self.tables.get(start)
+             if outer is not None and start + outer.bits // 8 > base:
+                 # (a byte into an element: the high byte of pcm_effect_handlers' entry)
+-                return f"TABLE{bits}({outer.name}, 0x{base - start:X}u + {index_text(rest)})", False, False
++                return f"TABLE{bits}({outer.name}, 0x{base - start:X}u + {self.summand(index_text(rest))})", False, False
+         after = self.table_after(base)
+         if after is None:
+             return None

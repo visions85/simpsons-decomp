@@ -3,7 +3,7 @@
  *    Description: the stage events: holding the scroll, the waves of enemies
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    11-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -12,7 +12,7 @@
 #include "game.h"
 
 /* Puts in one or two of bank 19's list 1 type FB objects (two from difficulty 3), then waits. */
-void cleared_wave_start(uint16_t object)
+uint16_t cleared_wave_start(uint16_t object)
 {
 	uint32_t slot_found = 0;
 	uint16_t child = 0, ignored16 = 0, ignored16_2 = 0;
@@ -27,8 +27,7 @@ void cleared_wave_start(uint16_t object)
 	{
 		state = OBJECT(object)->state;
 		OBJECT(object)->state = state + 1u;
-		cleared_wave_wait(object);
-		return;
+		return cleared_wave_wait(object, child);
 	}
 	leftover_y = cleared_wave_child_2_ADDRESS;
 	vector_spawn_child(object, &ignored16, &child, &ignored16_2, &slot_found);
@@ -36,31 +35,32 @@ void cleared_wave_start(uint16_t object)
 		OBJECT(child)->behaviour = object;
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;
-	cleared_wave_wait(object);
+	return cleared_wave_wait(object, child);
 }
 
 /* Holds the scroll until no enemy is left, then changes the palette, plays sound 9300 and puts in two
    goons. */
-void cleared_wave_wait(uint16_t object)
+uint16_t cleared_wave_wait(uint16_t object, uint16_t u)
 {
-	uint32_t slot_found = 0;
-	uint16_t command = 0, ignored16 = 0, ignored16_2 = 0, ignored16_3 = 0;
+	uint32_t zero = 0, negative = 0, overflow = 0, slot_found = 0;
+	uint16_t command = 0, ignored16 = 0, ignored16_2 = 0, ignored16_3 = 0, u_2 = 0;
 	uint8_t enemies_in_play = 0;
 
 	enemies_in_play = io_read8(enemies_present);
 	if (enemies_in_play != 0u)
 	{
 		camera_x_held--;
-		return;
+		return u;
 	}
 	stage_part = 2u;
 	command = 0x9300u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &slot_found);
 	OBJECT(object)->flags = 0u;
 	leftover_y = cleared_wave_child_3_ADDRESS;
 	vector_spawn_child(object, &ignored16, &ignored16_2, &ignored16_3, &slot_found);
 	leftover_y = cleared_wave_child_4_ADDRESS;
-	vector_spawn_child(object, &ignored16, &ignored16_2, &ignored16_3, &slot_found);
+	vector_spawn_child(object, &ignored16, &u_2, &ignored16_3, &slot_found);
+	return u_2;
 }
 
 /* Starts holding the scroll. */

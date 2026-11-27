@@ -3,7 +3,7 @@
  *    Description: clearing the variables of a stage, of a game, and the scores
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    11-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -109,6 +109,7 @@ uint16_t reset_sprites_and_objects(void)
 /* Clears the four players' scores, then the game's variables. */
 uint16_t reset_for_game(void)
 {
+	sub_07BB23();
 	marge_score = 0u;
 	homer_score = 0u;
 	bart_score = 0u;

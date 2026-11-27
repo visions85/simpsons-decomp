@@ -1,0 +1,179 @@
+# The Japanese program's own symbol lines (tools/port_symbols.py): a line here whose name a ported line has takes
+# its place; the others are added after the ported ones. Same format as symbols.txt.
+
+# ======== simpsons2pj's own ========
+# 07B21A "LDY #$E7A3", 07B221 "JSR [A,Y]" (index LDA [#$17,X]): the World set's six player states and one of its own
+# at entry 3 (07B445, kref --jumps in the attract), before the continue countdown: B230 B24E B30E B445 B4C6 B519 B24E
+07E7A3  data  player_status_handlers  record=2 count=7 code=0
+
+# The attract's demos: 4 of 2 players (the World set's: 3 of 4), by direct page 01 less 1 (079BDE "LDX #$E641; LDA <$01;
+# DECA; ASLA; LDX A,X"); a record the players in it (bits, to direct page 50), the frames it plays (to 5800), the step
+# (to direct page 03) and the inputs of each player whose bit is set, in order (079C41 "LDU ,X++"), in bank 2C
+07E641  table  demos[4]  u16 demo
+struct demo 08 rom
+field demo 00 players u8
+field demo 01 frames u16
+field demo 03 step u8
+field demo 04 first_inputs u16 demo_input
+field demo 06 second_inputs u16 demo_input
+
+# The stages' objects by scene: the World set's table at the start of bank 1B, its lists moved
+036000  table  spawn_lists[12]  u16
+036000  file  objects/doors    # the doors that open when the stage reaches them and let out enemies (kinds 0F, 10, 12), the car whose doors let enemies out, the kind-93 passer-by
+
+# The ending's states by 18E0 (022793 "LDX #$7669; LDA $18E0; ASLA; JMP [A,X]"): the World set's 7, moved. Read
+# without a length the analysis takes high_score_icons' last bytes before it (79 7D) for an entry
+023669  data  ending_states  record=2 count=7 code=0
+
+# The jump tables' unused slots (an LBRA to 0000), found as the World set's are (every run of LBRAs at a bank's start
+# and in the fixed program, an entry whose target is 0000): the scenery table has two more, bank 1B's one; banks 19's
+# and 1A's and the fixed table's third have none
+028081  table  goon_jump_table_spare_slots[1]  vector
+02C024  table  scenery_jump_table_spare_slots[2]  vector
+02C033  table  scenery_jump_table_spare_slot_2[1]  vector
+02C03F  table  scenery_jump_table_spare_slot_3[1]  vector
+036021  table  doors_jump_table_spare_slot[1]  vector
+0780F6  table  fixed_jump_table_spare_slot[1]  vector
+07815F  table  fixed_jump_table_spare_slot_2[1]  vector
+
+# The attract's steps by attract_step (07998B "LDX #$E605; LDA <$01; ASLA; JMP [A,X]"): 9 (the World set's 6), the
+# opening 9A27, the four demos (9BBA, each playing demos[attract_step - 1]), then 9A81 9D49 9E07 and the title after a
+# coin, 9E84 (079986 "LDA #$08; STA <$01"); attract_restart (079E80) starts them again at 0
+07E605  data  attract_steps  record=2 count=9 code=0
+
+# The goon's states (07D095 "LDU #$F15A; ASLB; JSR [B,U]"): the World set's 6 (F19C), moved; read without a length the
+# analysis takes the word before it (669A, which the World set's 33CD is not) for an entry
+07F15A  data  goon_states  record=2 count=6 code=0
+
+# The boot's ROM test's adding loop, which the board puts its own in place of (runtime/replaced.txt, game_profile's
+# REPLACED_CODE): its top is 07894C ("CMPU #$4000; BNE; TST $1FCA", the watchdog when U comes to 4000), which
+# add_fixed_bytes (078947) runs into and add_bank_bytes (07893F) branches to; then the World set's adding (078955-078966),
+# the watchdog and a short wait (07896B-078971, A kept)
+07894C  func  add_rom_bytes
+
+# Bank 10's copyright text after speech_balloon_follow ("...NAMI IS A TRADEMARK OF KONAMI INDUSTRY CO.,LTD (C) 1991
+# KONAMI / ALL RIGHTS RESERVED", '#' its end), not in the World set's bank: its last bytes (A7 23) read as the entry
+# before bonus_1_intro_states, which a table of the bonus stages read without a length takes for A723
+021B27  data  bank_10_copyright_text
+
+# The bonus stages' state and step tables (bank 10, the World set's places): their lengths, the next one's start
+# (the World set's lines give none; read without one, the first takes bank_10_copyright_text's last bytes for an entry)
+021B80  data  bonus_1_intro_states  record=2 count=3 code=0
+021B86  data  bonus_1_contest_states  record=2 count=3 code=0
+021B8C  data  bonus_1_contest_start_steps  record=2 count=2 code=0
+021B90  data  bonus_1_contest_play_steps  record=2 count=2 code=0
+021B94  data  bonus_1_finish_steps  record=2 count=5 code=0
+# and three the World set does not name: the balloon's flight by its field 43 (bonus_1_flight, 02052E "LDU #$7B9E; LDA
+# #$43,X; ASLA; JMP [A,U]"), its flying and its popping by its field 44 (020537 "LDU #$7BA2", 0205DE "LDU #$7BAA")
+021B9E  data  bonus_1_flight_states  record=2 count=2 code=0
+021BA2  data  bonus_1_fly_states  record=2 count=4 code=0
+021BAA  data  bonus_1_popped_steps  record=2 count=4 code=0
+021BB2  data  bonus_pan_steps  record=2 count=2 code=0
+021BB6  data  bonus_hint_blink_steps  record=2 count=4 code=0
+021BBE  data  bonus_title_steps  record=2 count=3 code=0
+
+# Bonus 1's results: the four players' places at 48F0-48F3 (the direct page's scratch bytes F0-F3), which the
+# Japanese routine reads by each player's order of stopping (020259 "LDX #$184B; LDA #$02,S; LDA A,X; LDB A,U", U
+# 48F0), where the World set's walks them (LDB ,U+): an array, so that the C can index it. The families that use
+# these bytes their own way keep their own names for them (scoped global lines)
+48F0  var  scratch_f0[4]  u8
+
+# The test mode's ROM check steps by rom_check_step (05EADE "LDX #$7DBF; LDA $5A10; ASLA; JMP [A,X]"): the World set's
+# 13 (7D42), moved. The word after them (E71A, of the sums that follow) is no code in the World program; in this one it
+# falls inside the stage phases' table, decodes, "calls" F2DF and cuts enemy_type_handlers short at type 13
+05FDBF  data  test_rom_check_steps  record=2 count=13 code=0
+
+# The two seats of the Japanese cabinet and the four characters: who plays in each seat (4A38-4A39) and each
+# character's seat (4A3A-4A3D), FF for none (demo_start 079C02 "LDD #$FFFF; STD $4A38; STD $4A3A; STD $4A3C", then
+# 079C67 "LDX #$4A38; LDA <$F2; LDB <$F0; STB A,X" and 079C72 "LDX #$4A3A; LDA <$F0; LDB <$F2; STB A,X");
+# award_enemy_points gives a beaten enemy's points to its hitter's seat (07B6BE "LDU #$4A3A", 07B6DF "LDA A,U", job 3 +
+# the seat)
+4A38  var  seat_characters[2]  u8
+4A3A  var  character_seats[4]  u8
+
+# ======== World routines the Japanese program changed: placed by hand (tools/port_world.py leaves them out) ========
+# Each stage's setup and begin lost the lines the World program starts them with (the setups' "CLR <$6A; LBSR; LBSR;
+# LBSR; LDD #$0000" is now stage_setup_start, the begins' two scroll calls reset_scroll): the rest is the same
+07A689  func  stage_4_begin
+07A8AD  func  stage_6_setup
+07A8CE  func  stage_6_title
+07A8DD  func  stage_6_begin
+07AB6F  func  stage_7_begin
+07AB72  func  stage_7_begin_scene
+# (stage 7's begin_scene ends in a tail of its own, 07ABD3; the World program's palette_effects_overrun, the tail of its
+# stage 4 routine an entry past a table's end would reach, has no counterpart to name)
+drop palette_effects_overrun
+# the ending finishes inside ending_run (07AF07: the screen cleared, song 92 stopped, mode_phase 3: the name entry)
+drop ending_end
+# palette job 6, the World program's but for its end (the same flash every other frame)
+07BAF8  func  palette_job_white_flash
+# the bonus games
+0206A3  func  bonus_draw_timer
+comment bonus_draw_timer Draws the bonuses' timer: its two bytes (seconds and hundredths, BCD) as four big digits at 2161 of the tile RAM, through print_big_digit. In the World program this routine does nothing and the timer is not shown.
+drop unused_bonus_draw_timer_digits
+drop bonus_1_draw_sign
+drop unused_bonus_1_put_sign
+drop bonus_2_draw_sign
+drop unused_bonus_2_put_sign
+drop unused_bonus_rts
+drop unreached_bonus_clear_sign
+drop bonus_reward_winners
+0208F1  func  bonus_mark_players_in_game
+# the stages' title cards count on direct page 0C (the World program's: 05)
+026F27  func  stage_2_title_card
+026F66  func  stage_3_title_card
+026F82  func  stage_3_title_ready_screen
+# objects
+033749  func  rabbit_beaten
+drop item_taken
+038525  func  player_team_jump
+# the test mode's I/O page is always the same one (no row of start buttons to leave out)
+05E180  func  test_io_check_open
+# the controls
+078D6F  func  update_controls
+comment update_controls Updates a seat's controls block at X from the port at U (this frame's, last frame's, the ones newly pressed), then, when a character sits in the seat (seat_characters), copies them into that character's controls: the game's players read their own blocks whatever seat plays them.
+
+# ======== the Japanese program's own routines ========
+# ---- PLAYER SELECT and the seats ----
+07B30E  func  player_select
+comment player_select A seat's state 2, on PLAYER SELECT: counts its count down (60 frames each; in the game's first step the page's own count does it), moves its cursor left or right to the next character no cursor is on, and at a button or the count's end takes the character: its sound and palette, its bits in players_playing and seats_playing, the seat in character_seats, its lives, and the seat's state 3 (playing).
+07B438  func  player_cursor_bit
+comment player_cursor_bit The bit of the character the seat's cursor is on.
+07B43B  func  character_bit
+comment character_bit The bit of character A (1 shifted left A times).
+078CBD  func  seats_reset_cursors
+comment seats_reset_cursors Puts the seats' cursors where they start: the first seat's on Marge, the second's on Homer.
+05EE8A  func  player_select_count
+comment player_select_count The game's first step while a seat is on PLAYER SELECT: counts the page's seconds, shown in both seats' counts, and when they run out presses both seats' buttons for them; with no seat choosing any more, goes on.
+# ---- the stages ----
+07B065  func  stage_setup_start
+comment stage_setup_start What each stage's setup starts with: the gauges off, the objects and the screen cleared, the sound stopped.
+07B0FE  func  reset_scroll
+comment reset_scroll Sets both scrolls to 0.
+07B1E0  func  request_absent_players_palettes
+comment request_absent_players_palettes For each of the four characters not in the game, requests palette set 4D plus its number.
+# ---- big digits ----
+078EF4  func  print_big_digit
+comment print_big_digit Prints the digit in B (its character) as four tiles, two by two, at the tile RAM's X in colour A.
+078165  func  vector_print_big_digit
+comment vector_print_big_digit Jumps to print_big_digit.
+# ---- the enemies' fifth hit reaction (hits of kind 15) ----
+07DACF  func  enemy_knocked_far_forward
+comment enemy_knocked_far_forward An enemy's state 0D, the fifth hit reaction's (hits of kind 15) one way: its steps by B, then the hit box.
+07DABA  func  enemy_knocked_far_forward_start
+comment enemy_knocked_far_forward_start Starts it: thrown forward at speed 4 (the knock forward's: 2), then as the knock forward goes.
+07DB6F  func  enemy_knocked_far_back
+comment enemy_knocked_far_back An enemy's state 0E, the fifth hit reaction's the other way: its steps by B, then the hit box.
+07DB5A  func  enemy_knocked_far_back_start
+comment enemy_knocked_far_back_start Starts it: thrown back at speed 4, then as the knock back goes.
+
+# ---- the seats' variables ----
+# the characters a seat's cursor is on or that play, a bit each (player_select 07B356 "ANDB <$52", 07B373 "ORB <$52"),
+# and the seats that play (07B3E0 "ORB <$53", the seat's bit from its record)
+4852  var  characters_taken  u8
+4853  var  seats_playing  u8
+# The first two player records are the seats' too: 12 bytes more than the World program's (which Bart's and Lisa's
+# keep), read from the seat's record at X: 1B the address of the seat's newly pressed controls (4A32, 4A35), 1D of its
+# cursor's character (4A38, 4A39), 1F of its controls block (4A30, 4A33), 21 and 22 two bytes (01 00, 08 03), 23 the
+# address of the other seat's cursor, 25 of the character it took (49F4, 49F5). They are no fields of struct player
+# here: the structure is the ROM's record, 1B bytes for all four, and the C reads them as PLAYER(player + 0x1B)

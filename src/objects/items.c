@@ -3,7 +3,7 @@
  *    Description: the items and the food lying in the stages, and who brings them
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    11-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -31,10 +31,96 @@ void item_lie(void)
 {
 }
 
-/* Taken: the item goes away. */
-void item_taken(uint16_t object)
+void sub_02E24B(uint16_t object)
 {
 	OBJECT(object)->flags = 0u;
+}
+
+uint16_t sub_02E255(uint16_t object)
+{
+	uint8_t a = 0;
+	uint16_t animation = 0, setup = 0;
+	uint8_t parameter = 0, t4 = 0, attributes = 0, state = 0;
+	uint16_t t1 = 0, t2 = 0, t3 = 0, t5 = 0, x_speed = 0, t6 = 0;
+
+	setup = food_jump_out_setup_ADDRESS;
+	vector_object_setup(object, setup);
+	OBJECT(object)->flags = 0x80u;
+	OBJECT(object)->per_kind_44 = 0x80u;
+	parameter = OBJECT(object)->parameter;
+	animation = (((uint32_t)FOOD_MOVE(food_moves_ADDRESS + (uint8_t)(((parameter & 1u) + 2u) << 1) - 0x8u)->animation << 8u) | FOOD_MOVE(food_moves_ADDRESS + (uint8_t)(((parameter & 1u) + 2u) << 1) - 0x8u)->hit_kind);
+	t1 = mem_read16(animation);
+	OBJECT(object)->animation = (t1 >> 8) | 0x80u;
+	OBJECT(object)->attack = t1;
+	t2 = io_read16(animation + 2u);
+	OBJECT(object)->per_kind_3E = (uint8_t)(t2 >> 8u);
+	OBJECT(object)->per_kind_3F = (uint8_t)t2;
+	t3 = io_read16(animation + 4u);
+	OBJECT(object)->x_speed = t3;
+	t4 = random_number;
+	a = t4 >> 1;
+	if ((t4 & 1u) == 0u)
+		OBJECT(object)->x_speed = (OBJECT(object)->x_speed & 0xFF00u) | (a & 0xFFu);
+	t5 = io_read16(animation + 6u);
+	OBJECT(object)->z_speed = t5;
+	OBJECT(object)->zoom_x = 0x40u;
+	OBJECT(object)->zoom_y = 0x40u;
+	attributes = OBJECT(object)->attributes;
+	OBJECT(object)->attributes = (attributes & 0xCFu) | 0x10u;
+	if ((random_number >> 1) & 1u)
+	{
+		x_speed = OBJECT(object)->x_speed;
+		OBJECT(object)->x_speed = 0u - x_speed;
+	}
+	t6 = food_jump_out_start_table[random_number & 7u];
+	OBJECT(object)->y_speed = t6;
+	OBJECT(object)->per_kind_3C = 3u;
+	state = OBJECT(object)->state;
+	OBJECT(object)->state = state + 1u;
+	leftover_y = food_jump_out_start_table_ADDRESS;
+	return animation;
+}
+
+void sub_02E2C6(uint16_t object)
+{
+	uint32_t negative = 0, landed = 0;
+	uint8_t a = 0;
+	uint16_t d = 0;
+	uint8_t per_kind_3C = 0, per_kind_3C_2 = 0, per_kind = 0;
+	uint16_t z_speed = 0, per_kind_3E = 0, t1 = 0;
+
+	z_speed = OBJECT(object)->z_speed;
+	per_kind_3E = (((uint32_t)OBJECT(object)->per_kind_3E << 8u) | OBJECT(object)->per_kind_3F);
+	t1 = z_speed - per_kind_3E;
+	OBJECT(object)->z_speed = t1;
+	landed = vector_check_landing(object);
+	if (landed)
+	{
+		OBJECT(object)->flags = 0xC0u;
+		per_kind_3C = OBJECT(object)->per_kind_3C;
+		OBJECT(object)->per_kind_3C = per_kind_3C - 1u;
+		if (per_kind_3C == 1u)
+		{
+			OBJECT(object)->x_speed = 0;
+			OBJECT(object)->y_speed = 0;
+			OBJECT(object)->timer = 0x80u;
+			OBJECT(object)->state = 5u;
+			return;
+		}
+		per_kind_3C_2 = OBJECT(object)->per_kind_3C;
+		OBJECT(object)->z_speed = (OBJECT(object)->z_speed & 0xFFu) | (((uint32_t)per_kind_3C_2 << 1 & 0xFFu) << 8u);
+	}
+	per_kind = OBJECT(object)->per_kind_44;
+	if (per_kind == 0u)
+		return;
+	vector_floor_ahead(object, &d, &negative);
+	a = (uint8_t)(d >> 8);
+	if ((int8_t)a < 0)
+	{
+		OBJECT(object)->x_speed = 0;
+		OBJECT(object)->y_speed = 0;
+		OBJECT(object)->per_kind_44 = 0u;
+	}
 }
 
 /* Sets food jumping out: its animation, hit kind, gravity and speeds by its spawn's state, away from
@@ -42,9 +128,9 @@ void item_taken(uint16_t object)
 uint16_t food_jump_out_start(uint16_t object)
 {
 	uint8_t half_roll = 0;
-	uint16_t chosen_move = 0, setup = 0, source = 0;
-	uint8_t parameter = 0, roll = 0, attributes = 0, state = 0;
-	uint16_t animation_and_hit = 0, move_gravity = 0, move_x_speed = 0, move_z_speed = 0, behaviour = 0, source_x = 0, food_x = 0, x_speed = 0;
+	uint16_t chosen_move = 0, object_2 = 0, setup = 0, source = 0;
+	uint8_t parameter = 0, roll = 0, attributes = 0, per_kind_3C = 0, state = 0;
+	uint16_t animation_and_hit = 0, move_gravity = 0, move_x_speed = 0, move_z_speed = 0, behaviour = 0, source_x = 0, food_x = 0, x_speed = 0, parent = 0, t1 = 0;
 
 	setup = food_jump_out_setup_ADDRESS;
 	vector_object_setup(object, setup);
@@ -77,10 +163,16 @@ uint16_t food_jump_out_start(uint16_t object)
 		x_speed = OBJECT(object)->x_speed;
 		OBJECT(object)->x_speed = 0u - x_speed;
 	}
+	parent = OBJECT(object)->parent;
+	object_2 = parent;
+	per_kind_3C = OBJECT(object_2)->per_kind_3C;
+	t1 = food_jump_out_start_table[per_kind_3C & 7u];
+	OBJECT(object)->y_speed = t1;
 	OBJECT(object)->food_jump_out.bounces_left = 3u;
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;
-	return source;
+	leftover_y = food_jump_out_start_table_ADDRESS;
+	return object_2;
 }
 
 /* Falls and bounces three times, lower each time, then lies for 64 frames (states 0 and 1 vanish on
@@ -110,7 +202,8 @@ void food_jump_out_bounce(uint16_t object)
 	if (bounces_left == 1u)
 	{
 		OBJECT(object)->x_speed = 0;
-		OBJECT(object)->timer = 0x40u;
+		OBJECT(object)->y_speed = 0;
+		OBJECT(object)->timer = 0x80u;
 		OBJECT(object)->state = 5u;
 		return;
 	}
@@ -127,12 +220,21 @@ void food_jump_out_expire(uint16_t object)
 	OBJECT(object)->timer = timer - 1u;
 	if (timer == 1u)
 	{
-		OBJECT(object)->kind = 4u;
-		OBJECT(object)->animation = 0x80u;
 		OBJECT(object)->flags = 0x80u;
 		state = OBJECT(object)->state;
 		OBJECT(object)->state = state + 1u;
 	}
+}
+
+void sub_02E3D1(uint16_t object)
+{
+	uint8_t state = 0;
+
+	OBJECT(object)->kind = 4u;
+	OBJECT(object)->animation = 0x80u;
+	state = OBJECT(object)->state;
+	OBJECT(object)->state = state + 1u;
+	food_jump_out_vanish(object);
 }
 
 /* Takes the puff away when its animation ends. */
@@ -172,18 +274,28 @@ void food_lie(void)
 /* Gives the food the hit kind of its animation (what touching it does). */
 uint16_t food_set_hit_kind(uint16_t object)
 {
+	uint8_t a = 0;
 	uint16_t hit_kinds = 0;
 	uint8_t parameter = 0;
 
 	hit_kinds = food_hit_kinds_ADDRESS;
 	parameter = OBJECT(object)->parameter;
-	OBJECT(object)->attack = food_hit_kinds[(parameter & 0x7Fu) >> 1];
+	a = (parameter & 0x7Fu) >> 1;
+	scratch_f0(0) = a;
+	OBJECT(object)->attack = food_hit_kinds[a];
+	a = scratch_f0(0);
+	if (a >= 0xAu && a <= 0xBu)
+	{
+		leftover_y = food_set_hit_kind_table_ADDRESS;
+		vector_set_hit_box(object);
+	}
 	return hit_kinds;
 }
 
 /* Eaten: pops up with sound 2401. */
 void food_eaten(uint16_t object)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 	uint8_t attributes = 0, state = 0;
 
@@ -191,7 +303,7 @@ void food_eaten(uint16_t object)
 	OBJECT(object)->attributes = attributes & 0xBFu;
 	OBJECT(object)->flags = 0x80u;
 	command = 0x2401u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	OBJECT(object)->x_speed = 0;
 	OBJECT(object)->y_speed = -0x80;
 	OBJECT(object)->z_speed = 0x300;
@@ -659,6 +771,7 @@ uint16_t carried_item_start(uint16_t object)
 /* Pops up with sound 2401, then shrinks and vanishes like eaten food. */
 void carried_item_pop(uint16_t object)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 	uint8_t animation = 0, attributes = 0, state = 0;
 
@@ -668,7 +781,7 @@ void carried_item_pop(uint16_t object)
 	OBJECT(object)->attributes = attributes & 0xBFu;
 	OBJECT(object)->flags = 0x80u;
 	command = 0x2401u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	OBJECT(object)->x_speed = 0;
 	OBJECT(object)->y_speed = -0x80;
 	OBJECT(object)->z_speed = 0x100;

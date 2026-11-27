@@ -3,7 +3,7 @@
  *    Description: the attract's export warning (skipped in this set)
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    11-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -11,15 +11,15 @@
  */
 #include "game.h"
 
-/* The attract's export warning step, by mode_phase */
-void attract_warning(uint16_t u)
+/* Unused: would start the export warning, with its palettes and the tile layers' clear */
+void warning_start(uint16_t u, uint8_t d)
 {
 	for (;;)
 	{
 		switch ((int8_t)(uint8_t)((uint32_t)mode_phase << 1))
 		{
 		case 0:
-			warning_skip(u);
+			sub_079E10(u);
 			return;
 		case 2:
 			warning_first_page();
@@ -31,29 +31,32 @@ void attract_warning(uint16_t u)
 			warning_end(u);
 			return;
 		case 8:
-			coin_title_start();
+			sub_079E8D();
 			return;
 		case 10:
 			coin_title_draw();
 			return;
 		case 12:
 			break;
-		case -40:
-			attract_opening_scene(u);
+		case -46:
+			attract_opening_scene(u, d);
 			return;
+		case -44:
+		case -42:
+		case -40:
 		case -38:
-			attract_demo(u);
+			attract_demo(u, d);
 			return;
 		case -36:
-			attract_title(u);
+			attract_title(u, d);
 			return;
 		case -34:
-			attract_high_scores(u);
+			high_scores_start(u, d);
 			return;
 		case -32:
 			continue;
 		case -30:
-			attract_coin_title(u);
+			attract_coin_title(u, d);
 			return;
 		case -28:
 			attract_clear_screen();
@@ -62,7 +65,7 @@ void attract_warning(uint16_t u)
 			attract_wait_clear();
 			return;
 		case -24:
-			attract_opening_run(u);
+			attract_opening_run(u, d);
 			return;
 		case -22:
 			attract_next_scene();
@@ -86,7 +89,7 @@ void attract_warning(uint16_t u)
 			demo_play(u);
 			return;
 		case -8:
-			high_scores_start(u);
+			sub_079D52(u);
 			return;
 		case -6:
 			high_scores_draw_background();
@@ -103,14 +106,7 @@ void attract_warning(uint16_t u)
 	coin_title_blink();
 }
 
-/* Skips the export warning: the step ends at once and the attract starts over */
-void warning_skip(uint16_t palette_job)
-{
-	attract_restart(palette_job);
-}
-
-/* Unused: would start the export warning, with its palettes and the tile layers' clear */
-void warning_start(uint16_t palette_job)
+void sub_079E10(uint16_t palette_job)
 {
 	uint16_t job = 0, request = 0;
 

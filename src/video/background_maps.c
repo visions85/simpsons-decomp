@@ -3,7 +3,7 @@
  *    Description: the tile layers' maps: the edges drawn as they scroll, whole layers, the floor map, tile pictures, the tile banks
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    11-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -282,7 +282,7 @@ uint16_t draw_layer_columns_with_floor_map(uint16_t layer_and_columns)
 
 /* Draws a picture of tiles (tile_pictures) into the tile RAM in its colour, or, with bit 7 of the
    number, blank tiles over its place. */
-void draw_tile_picture(uint16_t picture_number)
+uint16_t draw_tile_picture(uint16_t picture_number)
 {
 	uint8_t colour = 0, number = 0, tile = 0;
 	uint16_t picture = 0, place = 0, places = 0, tile_bytes = 0;
@@ -331,6 +331,7 @@ void draw_tile_picture(uint16_t picture_number)
 		rows_left_before = picture_rows_left;
 		picture_rows_left = rows_left_before - 1u;
 	} while (rows_left_before != 1u);
+	return tile_bytes;
 }
 
 /* For a tile layer's column at its scroll x: its place in the tile RAM, the floor map's column, the

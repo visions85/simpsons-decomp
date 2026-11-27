@@ -3,7 +3,7 @@
  *    Description: stage 7's two scripted scenes
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    11-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -43,13 +43,14 @@ uint16_t stage_7_scene_set_up(void)
 /* Stage 7's scene: waits for the scroll to reach them, then a sound (7A00). */
 void stage_7_scene_wait_scroll(void)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 	uint8_t old_scene_state = 0;
 
 	if ((int16_t)camera_x < 0x9B0)
 		return;
 	command = 0x7A00u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	old_scene_state = io_read8(scene_state);
 	io_write8(scene_state, old_scene_state + 1u);
 }
@@ -169,6 +170,7 @@ void stage_7_scene_wait_train(void)
 /* Stage 7's scene, second track: puts a chain of six linked pairs of objects and plays a sound (8300). */
 void stage_7_scene_put_chain(uint16_t *p_last_link, uint16_t *p_new_object)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0, last_link = 0, link = 0, link_before = 0, new_object = 0, record_number = 0, upper_link = 0;
 	uint16_t saved_link = 0;
 	uint8_t links_left = 0, old_scene_substate = 0;
@@ -201,7 +203,7 @@ void stage_7_scene_put_chain(uint16_t *p_last_link, uint16_t *p_new_object)
 	first_link = io_read16(chain_lead_link);
 	OBJECT(last_link)->stage_7_link.next_link = first_link;
 	command = 0x8300u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	old_scene_substate = io_read8(scene_substate);
 	io_write8(scene_substate, old_scene_substate + 1u);
 	*p_last_link = last_link;

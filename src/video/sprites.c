@@ -3,7 +3,7 @@
  *    Description: the sprite engine: the objects' animations, their moves, the depth sort and their sprites
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    11-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -103,8 +103,7 @@ uint16_t animate_object(uint16_t object)
 	{
 		sprites_2 = OBJECT(object)->sprites;
 		sprites = sprites_2;
-		object = draw_object(object, sprites);
-		return object;
+		return draw_object(object, sprites);
 	}
 	animation_flags = OBJECT(object)->animation_flags;
 	animation_flags_now = animation_flags;
@@ -116,8 +115,8 @@ uint16_t animate_object(uint16_t object)
 		if (frame_time == 0u)
 			return draw_object(object, sprites);
 		object = draw_object(object, sprites);
-		frame_time_was = OBJECT(object)->frame_time;
-		OBJECT(object)->frame_time = frame_time_was - 1u;
+		frame_time_was = mem_read8(object + 8u);
+		mem_write8(object + 8u, frame_time_was - 1u);
 		return object;
 	}
 	if ((animation_flags_now & 0x40u) != 0u)
@@ -125,29 +124,28 @@ uint16_t animate_object(uint16_t object)
 		OBJECT(object)->animation_flags = 0u;
 		return object;
 	}
-	if ((OBJECT(object)->flags & 0x10u) != 0u)
+	if ((OBJECT(object)->flags & 0x10u) == 0u)
 	{
-		sprites_3 = OBJECT(object)->sprites;
-		sprites = sprites_3;
-		frame_time = OBJECT(object)->frame_time;
-		if (frame_time == 0u)
+		frame_time_2 = OBJECT(object)->frame_time;
+		if (frame_time_2 == 0u)
+		{
+			sprites_2 = OBJECT(object)->sprites;
+			sprites = sprites_2;
 			return draw_object(object, sprites);
-		object = draw_object(object, sprites);
-		frame_time_was = OBJECT(object)->frame_time;
-		OBJECT(object)->frame_time = frame_time_was - 1u;
-		return object;
-	}
-	frame_time_2 = OBJECT(object)->frame_time;
-	if (frame_time_2 != 0u)
-	{
+		}
 		frame_time_3 = OBJECT(object)->frame_time;
 		OBJECT(object)->frame_time = frame_time_3 - 1u;
 		OBJECT(object)->animation_flags = 0u;
 		return object;
 	}
-	sprites_2 = OBJECT(object)->sprites;
-	sprites = sprites_2;
+	sprites_3 = OBJECT(object)->sprites;
+	sprites = sprites_3;
+	frame_time = OBJECT(object)->frame_time;
+	if (frame_time == 0u)
+		return draw_object(object, sprites);
 	object = draw_object(object, sprites);
+	frame_time_was = mem_read8(object + 8u);
+	mem_write8(object + 8u, frame_time_was - 1u);
 	return object;
 }
 
@@ -573,13 +571,6 @@ uint16_t draw_object(uint16_t object, uint16_t sprites)
 	object = ((uint32_t)saved_object_high << 8) | saved_object_low;
 	clear_object_sprites(object);
 	return object;
-}
-
-/* Not code of its own: where an entry past the end of story 1's actor steps would lead, the middle of
-   the sprite writer's loop; the game never goes there. */
-void story_1_bart_steps_overrun(void)
-{
-	lost_stack(0x079C00u);
 }
 
 /* Writes the sprites of the frame's list at U for the object into its slots from Y: code, colour,

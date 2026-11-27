@@ -1,0 +1,171 @@
+# The Simpsons (Japan, 2 Players): the decompilation ported from the World set's
+
+This repository is [cheviman/simpsons-decomp](https://github.com/cheviman/simpsons-decomp) (git remote `upstream`,
+MAME's `simpsons`, 4 Players World, set 1) carried over to MAME's `simpsons2pj` (2 Players Japan). Its `symbols.txt`,
+`sound_symbols.txt` and `src/` describe the Japanese programs; upstream's README is still the description of the
+method and of the tools, which are the same.
+
+**No game data is in the repository.** Bring your own ROM sets: both, because the port is made by comparing the two
+programs.
+
+## The two sets
+
+| | `simpsons` (upstream's) | `simpsons2pj` (this repository's) |
+|---|---|---|
+| 053248 program | `072-g02.16c`, `072-g01.17c`, `072-j13.13c`, `072-j12.15c` | `072-s02.16c`, `072-t01.17c`, `072-213.13c`, `072-212.15c` |
+| Z80 sound program | `072-e03.6g` (adds up to 072E) | `072-g03.6g` (adds up to 0720) |
+| EEPROM | `simpsons.12c.nv` | `simpsons2pj.12c.nv` |
+| tiles, sprites, samples | the same eight files | the same eight files |
+
+Put them in `rom/simpsons/` and `rom/simpsons2pj/` (the files, or MAME's merged `simpsons.zip` in `rom/`: its clones'
+files are found by their hashes). `SIMPSONS_SET` chooses the set the tools read, `simpsons2pj` by default;
+`-DSIMPSONS_SET=simpsons2pj` (the default) or `simpsons` builds the board's runtime and the reference for one.
+
+```bash
+python tools/verify_rom.py
+```
+
+```bash
+SIMPSONS_SET=simpsons python tools/verify_rom.py
+```
+
+## How the port is made
+
+The Japanese program is the World one laid out again: most of its code is the same instructions at other places,
+some routines moved to other banks, some changed, some new. Three tools carry upstream's names over:
+
+- `tools/port_world.py` matches every place of the World 053248 program with the Japanese place that holds the same
+  thing. Both programs are walked in step from pairs known to be the same: the Japanese instruction is decoded at its
+  place and has to do what the World one does, the program's own addresses left out; every branch, call and
+  fall-through of a matched pair is the next pair. What is **trusted** goes first and to its end: the vectors, what
+  the code's flow reaches from them, the fixed program's calls into a bank both analyses find selected, and the
+  entries of two tables of code at matched places that have as many entries of their own, by index (the tables of
+  handlers by object type among them, which say where an object went when it changed bank). Only then come the
+  **guesses**: what follows a jump, a routine found by its first instructions in another bank, the code lined up
+  again past a change, code put where its neighbours put it. A guess has to lie between the trusted pairs around it
+  (a bank's routines keep their order; a look-alike further on, another stage's setup, is not it), and a trusted pair
+  takes a guessed one's place. Routines alike in shape are told apart by what is theirs: one that only runs a
+  table's handler by the table, a jump table's slot by where it jumps, the entries of two tables by their place in
+  them. Functions are then placed over their instructions: one whose body is matched inside another Japanese routine
+  than its first instruction goes with its body; one left between two placed neighbours is the Japanese routine left
+  between them, when there is no doubt. Data is placed through the code that names it, then through the pointers of
+  matched data. It writes `build/port/`: `places.txt` (every place `symbols.txt` names), `functions.txt` (every World
+  function, where it is and how alike), `trusted.txt`, `report.txt`, `table_lengths.txt` (below).
+- `tools/port_sound.py` does the same for the Z80 sound program; its tables of handlers (`jumps` lines) say which of
+  its look-alike routines is which.
+- `tools/port_symbols.py` writes `symbols.txt` (`--sound`: `sound_symbols.txt`) from upstream's and those places. A
+  line with a place that has no match is held back, `#? `, with the lines about it (a held-back function's
+  parameters and locals): the list of what waits to be placed by hand.
+
+What is the Japanese program's own goes in `tools/port/japan_symbols.txt` and `japan_sound_symbols.txt`, never in
+`symbols.txt` itself (it is written again from them): a line there takes the place of the ported line of the same
+name, and `drop NAME` keeps a World name out (a routine the Japanese program does not have). There are the demos'
+record and table, the attract's and the player's states, the jump tables' spare slots, the seats' tables and record
+fields, the lengths of tables of code, the World routines the Japanese program changed too much to match (placed by
+reading the two side by side), and the Japanese program's own routines, named and described.
+
+```bash
+python tools/port_world.py && python tools/port_symbols.py
+```
+
+```bash
+python tools/port_sound.py && python tools/port_symbols.py --sound
+```
+
+Then upstream's steps, as its README gives them: `extract_assets.py` (and `--check`), `decompile_sound.py`,
+`decompile.py`, the build, `check_scenarios.py`.
+
+### Tables of code and their lengths
+
+The analysis reads a table of code that `symbols.txt` gives no length both ways from its address, up to the first
+entry that is no code. What stops it in the World program need not in the Japanese one: the word before or after a
+table is other data there, and can happen to be a code address. Four such readings each sent the analysis into data
+(a copyright text's last bytes, the ROM check's sums...), and one of them cut the enemies' table of handlers short at
+type 13. `port_world.py` gives a Japanese table its length where the World analysis reads no entry before the
+table's address and the Japanese one would (`table_lengths.txt`); the rest are in `japan_symbols.txt`.
+
+## What differs in the Japanese program (found so far)
+
+- A game starts on PLAYER SELECT: a coin and the start button in a seat open it with a count of 10; the joystick
+  moves the seat's cursor to the next character the other seat's is not on, the attack button takes it. A seat that
+  joins a game, or continues, chooses again. The players' records (lives, scores) are the characters', not the seats'.
+- The test mode: its menu and pages take the joystick once every 8 frames; a page of two coin mechanisms (independent
+  slots, or common credits) where the World set has its start buttons' page; each option on a page of its own; the
+  I/O check of two players and a service coin. The lives are the option NUMBER OF PLAYERS (1 to 7).
+- After the ending comes the name entry (the World game goes round again from stage 1).
+
+- Two seats for the four characters: tables of who sits where (4A38, 4A3A), which the points of a beaten enemy go
+  through; two gauges and a credit counter where the World set has four gauges and INSERT COIN.
+- The attract mode: four demos of two players (World: three of four), a record of 8 bytes, and nine steps (World:
+  six).
+- A seat's state 2, `player_select` (07B30E), between joining and playing: the World program's six player states
+  and this one. Its record has 12 bytes more for the two seats (the seat's controls, its cursor, the other seat's,
+  the character it took); `update_controls` copies a seat's controls into its character's.
+- Scores are the seats' (a beaten enemy's points go to its hitter's seat, the name entry ranks the two seats), lives
+  and life the characters'.
+- The bonus games show their timer (`bonus_draw_timer` draws four big digits; the World routine does nothing) and a
+  sign in big text; the players stand by seat (`bonus_arrange_players`).
+- Each stage's setup and begin are the World program's less their first lines, which are routines of their own here
+  (`stage_setup_start`, `reset_scroll`); the players' life is filled again at each title card.
+- Hits of kind 15 (World: 11 to 14), with a fifth reaction (07CD26), and `CLRW #$19,X` when a hit is taken.
+- An eighth state of the food that jumps out. Four object types in another bank, as the tables of handlers by type
+  say: the rabbit and the rising scenery from bank 16 to 19, the woman in apron's device from 16 to 1B, the kid in
+  sunglasses from 1B to 14; a spare slot more in two jump tables, and four entries of bank 1A's that are spare in the
+  World program used.
+- The boot: a short wait after the FIRQ's, the watchdog read inside the ROM test's adding loop; a copyright text in
+  bank 10.
+- Some 45 constants (speeds, waits, places): `build/port/report.txt` lists the RAM operands, `functions.txt` the
+  functions with "values".
+- The work RAM is laid out the same.
+
+## Status
+
+As of 27-11-2026:
+
+- [x] Both sets verified by hash; the Japanese assets extracted and built back into its ROM set byte for byte (the
+      tile, sprite and sample files, every data byte of both programs, the EEPROM)
+- [x] The reference (`kref`, MAME's cores) runs the Japanese programs: the frame waits, the FIRQ's point and the ROM
+      test's sums at the Japanese places (`runtime/include/simpsons/frame.h`, `board_code.c`, `board_game.c`,
+      `sound_cpu.c`, under `SIMPSONS_JAPAN`)
+- [x] The static analysis finds all the Japanese code the scenarios run without traces (43,097 places), no jump or
+      call left unfollowed
+- [x] Both Japanese programs decompiled to structured C by upstream's decompilers (3,738 functions of the 053248's,
+      736 of the Z80's, no goto), and the game built from it (`simpsons`, `simpsons_game_headless`)
+- [x] Control scripts of the Japanese game's own (`tools/make_scenarios.py`, `tests/controls/`; upstream's, the World
+      game's, are `upstream/main:tests/controls`): the attract mode's whole round, the EEPROM's reset, the eight pages
+      of its test mode (the coin mechanism's and the options' own pages among them), games of one and two players
+      with each of the four characters, PLAYER SELECT left to its count, a seat joining a game, a continue, a coin
+      while playing, the story untouched, and each stage and bonus game to its boss's end, the ending and the name
+      entry; 27 scripts, 350,797 frames on the reference
+- [x] The same scripts compared frame by frame with the decompiled game: all 27 the same in state, picture and sound,
+      and the static analysis finding all the code they run (44,623 places) without traces. Upstream's 25 World
+      scripts compared the same too, before these replaced them
+- [x] The World routines the Japanese program changed too much to match placed by reading the two side by side,
+      and the Japanese program's own routines named and described where they carry its own mechanics
+      (`tools/port/japan_symbols.txt`): PLAYER SELECT and the seats, the controls, the stages' shared setup, the
+      bonus games' timer, sign and places, the fifth hit reaction, the big digits, the gauges' count
+- [ ] The rest of the names: of the World program's 3,626 functions 3,322 are the same in the Japanese one,
+      instruction for instruction, 9 more but for a value, 212 changed and 83 not matched by their first instruction
+      (most of them placed by their body, their neighbours or by hand); 20 have no place, nearly all because the
+      Japanese program does not have them. 309 lines of `symbols.txt` and 76 of `sound_symbols.txt` are still held
+      back (`#? `), most of them the locals of changed functions (their lines name instructions that moved), with
+      41 and 45 lines about them. Some 130 Japanese functions have no name yet (`sub_0xxxxx`): states of objects in
+      banks 16, 18 and 1A (the charging scenery's own, and the objects of bank 1A's four new entries), pieces a call
+      of the Japanese program's makes routines of, the name entry's objects. `src/objects/rabbit.c` and
+      `src/sound/unused_effects.c` wait for their `file` lines (the rabbit's routines are in the file before it)
+- [ ] The comments of `symbols.txt` are the World program's: the places they quote are moved where matched, the CPU
+      addresses in their quotes are not
+- [ ] The 212 changed functions read one by one against the World's (what each change does)
+- [ ] The window (`simpsons`) played: it builds; its keys are still the four players'
+- [ ] Upstream's other checks on the Japanese program (`check_structure.py`, `noise_report.py`, `coverage.py`,
+      `rom_in_executables.py`) and its README
+
+## Notes on the tools
+
+- Two fixes in the shared core (`tools/core`, the arcade-decomp submodule) that the Japanese program needs, kept here
+  as `tools/port/arcade-decomp-japan.patch` (`git -C tools/core apply ../port/arcade-decomp-japan.patch` in a new
+  clone): an indexed read of work RAM printed without parentheses around an index that ends in a shift (`RAM8(base +
+  x >> 1)`, which C reads as the whole sum shifted), and a family's own table read through a pointer whose address
+  the code works out. Neither changes what the World program's C says.
+- `tools/decompile.py` takes some 8 minutes and 4.6 GB here; it writes nothing when a function fails, so check that it
+  ended well before building.

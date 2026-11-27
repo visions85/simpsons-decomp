@@ -3,7 +3,7 @@
  *    Description: stage 4's boss (type 19, kind 92), its football and its charge's line
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    11-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -12,7 +12,7 @@
 #include "game.h"
 
 /* Runs the football player, stage 4's boss: shows its gauge and runs its state */
-void football_player(uint16_t object, uint16_t enemy_handlers)
+uint16_t football_player(uint16_t object, uint16_t enemy_handlers)
 {
 	uint8_t gauge_number = 0;
 	uint16_t piece_health_by_players = 0, states = 0;
@@ -26,74 +26,60 @@ void football_player(uint16_t object, uint16_t enemy_handlers)
 	switch ((int8_t)(uint8_t)((uint32_t)phase << 1))
 	{
 	case 0:
-		football_player_start(object);
-		return;
+		return football_player_start(object);
 	case 2:
 		leftover_y = states;
 		football_player_wait_cue(object);
-		return;
+		return enemy_handlers;
 	case 4:
 	case 38:
-		football_player_stand(object, enemy_handlers);
-		return;
+		return football_player_stand(object, enemy_handlers);
 	case 6:
-		football_player_run_at_target(object, enemy_handlers);
-		return;
+		return football_player_run_at_target(object, enemy_handlers);
 	case 8:
-		football_player_wander(object, enemy_handlers);
-		return;
+		return football_player_wander(object, enemy_handlers);
 	case 10:
 		leftover_y = states;
 		football_player_appear(object);
-		return;
+		return enemy_handlers;
 	case 12:
 		leftover_y = states;
-		football_player_ready(object);
-		return;
+		return football_player_ready(object, enemy_handlers);
 	case 14:
-		football_player_tackle(object, enemy_handlers);
-		return;
+		return football_player_tackle(object, enemy_handlers);
 	case 16:
-		football_player_rest(object, enemy_handlers);
-		return;
+		return football_player_rest(object, enemy_handlers);
 	case 18:
-		football_player_throw(object, enemy_handlers);
-		return;
+		return football_player_throw(object, enemy_handlers);
 	case 20:
-		football_player_throwing(object, enemy_handlers);
-		return;
+		return football_player_throwing(object, enemy_handlers);
 	case 22:
-		football_player_charge_windup(object, enemy_handlers);
-		return;
+		return football_player_charge_windup(object, enemy_handlers);
 	case 24:
-		football_player_charge(object, enemy_handlers);
-		return;
+		return football_player_charge(object, enemy_handlers);
 	case 26:
-		football_player_hurt_pose(object, enemy_handlers);
-		return;
+		return football_player_hurt_pose(object, enemy_handlers);
 	case 28:
-		football_player_hurt_pose_wait(object, enemy_handlers);
-		return;
+		return football_player_hurt_pose_wait(object, enemy_handlers);
 	case 30:
 		leftover_y = states;
-		football_player_flinch(object);
-		return;
+		return football_player_flinch(object, enemy_handlers);
 	case 32:
 		leftover_y = states;
 		football_player_knocked_back(object);
-		return;
+		return enemy_handlers;
 	case 34:
 		leftover_y = states;
 		football_player_knocked_out(object);
-		return;
+		return enemy_handlers;
 	case 36:
 		leftover_y = states;
 		football_player_defeated(object);
-		return;
+		return enemy_handlers;
 	case 40:
-		football_player_start_tackle(object, enemy_handlers);
-		return;
+		return football_player_start_tackle(object, enemy_handlers);
 	}
+	unreachable();
 }
 
 /* The football it throws: a hit box with damage for 15 frames */
@@ -207,7 +193,7 @@ uint16_t football_line_piece(uint16_t object, uint16_t child)
 }
 
 /* Sets the football player up: kind, health, its first state, and the marker the story uses */
-void football_player_start(uint16_t object)
+uint16_t football_player_start(uint16_t object)
 {
 	uint32_t carry = 0;
 	uint16_t animation_number = 0, ignored16 = 0, ignored16_2 = 0, marker = 0, state_wait = 0;
@@ -236,6 +222,7 @@ void football_player_start(uint16_t object)
 	leftover_y = football_player_child_ADDRESS;
 	vector_spawn_child(object, &ignored16, &marker, &ignored16_2, &carry);
 	io_write16(stage_kept_object, marker);
+	return marker;
 }
 
 /* Waits for the story to set the cue in 184A, then drops to the floor */
@@ -276,7 +263,7 @@ void football_player_appear(uint16_t object)
 }
 
 /* At its entrance's end takes its stance, hit box and flags and looks for a player to tackle */
-void football_player_ready(uint16_t object)
+uint16_t football_player_ready(uint16_t object, uint16_t enemy_handlers)
 {
 	uint32_t player_near = 0;
 	uint8_t next_state = 0, next_wait = 0, place_high = 0, place_low = 0;
@@ -285,7 +272,7 @@ void football_player_ready(uint16_t object)
 
 	animation_flags = OBJECT(object)->animation_flags;
 	if ((animation_flags & 1u) == 0u)
-		return;
+		return enemy_handlers;
 	boss_arrived = 0u;
 	state_wait = 0x214u;
 	animation_number = 0x8000u;
@@ -299,16 +286,13 @@ void football_player_ready(uint16_t object)
 	reach_y = 0xC;
 	stage_boss_find_near_player(object, &player, &ignored16, &player_near);
 	if (player_near == 0u)
-	{
-		football_player_check_hit(object, player);
-		return;
-	}
+		return football_player_check_hit(object, player);
 	attack_health = OBJECT(object)->football_player.attack_health;
 	vitality = OBJECT(object)->vitality;
-	if ((uint8_t)(attack_health - vitality) < 0xCu)
+	if ((uint8_t)(attack_health - vitality) < 8u)
 	{
-		player = 0x7DA5u;
-		next_wait = football_player_attack_delays_by_players[(int8_t)player_count - 1];
+		player = rom_03DDA5_ADDRESS;
+		next_wait = rom_03DDA5[(int8_t)player_count];
 		next_state = 0x14u;
 	}
 	else
@@ -321,40 +305,31 @@ void football_player_ready(uint16_t object)
 	OBJECT(object)->target_dy = ((uint32_t)next_state << 8) | next_wait;
 	OBJECT(object)->x_speed = 0;
 	OBJECT(object)->y_speed = 0;
-	football_player_start_tackle(object, player);
+	return football_player_start_tackle(object, player);
 }
 
 /* Waits, then rests, charges or runs at the nearest player */
-void football_player_stand(uint16_t object, uint16_t enemy_handlers)
+uint16_t football_player_stand(uint16_t object, uint16_t enemy_handlers)
 {
 	uint8_t wait = 0, runs_to_rest = 0, charge_wait = 0;
 
 	wait = OBJECT(object)->football_player.wait;
 	OBJECT(object)->football_player.wait = wait - 1u;
 	if (wait != 1u)
-	{
-		football_player_check_hit(object, enemy_handlers);
-		return;
-	}
+		return football_player_check_hit(object, enemy_handlers);
 	runs_to_rest = OBJECT(object)->football_player.runs_to_rest;
 	OBJECT(object)->football_player.runs_to_rest = runs_to_rest - 1u;
 	if (runs_to_rest == 1u)
-	{
-		football_player_start_rest(object, enemy_handlers);
-		return;
-	}
+		return football_player_start_rest(object, enemy_handlers);
 	charge_wait = OBJECT(object)->football_player.charge_wait;
 	OBJECT(object)->football_player.charge_wait = charge_wait - 1u;
 	if (charge_wait == 1u)
-	{
-		football_player_start_charge(object, enemy_handlers);
-		return;
-	}
-	football_player_start_run(object);
+		return football_player_start_charge(object, enemy_handlers);
+	return football_player_start_run(object);
 }
 
 /* Runs at the nearest player */
-void football_player_start_run(uint16_t object)
+uint16_t football_player_start_run(uint16_t object)
 {
 	uint8_t direction = 0;
 	uint16_t animation_number = 0, chase_target = 0, direction_word = 0, state_wait = 0;
@@ -369,11 +344,11 @@ void football_player_start_run(uint16_t object)
 	direction = (uint8_t)(direction_word >> 8);
 	OBJECT(object)->football_player.direction = direction;
 	OBJECT(object)->football_player.speed = 0x10u;
-	football_player_check_hit(object, chase_target);
+	return football_player_check_hit(object, chase_target);
 }
 
 /* Starts a rest (animation 85); its count of 1E goes to 003C instead of its own field 3C */
-void football_player_start_rest(uint16_t object, uint16_t u)
+uint16_t football_player_start_rest(uint16_t object, uint16_t u)
 {
 	uint16_t animation_number = 0, state_wait = 0;
 
@@ -381,11 +356,11 @@ void football_player_start_rest(uint16_t object, uint16_t u)
 	state_wait = 0x800u;
 	animation_number = 0x8500u;
 	stage_boss_set_state(object, state_wait, animation_number);
-	football_player_check_hit(object, u);
+	return football_player_check_hit(object, u);
 }
 
 /* Runs turning toward its target until its charge is due, now and then wandering */
-void football_player_run_at_target(uint16_t object, uint16_t enemy_handlers)
+uint16_t football_player_run_at_target(uint16_t object, uint16_t enemy_handlers)
 {
 	uint32_t negative = 0, overflow = 0;
 	uint8_t direction = 0, turn = 0;
@@ -396,17 +371,11 @@ void football_player_run_at_target(uint16_t object, uint16_t enemy_handlers)
 	charge_wait = OBJECT(object)->football_player.charge_wait;
 	OBJECT(object)->football_player.charge_wait = charge_wait - 1u;
 	if (charge_wait == 1u)
-	{
-		football_player_start_charge(object, enemy_handlers);
-		return;
-	}
+		return football_player_start_charge(object, enemy_handlers);
 	runs_to_rest = OBJECT(object)->football_player.runs_to_rest;
 	OBJECT(object)->football_player.runs_to_rest = runs_to_rest - 1u;
 	if (runs_to_rest == 1u)
-	{
-		football_player_start_rest(object, enemy_handlers);
-		return;
-	}
+		return football_player_start_rest(object, enemy_handlers);
 	chase_target = OBJECT(object)->football_player.chase_target;
 	target = chase_target;
 	direction_word = stage_boss_offset_ahead_of(target);
@@ -432,15 +401,11 @@ void football_player_run_at_target(uint16_t object, uint16_t enemy_handlers)
 				heading = ((uint32_t)turn << 8) | speed;
 				vector_set_speed_by_direction(object, heading);
 				if ((random_number & 0x7Fu) != 0u)
-				{
-					football_player_run(object, target);
-					return;
-				}
+					return football_player_run(object, target);
 				OBJECT(object)->football_player.phase = 4u;
 				OBJECT(object)->football_player.wait = 0x78u;
 				OBJECT(object)->football_player.turn = 5;
-				football_player_run(object, target);
-				return;
+				return football_player_run(object, target);
 			}
 			turn = 7u;
 			OBJECT(object)->football_player.turn = turn;
@@ -451,15 +416,11 @@ void football_player_run_at_target(uint16_t object, uint16_t enemy_handlers)
 			heading = ((uint32_t)turn << 8) | speed;
 			vector_set_speed_by_direction(object, heading);
 			if ((random_number & 0x7Fu) != 0u)
-			{
-				football_player_run(object, target);
-				return;
-			}
+				return football_player_run(object, target);
 			OBJECT(object)->football_player.phase = 4u;
 			OBJECT(object)->football_player.wait = 0x78u;
 			OBJECT(object)->football_player.turn = 5;
-			football_player_run(object, target);
-			return;
+			return football_player_run(object, target);
 		}
 		if (overflow)
 			turn = 7u;
@@ -474,18 +435,15 @@ void football_player_run_at_target(uint16_t object, uint16_t enemy_handlers)
 	heading = ((uint32_t)turn << 8) | speed;
 	vector_set_speed_by_direction(object, heading);
 	if ((random_number & 0x7Fu) != 0u)
-	{
-		football_player_run(object, target);
-		return;
-	}
+		return football_player_run(object, target);
 	OBJECT(object)->football_player.phase = 4u;
 	OBJECT(object)->football_player.wait = 0x78u;
 	OBJECT(object)->football_player.turn = 5;
-	football_player_run(object, target);
+	return football_player_run(object, target);
 }
 
 /* Winds up its charge (unhurtable with three or more players) */
-void football_player_start_charge(uint16_t object, uint16_t enemy_handlers)
+uint16_t football_player_start_charge(uint16_t object, uint16_t enemy_handlers)
 {
 	uint16_t animation_number = 0, state_wait = 0;
 	uint8_t new_state = 0, wait_time = 0;
@@ -499,11 +457,11 @@ void football_player_start_charge(uint16_t object, uint16_t enemy_handlers)
 	state_wait = ((uint32_t)new_state << 8) | wait_time;
 	animation_number = 0x8900u;
 	stage_boss_set_state(object, state_wait, animation_number);
-	football_player_check_hit(object, enemy_handlers);
+	return football_player_check_hit(object, enemy_handlers);
 }
 
 /* Runs turning at random for its wait, then at its target again */
-void football_player_wander(uint16_t object, uint16_t chase_target)
+uint16_t football_player_wander(uint16_t object, uint16_t chase_target)
 {
 	uint8_t direction = 0, turn = 0;
 	uint16_t heading = 0;
@@ -520,10 +478,7 @@ void football_player_wander(uint16_t object, uint16_t chase_target)
 	runs_to_rest = OBJECT(object)->football_player.runs_to_rest;
 	OBJECT(object)->football_player.runs_to_rest = runs_to_rest - 1u;
 	if (runs_to_rest == 1u)
-	{
-		football_player_start_rest(object, chase_target);
-		return;
-	}
+		return football_player_start_rest(object, chase_target);
 	turn_2 = OBJECT(object)->football_player.turn;
 	turn = turn_2;
 	if ((random_number & ~0xFu) == 0u)
@@ -535,11 +490,11 @@ void football_player_wander(uint16_t object, uint16_t chase_target)
 	speed = OBJECT(object)->football_player.speed;
 	heading = ((uint32_t)direction << 8) | speed;
 	vector_set_speed_by_direction(object, heading);
-	football_player_run(object, chase_target);
+	return football_player_run(object, chase_target);
 }
 
 /* Moves it on its run, bounces off the screen's sides and decides to pose, throw, taunt or tackle */
-void football_player_run(uint16_t object, uint16_t u)
+uint16_t football_player_run(uint16_t object, uint16_t u)
 {
 	uint32_t negative = 0, carry = 0;
 	uint8_t attributes = 0, cell = 0, next_state = 0, next_wait = 0, place_high = 0, place_low = 0;
@@ -661,8 +616,7 @@ void football_player_run(uint16_t object, uint16_t u)
 				state_wait = 0xD00u;
 				animation_number = (floor_cell & 0xFFu) | 0x8C00u;
 				stage_boss_set_state(object, state_wait, animation_number);
-				football_player_check_hit(object, u);
-				return;
+				return football_player_check_hit(object, u);
 			}
 		}
 	}
@@ -677,8 +631,7 @@ void football_player_run(uint16_t object, uint16_t u)
 		state_wait = ((uint32_t)new_state << 8) | wait_time;
 		animation_number = (floor_cell & 0xFFu) | 0x8600u;
 		stage_boss_set_state(object, state_wait, animation_number);
-		football_player_check_hit(object, u);
-		return;
+		return football_player_check_hit(object, u);
 	}
 	carry = stage_boss_any_player_down();
 	if (carry == 0u)
@@ -689,16 +642,13 @@ void football_player_run(uint16_t object, uint16_t u)
 		reach_y = 0xC;
 		stage_boss_find_near_player(object, &player, &ignored16, &carry);
 		if (carry == 0u)
-		{
-			football_player_check_hit(object, player);
-			return;
-		}
+			return football_player_check_hit(object, player);
 		attack_health = OBJECT(object)->football_player.attack_health;
 		vitality_3 = OBJECT(object)->vitality;
-		if ((uint8_t)(attack_health - vitality_3) < 0xCu)
+		if ((uint8_t)(attack_health - vitality_3) < 8u)
 		{
-			player = 0x7DA5u;
-			next_wait = football_player_attack_delays_by_players[(int8_t)player_count - 1];
+			player = rom_03DDA5_ADDRESS;
+			next_wait = rom_03DDA5[(int8_t)player_count];
 			next_state = 0x14u;
 		}
 		else
@@ -711,8 +661,7 @@ void football_player_run(uint16_t object, uint16_t u)
 		OBJECT(object)->target_dy = ((uint32_t)next_state << 8) | next_wait;
 		OBJECT(object)->x_speed = 0;
 		OBJECT(object)->y_speed = 0;
-		football_player_start_tackle(object, player);
-		return;
+		return football_player_start_tackle(object, player);
 	}
 	if (player_count == 1u)
 		state_wait = 0x13FEu;
@@ -724,11 +673,11 @@ void football_player_run(uint16_t object, uint16_t u)
 	}
 	animation_number = (floor_cell & 0xFFu) | 0x9000u;
 	stage_boss_set_state(object, state_wait, animation_number);
-	football_player_check_hit(object, u);
+	return football_player_check_hit(object, u);
 }
 
 /* After its wait, tackles: attack animation, hit box, unhurtable */
-void football_player_start_tackle(uint16_t object, uint16_t u)
+uint16_t football_player_start_tackle(uint16_t object, uint16_t u)
 {
 	uint16_t animation_number = 0, state_wait = 0;
 	uint8_t wait = 0;
@@ -736,28 +685,21 @@ void football_player_start_tackle(uint16_t object, uint16_t u)
 	wait = OBJECT(object)->football_player.wait;
 	OBJECT(object)->football_player.wait = wait - 1u;
 	if (wait != 1u)
-	{
-		football_player_check_hit(object, u);
-		return;
-	}
+		return football_player_check_hit(object, u);
 	state_wait = 0x728u;
 	animation_number = 0x8400u;
 	stage_boss_set_state(object, state_wait, animation_number);
 	OBJECT(object)->box_width = 0x1Cu;
 	OBJECT(object)->box_dx = 0x1C;
-	stage_boss_shield(object);
 	u = stage_boss_face_nearest_player(object);
 	OBJECT(object)->football_player.wrong_way = 0u;
 	if (1u == 0u)
-	{
-		football_player_check_hit(object, u);
-		return;
-	}
-	football_player_tackle(object, u);
+		return football_player_check_hit(object, u);
+	return football_player_tackle(object, u);
 }
 
 /* Its tackle's damage on the attack frames, back to standing when done */
-void football_player_tackle(uint16_t object, uint16_t u)
+uint16_t football_player_tackle(uint16_t object, uint16_t u)
 {
 	uint32_t player_near = 0;
 	uint8_t next_state = 0, next_wait = 0, place_high = 0, place_low = 0, throw_wait = 0;
@@ -782,10 +724,7 @@ void football_player_tackle(uint16_t object, uint16_t u)
 	wait = OBJECT(object)->football_player.wait;
 	OBJECT(object)->football_player.wait = wait - 1u;
 	if (wait != 1u)
-	{
-		football_player_check_hit(object, u);
-		return;
-	}
+		return football_player_check_hit(object, u);
 	state_wait = 0x214u;
 	animation_number = 0x8000u;
 	stage_boss_set_state(object, state_wait, animation_number);
@@ -798,16 +737,13 @@ void football_player_tackle(uint16_t object, uint16_t u)
 	reach_y = 0xC;
 	stage_boss_find_near_player(object, &u, &ignored16, &player_near);
 	if (player_near == 0u)
-	{
-		football_player_check_hit(object, u);
-		return;
-	}
+		return football_player_check_hit(object, u);
 	attack_health = OBJECT(object)->football_player.attack_health;
 	vitality = OBJECT(object)->vitality;
-	if ((uint8_t)(attack_health - vitality) < 0xCu)
+	if ((uint8_t)(attack_health - vitality) < 8u)
 	{
-		u = 0x7DA5u;
-		next_wait = football_player_attack_delays_by_players[(int8_t)player_count - 1];
+		u = rom_03DDA5_ADDRESS;
+		next_wait = rom_03DDA5[(int8_t)player_count];
 		next_state = 0x14u;
 	}
 	else
@@ -820,61 +756,52 @@ void football_player_tackle(uint16_t object, uint16_t u)
 	OBJECT(object)->target_dy = ((uint32_t)next_state << 8) | next_wait;
 	OBJECT(object)->x_speed = 0;
 	OBJECT(object)->y_speed = 0;
-	football_player_start_tackle(object, u);
+	return football_player_start_tackle(object, u);
 }
 
 /* Rests until its animation ends, then runs again */
-void football_player_rest(uint16_t object, uint16_t enemy_handlers)
+uint16_t football_player_rest(uint16_t object, uint16_t enemy_handlers)
 {
 	uint8_t animation_flags = 0;
 
 	animation_flags = OBJECT(object)->animation_flags;
 	if ((animation_flags & 1u) == 0u)
-	{
-		football_player_check_hit(object, enemy_handlers);
-		return;
-	}
-	football_player_start_run(object);
+		return football_player_check_hit(object, enemy_handlers);
+	return football_player_start_run(object);
 }
 
 /* After its wait, throws a football */
-void football_player_throw(uint16_t object, uint16_t enemy_handlers)
+uint16_t football_player_throw(uint16_t object, uint16_t enemy_handlers)
 {
-	uint32_t carry = 0;
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t animation_number = 0, ball = 0, command = 0, record = 0, state_wait = 0;
 	uint8_t wait = 0;
 
 	wait = OBJECT(object)->football_player.wait;
 	OBJECT(object)->football_player.wait = wait - 1u;
 	if (wait != 1u)
-	{
-		football_player_shield_if_crowded(object, enemy_handlers);
-		return;
-	}
+		return football_player_shield_if_crowded(object, enemy_handlers);
 	state_wait = 0xA00u;
 	animation_number = 0x8700u;
 	stage_boss_set_state(object, state_wait, animation_number);
 	record = football_player_throw_child_ADDRESS;
 	spawn_list_2_child(object, record, &ball, &carry);
 	command = 0x6D00u;
-	vector_queue_sound(command);
-	football_player_check_hit(object, ball);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
+	return football_player_check_hit(object, ball);
 }
 
 /* Makes it unhurtable when three or four play */
-void football_player_shield_if_crowded(uint16_t object, uint16_t enemy_handlers)
+uint16_t football_player_shield_if_crowded(uint16_t object, uint16_t enemy_handlers)
 {
 	if ((int8_t)player_count <= 2)
-	{
-		football_player_check_hit(object, enemy_handlers);
-		return;
-	}
+		return football_player_check_hit(object, enemy_handlers);
 	stage_boss_shield(object);
-	football_player_check_hit(object, enemy_handlers);
+	return football_player_check_hit(object, enemy_handlers);
 }
 
 /* Its throw's animation, hurting on the attack frames */
-void football_player_throwing(uint16_t object, uint16_t enemy_handlers)
+uint16_t football_player_throwing(uint16_t object, uint16_t enemy_handlers)
 {
 	uint32_t player_near = 0;
 	uint8_t frame_or_reach_high = 0, next_state = 0, next_wait = 0, place_high = 0, place_low = 0;
@@ -890,13 +817,11 @@ void football_player_throwing(uint16_t object, uint16_t enemy_handlers)
 		{
 			OBJECT(object)->damage = 0u;
 			OBJECT(object)->attack = 0u;
-			football_player_check_hit(object, enemy_handlers);
-			return;
+			return football_player_check_hit(object, enemy_handlers);
 		}
 		OBJECT(object)->damage = 4u;
 		OBJECT(object)->attack = 0xAu;
-		football_player_check_hit(object, enemy_handlers);
-		return;
+		return football_player_check_hit(object, enemy_handlers);
 	}
 	state_wait = 0x214u;
 	animation_number = 0x8000u;
@@ -910,16 +835,13 @@ void football_player_throwing(uint16_t object, uint16_t enemy_handlers)
 	reach_y = 0xC;
 	stage_boss_find_near_player(object, &player, &ignored16, &player_near);
 	if (player_near == 0u)
-	{
-		football_player_check_hit(object, player);
-		return;
-	}
+		return football_player_check_hit(object, player);
 	attack_health = OBJECT(object)->football_player.attack_health;
 	vitality = OBJECT(object)->vitality;
-	if ((uint8_t)(attack_health - vitality) < 0xCu)
+	if ((uint8_t)(attack_health - vitality) < 8u)
 	{
-		player = 0x7DA5u;
-		next_wait = football_player_attack_delays_by_players[(int8_t)player_count - 1];
+		player = rom_03DDA5_ADDRESS;
+		next_wait = rom_03DDA5[(int8_t)player_count];
 		next_state = 0x14u;
 	}
 	else
@@ -932,11 +854,11 @@ void football_player_throwing(uint16_t object, uint16_t enemy_handlers)
 	OBJECT(object)->target_dy = ((uint32_t)next_state << 8) | next_wait;
 	OBJECT(object)->x_speed = 0;
 	OBJECT(object)->y_speed = 0;
-	football_player_start_tackle(object, player);
+	return football_player_start_tackle(object, player);
 }
 
 /* Waits out the charge's wind-up, then charges */
-void football_player_charge_windup(uint16_t object, uint16_t enemy_handlers)
+uint16_t football_player_charge_windup(uint16_t object, uint16_t enemy_handlers)
 {
 	uint16_t animation_number = 0, state_wait = 0;
 	uint8_t wait = 0, animation_flags = 0;
@@ -947,22 +869,19 @@ void football_player_charge_windup(uint16_t object, uint16_t enemy_handlers)
 	{
 		animation_flags = OBJECT(object)->animation_flags;
 		if ((animation_flags & 1u) == 0u)
-		{
-			football_player_shield_if_crowded(object, enemy_handlers);
-			return;
-		}
+			return football_player_shield_if_crowded(object, enemy_handlers);
 	}
 	state_wait = 0xC00u;
 	animation_number = 0x8A00u;
 	stage_boss_set_state(object, state_wait, animation_number);
 	OBJECT(object)->flags = 0xC0u;
-	football_player_check_hit(object, enemy_handlers);
+	return football_player_check_hit(object, enemy_handlers);
 }
 
 /* Charges, leaving its line of pictures behind */
-void football_player_charge(uint16_t object, uint16_t enemy_handlers)
+uint16_t football_player_charge(uint16_t object, uint16_t enemy_handlers)
 {
-	uint32_t player_near = 0;
+	uint32_t zero = 0, negative = 0, overflow = 0, player_near = 0;
 	uint8_t frame_or_reach_high = 0, next_state = 0, next_wait = 0, place_high = 0, place_low = 0;
 	uint16_t animation_number = 0, box = 0, command = 0, ignored16 = 0, piece = 0, record = 0, state_wait = 0;
 	uint8_t animation_flags = 0, attack_health = 0, vitality = 0, vitality_2 = 0, old_line_pieces = 0;
@@ -984,16 +903,13 @@ void football_player_charge(uint16_t object, uint16_t enemy_handlers)
 		reach_y = 0xC;
 		stage_boss_find_near_player(object, &enemy_handlers, &ignored16, &player_near);
 		if (player_near == 0u)
-		{
-			football_player_check_hit(object, enemy_handlers);
-			return;
-		}
+			return football_player_check_hit(object, enemy_handlers);
 		attack_health = OBJECT(object)->football_player.attack_health;
 		vitality = OBJECT(object)->vitality;
-		if ((uint8_t)(attack_health - vitality) < 0xCu)
+		if ((uint8_t)(attack_health - vitality) < 8u)
 		{
-			enemy_handlers = 0x7DA5u;
-			next_wait = football_player_attack_delays_by_players[(int8_t)player_count - 1];
+			enemy_handlers = rom_03DDA5_ADDRESS;
+			next_wait = rom_03DDA5[(int8_t)player_count];
 			next_state = 0x14u;
 		}
 		else
@@ -1006,43 +922,36 @@ void football_player_charge(uint16_t object, uint16_t enemy_handlers)
 		OBJECT(object)->target_dy = ((uint32_t)next_state << 8) | next_wait;
 		OBJECT(object)->x_speed = 0;
 		OBJECT(object)->y_speed = 0;
-		football_player_start_tackle(object, enemy_handlers);
-		return;
+		return football_player_start_tackle(object, enemy_handlers);
 	}
 	if ((frame_or_reach_high & 2u) == 0u)
-	{
-		football_player_check_hit(object, enemy_handlers);
-		return;
-	}
+		return football_player_check_hit(object, enemy_handlers);
 	record = football_player_charge_child_ADDRESS;
 	spawn_list_2_child(object, record, &piece, &player_near);
 	old_line_pieces = io_read8(object_group_count);
 	io_write8(object_group_count, 0u);
 	command = 0x6200u;
-	vector_queue_sound(command);
-	football_player_check_hit(object, piece);
+	vector_queue_sound(command, &zero, &negative, &overflow, &player_near);
+	return football_player_check_hit(object, piece);
 }
 
 /* The pose it strikes once when its health falls under 60 */
-void football_player_hurt_pose(uint16_t object, uint16_t enemy_handlers)
+uint16_t football_player_hurt_pose(uint16_t object, uint16_t enemy_handlers)
 {
 	uint16_t animation_number = 0, state_wait = 0;
 	uint8_t animation_flags = 0;
 
 	animation_flags = OBJECT(object)->animation_flags;
 	if ((animation_flags & 1u) == 0u)
-	{
-		football_player_check_hit(object, enemy_handlers);
-		return;
-	}
+		return football_player_check_hit(object, enemy_handlers);
 	state_wait = 0xE78u;
 	animation_number = 0x8200u;
 	stage_boss_set_state(object, state_wait, animation_number);
-	football_player_check_hit(object, enemy_handlers);
+	return football_player_check_hit(object, enemy_handlers);
 }
 
 /* Waits after the pose, then takes its stance again */
-void football_player_hurt_pose_wait(uint16_t object, uint16_t enemy_handlers)
+uint16_t football_player_hurt_pose_wait(uint16_t object, uint16_t enemy_handlers)
 {
 	uint16_t animation_number = 0, state_wait = 0;
 	uint8_t wait = 0;
@@ -1056,13 +965,13 @@ void football_player_hurt_pose_wait(uint16_t object, uint16_t enemy_handlers)
 		state_wait = 0x600u;
 		animation_number = 0x8300u;
 		stage_boss_set_state(object, state_wait, animation_number);
-		return;
+		return enemy_handlers;
 	}
-	football_player_check_hit(object, enemy_handlers);
+	return football_player_check_hit(object, enemy_handlers);
 }
 
 /* Flinches until its animation ends */
-void football_player_flinch(uint16_t object)
+uint16_t football_player_flinch(uint16_t object, uint16_t enemy_handlers)
 {
 	uint32_t player_near = 0;
 	uint8_t next_state = 0, next_wait = 0, place_high = 0, place_low = 0;
@@ -1071,7 +980,7 @@ void football_player_flinch(uint16_t object)
 
 	animation_flags = OBJECT(object)->animation_flags;
 	if ((animation_flags & 1u) == 0u)
-		return;
+		return enemy_handlers;
 	state_wait = 0x206u;
 	animation_number = 0x8000u;
 	stage_boss_set_state(object, state_wait, animation_number);
@@ -1084,16 +993,13 @@ void football_player_flinch(uint16_t object)
 	reach_y = 0xC;
 	stage_boss_find_near_player(object, &player, &ignored16, &player_near);
 	if (player_near == 0u)
-	{
-		football_player_check_hit(object, player);
-		return;
-	}
+		return football_player_check_hit(object, player);
 	attack_health = OBJECT(object)->football_player.attack_health;
 	vitality = OBJECT(object)->vitality;
-	if ((uint8_t)(attack_health - vitality) < 0xCu)
+	if ((uint8_t)(attack_health - vitality) < 8u)
 	{
-		player = 0x7DA5u;
-		next_wait = football_player_attack_delays_by_players[(int8_t)player_count - 1];
+		player = rom_03DDA5_ADDRESS;
+		next_wait = rom_03DDA5[(int8_t)player_count];
 		next_state = 0x14u;
 	}
 	else
@@ -1106,7 +1012,7 @@ void football_player_flinch(uint16_t object)
 	OBJECT(object)->target_dy = ((uint32_t)next_state << 8) | next_wait;
 	OBJECT(object)->x_speed = 0;
 	OBJECT(object)->y_speed = 0;
-	football_player_start_tackle(object, player);
+	return football_player_start_tackle(object, player);
 }
 
 /* Knocked back; stands up when it lands */
@@ -1127,7 +1033,7 @@ void football_player_knocked_back(uint16_t object)
 /* Beaten and thrown; after landing goes to its last state with a cry */
 void football_player_knocked_out(uint16_t object)
 {
-	uint32_t landed = 0;
+	uint32_t zero = 0, negative = 0, overflow = 0, landed = 0;
 	uint16_t command = 0, state_wait = 0;
 	uint8_t wait = 0;
 
@@ -1142,7 +1048,7 @@ void football_player_knocked_out(uint16_t object)
 			OBJECT(object)->football_player.phase = 0x12u;
 			OBJECT(object)->football_player.wait = 0x78u;
 			command = 0x3F3Au;
-			vector_queue_sound(command);
+			vector_queue_sound(command, &zero, &negative, &overflow, &landed);
 			leftover_y = state_wait;
 			return;
 		}
@@ -1153,13 +1059,14 @@ void football_player_knocked_out(uint16_t object)
 void football_player_defeated(uint16_t object)
 {
 	uint32_t gone = 0;
-	uint16_t command = 0;
-	uint8_t old_stage_flag = 0;
+	uint16_t command = 0, d = 0;
+	uint8_t t1 = 0;
 
-	gone = stage_boss_blink_out(object);
+	d = 0x700u;
+	gone = stage_boss_blink_out(object, d);
 	if (gone == 0u)
 		return;
-	old_stage_flag = io_read8(0x1850u);
+	t1 = io_read8(0x1850u);
 	io_write8(0x1850u, 0u);
 	command = 0x9600u;
 	vector_queue_sound_unless_attract(command);
@@ -1170,34 +1077,34 @@ void football_player_defeated(uint16_t object)
 }
 
 /* Its hits: a flinch, a knock back, or beaten (boss_defeated) and thrown */
-void football_player_check_hit(uint16_t object, uint16_t u)
+uint16_t football_player_check_hit(uint16_t object, uint16_t u)
 {
-	uint32_t not_hit = 0, beaten = 0;
-	uint16_t animation_number = 0, command = 0, health_limits = 0, object_2 = 0, request = 0, state_wait = 0;
+	uint32_t not_hit = 0, beaten = 0, overflow = 0, carry = 0;
+	uint16_t animation_number = 0, command = 0, health_limits = 0, request = 0, state_wait = 0, u_2 = 0;
 	uint8_t flinch_health = 0, vitality = 0, vitality_2 = 0, z_low = 0;
 
 	leftover_y = football_player_beaten_vitality_ADDRESS;
 	health_limits = football_player_beaten_vitality_ADDRESS;
 	stage_boss_check_hit(object, health_limits, &u, &not_hit, &beaten);
 	if (not_hit)
-		return;
+		return u;
 	if (beaten)
 	{
 		command = 0u;
-		vector_queue_sound(command);
+		vector_queue_sound(command, &not_hit, &beaten, &overflow, &carry);
 		command = 0x9800u;
 		vector_queue_sound_unless_attract(command);
 		state_wait = 0x1178u;
 		animation_number = 0x8F00u;
 		stage_boss_set_state(object, state_wait, animation_number);
-		object_2 = 0x600u;
+		u = 0x600u;
 		leftover_y = 0x400u;
-		stage_boss_knock_away(object, object_2);
-		return;
+		u = stage_boss_knock_away(object, u);
+		return u;
 	}
 	palette_request_kind = 2u;
 	request = 0xEu;
-	vector_palette_request(u, request);
+	u = vector_palette_request(u, request);
 	flinch_health = OBJECT(object)->football_player.flinch_health;
 	vitality = OBJECT(object)->vitality;
 	if ((uint8_t)(flinch_health - vitality) <= 8u)
@@ -1206,17 +1113,18 @@ void football_player_check_hit(uint16_t object, uint16_t u)
 		state_wait = 0xF06u;
 		animation_number = 0x8D0Eu;
 		stage_boss_set_state(object, state_wait, animation_number);
-		return;
+		return u;
 	}
 	vitality_2 = OBJECT(object)->vitality;
 	OBJECT(object)->football_player.flinch_health = vitality_2;
 	state_wait = 0x1006u;
 	animation_number = 0x8E0Eu;
 	stage_boss_set_state(object, state_wait, animation_number);
-	object_2 = 0x600u;
+	u_2 = 0x600u;
 	leftover_y = 0x400u;
-	stage_boss_knock_away(object, object_2);
+	u_2 = stage_boss_knock_away(object, u_2);
 	z_low = (uint8_t)OBJECT(object)->z;
 	OBJECT(object)->z = (OBJECT(object)->z & 0xFF00u) | (z_low + 1u & 0xFFu);
 	football_player_knocked_back(object);
+	return u_2;
 }

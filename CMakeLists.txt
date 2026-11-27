@@ -18,6 +18,16 @@ foreach(config IN ITEMS "" _DEBUG _RELEASE _RELWITHDEBINFO _MINSIZEREL)
 	set(CMAKE_RUNTIME_OUTPUT_DIRECTORY${config} ${SIMPSONS_BIN_DIR})
 endforeach()
 
+# The ROM set the board's runtime and the reference are built for: simpsons2pj (2 Players Japan) or simpsons
+# (4 Players World, set 1), as SIMPSONS_SET tells the tools (tools/simpsons_rom.py)
+set(SIMPSONS_SET simpsons2pj CACHE STRING "The ROM set: simpsons2pj or simpsons")
+set_property(CACHE SIMPSONS_SET PROPERTY STRINGS simpsons2pj simpsons)
+if(SIMPSONS_SET STREQUAL "simpsons2pj")
+	add_compile_definitions(SIMPSONS_JAPAN)
+elseif(NOT SIMPSONS_SET STREQUAL "simpsons")
+	message(FATAL_ERROR "SIMPSONS_SET is simpsons2pj or simpsons, not ${SIMPSONS_SET}")
+endif()
+
 if(MSVC)
 	add_compile_options(/W3 /utf-8)
 	add_compile_definitions(_CRT_SECURE_NO_WARNINGS)

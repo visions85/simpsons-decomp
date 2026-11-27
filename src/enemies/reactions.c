@@ -3,7 +3,7 @@
  *    Description: the enemies' shared reactions: spun away, defeated and knocked into the distance, fallen into a pit
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    11-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -69,35 +69,44 @@ void enemy_spin_backward(uint16_t object, uint8_t step, uint16_t *p_step_handler
 	case 20:
 		enemy_pit_fall(object, &step_handlers, &left_caller);
 		break;
-	case -38:
+	case -48:
 		enemy_flinch_from_behind_start(object);
 		break;
-	case -36:
-	case -32:
-	case -28:
+	case -46:
+	case -42:
+	case -38:
 	case -14:
 		enemy_back_to_thinking_after_animation(object);
 		break;
-	case -34:
+	case -44:
 		enemy_flinch_kind_12_start(object);
 		break;
-	case -30:
+	case -40:
 		enemy_flinch_kind_11_start(object);
 		break;
-	case -26:
-		enemy_knocked_forward_start(object);
+	case -36:
+		enemy_knocked_far_forward_start(object);
 		break;
-	case -24:
+	case -34:
+	case -30:
 		enemy_knocked_fall(object);
 		break;
-	case -22:
-		enemy_knocked_back_start(object);
+	case -32:
+		enemy_knocked_forward_start(object);
 		break;
+	case -28:
+		enemy_knocked_far_back_start(object);
+		break;
+	case -26:
 	case -20:
 		enemy_knocked_back_fall(object);
 		break;
+	case -24:
 	case -18:
 		enemy_lie_then_get_up(object);
+		break;
+	case -22:
+		enemy_knocked_back_start(object);
 		break;
 	case -16:
 		enemy_get_up_start(object);
@@ -127,13 +136,14 @@ void enemy_spin_backward(uint16_t object, uint8_t step, uint16_t *p_step_handler
    it again after a wall) and a time of 20 frames. */
 void enemy_spin_backward_start(uint16_t object)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 	uint8_t attributes = 0, action_step = 0;
 	uint16_t x_speed = 0, x_speed_2 = 0;
 
 	OBJECT(object)->timer = 0x20u;
 	command = 0x6300u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	OBJECT(object)->animation = 0x97u;
 	OBJECT(object)->x_speed = -0x200;
 	OBJECT(object)->y_speed = 0;
@@ -182,44 +192,55 @@ void enemy_defeated_forward(uint16_t object, uint8_t step, uint16_t *p_step_hand
 	case 14:
 		enemy_pit_fall(object, &step_handlers, &left_caller);
 		break;
-	case -44:
+	case -54:
 		left_caller = 0u;
 		enemy_flinch_from_behind_start(object);
 		break;
-	case -42:
-	case -38:
-	case -34:
+	case -52:
+	case -48:
+	case -44:
 	case -20:
 		left_caller = 0u;
 		enemy_back_to_thinking_after_animation(object);
 		break;
-	case -40:
+	case -50:
 		left_caller = 0u;
 		enemy_flinch_kind_12_start(object);
 		break;
-	case -36:
+	case -46:
 		left_caller = 0u;
 		enemy_flinch_kind_11_start(object);
 		break;
-	case -32:
+	case -42:
 		left_caller = 0u;
-		enemy_knocked_forward_start(object);
+		enemy_knocked_far_forward_start(object);
 		break;
-	case -30:
+	case -40:
+	case -36:
 		left_caller = 0u;
 		enemy_knocked_fall(object);
 		break;
-	case -28:
+	case -38:
 		left_caller = 0u;
-		enemy_knocked_back_start(object);
+		enemy_knocked_forward_start(object);
 		break;
+	case -34:
+		left_caller = 0u;
+		enemy_knocked_far_back_start(object);
+		break;
+	case -32:
 	case -26:
 		left_caller = 0u;
 		enemy_knocked_back_fall(object);
 		break;
+	case -30:
 	case -24:
 		left_caller = 0u;
 		enemy_lie_then_get_up(object);
+		break;
+	case -28:
+		left_caller = 0u;
+		enemy_knocked_back_start(object);
 		break;
 	case -22:
 		left_caller = 0u;
@@ -272,13 +293,14 @@ void enemy_defeated_forward_start(uint16_t object)
    00A0 from the camera's), across the way it was knocked. */
 void enemy_defeated_launch(uint16_t object)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 	uint8_t attributes = 0, action_step = 0;
 	uint16_t enemy_y = 0, screen_y = 0, y_speed = 0, x_speed = 0;
 
 	OBJECT(object)->flags = 0x88u;
 	command = 0x6300u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	OBJECT(object)->z_speed = 0x200;
 	OBJECT(object)->y_speed = 0x100;
 	OBJECT(object)->timer = 0x68u;
@@ -346,6 +368,7 @@ void enemy_defeated_fly(uint16_t object)
 void enemy_defeated_shrink(uint16_t object, uint16_t *p_u, uint32_t *p_left_caller)
 {
 	uint16_t u = (uint16_t)*p_u;
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0, z_speed = 0;
 	uint32_t left_caller = 0;
 	uint8_t timer = 0, timer_2 = 0, timer_3 = 0;
@@ -378,7 +401,7 @@ void enemy_defeated_shrink(uint16_t object, uint16_t *p_u, uint32_t *p_left_call
 		{
 			command = 0x301u;
 			left_caller = 0u;
-			vector_queue_sound(command);
+			vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 		}
 	}
 	else
@@ -420,44 +443,55 @@ void enemy_defeated_backward(uint16_t object, uint8_t step, uint16_t *p_step_han
 	case 8:
 		enemy_pit_fall(object, &step_handlers, &left_caller);
 		break;
-	case -50:
+	case -60:
 		left_caller = 0u;
 		enemy_flinch_from_behind_start(object);
 		break;
-	case -48:
-	case -44:
-	case -40:
+	case -58:
+	case -54:
+	case -50:
 	case -26:
 		left_caller = 0u;
 		enemy_back_to_thinking_after_animation(object);
 		break;
-	case -46:
+	case -56:
 		left_caller = 0u;
 		enemy_flinch_kind_12_start(object);
 		break;
-	case -42:
+	case -52:
 		left_caller = 0u;
 		enemy_flinch_kind_11_start(object);
 		break;
-	case -38:
+	case -48:
 		left_caller = 0u;
-		enemy_knocked_forward_start(object);
+		enemy_knocked_far_forward_start(object);
 		break;
-	case -36:
+	case -46:
+	case -42:
 		left_caller = 0u;
 		enemy_knocked_fall(object);
 		break;
-	case -34:
+	case -44:
 		left_caller = 0u;
-		enemy_knocked_back_start(object);
+		enemy_knocked_forward_start(object);
 		break;
+	case -40:
+		left_caller = 0u;
+		enemy_knocked_far_back_start(object);
+		break;
+	case -38:
 	case -32:
 		left_caller = 0u;
 		enemy_knocked_back_fall(object);
 		break;
+	case -36:
 	case -30:
 		left_caller = 0u;
 		enemy_lie_then_get_up(object);
+		break;
+	case -34:
+		left_caller = 0u;
+		enemy_knocked_back_start(object);
 		break;
 	case -28:
 		left_caller = 0u;
@@ -525,44 +559,55 @@ void enemy_pit(uint16_t object, uint8_t step, uint16_t *p_step_handlers, uint32_
 	case 2:
 		enemy_pit_fall(object, &step_handlers, &left_caller);
 		break;
-	case -56:
+	case -66:
 		left_caller = 0u;
 		enemy_flinch_from_behind_start(object);
 		break;
-	case -54:
-	case -50:
-	case -46:
+	case -64:
+	case -60:
+	case -56:
 	case -32:
 		left_caller = 0u;
 		enemy_back_to_thinking_after_animation(object);
 		break;
-	case -52:
+	case -62:
 		left_caller = 0u;
 		enemy_flinch_kind_12_start(object);
 		break;
-	case -48:
+	case -58:
 		left_caller = 0u;
 		enemy_flinch_kind_11_start(object);
 		break;
-	case -44:
+	case -54:
 		left_caller = 0u;
-		enemy_knocked_forward_start(object);
+		enemy_knocked_far_forward_start(object);
 		break;
-	case -42:
+	case -52:
+	case -48:
 		left_caller = 0u;
 		enemy_knocked_fall(object);
 		break;
-	case -40:
+	case -50:
 		left_caller = 0u;
-		enemy_knocked_back_start(object);
+		enemy_knocked_forward_start(object);
 		break;
+	case -46:
+		left_caller = 0u;
+		enemy_knocked_far_back_start(object);
+		break;
+	case -44:
 	case -38:
 		left_caller = 0u;
 		enemy_knocked_back_fall(object);
 		break;
+	case -42:
 	case -36:
 		left_caller = 0u;
 		enemy_lie_then_get_up(object);
+		break;
+	case -40:
+		left_caller = 0u;
+		enemy_knocked_back_start(object);
 		break;
 	case -34:
 		left_caller = 0u;
@@ -635,6 +680,7 @@ void enemy_pit_start(uint16_t object)
 void enemy_pit_fall(uint16_t object, uint16_t *p_target, uint32_t *p_left_caller)
 {
 	uint16_t target = (uint16_t)*p_target;
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint8_t z_speed_high = 0, z_speed_low = 0;
 	uint16_t command = 0;
 	uint8_t timer = 0, timer_2 = 0, attributes = 0;
@@ -648,7 +694,7 @@ void enemy_pit_fall(uint16_t object, uint16_t *p_target, uint32_t *p_left_caller
 		if (timer_2 == 0x38u)
 		{
 			command = 0x301u;
-			vector_queue_sound(command);
+			vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 		}
 		z_speed = OBJECT(object)->z_speed;
 		falling_z_speed = z_speed - 0x40u;

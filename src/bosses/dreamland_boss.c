@@ -3,7 +3,7 @@
  *    Description: the stage 6 (Dreamland) boss (type F8): its forms, routines, hits and death
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    11-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -12,98 +12,105 @@
 #include "game.h"
 
 /* Runs the step routine given, then checks the boss's hits and turns it back at the stage's edges. */
-void dreamland_boss_run_step(uint16_t object, uint8_t step)
+uint16_t dreamland_boss_run_step(uint16_t object, uint8_t step)
 {
+	uint16_t u = 0;
+
 	switch ((int8_t)(uint8_t)((uint32_t)step << 1))
 	{
 	case 0:
-		dreamland_boss_setup(object);
+		u = dreamland_boss_setup(object);
 		break;
 	case 2:
-		dreamland_boss_entrance(object);
+		u = dreamland_boss_entrance(object);
 		break;
 	case 4:
 	case 36:
-		dreamland_boss_flinch(object);
+		u = dreamland_boss_flinch(object);
 		break;
 	case 6:
-		dreamland_boss_chase(object);
+		u = dreamland_boss_chase(object);
 		break;
 	case 8:
-		dreamland_boss_charge(object);
+		u = dreamland_boss_charge(object);
 		break;
 	case 10:
-		dreamland_boss_first_form_hit(object);
+		u = dreamland_boss_first_form_hit(object);
 		break;
 	case 12:
-		dreamland_boss_change_to_second_form(object);
+		u = dreamland_boss_change_to_second_form(object);
 		break;
 	case 14:
-		dreamland_boss_pose_round(object);
+		u = dreamland_boss_pose_round(object);
 		break;
 	case 16:
-		dreamland_boss_leap(object);
+		u = dreamland_boss_leap(object);
 		break;
 	case 18:
-		dreamland_boss_second_form_hit(object);
+		u = dreamland_boss_second_form_hit(object);
 		break;
 	case 20:
-		dreamland_boss_change_to_third_form(object);
+		u = dreamland_boss_change_to_third_form(object);
 		break;
 	case 22:
-		dreamland_boss_third_form_walk(object);
+		u = dreamland_boss_third_form_walk(object);
 		break;
 	case 24:
-		dreamland_boss_spit(object);
+		u = dreamland_boss_spit(object);
 		break;
 	case 26:
-		dreamland_boss_third_form_hit(object);
+		u = dreamland_boss_third_form_hit(object);
 		break;
 	case 28:
-		dreamland_boss_change_to_last_form(object);
+		u = dreamland_boss_change_to_last_form(object);
 		break;
 	case 30:
-		dreamland_boss_wobble(object);
+		u = dreamland_boss_wobble(object);
 		break;
 	case 32:
-		dreamland_boss_creep(object);
+		u = dreamland_boss_creep(object);
 		break;
 	case 34:
-		dreamland_boss_lash(object);
+		u = dreamland_boss_lash(object);
 		break;
 	case 38:
-		dreamland_boss_defeat(object);
+		u = dreamland_boss_defeat(object);
 		break;
 	case -4:
-		dreamland_boss_beaten(object);
+		u = dreamland_boss_beaten(object);
 		break;
 	case -2:
-		dreamland_boss_hit(object);
+		u = dreamland_boss_hit(object);
 		break;
 	}
-	object_take_special_hit(object, 0u);
+	u = object_take_special_hit(object, u);
 	dreamland_boss_bounce_off_edges(object);
+	return u;
 }
 
 /* Its vitality gone, the boss takes its plain hit box and goes to its form's end (the step 77BC gives by
    its phase). */
-void dreamland_boss_beaten(uint16_t object)
+uint16_t dreamland_boss_beaten(uint16_t object)
 {
+	uint16_t u = 0;
 	uint8_t phase = 0;
 	uint16_t hit_box = 0;
 
 	hit_box = OBJECT(object)->hit_box;
 	leftover_y = hit_box;
 	vector_set_hit_box(object);
+	u = object_1a_next_states_ADDRESS;
 	phase = OBJECT(object)->dreamland_boss.phase;
 	OBJECT(object)->state = object_1a_next_states[(int8_t)phase];
+	return u;
 }
 
 /* When the boss is hit: below its form's level for the players in the game it goes to its form's end,
    otherwise to its form's hit reaction. */
-void dreamland_boss_hit(uint16_t object)
+uint16_t dreamland_boss_hit(uint16_t object)
 {
 	uint8_t object_1a_level = 0;
+	uint16_t u = 0;
 	uint8_t phase = 0, vitality = 0, phase_2 = 0, phase_3 = 0;
 	uint16_t hit_box = 0;
 
@@ -116,22 +123,26 @@ void dreamland_boss_hit(uint16_t object)
 	vitality = OBJECT(object)->vitality;
 	if (vitality <= object_1a_level)
 	{
+		u = object_1a_next_states_ADDRESS;
 		phase_2 = OBJECT(object)->dreamland_boss.phase;
 		OBJECT(object)->state = object_1a_next_states[(int8_t)phase_2];
-		return;
+		return u;
 	}
+	u = object_1a_states_after_ADDRESS;
 	phase_3 = OBJECT(object)->dreamland_boss.phase;
 	OBJECT(object)->state = object_1a_states_after[(int8_t)phase_3];
+	return u;
 }
 
 /* Sets the boss up hidden, unbeatable (vitality FF) and out of the enemy count, with its sound, for its
    entrance. */
-void dreamland_boss_setup(uint16_t object)
+uint16_t dreamland_boss_setup(uint16_t object)
 {
-	uint16_t command = 0, setup = 0;
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
+	uint16_t command = 0, u = 0;
 
-	setup = dreamland_boss_object_setup_ADDRESS;
-	vector_object_setup(object, setup);
+	u = dreamland_boss_object_setup_ADDRESS;
+	vector_object_setup(object, u);
 	OBJECT(object)->flags = 4u;
 	OBJECT(object)->dreamland_boss.bounced_across = 4u;
 	OBJECT(object)->dreamland_boss.bounced_in_depth = 4u;
@@ -140,7 +151,7 @@ void dreamland_boss_setup(uint16_t object)
 	OBJECT(object)->attributes = 0x10u;
 	OBJECT(object)->vitality = 0xFFu;
 	command = 0x6700u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	OBJECT(object)->dreamland_boss.phase = 0u;
 	OBJECT(object)->enemy_class = -1;
 	OBJECT(object)->entrance_pending = 0xFFu;
@@ -148,70 +159,70 @@ void dreamland_boss_setup(uint16_t object)
 	OBJECT(object)->dreamland_boss.resume_step = 1u;
 	OBJECT(object)->dreamland_boss.routine_step = 0u;
 	OBJECT(object)->dreamland_boss.change_step = 0u;
+	return u;
 }
 
 /* The boss's entrance, by field 52. */
-void dreamland_boss_entrance(uint16_t object)
+uint16_t dreamland_boss_entrance(uint16_t object)
 {
+	uint16_t u = 0;
 	uint8_t routine_step = 0;
 
+	u = dreamland_boss_entrance_table_ADDRESS;
 	routine_step = OBJECT(object)->dreamland_boss.routine_step;
 	switch ((int8_t)(uint8_t)((uint32_t)routine_step << 1))
 	{
 	case 0:
 		dreamland_boss_appear(object);
-		return;
+		return u;
 	case 2:
 		dreamland_boss_drop_in(object);
-		return;
+		return u;
 	case 4:
 		dreamland_boss_bounce_in(object);
-		return;
+		return u;
 	case 6:
 		dreamland_boss_settle(object);
-		return;
+		return u;
 	case 8:
 		dreamland_boss_grow(object);
-		return;
+		return u;
 	case 10:
 		dreamland_boss_entrance_pose(object);
-		return;
+		return u;
 	case 12:
 		dreamland_boss_entrance_pose_end(object);
-		return;
+		return u;
 	case 14:
 		dreamland_boss_start_fight(object);
-		return;
+		return u;
 	case 16:
 		dreamland_boss_flinch_start(object);
-		return;
+		return u;
 	case 18:
 		dreamland_boss_flinch_end(object);
-		return;
+		return u;
 	case 20:
-		dreamland_boss_chase_start(object);
-		return;
+		return dreamland_boss_chase_start(object);
 	case 22:
-		dreamland_boss_chase_leg(object);
-		return;
+		return dreamland_boss_chase_leg(object);
 	case 24:
 		dreamland_boss_chase_run(object);
-		return;
+		return u;
 	case 26:
-		dreamland_boss_chase_next_leg(object);
-		return;
+		return dreamland_boss_chase_next_leg(object);
 	case 28:
-		dreamland_boss_chase_rest(object);
-		return;
+		return dreamland_boss_chase_rest(object);
 	case 30:
-		dreamland_boss_chase_rest_end(object);
-		return;
+		return dreamland_boss_chase_rest_end(object);
 	}
+	unreachable();
 }
 
 /* When direct page 92 is clear, shows the boss tiny, high over the stage, with a sound. */
 void dreamland_boss_appear(uint16_t object)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 	uint8_t attributes = 0, routine_step = 0;
 
@@ -224,7 +235,7 @@ void dreamland_boss_appear(uint16_t object)
 	OBJECT(object)->zoom_y = 0x10u;
 	OBJECT(object)->animation = 0x80u;
 	command = 0xFD00u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	attributes = OBJECT(object)->attributes;
 	OBJECT(object)->attributes = attributes | 0x40u;
 	OBJECT(object)->x = 0x120u;
@@ -237,7 +248,7 @@ void dreamland_boss_appear(uint16_t object)
 /* Drops the boss; when it lands it bounces with a thud and its attacking hit box. */
 void dreamland_boss_drop_in(uint16_t object)
 {
-	uint32_t on_floor = 0;
+	uint32_t zero = 0, negative = 0, overflow = 0, on_floor = 0;
 	uint16_t command = 0;
 	uint8_t routine_step = 0;
 
@@ -253,7 +264,7 @@ void dreamland_boss_drop_in(uint16_t object)
 	vector_set_hit_box(object);
 	OBJECT(object)->z_speed = 0x200;
 	command = 0x6400u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &on_floor);
 	routine_step = OBJECT(object)->dreamland_boss.routine_step;
 	OBJECT(object)->dreamland_boss.routine_step = routine_step + 1u;
 	camera_x_held--;
@@ -263,10 +274,9 @@ void dreamland_boss_drop_in(uint16_t object)
 void dreamland_boss_bounce_in(uint16_t object)
 {
 	uint32_t landed = 0;
-	uint16_t ignored16 = 0;
 	uint8_t routine_step = 0;
 
-	vector_apply_gravity(object, &ignored16, &landed);
+	landed = vector_apply_gravity(object);
 	if (landed == 0u)
 	{
 		OBJECT(object)->flags = 0x98u;
@@ -413,7 +423,7 @@ void dreamland_boss_flash_toggle(uint16_t object)
 
 /* The boss's flinch when hit while it cannot be beaten, by field 29; it goes on with its routine (field
    45) meanwhile. */
-void dreamland_boss_flinch(uint16_t object)
+uint16_t dreamland_boss_flinch(uint16_t object)
 {
 	uint8_t step = 0;
 	uint8_t action_step = 0, resume_step = 0;
@@ -472,19 +482,20 @@ void dreamland_boss_flinch(uint16_t object)
 	}
 	resume_step = OBJECT(object)->dreamland_boss.resume_step;
 	step = resume_step;
-	dreamland_boss_run_step(object, step);
+	return dreamland_boss_run_step(object, step);
 }
 
 /* Flashes the boss for 8 frames with the hit sound. */
 void dreamland_boss_flinch_start(uint16_t object)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 	uint8_t action_step = 0;
 
 	OBJECT(object)->flags = 0x88u;
 	dreamland_boss_flash_on(object);
 	command = 0x6600u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	OBJECT(object)->dreamland_boss.flash_time = 8u;
 	action_step = OBJECT(object)->action_step;
 	OBJECT(object)->action_step = action_step + 1u;
@@ -509,66 +520,64 @@ void dreamland_boss_flinch_end(uint16_t object)
 
 /* The first form's chase, by field 52: legs at the nearest player, a rest, until it is in line with its
    player. */
-void dreamland_boss_chase(uint16_t object)
+uint16_t dreamland_boss_chase(uint16_t object)
 {
+	uint16_t u = 0;
 	uint8_t routine_step = 0;
 
+	u = dreamland_boss_chase_table_ADDRESS;
 	routine_step = OBJECT(object)->dreamland_boss.routine_step;
 	switch ((int8_t)(uint8_t)((uint32_t)routine_step << 1))
 	{
 	case 0:
-		dreamland_boss_chase_start(object);
-		return;
+		return dreamland_boss_chase_start(object);
 	case 2:
-		dreamland_boss_chase_leg(object);
-		return;
+		return dreamland_boss_chase_leg(object);
 	case 4:
 		dreamland_boss_chase_run(object);
-		return;
+		return u;
 	case 6:
-		dreamland_boss_chase_next_leg(object);
-		return;
+		return dreamland_boss_chase_next_leg(object);
 	case 8:
-		dreamland_boss_chase_rest(object);
-		return;
+		return dreamland_boss_chase_rest(object);
 	case 10:
-		dreamland_boss_chase_rest_end(object);
-		return;
+		return dreamland_boss_chase_rest_end(object);
 	case -20:
 		dreamland_boss_appear(object);
-		return;
+		return u;
 	case -18:
 		dreamland_boss_drop_in(object);
-		return;
+		return u;
 	case -16:
 		dreamland_boss_bounce_in(object);
-		return;
+		return u;
 	case -14:
 		dreamland_boss_settle(object);
-		return;
+		return u;
 	case -12:
 		dreamland_boss_grow(object);
-		return;
+		return u;
 	case -10:
 		dreamland_boss_entrance_pose(object);
-		return;
+		return u;
 	case -8:
 		dreamland_boss_entrance_pose_end(object);
-		return;
+		return u;
 	case -6:
 		dreamland_boss_start_fight(object);
-		return;
+		return u;
 	case -4:
 		dreamland_boss_flinch_start(object);
-		return;
+		return u;
 	case -2:
 		dreamland_boss_flinch_end(object);
-		return;
+		return u;
 	}
+	unreachable();
 }
 
 /* Starts the chase with 8 legs. */
-void dreamland_boss_chase_start(uint16_t object)
+uint16_t dreamland_boss_chase_start(uint16_t object)
 {
 	uint8_t routine_step = 0;
 
@@ -578,15 +587,15 @@ void dreamland_boss_chase_start(uint16_t object)
 	OBJECT(object)->dreamland_boss.legs_left = 8u;
 	routine_step = OBJECT(object)->dreamland_boss.routine_step;
 	OBJECT(object)->dreamland_boss.routine_step = routine_step + 1u;
-	dreamland_boss_chase_leg(object);
+	return dreamland_boss_chase_leg(object);
 }
 
 /* Turns the boss toward the nearest player and runs it at him for the leg's time
    (object_1a_chase_leg_times); after 8 legs it charges. */
-void dreamland_boss_chase_leg(uint16_t object)
+uint16_t dreamland_boss_chase_leg(uint16_t object)
 {
 	uint8_t angle = 0;
-	uint16_t direction = 0, heading = 0, nearest_player = 0;
+	uint16_t direction = 0, heading = 0, nearest_player = 0, u = 0;
 	uint8_t legs_left = 0, legs_left_2 = 0, routine_step = 0;
 	uint16_t player_y = 0, boss_y = 0, dy = 0, depth_difference = 0, depth_distance = 0;
 
@@ -605,13 +614,14 @@ void dreamland_boss_chase_leg(uint16_t object)
 		if (legs_left == 1u)
 		{
 			OBJECT(object)->dreamland_boss.routine_step = 4u;
-			return;
+			return nearest_player;
 		}
+		u = object_1a_chase_leg_times_ADDRESS;
 		legs_left_2 = OBJECT(object)->dreamland_boss.legs_left;
 		OBJECT(object)->timer = object_1a_chase_leg_times[(int8_t)legs_left_2];
 		routine_step = OBJECT(object)->dreamland_boss.routine_step;
 		OBJECT(object)->dreamland_boss.routine_step = routine_step + 1u;
-		return;
+		return u;
 	}
 	direction = vector_direction_to(object, nearest_player);
 	angle = (uint8_t)(direction >> 8);
@@ -622,12 +632,14 @@ void dreamland_boss_chase_leg(uint16_t object)
 	if (legs_left == 1u)
 	{
 		OBJECT(object)->dreamland_boss.routine_step = 4u;
-		return;
+		return nearest_player;
 	}
+	u = object_1a_chase_leg_times_ADDRESS;
 	legs_left_2 = OBJECT(object)->dreamland_boss.legs_left;
 	OBJECT(object)->timer = object_1a_chase_leg_times[(int8_t)legs_left_2];
 	routine_step = OBJECT(object)->dreamland_boss.routine_step;
 	OBJECT(object)->dreamland_boss.routine_step = routine_step + 1u;
+	return u;
 }
 
 /* Counts the leg's time down. */
@@ -645,14 +657,14 @@ void dreamland_boss_chase_run(uint16_t object)
 }
 
 /* Goes on to the next leg, unless in line with its player. */
-void dreamland_boss_chase_next_leg(uint16_t object)
+uint16_t dreamland_boss_chase_next_leg(uint16_t object)
 {
 	OBJECT(object)->dreamland_boss.routine_step = 1u;
-	dreamland_boss_check_in_line(object);
+	return dreamland_boss_check_in_line(object);
 }
 
 /* When its animation ends, stops the boss for 64 frames. */
-void dreamland_boss_chase_rest(uint16_t object)
+uint16_t dreamland_boss_chase_rest(uint16_t object)
 {
 	uint8_t animation_flags = 0, routine_step = 0;
 
@@ -666,27 +678,24 @@ void dreamland_boss_chase_rest(uint16_t object)
 		routine_step = OBJECT(object)->dreamland_boss.routine_step;
 		OBJECT(object)->dreamland_boss.routine_step = routine_step + 1u;
 	}
-	dreamland_boss_check_in_line(object);
+	return dreamland_boss_check_in_line(object);
 }
 
 /* Counts the rest down and starts the chase again. */
-void dreamland_boss_chase_rest_end(uint16_t object)
+uint16_t dreamland_boss_chase_rest_end(uint16_t object)
 {
 	uint8_t timer = 0;
 
 	timer = OBJECT(object)->timer;
 	OBJECT(object)->timer = timer - 1u;
 	if (timer != 1u)
-	{
-		dreamland_boss_check_in_line(object);
-		return;
-	}
+		return dreamland_boss_check_in_line(object);
 	OBJECT(object)->dreamland_boss.routine_step = 0u;
-	dreamland_boss_check_in_line(object);
+	return dreamland_boss_check_in_line(object);
 }
 
 /* When the boss is in line with its player (less than 4 apart in depth), sends it charging (step 4). */
-void dreamland_boss_check_in_line(uint16_t object)
+uint16_t dreamland_boss_check_in_line(uint16_t object)
 {
 	uint16_t dy = 0, target_player = 0;
 	uint16_t target = 0, player_y = 0, boss_y = 0;
@@ -702,35 +711,37 @@ void dreamland_boss_check_in_line(uint16_t object)
 		OBJECT(object)->state = 4u;
 		OBJECT(object)->dreamland_boss.resume_step = 4u;
 	}
+	return target_player;
 }
 
 /* The first form's charge across the screen, by field 52. */
-void dreamland_boss_charge(uint16_t object)
+uint16_t dreamland_boss_charge(uint16_t object)
 {
+	uint16_t u = 0;
 	uint8_t routine_step = 0;
 
+	u = dreamland_boss_charge_table_ADDRESS;
 	routine_step = OBJECT(object)->dreamland_boss.routine_step;
 	switch ((int8_t)(uint8_t)((uint32_t)routine_step << 1))
 	{
 	case 0:
 		dreamland_boss_charge_wind_up(object);
-		return;
+		return u;
 	case 2:
-		dreamland_boss_charge_dash(object);
-		return;
+		return dreamland_boss_charge_dash(object, u);
 	case 4:
 		dreamland_boss_charge_end(object);
-		return;
+		return u;
 	case 6:
 		dreamland_boss_second_change_start(object);
-		return;
+		return u;
 	case 8:
-		dreamland_boss_second_change_flash(object);
-		return;
+		return dreamland_boss_second_change_flash(object, u);
 	case 10:
 		dreamland_boss_second_form_start(object);
-		return;
+		return u;
 	}
+	unreachable();
 }
 
 /* Stops the boss for 64 frames before its charge. */
@@ -748,16 +759,15 @@ void dreamland_boss_charge_wind_up(uint16_t object)
 }
 
 /* Counts down, then dashes the boss across at its player with its attacking hit box for 48 frames. */
-void dreamland_boss_charge_dash(uint16_t object)
+uint16_t dreamland_boss_charge_dash(uint16_t object, uint16_t target_player)
 {
-	uint16_t target_player = 0;
 	uint8_t timer = 0, routine_step = 0;
 	uint16_t target = 0, player_x = 0, boss_x = 0, x_speed = 0;
 
 	timer = OBJECT(object)->timer;
 	OBJECT(object)->timer = timer - 1u;
 	if (timer != 1u)
-		return;
+		return target_player;
 	OBJECT(object)->x_speed = 0x800;
 	target = OBJECT(object)->target;
 	target_player = target;
@@ -773,6 +783,7 @@ void dreamland_boss_charge_dash(uint16_t object)
 	OBJECT(object)->timer = 0x30u;
 	routine_step = OBJECT(object)->dreamland_boss.routine_step;
 	OBJECT(object)->dreamland_boss.routine_step = routine_step + 1u;
+	return target_player;
 }
 
 /* Counts the dash down, gives back the plain hit box and goes back to the chase. */
@@ -883,32 +894,33 @@ uint32_t dreamland_boss_fall(uint16_t object)
 }
 
 /* The end of the first form (step 6), by field 4E: it changes into its second form. */
-void dreamland_boss_change_to_second_form(uint16_t object)
+uint16_t dreamland_boss_change_to_second_form(uint16_t object)
 {
+	uint16_t u = 0;
 	uint8_t change_step = 0;
 
+	u = dreamland_boss_change_to_second_form_table_ADDRESS;
 	change_step = OBJECT(object)->dreamland_boss.change_step;
 	switch ((int8_t)(uint8_t)((uint32_t)change_step << 1))
 	{
 	case 0:
 		dreamland_boss_second_change_start(object);
-		return;
+		return u;
 	case 2:
-		dreamland_boss_second_change_flash(object);
-		return;
+		return dreamland_boss_second_change_flash(object, u);
 	case 4:
 		dreamland_boss_second_form_start(object);
-		return;
+		return u;
 	case -6:
 		dreamland_boss_charge_wind_up(object);
-		return;
+		return u;
 	case -4:
-		dreamland_boss_charge_dash(object);
-		return;
+		return dreamland_boss_charge_dash(object, u);
 	case -2:
 		dreamland_boss_charge_end(object);
-		return;
+		return u;
 	}
+	unreachable();
 }
 
 /* Stops the boss, unbeatable, for 128 frames. */
@@ -930,27 +942,28 @@ void dreamland_boss_second_change_start(uint16_t object)
 
 /* Flashes the boss; after the wait it turns into kind BB with a sound and puts in its shadow (5280 type
    E3). */
-void dreamland_boss_second_change_flash(uint16_t object)
+uint16_t dreamland_boss_second_change_flash(uint16_t object, uint16_t u)
 {
-	uint32_t carry = 0;
-	uint16_t command = 0, ignored16 = 0, ignored16_2 = 0, ignored16_3 = 0;
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
+	uint16_t command = 0, ignored16 = 0, ignored16_2 = 0;
 	uint8_t timer = 0, change_step = 0;
 
 	dreamland_boss_flash_toggle(object);
 	timer = OBJECT(object)->timer;
 	OBJECT(object)->timer = timer - 1u;
 	if (timer != 1u)
-		return;
+		return u;
 	command = 0x2000u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	OBJECT(object)->kind = 0xBBu;
 	OBJECT(object)->animation = 0x84u;
 	leftover_y = dreamland_boss_second_change_flash_child_ADDRESS;
-	vector_spawn_child(object, &ignored16, &ignored16_2, &ignored16_3, &carry);
+	vector_spawn_child(object, &ignored16, &u, &ignored16_2, &carry);
 	OBJECT(object)->flags = 0x80u;
 	OBJECT(object)->timer = 0x40u;
 	change_step = OBJECT(object)->dreamland_boss.change_step;
 	OBJECT(object)->dreamland_boss.change_step = change_step + 1u;
+	return u;
 }
 
 /* Flashes the boss; after the wait starts its second form (phase 2, step 7). */
@@ -978,25 +991,27 @@ void dreamland_boss_second_form_start(uint16_t object)
 
 /* The first form's hit reaction, by field 29; while it only flashes it goes on with its routine (field
    45). */
-void dreamland_boss_first_form_hit(uint16_t object)
+uint16_t dreamland_boss_first_form_hit(uint16_t object)
 {
 	uint8_t step = 0;
+	uint16_t u = 0;
 	uint8_t action_step = 0, keeps_acting = 0, resume_step = 0;
 
+	u = dreamland_boss_first_form_hit_table_ADDRESS;
 	action_step = OBJECT(object)->action_step;
 	switch ((int8_t)(uint8_t)((uint32_t)action_step << 1))
 	{
 	case 0:
-		dreamland_boss_first_form_hit_start(object);
+		u = dreamland_boss_first_form_hit_start(object, u);
 		break;
 	case 2:
-		dreamland_boss_knocked_up(object);
+		u = dreamland_boss_knocked_up(object, u);
 		break;
 	case 4:
-		dreamland_boss_knocked_rise(object);
+		u = dreamland_boss_knocked_rise(object, u);
 		break;
 	case 6:
-		dreamland_boss_knocked_fall(object);
+		u = dreamland_boss_knocked_fall(object, u);
 		break;
 	case 8:
 		dreamland_boss_knocked_land(object);
@@ -1013,10 +1028,10 @@ void dreamland_boss_first_form_hit(uint16_t object)
 	}
 	keeps_acting = OBJECT(object)->dreamland_boss.keeps_acting;
 	if (keeps_acting == 0u)
-		return;
+		return u;
 	resume_step = OBJECT(object)->dreamland_boss.resume_step;
 	step = resume_step;
-	dreamland_boss_run_step(object, step);
+	return dreamland_boss_run_step(object, step);
 }
 
 /* Counts the flash down and goes on with the charge. */
@@ -1054,8 +1069,9 @@ void dreamland_boss_first_form_flash_end_charge(uint16_t object)
 
 /* Flashes the hit boss with the hit sound; every eighth hit knocks it high into the air away from its
    player. */
-void dreamland_boss_first_form_hit_start(uint16_t object)
+uint16_t dreamland_boss_first_form_hit_start(uint16_t object, uint16_t u)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0, target_player = 0;
 	uint8_t hit_count = 0, hit_count_2 = 0, action_step = 0, resume_step = 0;
 	uint16_t target = 0, player_x = 0, boss_x = 0, x_speed = 0;
@@ -1063,11 +1079,11 @@ void dreamland_boss_first_form_hit_start(uint16_t object)
 	OBJECT(object)->flags = 0x88u;
 	dreamland_boss_flash_on(object);
 	command = 0x6600u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	hit_count = OBJECT(object)->dreamland_boss.hit_count;
 	OBJECT(object)->dreamland_boss.hit_count = hit_count - 1u;
 	hit_count_2 = OBJECT(object)->dreamland_boss.hit_count;
-	if ((hit_count_2 & 7u) == 0u)
+	if ((hit_count_2 & 3u) == 0u)
 	{
 		OBJECT(object)->dreamland_boss.keeps_acting = 0u;
 		OBJECT(object)->animation = 0x85u;
@@ -1085,7 +1101,7 @@ void dreamland_boss_first_form_hit_start(uint16_t object)
 		OBJECT(object)->timer = 0x20u;
 		action_step = OBJECT(object)->action_step;
 		OBJECT(object)->action_step = action_step + 1u;
-		return;
+		return target_player;
 	}
 	OBJECT(object)->dreamland_boss.keeps_acting = 1u;
 	OBJECT(object)->dreamland_boss.flash_time = 8u;
@@ -1093,27 +1109,27 @@ void dreamland_boss_first_form_hit_start(uint16_t object)
 	if (resume_step != 4u)
 	{
 		OBJECT(object)->action_step = 0xFFu;
-		return;
+		return u;
 	}
 	OBJECT(object)->action_step = 0xFEu;
+	return u;
 }
 
 /* Turns the flash off for the knocked boss. */
-void dreamland_boss_knocked_up(uint16_t object)
+uint16_t dreamland_boss_knocked_up(uint16_t object, uint16_t u)
 {
 	uint8_t action_step = 0;
 
 	dreamland_boss_flash_off(object);
 	action_step = OBJECT(object)->action_step;
 	OBJECT(object)->action_step = action_step + 1u;
-	dreamland_boss_knocked_rise(object);
+	return dreamland_boss_knocked_rise(object, u);
 }
 
 /* Pulls the knocked boss down; once it falls it takes its attacking hit box. */
-void dreamland_boss_knocked_rise(uint16_t object)
+uint16_t dreamland_boss_knocked_rise(uint16_t object, uint16_t u)
 {
 	uint32_t landed = 0;
-	uint16_t ignored16 = 0;
 	uint8_t action_step = 0;
 	uint16_t z_speed = 0;
 
@@ -1125,33 +1141,33 @@ void dreamland_boss_knocked_rise(uint16_t object)
 		OBJECT(object)->flags = 0xCCu;
 		leftover_y = dreamland_boss_attack_box_ADDRESS;
 		vector_set_hit_box(object);
-		return;
+		return u;
 	}
-	vector_apply_gravity(object, &ignored16, &landed);
+	landed = vector_apply_gravity(object);
 	if (landed)
-	{
-		dreamland_boss_knocked_bounce(object);
-		return;
-	}
+		return dreamland_boss_knocked_bounce(object);
+	return u;
 }
 
 /* Pulls the knocked boss down hard; when it lands it bounces with a thud. */
-void dreamland_boss_knocked_fall(uint16_t object)
+uint16_t dreamland_boss_knocked_fall(uint16_t object, uint16_t u)
 {
 	uint32_t on_floor = 0;
 
 	on_floor = dreamland_boss_fall(object);
 	if (on_floor == 0u)
-		return;
-	dreamland_boss_knocked_bounce(object);
+		return u;
+	return dreamland_boss_knocked_bounce(object);
 }
 
 /* Bounces the landed boss up again with the next of object_1a_bounce_animations and a thud. */
-void dreamland_boss_knocked_bounce(uint16_t object)
+uint16_t dreamland_boss_knocked_bounce(uint16_t object)
 {
-	uint16_t command = 0;
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
+	uint16_t command = 0, u = 0;
 	uint8_t retarget_time = 0, retarget_time_2 = 0;
 
+	u = object_1a_bounce_animations_ADDRESS;
 	retarget_time = OBJECT(object)->retarget_time;
 	OBJECT(object)->retarget_time = retarget_time - 1u;
 	retarget_time_2 = OBJECT(object)->retarget_time;
@@ -1161,16 +1177,17 @@ void dreamland_boss_knocked_bounce(uint16_t object)
 	OBJECT(object)->y_speed = 0;
 	OBJECT(object)->z_speed = 0x400;
 	command = 0x6400u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	OBJECT(object)->action_step = 4u;
 	leftover_y = dreamland_boss_body_box_ADDRESS;
 	vector_set_hit_box(object);
+	return u;
 }
 
 /* Pulls the boss down hard; when it lands, a thud and a 32 frames' wait. */
 void dreamland_boss_knocked_land(uint16_t object)
 {
-	uint32_t on_floor = 0;
+	uint32_t zero = 0, negative = 0, overflow = 0, on_floor = 0;
 	uint16_t command = 0;
 	uint8_t action_step = 0;
 
@@ -1180,7 +1197,7 @@ void dreamland_boss_knocked_land(uint16_t object)
 	OBJECT(object)->flags = 0x88u;
 	OBJECT(object)->timer = 0x20u;
 	command = 0x6400u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &on_floor);
 	action_step = OBJECT(object)->action_step;
 	OBJECT(object)->action_step = action_step + 1u;
 }
@@ -1203,11 +1220,11 @@ void dreamland_boss_knocked_get_up(uint16_t object)
 }
 
 /* The second form's round of poses, by field 52, measuring its player and turning back at the edges. */
-void dreamland_boss_pose_round(uint16_t object)
+uint16_t dreamland_boss_pose_round(uint16_t object)
 {
-	uint16_t target = 0;
+	uint16_t u = 0;
 	uint8_t routine_step = 0;
-	uint16_t target_2 = 0;
+	uint16_t target = 0;
 
 	routine_step = OBJECT(object)->dreamland_boss.routine_step;
 	switch ((int8_t)(uint8_t)((uint32_t)routine_step << 1))
@@ -1219,10 +1236,11 @@ void dreamland_boss_pose_round(uint16_t object)
 		dreamland_boss_hold_pose(object);
 		break;
 	}
-	target_2 = OBJECT(object)->target;
-	target = target_2;
-	vector_measure_target(object, target);
+	target = OBJECT(object)->target;
+	u = target;
+	vector_measure_target(object, u);
 	dreamland_boss_bounce_off_edges(object);
+	return u;
 }
 
 /* Takes the next pose of the round (object_1a_pose_times, object_1a_pose_animations); FF ends the round. */
@@ -1290,18 +1308,20 @@ void dreamland_boss_end_poses(uint16_t object)
 }
 
 /* The second form's leap at its player, by field 52. */
-void dreamland_boss_leap(uint16_t object)
+uint16_t dreamland_boss_leap(uint16_t object)
 {
+	uint16_t u = 0;
 	uint8_t routine_step = 0;
 
+	u = code_table_035787_ADDRESS;
 	routine_step = OBJECT(object)->dreamland_boss.routine_step;
 	switch ((int8_t)(uint8_t)((uint32_t)routine_step << 1))
 	{
 	case 0:
-		dreamland_boss_leap_crouch(object);
+		u = dreamland_boss_leap_crouch(object);
 		break;
 	case 2:
-		dreamland_boss_leap_take_off(object);
+		u = dreamland_boss_leap_take_off(object, u);
 		break;
 	case 4:
 		dreamland_boss_leap_rise(object);
@@ -1317,10 +1337,11 @@ void dreamland_boss_leap(uint16_t object)
 		break;
 	}
 	dreamland_boss_bounce_off_edges(object);
+	return u;
 }
 
 /* Crouches the boss, turned to the nearest player. */
-void dreamland_boss_leap_crouch(uint16_t object)
+uint16_t dreamland_boss_leap_crouch(uint16_t object)
 {
 	uint16_t nearest_player = 0;
 	uint8_t routine_step = 0;
@@ -1338,22 +1359,24 @@ void dreamland_boss_leap_crouch(uint16_t object)
 	routine_step = OBJECT(object)->dreamland_boss.routine_step;
 	OBJECT(object)->dreamland_boss.routine_step = routine_step + 1u;
 	vector_face_direction(object);
+	return nearest_player;
 }
 
 /* When the crouch ends, leaps the boss at its player, as far and high as its distance asks, with a
    sound. */
-void dreamland_boss_leap_take_off(uint16_t object)
+uint16_t dreamland_boss_leap_take_off(uint16_t object, uint16_t u)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint8_t angle = 0;
-	uint16_t command = 0, direction = 0, heading = 0, target_player = 0;
+	uint16_t command = 0, direction = 0, heading = 0, target_player = 0, u_2 = 0;
 	uint8_t animation_flags = 0, leap_distance = 0, leap_distance_2 = 0, routine_step = 0;
 	uint16_t target_dx = 0, target = 0;
 
 	animation_flags = OBJECT(object)->animation_flags;
 	if ((animation_flags & 1u) == 0u)
-		return;
+		return u;
 	command = 0x3800u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	target_dx = OBJECT(object)->target_dx;
 	OBJECT(object)->dreamland_boss.leap_distance = (target_dx >> 4) & 0xFu;
 	target = OBJECT(object)->target;
@@ -1363,19 +1386,20 @@ void dreamland_boss_leap_take_off(uint16_t object)
 	leap_distance = OBJECT(object)->dreamland_boss.leap_distance;
 	heading = ((uint32_t)angle << 8) | object_1a_leap_speeds[(int8_t)leap_distance];
 	vector_set_speed_by_direction(object, heading);
+	u_2 = object_1a_leap_heights_ADDRESS;
 	leap_distance_2 = OBJECT(object)->dreamland_boss.leap_distance;
 	OBJECT(object)->z_speed = (uint32_t)object_1a_leap_heights[(int8_t)leap_distance_2] << 8;
 	OBJECT(object)->flags = 0x80u;
 	routine_step = OBJECT(object)->dreamland_boss.routine_step;
 	OBJECT(object)->dreamland_boss.routine_step = routine_step + 1u;
 	vector_face_direction(object);
+	return u_2;
 }
 
 /* Pulls the leaping boss down; lands it if it comes down. */
 void dreamland_boss_leap_rise(uint16_t object)
 {
 	uint32_t landed = 0;
-	uint16_t ignored16 = 0;
 	uint8_t routine_step = 0;
 	uint16_t z_speed = 0;
 
@@ -1386,7 +1410,7 @@ void dreamland_boss_leap_rise(uint16_t object)
 		routine_step = OBJECT(object)->dreamland_boss.routine_step;
 		OBJECT(object)->dreamland_boss.routine_step = routine_step + 1u;
 	}
-	vector_apply_gravity(object, &ignored16, &landed);
+	landed = vector_apply_gravity(object);
 	if (landed)
 	{
 		dreamland_boss_leap_bounce(object);
@@ -1408,13 +1432,14 @@ void dreamland_boss_leap_fall(uint16_t object)
 /* The landed boss bounces up again with its attacking hit box and a thud. */
 void dreamland_boss_leap_bounce(uint16_t object)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 
 	OBJECT(object)->flags = 0xC4u;
 	leftover_y = dreamland_boss_attack_box_ADDRESS;
 	vector_set_hit_box(object);
 	command = 0x6400u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	OBJECT(object)->animation = 0x84u;
 	OBJECT(object)->z_speed = 0x400;
 	OBJECT(object)->dreamland_boss.routine_step = 4u;
@@ -1435,9 +1460,8 @@ void dreamland_boss_leap_rebound(uint16_t object)
 void dreamland_boss_leap_land(uint16_t object)
 {
 	uint32_t landed = 0;
-	uint16_t ignored16 = 0;
 
-	vector_apply_gravity(object, &ignored16, &landed);
+	landed = vector_apply_gravity(object);
 	if (landed == 0u)
 		return;
 	OBJECT(object)->x_speed = 0;
@@ -1453,11 +1477,13 @@ void dreamland_boss_leap_land(uint16_t object)
 
 /* The second form's hit reaction, by field 29; while it only flashes it goes on with its routine (field
    45). */
-void dreamland_boss_second_form_hit(uint16_t object)
+uint16_t dreamland_boss_second_form_hit(uint16_t object)
 {
 	uint8_t step = 0;
+	uint16_t u = 0;
 	uint8_t action_step = 0, keeps_acting = 0, resume_step = 0;
 
+	u = dreamland_boss_second_form_hit_table_ADDRESS;
 	action_step = OBJECT(object)->action_step;
 	switch ((int8_t)(uint8_t)((uint32_t)action_step << 1))
 	{
@@ -1486,19 +1512,19 @@ void dreamland_boss_second_form_hit(uint16_t object)
 		dreamland_boss_third_form_start(object);
 		break;
 	case 16:
-		dreamland_boss_third_form_walk_start(object);
+		u = dreamland_boss_third_form_walk_start(object);
 		break;
 	case 18:
-		dreamland_boss_third_form_approach(object);
+		u = dreamland_boss_third_form_approach(object, u);
 		break;
 	case 20:
-		dreamland_boss_third_form_close_in(object);
+		u = dreamland_boss_third_form_close_in(object, u);
 		break;
 	case 22:
-		dreamland_boss_spit_start(object);
+		u = dreamland_boss_spit_start(object);
 		break;
 	case 24:
-		dreamland_boss_spit_ball(object);
+		u = dreamland_boss_spit_ball(object, u);
 		break;
 	case 26:
 		dreamland_boss_spit_end(object);
@@ -1509,10 +1535,10 @@ void dreamland_boss_second_form_hit(uint16_t object)
 	}
 	keeps_acting = OBJECT(object)->dreamland_boss.keeps_acting;
 	if (keeps_acting == 0u)
-		return;
+		return u;
 	resume_step = OBJECT(object)->dreamland_boss.resume_step;
 	step = resume_step;
-	dreamland_boss_run_step(object, step);
+	return dreamland_boss_run_step(object, step);
 }
 
 /* Counts the flash down and sends the boss back to its routine. */
@@ -1535,6 +1561,7 @@ void dreamland_boss_second_form_flash_end(uint16_t object)
 /* Flashes the hit boss with the hit sound: while it acts (field 43) it only flashes, otherwise it reels. */
 void dreamland_boss_second_form_hit_start(uint16_t object)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 	uint8_t keeps_acting = 0, action_step = 0;
 
@@ -1543,7 +1570,7 @@ void dreamland_boss_second_form_hit_start(uint16_t object)
 	OBJECT(object)->x_speed = 0;
 	OBJECT(object)->y_speed = 0;
 	command = 0x6600u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	keeps_acting = OBJECT(object)->dreamland_boss.keeps_acting;
 	if (keeps_acting == 0u)
 	{
@@ -1585,64 +1612,63 @@ void dreamland_boss_second_form_recover(uint16_t object)
 }
 
 /* The end of the second form (step 0A), by field 4E: it falls and changes into its third form. */
-void dreamland_boss_change_to_third_form(uint16_t object)
+uint16_t dreamland_boss_change_to_third_form(uint16_t object)
 {
+	uint16_t u = 0;
 	uint8_t change_step = 0;
 
+	u = dreamland_boss_change_to_third_form_table_ADDRESS;
 	change_step = OBJECT(object)->dreamland_boss.change_step;
 	switch ((int8_t)(uint8_t)((uint32_t)change_step << 1))
 	{
 	case 0:
 		dreamland_boss_third_change_start(object);
-		return;
+		return u;
 	case 2:
 		dreamland_boss_third_change_land(object);
-		return;
+		return u;
 	case 4:
 		dreamland_boss_third_change_flash(object);
-		return;
+		return u;
 	case 6:
 		dreamland_boss_third_change_kind(object);
-		return;
+		return u;
 	case 8:
 		dreamland_boss_third_form_start(object);
-		return;
+		return u;
 	case 10:
-		dreamland_boss_third_form_walk_start(object);
-		return;
+		return dreamland_boss_third_form_walk_start(object);
 	case 12:
-		dreamland_boss_third_form_approach(object);
-		return;
+		return dreamland_boss_third_form_approach(object, u);
 	case 14:
-		dreamland_boss_third_form_close_in(object);
-		return;
+		return dreamland_boss_third_form_close_in(object, u);
 	case 16:
-		dreamland_boss_spit_start(object);
-		return;
+		return dreamland_boss_spit_start(object);
 	case 18:
-		dreamland_boss_spit_ball(object);
-		return;
+		return dreamland_boss_spit_ball(object, u);
 	case 20:
 		dreamland_boss_spit_end(object);
-		return;
+		return u;
 	case -8:
 		dreamland_boss_second_form_flash_end(object);
-		return;
+		return u;
 	case -6:
 		dreamland_boss_second_form_hit_start(object);
-		return;
+		return u;
 	case -4:
 		dreamland_boss_second_form_reel(object);
-		return;
+		return u;
 	case -2:
 		dreamland_boss_second_form_recover(object);
-		return;
+		return u;
 	}
+	unreachable();
 }
 
 /* Makes the boss unbeatable with the hit sound. */
 void dreamland_boss_third_change_start(uint16_t object)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 	uint8_t change_step = 0;
 
@@ -1650,7 +1676,7 @@ void dreamland_boss_third_change_start(uint16_t object)
 	OBJECT(object)->dreamland_boss.resume_step = 0xAu;
 	OBJECT(object)->dreamland_boss.phase = 0u;
 	command = 0x6600u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	change_step = OBJECT(object)->dreamland_boss.change_step;
 	OBJECT(object)->dreamland_boss.change_step = change_step + 1u;
 	dreamland_boss_third_change_land(object);
@@ -1660,10 +1686,9 @@ void dreamland_boss_third_change_start(uint16_t object)
 void dreamland_boss_third_change_land(uint16_t object)
 {
 	uint32_t landed = 0;
-	uint16_t ignored16 = 0;
 	uint8_t change_step = 0;
 
-	vector_apply_gravity(object, &ignored16, &landed);
+	landed = vector_apply_gravity(object);
 	if (landed)
 	{
 		OBJECT(object)->flags = 0xC8u;
@@ -1751,11 +1776,11 @@ void dreamland_boss_check_spit(uint16_t object)
 }
 
 /* The third form's walk at its player, by field 52, until it spits. */
-void dreamland_boss_third_form_walk(uint16_t object)
+uint16_t dreamland_boss_third_form_walk(uint16_t object)
 {
-	uint16_t target = 0;
+	uint16_t u = 0;
 	uint8_t routine_step = 0;
-	uint16_t target_2 = 0;
+	uint16_t target = 0;
 
 	routine_step = OBJECT(object)->dreamland_boss.routine_step;
 	switch ((int8_t)(uint8_t)((uint32_t)routine_step << 1))
@@ -1764,16 +1789,16 @@ void dreamland_boss_third_form_walk(uint16_t object)
 		dreamland_boss_third_form_walk_start(object);
 		break;
 	case 2:
-		dreamland_boss_third_form_approach(object);
+		dreamland_boss_third_form_approach(object, 0u);
 		break;
 	case 4:
-		dreamland_boss_third_form_close_in(object);
+		dreamland_boss_third_form_close_in(object, 0u);
 		break;
 	case 6:
 		dreamland_boss_spit_start(object);
 		break;
 	case 8:
-		dreamland_boss_spit_ball(object);
+		dreamland_boss_spit_ball(object, 0u);
 		break;
 	case 10:
 		dreamland_boss_spit_end(object);
@@ -1807,32 +1832,35 @@ void dreamland_boss_third_form_walk(uint16_t object)
 		break;
 	}
 	dreamland_boss_check_spit(object);
-	target_2 = OBJECT(object)->target;
-	target = target_2;
-	vector_measure_target(object, target);
+	target = OBJECT(object)->target;
+	u = target;
+	vector_measure_target(object, u);
 	dreamland_boss_bounce_off_edges(object);
+	return u;
 }
 
 /* Starts the walk at the nearest player. */
-void dreamland_boss_third_form_walk_start(uint16_t object)
+uint16_t dreamland_boss_third_form_walk_start(uint16_t object)
 {
+	uint16_t u = 0;
 	uint8_t side_flip = 0, routine_step = 0;
 
 	OBJECT(object)->flags = 0xC8u;
 	dreamland_boss_flash_off(object);
 	OBJECT(object)->dreamland_boss.keeps_acting = 1u;
 	OBJECT(object)->animation = 0x86u;
-	vector_choose_nearest_player(object);
+	u = vector_choose_nearest_player(object);
 	side_flip = OBJECT(object)->dreamland_boss.side_flip;
 	OBJECT(object)->dreamland_boss.side_flip = side_flip ^ 0x80u;
 	OBJECT(object)->timer = 0xFFu;
 	routine_step = OBJECT(object)->dreamland_boss.routine_step;
 	OBJECT(object)->dreamland_boss.routine_step = routine_step + 1u;
+	return u;
 }
 
 /* Walks the boss toward its player across or in depth until it is in line with him, picking the nearest
    player every 32 frames. */
-void dreamland_boss_third_form_approach(uint16_t object)
+uint16_t dreamland_boss_third_form_approach(uint16_t object, uint16_t u)
 {
 	uint8_t side_flip = 0, target_direction = 0, side_flip_2 = 0, target_direction_2 = 0, routine_step = 0, timer = 0, timer_2 = 0, side_flip_3 = 0, timer_3 = 0;
 	uint16_t target_dx = 0, x_speed = 0, y_speed = 0, target_dy = 0;
@@ -1892,13 +1920,14 @@ void dreamland_boss_third_form_approach(uint16_t object)
 	}
 	timer_3 = OBJECT(object)->timer;
 	if ((timer_3 & 0x1Fu) == 0u)
-		vector_choose_nearest_player(object);
+		u = vector_choose_nearest_player(object);
 	vector_face_direction(object);
+	return u;
 }
 
 /* Walks the boss across toward its player while it stays in line with him; out of line it goes back to
    approaching. */
-void dreamland_boss_third_form_close_in(uint16_t object)
+uint16_t dreamland_boss_third_form_close_in(uint16_t object, uint16_t u)
 {
 	uint8_t target_direction = 0, routine_step = 0, timer = 0, timer_2 = 0;
 	uint16_t target_dx = 0, x_speed = 0, target_dy = 0;
@@ -1927,23 +1956,26 @@ void dreamland_boss_third_form_close_in(uint16_t object)
 	OBJECT(object)->timer = timer - 1u;
 	timer_2 = OBJECT(object)->timer;
 	if ((timer_2 & 0x1Fu) == 0u)
-		vector_choose_nearest_player(object);
+		u = vector_choose_nearest_player(object);
 	vector_face_direction(object);
+	return u;
 }
 
 /* The third form's spit, by field 52. */
-void dreamland_boss_spit(uint16_t object)
+uint16_t dreamland_boss_spit(uint16_t object)
 {
+	uint16_t u = 0;
 	uint8_t routine_step = 0;
 
+	u = dreamland_boss_spit_table_ADDRESS;
 	routine_step = OBJECT(object)->dreamland_boss.routine_step;
 	switch ((int8_t)(uint8_t)((uint32_t)routine_step << 1))
 	{
 	case 0:
-		dreamland_boss_spit_start(object);
+		u = dreamland_boss_spit_start(object);
 		break;
 	case 2:
-		dreamland_boss_spit_ball(object);
+		u = dreamland_boss_spit_ball(object, u);
 		break;
 	case 4:
 		dreamland_boss_spit_end(object);
@@ -1976,20 +2008,21 @@ void dreamland_boss_spit(uint16_t object)
 		dreamland_boss_third_form_start(object);
 		break;
 	case -6:
-		dreamland_boss_third_form_walk_start(object);
+		u = dreamland_boss_third_form_walk_start(object);
 		break;
 	case -4:
-		dreamland_boss_third_form_approach(object);
+		u = dreamland_boss_third_form_approach(object, u);
 		break;
 	case -2:
-		dreamland_boss_third_form_close_in(object);
+		u = dreamland_boss_third_form_close_in(object, u);
 		break;
 	}
 	dreamland_boss_bounce_off_edges(object);
+	return u;
 }
 
 /* Stops the boss and starts its spit, turned to the nearest player. */
-void dreamland_boss_spit_start(uint16_t object)
+uint16_t dreamland_boss_spit_start(uint16_t object)
 {
 	uint16_t nearest_player = 0;
 	uint8_t routine_step = 0;
@@ -2005,26 +2038,28 @@ void dreamland_boss_spit_start(uint16_t object)
 	nearest_player = vector_choose_nearest_player(object);
 	vector_measure_target(object, nearest_player);
 	vector_face_direction(object);
+	return nearest_player;
 }
 
 /* On the marked frame, spits a ball (4D40 type 20). */
-void dreamland_boss_spit_ball(uint16_t object)
+uint16_t dreamland_boss_spit_ball(uint16_t object, uint16_t u)
 {
 	uint32_t child_placed = 0;
-	uint16_t child_object = 0, ignored16 = 0;
+	uint16_t child_object = 0, u_2 = 0;
 	uint8_t animation_flags = 0, routine_step = 0;
 
 	animation_flags = OBJECT(object)->animation_flags;
 	if ((animation_flags & 2u) == 0u)
 	{
 		dreamland_boss_spit_end(object);
-		return;
+		return u;
 	}
 	routine_step = OBJECT(object)->dreamland_boss.routine_step;
 	OBJECT(object)->dreamland_boss.routine_step = routine_step + 1u;
 	leftover_y = dreamland_boss_spit_ball_child_ADDRESS;
 	child_object = dreamland_boss_spit_ball_child_ADDRESS;
-	spawn_list_2_child(object, child_object, &ignored16, &child_placed);
+	spawn_list_2_child(object, child_object, &u_2, &child_placed);
+	return u_2;
 }
 
 /* When the spit ends, sends the boss walking again. */
@@ -2047,11 +2082,13 @@ void dreamland_boss_spit_end(uint16_t object)
 
 /* The third form's hit reaction, by field 29; while it only flashes it goes on with its routine (field
    45). */
-void dreamland_boss_third_form_hit(uint16_t object)
+uint16_t dreamland_boss_third_form_hit(uint16_t object)
 {
 	uint8_t step = 0;
+	uint16_t u = 0;
 	uint8_t action_step = 0, keeps_acting = 0, resume_step = 0;
 
+	u = dreamland_boss_third_form_hit_table_ADDRESS;
 	action_step = OBJECT(object)->action_step;
 	switch ((int8_t)(uint8_t)((uint32_t)action_step << 1))
 	{
@@ -2065,7 +2102,7 @@ void dreamland_boss_third_form_hit(uint16_t object)
 		dreamland_boss_third_form_reel_on(object);
 		break;
 	case 6:
-		dreamland_boss_third_form_reel_more(object);
+		u = dreamland_boss_third_form_reel_more(object, u);
 		break;
 	case 8:
 		dreamland_boss_third_form_recover(object);
@@ -2079,10 +2116,10 @@ void dreamland_boss_third_form_hit(uint16_t object)
 	}
 	keeps_acting = OBJECT(object)->dreamland_boss.keeps_acting;
 	if (keeps_acting == 0u)
-		return;
+		return u;
 	resume_step = OBJECT(object)->dreamland_boss.resume_step;
 	step = resume_step;
-	dreamland_boss_run_step(object, step);
+	return dreamland_boss_run_step(object, step);
 }
 
 /* Counts the flash down and goes on with the spit. */
@@ -2121,6 +2158,7 @@ void dreamland_boss_third_form_flash_end_spit(uint16_t object)
 /* Flashes the hit boss with the hit sound; every eighth hit makes it reel. */
 void dreamland_boss_third_form_hit_start(uint16_t object)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 	uint8_t hit_count = 0, hit_count_2 = 0, action_step = 0, resume_step = 0;
 
@@ -2129,7 +2167,7 @@ void dreamland_boss_third_form_hit_start(uint16_t object)
 	OBJECT(object)->x_speed = 0;
 	OBJECT(object)->y_speed = 0;
 	command = 0x6600u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	hit_count = OBJECT(object)->dreamland_boss.hit_count;
 	OBJECT(object)->dreamland_boss.hit_count = hit_count - 1u;
 	hit_count_2 = OBJECT(object)->dreamland_boss.hit_count;
@@ -2178,13 +2216,14 @@ void dreamland_boss_third_form_reel_on(uint16_t object)
 }
 
 /* When that animation ends, plays the next of object_1a_repeat_animations. */
-void dreamland_boss_third_form_reel_more(uint16_t object)
+uint16_t dreamland_boss_third_form_reel_more(uint16_t object, uint16_t u)
 {
 	uint8_t animation_flags = 0, retarget_time = 0, retarget_time_2 = 0, action_step = 0;
 
 	animation_flags = OBJECT(object)->animation_flags;
 	if (animation_flags & 1u)
 	{
+		u = object_1a_repeat_animations_ADDRESS;
 		retarget_time = OBJECT(object)->retarget_time;
 		OBJECT(object)->retarget_time = retarget_time - 1u;
 		retarget_time_2 = OBJECT(object)->retarget_time;
@@ -2192,6 +2231,7 @@ void dreamland_boss_third_form_reel_more(uint16_t object)
 		action_step = OBJECT(object)->action_step;
 		OBJECT(object)->action_step = action_step + 1u;
 	}
+	return u;
 }
 
 /* When that animation ends, sends the boss walking again. */
@@ -2211,50 +2251,52 @@ void dreamland_boss_third_form_recover(uint16_t object)
 }
 
 /* The end of the third form (step 0E), by field 4E: it changes into its last form. */
-void dreamland_boss_change_to_last_form(uint16_t object)
+uint16_t dreamland_boss_change_to_last_form(uint16_t object)
 {
+	uint16_t u = 0;
 	uint8_t change_step = 0;
 
+	u = dreamland_boss_change_to_last_form_table_ADDRESS;
 	change_step = OBJECT(object)->dreamland_boss.change_step;
 	switch ((int8_t)(uint8_t)((uint32_t)change_step << 1))
 	{
 	case 0:
 		dreamland_boss_last_change_start(object);
-		return;
+		return u;
 	case 2:
 		dreamland_boss_last_change_pose(object);
-		return;
+		return u;
 	case 4:
 		dreamland_boss_last_change_kind(object);
-		return;
+		return u;
 	case 6:
 		dreamland_boss_last_form_start(object);
-		return;
+		return u;
 	case 8:
 		dreamland_boss_wobble_start(object);
-		return;
+		return u;
 	case 10:
 		dreamland_boss_stretch_tall(object);
-		return;
+		return u;
 	case 12:
 		dreamland_boss_squash_short(object);
-		return;
+		return u;
 	case 14:
 		dreamland_boss_stretch_wide(object);
-		return;
+		return u;
 	case 16:
 		dreamland_boss_squash_narrow(object);
-		return;
+		return u;
 	case 18:
 		dreamland_boss_wobble_wait(object);
-		return;
+		return u;
 	case 20:
-		dreamland_boss_put_out_chain(object);
-		return;
+		return dreamland_boss_put_out_chain(object);
 	case 22:
 		dreamland_boss_last_form_fight(object);
-		return;
+		return u;
 	}
+	unreachable();
 }
 
 /* Stops the boss, unbeatable, for 128 frames. */
@@ -2331,50 +2373,52 @@ void dreamland_boss_last_form_start(uint16_t object)
 }
 
 /* The boss's wobble before it puts out its chain, by field 52. */
-void dreamland_boss_wobble(uint16_t object)
+uint16_t dreamland_boss_wobble(uint16_t object)
 {
+	uint16_t u = 0;
 	uint8_t routine_step = 0;
 
+	u = dreamland_boss_wobble_table_ADDRESS;
 	routine_step = OBJECT(object)->dreamland_boss.routine_step;
 	switch ((int8_t)(uint8_t)((uint32_t)routine_step << 1))
 	{
 	case 0:
 		dreamland_boss_wobble_start(object);
-		return;
+		return u;
 	case 2:
 		dreamland_boss_stretch_tall(object);
-		return;
+		return u;
 	case 4:
 		dreamland_boss_squash_short(object);
-		return;
+		return u;
 	case 6:
 		dreamland_boss_stretch_wide(object);
-		return;
+		return u;
 	case 8:
 		dreamland_boss_squash_narrow(object);
-		return;
+		return u;
 	case 10:
 		dreamland_boss_wobble_wait(object);
-		return;
+		return u;
 	case 12:
-		dreamland_boss_put_out_chain(object);
-		return;
+		return dreamland_boss_put_out_chain(object);
 	case 14:
 		dreamland_boss_last_form_fight(object);
-		return;
+		return u;
 	case -8:
 		dreamland_boss_last_change_start(object);
-		return;
+		return u;
 	case -6:
 		dreamland_boss_last_change_pose(object);
-		return;
+		return u;
 	case -4:
 		dreamland_boss_last_change_kind(object);
-		return;
+		return u;
 	case -2:
 		dreamland_boss_last_form_start(object);
-		return;
+		return u;
 	}
+	unreachable();
 }
 
 /* Starts the wobble at its plain size: 4 rounds of 4 squeezes. */
@@ -2498,7 +2542,7 @@ void dreamland_boss_wobble_wait(uint16_t object)
 }
 
 /* Puts out the boss's chain of balls (4F80 type FF), held by the boss, and sets work RAM 185A. */
-void dreamland_boss_put_out_chain(uint16_t object)
+uint16_t dreamland_boss_put_out_chain(uint16_t object)
 {
 	uint32_t slot_found = 0;
 	uint16_t ignored16 = 0, ignored16_2 = 0, object_2 = 0;
@@ -2515,6 +2559,7 @@ void dreamland_boss_put_out_chain(uint16_t object)
 		routine_step = OBJECT(object)->dreamland_boss.routine_step;
 		OBJECT(object)->dreamland_boss.routine_step = routine_step + 1u;
 	}
+	return object_2;
 }
 
 /* Counts down, then starts the last form (phase 4): it creeps at the players and lashes its chain. */
@@ -2535,27 +2580,30 @@ void dreamland_boss_last_form_fight(uint16_t object)
 }
 
 /* The last form's creep at the players, by field 52. */
-void dreamland_boss_creep(uint16_t object)
+uint16_t dreamland_boss_creep(uint16_t object)
 {
+	uint16_t u = 0;
 	uint8_t routine_step = 0;
 
+	u = dreamland_boss_creep_table_ADDRESS;
 	routine_step = OBJECT(object)->dreamland_boss.routine_step;
 	switch ((int8_t)(uint8_t)((uint32_t)routine_step << 1))
 	{
 	case 0:
-		dreamland_boss_creep_start(object);
+		u = dreamland_boss_creep_start(object);
 		break;
 	case 2:
 		dreamland_boss_creep_end(object);
 		break;
 	}
+	return u;
 }
 
 /* Sends the boss slowly at the nearest player for the time object_1a_approach_times gives. */
-void dreamland_boss_creep_start(uint16_t object)
+uint16_t dreamland_boss_creep_start(uint16_t object)
 {
 	uint8_t angle = 0;
-	uint16_t direction = 0, heading = 0, nearest_player = 0;
+	uint16_t direction = 0, heading = 0, nearest_player = 0, u = 0;
 	uint8_t hit_count = 0, hit_count_2 = 0, routine_step = 0;
 
 	OBJECT(object)->flags = 0xC8u;
@@ -2565,17 +2613,20 @@ void dreamland_boss_creep_start(uint16_t object)
 	angle = (uint8_t)(direction >> 8);
 	heading = ((uint32_t)angle << 8) | 0x20u;
 	vector_set_speed_by_direction(object, heading);
+	u = object_1a_approach_times_ADDRESS;
 	hit_count = OBJECT(object)->dreamland_boss.hit_count;
 	OBJECT(object)->dreamland_boss.hit_count = hit_count - 1u;
 	hit_count_2 = OBJECT(object)->dreamland_boss.hit_count;
 	OBJECT(object)->timer = object_1a_approach_times[hit_count_2 & 0xFu];
 	routine_step = OBJECT(object)->dreamland_boss.routine_step;
 	OBJECT(object)->dreamland_boss.routine_step = routine_step + 1u;
+	return u;
 }
 
 /* Counts down, then stops the boss with a sound and sends it lashing (step 11). */
 void dreamland_boss_creep_end(uint16_t object)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 	uint8_t timer = 0;
 
@@ -2584,7 +2635,7 @@ void dreamland_boss_creep_end(uint16_t object)
 	if (timer != 1u)
 		return;
 	command = 0x6700u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	OBJECT(object)->x_speed = 0;
 	OBJECT(object)->y_speed = 0;
 	OBJECT(object)->state = 0x11u;
@@ -2593,51 +2644,50 @@ void dreamland_boss_creep_end(uint16_t object)
 }
 
 /* The last form's lash, by field 52. */
-void dreamland_boss_lash(uint16_t object)
+uint16_t dreamland_boss_lash(uint16_t object)
 {
 	uint8_t step_offset = 0, step_offset_2 = 0;
+	uint16_t u = 0;
 	uint8_t routine_step = 0;
 
+	u = dreamland_boss_lash_table_ADDRESS;
 	routine_step = OBJECT(object)->dreamland_boss.routine_step;
 	step_offset = (uint32_t)routine_step << 1;
 	switch ((int8_t)step_offset)
 	{
 	case 0:
-		dreamland_boss_lash_start(object);
-		return;
+		return dreamland_boss_lash_start(object);
 	case 2:
 		dreamland_boss_lash_end(object);
-		return;
+		return u;
 	case 4:
-		dreamland_boss_defeat_start(object);
-		return;
+		return dreamland_boss_defeat_start(object);
 	case 6:
 		dreamland_boss_defeat_reach_middle(object);
-		return;
+		return u;
 	case 8:
-		dreamland_boss_defeat_pop_chain(object);
-		return;
+		return dreamland_boss_defeat_pop_chain(object, u);
 	case 10:
 		dreamland_boss_defeat_burst(object);
-		return;
+		return u;
 	case 12:
-		dreamland_boss_defeat_release(object);
-		return;
+		return dreamland_boss_defeat_release(object, u);
 	case 14:
 		dreamland_boss_defeat_bounce(object);
-		return;
+		return u;
 	case 16:
 		dreamland_boss_defeat_land(object);
-		return;
+		return u;
 	case 18:
 		step_offset_2 = step_offset;
 		dreamland_boss_defeat_vanish(object, step_offset_2);
-		return;
+		return u;
 	}
+	unreachable();
 }
 
 /* Sends the chain's head out (its step 2) and turns the boss to the nearest player for 128 frames. */
-void dreamland_boss_lash_start(uint16_t object)
+uint16_t dreamland_boss_lash_start(uint16_t object)
 {
 	uint16_t chain = 0, chain_head = 0, nearest_player = 0;
 	uint8_t routine_step = 0;
@@ -2655,6 +2705,7 @@ void dreamland_boss_lash_start(uint16_t object)
 	OBJECT(object)->timer = 0x80u;
 	routine_step = OBJECT(object)->dreamland_boss.routine_step;
 	OBJECT(object)->dreamland_boss.routine_step = routine_step + 1u;
+	return nearest_player;
 }
 
 /* Counts down and sends the boss creeping again. */
@@ -2674,30 +2725,32 @@ void dreamland_boss_lash_end(uint16_t object)
 
 /* The beaten boss (step 13), by field 29: it pulls its chain back, bursts, lets out what it held and
    goes, which ends the stage. */
-void dreamland_boss_defeat(uint16_t object)
+uint16_t dreamland_boss_defeat(uint16_t object)
 {
 	uint8_t step_offset = 0, step_offset_2 = 0;
+	uint16_t u = 0;
 	uint8_t action_step = 0;
 
+	u = dreamland_boss_defeat_table_ADDRESS;
 	action_step = OBJECT(object)->action_step;
 	step_offset = (uint32_t)action_step << 1;
 	step_offset_2 = step_offset;
 	switch ((int8_t)step_offset)
 	{
 	case 0:
-		dreamland_boss_defeat_start(object);
+		u = dreamland_boss_defeat_start(object);
 		break;
 	case 2:
 		dreamland_boss_defeat_reach_middle(object);
 		break;
 	case 4:
-		dreamland_boss_defeat_pop_chain(object);
+		u = dreamland_boss_defeat_pop_chain(object, u);
 		break;
 	case 6:
 		dreamland_boss_defeat_burst(object);
 		break;
 	case 8:
-		dreamland_boss_defeat_release(object);
+		u = dreamland_boss_defeat_release(object, u);
 		break;
 	case 10:
 		dreamland_boss_defeat_bounce(object);
@@ -2709,19 +2762,21 @@ void dreamland_boss_defeat(uint16_t object)
 		dreamland_boss_defeat_vanish(object, step_offset_2);
 		break;
 	case -4:
-		dreamland_boss_lash_start(object);
+		u = dreamland_boss_lash_start(object);
 		break;
 	case -2:
 		dreamland_boss_lash_end(object);
 		break;
 	}
 	camera_x_held--;
+	return u;
 }
 
 /* Pulls the chain's head back (its step 5), with a sound, and walks the boss to the middle of the
    screen. */
-void dreamland_boss_defeat_start(uint16_t object)
+uint16_t dreamland_boss_defeat_start(uint16_t object)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t chain = 0, chain_head = 0, command = 0;
 	uint8_t action_step = 0;
 	uint16_t chain_2 = 0, parent = 0, boss_x = 0, x_speed = 0;
@@ -2734,7 +2789,7 @@ void dreamland_boss_defeat_start(uint16_t object)
 	OBJECT(chain_head)->state = 5u;
 	dreamland_boss_flash_off(object);
 	command = 0xFD00u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	OBJECT(object)->x_speed = 0x100;
 	boss_x = OBJECT(object)->x;
 	if (boss_x >= 0xE0u)
@@ -2744,6 +2799,7 @@ void dreamland_boss_defeat_start(uint16_t object)
 	}
 	action_step = OBJECT(object)->action_step;
 	OBJECT(object)->action_step = action_step + 1u;
+	return chain_head;
 }
 
 /* When the boss reaches the middle, stops it with animation 81 for 64 frames. */
@@ -2766,9 +2822,9 @@ void dreamland_boss_defeat_reach_middle(uint16_t object)
 }
 
 /* Counts down, then bursts the chain from its head (its step FE) and waits 128 frames. */
-void dreamland_boss_defeat_pop_chain(uint16_t object)
+uint16_t dreamland_boss_defeat_pop_chain(uint16_t object, uint16_t chain_head)
 {
-	uint16_t chain = 0, chain_head = 0;
+	uint16_t chain = 0;
 	uint8_t timer = 0, action_step = 0;
 	uint16_t chain_2 = 0, parent = 0;
 
@@ -2785,11 +2841,13 @@ void dreamland_boss_defeat_pop_chain(uint16_t object)
 		action_step = OBJECT(object)->action_step;
 		OBJECT(object)->action_step = action_step + 1u;
 	}
+	return chain_head;
 }
 
 /* Counts down, then bursts the boss (kind D1) with its sounds, for 128 frames. */
 void dreamland_boss_defeat_burst(uint16_t object)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 	uint8_t timer = 0, action_step = 0;
 
@@ -2800,9 +2858,9 @@ void dreamland_boss_defeat_burst(uint16_t object)
 	OBJECT(object)->x_speed = 0;
 	OBJECT(object)->y_speed = 0;
 	command = 0x9800u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	command = 0x7100u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	OBJECT(object)->z = 0x40u;
 	OBJECT(object)->kind = 0xD1u;
 	OBJECT(object)->animation = 0x88u;
@@ -2816,11 +2874,11 @@ void dreamland_boss_defeat_burst(uint16_t object)
 
 /* Lets out one of object_1a_released_objects (4D40 type 27) every 32 frames, then makes what is left of
    the boss jump. */
-void dreamland_boss_defeat_release(uint16_t object)
+uint16_t dreamland_boss_defeat_release(uint16_t object, uint16_t u)
 {
 	uint32_t carry = 0;
 	uint8_t time_left = 0;
-	uint16_t ignored16 = 0, ignored16_2 = 0, ignored16_3 = 0;
+	uint16_t ignored16 = 0, ignored16_2 = 0;
 	uint8_t timer = 0, legs_left = 0, legs_left_2 = 0, timer_2 = 0, shadow_player = 0, attributes = 0, points = 0, action_step = 0;
 
 	OBJECT(object)->flags = 0x80u;
@@ -2832,7 +2890,7 @@ void dreamland_boss_defeat_release(uint16_t object)
 		OBJECT(object)->dreamland_boss.legs_left = legs_left - 1u;
 		legs_left_2 = OBJECT(object)->dreamland_boss.legs_left;
 		leftover_y = object_1a_released_objects[legs_left_2 & 3u];
-		vector_spawn_child(object, &ignored16, &ignored16_2, &ignored16_3, &carry);
+		vector_spawn_child(object, &ignored16, &u, &ignored16_2, &carry);
 	}
 	timer_2 = OBJECT(object)->timer;
 	OBJECT(object)->timer = timer_2 - 1u;
@@ -2851,20 +2909,21 @@ void dreamland_boss_defeat_release(uint16_t object)
 		action_step = OBJECT(object)->action_step;
 		OBJECT(object)->action_step = action_step + 1u;
 	}
+	return u;
 }
 
 /* When it lands, bounces it again with a thud. */
 void dreamland_boss_defeat_bounce(uint16_t object)
 {
-	uint32_t landed = 0;
-	uint16_t command = 0, ignored16 = 0;
+	uint32_t zero = 0, negative = 0, overflow = 0, landed = 0;
+	uint16_t command = 0;
 	uint8_t action_step = 0;
 
-	vector_apply_gravity(object, &ignored16, &landed);
+	landed = vector_apply_gravity(object);
 	if (landed == 0u)
 		return;
 	command = 0x2000u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &landed);
 	OBJECT(object)->z_speed = 0x400;
 	OBJECT(object)->flags = 0x88u;
 	action_step = OBJECT(object)->action_step;
@@ -2874,16 +2933,16 @@ void dreamland_boss_defeat_bounce(uint16_t object)
 /* When it lands again, a thud and a 128 frames' wait. */
 void dreamland_boss_defeat_land(uint16_t object)
 {
-	uint32_t landed = 0;
-	uint16_t command = 0, ignored16 = 0;
+	uint32_t zero = 0, negative = 0, overflow = 0, landed = 0;
+	uint16_t command = 0;
 	uint8_t action_step = 0;
 
-	vector_apply_gravity(object, &ignored16, &landed);
+	landed = vector_apply_gravity(object);
 	if (landed == 0u)
 		return;
 	OBJECT(object)->flags = 0x88u;
 	command = 0x2000u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &landed);
 	OBJECT(object)->timer = 0x80u;
 	action_step = OBJECT(object)->action_step;
 	OBJECT(object)->action_step = action_step + 1u;
@@ -2893,6 +2952,7 @@ void dreamland_boss_defeat_land(uint16_t object)
    the step goes on (4804). */
 void dreamland_boss_defeat_vanish(uint16_t object, uint8_t step_offset)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 	uint8_t timer = 0, timer_2 = 0, timer_3 = 0;
 	uint32_t step_subphase_halfword = 0;
@@ -2916,6 +2976,6 @@ void dreamland_boss_defeat_vanish(uint16_t object, uint8_t step_offset)
 	if (timer_3 == 0x40u)
 	{
 		command = 0x9600u;
-		vector_queue_sound(command);
+		vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	}
 }

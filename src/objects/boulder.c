@@ -3,7 +3,7 @@
  *    Description: stage 5's gorge: the falling boulders and the rocks
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    11-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -87,7 +87,7 @@ void boulder_wait(uint16_t object)
 /* Falls; on landing (sound 6500) bounces, far into the distance or a little. */
 void boulder_fall(uint16_t object)
 {
-	uint32_t landed = 0;
+	uint32_t zero = 0, negative = 0, overflow = 0, landed = 0;
 	uint16_t command = 0;
 	uint8_t state = 0, parameter = 0;
 	uint16_t z_speed = 0;
@@ -103,7 +103,7 @@ void boulder_fall(uint16_t object)
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;
 	command = 0x6500u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &landed);
 	parameter = OBJECT(object)->parameter;
 	if (parameter == 0u)
 	{
@@ -136,7 +136,7 @@ void boulder_hurt(uint16_t object)
 /* Bounces along (shrinking into the distance for one that bounces away) until it falls off the floor. */
 void boulder_bounce(uint16_t object)
 {
-	uint32_t negative = 0, landed = 0;
+	uint32_t zero = 0, negative = 0, overflow = 0, landed = 0;
 	uint8_t cell = 0, new_zoom_x = 0, new_zoom_y = 0, z_speed_high = 0;
 	uint16_t command = 0, floor_cell = 0;
 	uint8_t parameter = 0, timer = 0;
@@ -184,7 +184,7 @@ void boulder_bounce(uint16_t object)
 			return;
 		}
 		command = 0x6500u;
-		vector_queue_sound(command);
+		vector_queue_sound(command, &zero, &negative, &overflow, &landed);
 		OBJECT(object)->flags = 0u;
 		return;
 	}
@@ -200,7 +200,7 @@ void boulder_bounce(uint16_t object)
 		return;
 	}
 	command = 0x6500u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &landed);
 	OBJECT(object)->y_speed = -0x100;
 	OBJECT(object)->z_speed = 0x200;
 	boulder_hurt(object);
@@ -209,6 +209,7 @@ void boulder_bounce(uint16_t object)
 /* Falls past the floor growing bigger, as if towards the screen, and goes away with sound 6500. */
 void boulder_fall_in_front(uint16_t object)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0, height = 0, z_speed = 0, zoom_x = 0;
 	uint8_t timer = 0, timer_2 = 0;
 	uint16_t z = 0, zoom_x_2 = 0, z_speed_2 = 0;
@@ -218,7 +219,7 @@ void boulder_fall_in_front(uint16_t object)
 	if ((int16_t)z < 0 && height < 0xFF80u)
 	{
 		command = 0x6500u;
-		vector_queue_sound(command);
+		vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 		OBJECT(object)->flags = 0u;
 		return;
 	}

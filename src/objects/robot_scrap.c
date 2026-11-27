@@ -3,7 +3,7 @@
  *    Description: what the beaten robot leaves on the floor (5280 type F5)
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    11-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -32,7 +32,7 @@ uint16_t robot_scrap_burst(uint16_t object)
 
 	for (;;)
 	{
-		action_handlers = 0x7AFCu;
+		action_handlers = robot_scrap_burst_table_ADDRESS;
 		action = OBJECT(object)->action;
 		switch ((int8_t)(uint8_t)((uint32_t)action << 1))
 		{
@@ -176,9 +176,8 @@ void robot_scrap_drop(uint16_t object)
 void robot_scrap_drop_land(uint16_t object)
 {
 	uint32_t landed = 0;
-	uint16_t ignored16 = 0;
 
-	vector_apply_gravity(object, &ignored16, &landed);
+	landed = vector_apply_gravity(object);
 	if (landed)
 	{
 		OBJECT(object)->state = 0xFFu;

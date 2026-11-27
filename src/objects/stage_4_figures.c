@@ -3,7 +3,7 @@
  *    Description: the figures of stages 4 and 5: kinds 87, 9E, 8E (5280 types 1D, 22, 20), 8C, 8A (4F80 22, 21)
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    22-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -392,44 +392,44 @@ void unused_kind_8e_watcher_no_op(void)
 }
 
 /* The bystander leaving (step FD), by field 28. */
-void barney_bystander_leave(uint16_t object)
+uint16_t barney_bystander_leave(uint16_t object)
 {
+	uint16_t u = 0;
 	uint8_t action = 0;
 
 	for (;;)
 	{
+		u = barney_bystander_leave_table_ADDRESS;
 		action = OBJECT(object)->action;
 		switch ((int8_t)(uint8_t)((uint32_t)action << 1))
 		{
 		case 0:
 			barney_bystander_turn_away(object);
-			return;
+			return u;
 		case 2:
 		case 8:
 			barney_bystander_walk_off(object);
-			return;
+			return u;
 		case 4:
 		case 10:
 			barney_bystander_walking();
-			return;
+			return u;
 		case 6:
 			break;
 		case -10:
 			continue;
 		case -8:
 		case -6:
-			barney_bystander_hurt(object);
-			return;
+			return barney_bystander_hurt(object);
 		case -4:
-			barney_bystander_setup(object);
-			return;
+			return barney_bystander_setup(object);
 		case -2:
-			barney_bystander_pose(object);
-			return;
+			return barney_bystander_pose(object, u);
 		}
 		break;
 	}
 	barney_bystander_reel(object);
+	return u;
 }
 
 /* Stops the bystander and plays its turning animation. */
@@ -445,12 +445,14 @@ void barney_bystander_turn_away(uint16_t object)
 }
 
 /* The bystander when hit (steps FE, FF), by field 28: it reels and walks off. */
-void barney_bystander_hurt(uint16_t object)
+uint16_t barney_bystander_hurt(uint16_t object)
 {
+	uint16_t u = 0;
 	uint8_t action = 0;
 
 	for (;;)
 	{
+		u = barney_bystander_hurt_table_ADDRESS;
 		action = OBJECT(object)->action;
 		switch ((int8_t)(uint8_t)((uint32_t)action << 1))
 		{
@@ -459,40 +461,39 @@ void barney_bystander_hurt(uint16_t object)
 		case -4:
 		case 2:
 			barney_bystander_walk_off(object);
-			return;
+			return u;
 		case -2:
 		case 4:
 			barney_bystander_walking();
-			return;
+			return u;
 		case -16:
-			barney_bystander_leave(object);
-			return;
+			return barney_bystander_leave(object);
 		case -14:
 		case -12:
 			continue;
 		case -10:
-			barney_bystander_setup(object);
-			return;
+			return barney_bystander_setup(object);
 		case -8:
-			barney_bystander_pose(object);
-			return;
+			return barney_bystander_pose(object, u);
 		case -6:
 			barney_bystander_turn_away(object);
-			return;
+			return u;
 		}
 		break;
 	}
 	barney_bystander_reel(object);
+	return u;
 }
 
 /* Stops the hit bystander with the hit sound and its hurt animation. */
 void barney_bystander_reel(uint16_t object)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 	uint8_t action = 0;
 
 	command = 0x6300u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	OBJECT(object)->x_speed = 0;
 	OBJECT(object)->y_speed = 0;
 	OBJECT(object)->animation = 0x89u;
@@ -521,29 +522,31 @@ void barney_bystander_walking(void)
 }
 
 /* Sets the bystander up facing left, out of the enemy count. */
-void barney_bystander_setup(uint16_t object)
+uint16_t barney_bystander_setup(uint16_t object)
 {
-	uint16_t setup = 0;
+	uint16_t u = 0;
 	uint8_t state = 0;
 
-	setup = barney_bystander_object_setup_ADDRESS;
-	vector_object_setup(object, setup);
+	u = barney_bystander_object_setup_ADDRESS;
+	vector_object_setup(object, u);
 	OBJECT(object)->attributes = 0x40u;
 	OBJECT(object)->enemy_class = -1;
 	OBJECT(object)->entrance_pending = 0xFFu;
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;
+	return u;
 }
 
 /* Every 128 frames shows the bystander's next pose from barney_animations; when the scroll reaches 0270
    it leaves (step FD). */
-void barney_bystander_pose(uint16_t object)
+uint16_t barney_bystander_pose(uint16_t object, uint16_t u)
 {
 	uint8_t pose = 0, pose_2 = 0;
 	uint16_t camera_position = 0;
 
 	if ((frame_count & 0x7Fu) == 0u)
 	{
+		u = barney_animations_ADDRESS;
 		pose = OBJECT(object)->barney_bystander.pose;
 		OBJECT(object)->barney_bystander.pose = pose + 1u;
 		pose_2 = OBJECT(object)->barney_bystander.pose;
@@ -556,48 +559,48 @@ void barney_bystander_pose(uint16_t object)
 		OBJECT(object)->state = 0xFDu;
 		OBJECT(object)->action = 0u;
 	}
+	return u;
 }
 
 /* The carrier when hit or when it has set its goon down (steps FE, FF), by field 28: it runs off. */
-void woman_in_green_carrier_hurt(uint16_t object)
+uint16_t woman_in_green_carrier_hurt(uint16_t object)
 {
+	uint16_t u = 0;
 	uint8_t action = 0;
 
 	for (;;)
 	{
+		u = woman_in_green_carrier_hurt_table_ADDRESS;
 		action = OBJECT(object)->action;
 		switch ((int8_t)(uint8_t)((uint32_t)action << 1))
 		{
 		case 0:
 			woman_in_green_carrier_run_off(object);
-			return;
+			return u;
 		case 2:
 			break;
 		case -16:
 		case -14:
 			continue;
 		case -12:
-			woman_in_green_carrier_setup(object);
-			return;
+			return woman_in_green_carrier_setup(object);
 		case -10:
-			woman_in_green_carrier_pick_up(object);
-			return;
+			return woman_in_green_carrier_pick_up(object);
 		case -8:
-			woman_in_green_carrier_carry(object);
-			return;
+			return woman_in_green_carrier_carry(object);
 		case -6:
-			woman_in_green_carrier_set_down(object);
-			return;
+			return woman_in_green_carrier_set_down(object);
 		case -4:
 			woman_in_green_carrier_straighten(object);
-			return;
+			return u;
 		case -2:
 			woman_in_green_carrier_done(object);
-			return;
+			return u;
 		}
 		break;
 	}
 	woman_in_green_carrier_running();
+	return u;
 }
 
 /* Sends the carrier running off to the right. */
@@ -618,22 +621,23 @@ void woman_in_green_carrier_running(void)
 }
 
 /* Sets the carrier up out of the enemy count, coming in from the right. */
-void woman_in_green_carrier_setup(uint16_t object)
+uint16_t woman_in_green_carrier_setup(uint16_t object)
 {
-	uint16_t setup = 0;
+	uint16_t u = 0;
 	uint8_t enemy_class = 0, state = 0;
 
-	setup = woman_in_green_carrier_object_setup_ADDRESS;
-	vector_object_setup(object, setup);
+	u = woman_in_green_carrier_object_setup_ADDRESS;
+	vector_object_setup(object, u);
 	enemy_class = OBJECT(object)->enemy_class;
 	OBJECT(object)->enemy_class = enemy_class - 1u;
 	OBJECT(object)->x_speed = -0x200;
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;
+	return u;
 }
 
 /* Puts in the goon it carries (5280 type 17) and walks in with it; with no free slot it runs off. */
-void woman_in_green_carrier_pick_up(uint16_t object)
+uint16_t woman_in_green_carrier_pick_up(uint16_t object)
 {
 	uint32_t slot_found = 0;
 	uint16_t carried_goon = 0, ignored16 = 0, ignored16_2 = 0;
@@ -645,7 +649,7 @@ void woman_in_green_carrier_pick_up(uint16_t object)
 	{
 		OBJECT(object)->state = 0xFEu;
 		OBJECT(object)->action = 0u;
-		return;
+		return carried_goon;
 	}
 	OBJECT(object)->woman_in_green_carrier.carried_goon = carried_goon;
 	OBJECT(object)->timer = 0x40u;
@@ -655,11 +659,12 @@ void woman_in_green_carrier_pick_up(uint16_t object)
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;
 	face_movement(object);
+	return carried_goon;
 }
 
 /* Keeps the goon on the carrier's back while it walks in; when its walk is over it stops; if the goon is
    hit the carrier lets it go. */
-void woman_in_green_carrier_carry(uint16_t object)
+uint16_t woman_in_green_carrier_carry(uint16_t object)
 {
 	uint16_t carried_goon = 0;
 	uint8_t state = 0, animation_flags = 0, timer = 0, state_2 = 0;
@@ -671,7 +676,7 @@ void woman_in_green_carrier_carry(uint16_t object)
 	if ((int8_t)state < 0)
 	{
 		OBJECT(object)->state = 5u;
-		return;
+		return carried_goon;
 	}
 	carried_goon_3 = OBJECT(object)->woman_in_green_carrier.carried_goon;
 	carried_goon = carried_goon_3;
@@ -695,10 +700,11 @@ void woman_in_green_carrier_carry(uint16_t object)
 		state_2 = OBJECT(object)->state;
 		OBJECT(object)->state = state_2 + 1u;
 	}
+	return carried_goon;
 }
 
 /* Plays the carrier setting the goon down and lets the goon fight (its step 2). */
-void woman_in_green_carrier_set_down(uint16_t object)
+uint16_t woman_in_green_carrier_set_down(uint16_t object)
 {
 	uint16_t carried_goon = 0;
 	uint8_t state = 0;
@@ -710,6 +716,7 @@ void woman_in_green_carrier_set_down(uint16_t object)
 	OBJECT(carried_goon)->state = 2u;
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;
+	return carried_goon;
 }
 
 /* When that animation ends, plays animation 83. */
@@ -737,4 +744,289 @@ void woman_in_green_carrier_done(uint16_t object)
 	OBJECT(object)->flags = 0x80u;
 	OBJECT(object)->state = 0xFEu;
 	OBJECT(object)->action = 0u;
+}
+
+void sub_0316FE(uint16_t object)
+{
+	OBJECT(object)->flags = 0u;
+}
+
+uint16_t sub_031702(uint16_t object, uint16_t u)
+{
+	uint8_t d = 0;
+	uint16_t d_2 = 0;
+	uint32_t left_caller = 0;
+	uint8_t action = 0, state = 0;
+	uint16_t t1 = 0, t2 = 0, t3 = 0;
+
+	action = OBJECT(object)->action;
+	if (action == 0u)
+	{
+		u = woman_in_green_carrier_done_table_3_ADDRESS;
+		vector_object_setup(object, u);
+		OBJECT(object)->shadow_player = 0x40u;
+		OBJECT(object)->action = 0x40u;
+		OBJECT(object)->carried = 0x40u;
+		t1 = OBJECT(object)->y;
+		t2 = t1 - 2u;
+		OBJECT(object)->y = t2;
+	}
+	t3 = OBJECT(object)->x;
+	d = (uint8_t)t3;
+	if ((uint16_t)(((uint32_t)(t3 >> 8) << 8) | (d & 0xFFu)) >= 0x160u)
+		return u;
+	d_2 = (d & 0xFFu) | 0x400u;
+	sub_031731(object, d_2, &u, &left_caller);
+	if (left_caller != 0u)
+		return u;
+	state = OBJECT(object)->state;
+	OBJECT(object)->state = state + 1u;
+	return u;
+}
+
+void sub_031731(uint16_t object, uint16_t d, uint16_t *p_u, uint32_t *p_left_caller)
+{
+	uint8_t a = 0, b = 0, per_kind = 0;
+	uint16_t d_2 = 0, u = 0;
+	uint32_t left_caller = 0;
+	uint8_t stack = 0, stack_2 = 0;
+	uint8_t per_kind_34 = 0, hit_from_behind = 0, t1 = 0, hit_from_behind_2 = 0, t2 = 0, hit_from_behind_3 = 0, t3 = 0, t4 = 0, blocked = 0;
+	uint16_t target = 0, target_2 = 0;
+
+	io_write8(floor_raise_height, d >> 8);
+	floor_cell_under(object, &u, &d_2);
+	a = (uint8_t)(d_2 >> 8);
+	stack = a;
+	a = board_control | 2u;
+	board_control = a;
+	io_write8(board_control_register, a);
+	OBJECT(object)->hit_from_behind = stack;
+	stack_2 = u >> 8;
+	stack = (uint8_t)u;
+	per_kind = stack;
+	OBJECT(object)->per_kind_34 = per_kind;
+	OBJECT(object)->target = ((uint32_t)stack_2 << 8) | (per_kind & 0xC0u);
+	unk_48F4 = 5u;
+	per_kind_34 = OBJECT(object)->per_kind_34;
+	b = per_kind_34 - 2u;
+	unk_48F5 = b;
+	for (;;)
+	{
+		target = OBJECT(object)->target;
+		b &= 0x3Fu;
+		u = target + b;
+		hit_from_behind = OBJECT(object)->hit_from_behind;
+		if (mem_read8(u) != hit_from_behind)
+		{
+			OBJECT(object)->state = 0xFEu;
+			a = board_control & ~3u;
+			board_control = a;
+			io_write8(board_control_register, a);
+			left_caller = 1u;
+			break;
+		}
+		t1 = mem_read8(u + 0x40u);
+		hit_from_behind_2 = OBJECT(object)->hit_from_behind;
+		if (t1 != hit_from_behind_2)
+		{
+			OBJECT(object)->state = 0xFEu;
+			a = board_control & ~3u;
+			board_control = a;
+			io_write8(board_control_register, a);
+			left_caller = 1u;
+			break;
+		}
+		b++;
+		t2 = unk_48F4;
+		unk_48F4 = t2 - 1u;
+		if (t2 != 1u)
+			continue;
+		unk_48F4 = 5u;
+		b = unk_48F5;
+		hit_from_behind_3 = OBJECT(object)->hit_from_behind;
+		t3 = io_read8(floor_raise_height);
+		a = (hit_from_behind_3 & 0xFu) + t3;
+		if (a >= 0x10u)
+		{
+			OBJECT(object)->state = 0xFEu;
+			a = board_control & ~3u;
+			board_control = a;
+			io_write8(board_control_register, a);
+			left_caller = 1u;
+			break;
+		}
+		do
+		{
+			target_2 = OBJECT(object)->target;
+			b &= 0x3Fu;
+			u = target_2 + b;
+			mem_write8(u, a);
+			b++;
+			t4 = unk_48F4;
+			unk_48F4 = t4 - 1u;
+		} while (t4 != 1u);
+		a = board_control & ~3u;
+		board_control = a;
+		io_write8(board_control_register, a);
+		blocked = OBJECT(object)->blocked;
+		OBJECT(object)->blocked = blocked + 1u;
+		left_caller = 0u;
+		break;
+	}
+	*p_u = u;
+	*p_left_caller = left_caller;
+}
+
+uint16_t sub_0317CF(uint16_t object)
+{
+	uint8_t a = 0, b = 0;
+	uint16_t u = 0;
+	uint8_t per_kind = 0, hit_from_behind = 0, t1 = 0;
+	uint16_t target = 0;
+
+	a = board_control | 2u;
+	board_control = a;
+	io_write8(board_control_register, a);
+	per_kind = OBJECT(object)->per_kind_34;
+	b = per_kind - 2u;
+	unk_48F4 = 5u;
+	hit_from_behind = OBJECT(object)->hit_from_behind;
+	a = hit_from_behind;
+	do
+	{
+		target = OBJECT(object)->target;
+		b &= 0x3Fu;
+		u = target + b;
+		mem_write8(u, a);
+		b++;
+		t1 = unk_48F4;
+		unk_48F4 = t1 - 1u;
+	} while (t1 != 1u);
+	OBJECT(object)->blocked = 0u;
+	a = board_control & ~3u;
+	board_control = a;
+	io_write8(board_control_register, a);
+	return u;
+}
+
+uint16_t sub_031812(uint16_t object, uint16_t u)
+{
+	uint16_t u_2 = 0;
+	uint8_t carried = 0, state = 0;
+
+	carried = OBJECT(object)->carried;
+	if (carried == 0u)
+	{
+		OBJECT(object)->animation = 0xB7u;
+		OBJECT(object)->state = 5u;
+		sub_03187E(object);
+		return u;
+	}
+	state = OBJECT(object)->state;
+	OBJECT(object)->state = state - 1u;
+	OBJECT(object)->action = 0u;
+	OBJECT(object)->attack = 0u;
+	u_2 = sub_0317CF(object);
+	return u_2;
+}
+
+uint16_t sub_031830(uint16_t object)
+{
+	uint16_t u = 0;
+	uint8_t action = 0;
+
+	u = woman_in_green_carrier_done_table_4_ADDRESS;
+	action = OBJECT(object)->action;
+	switch ((int8_t)(uint8_t)((uint32_t)action << 1))
+	{
+	case -18:
+	case 0:
+		sub_031847();
+		return u;
+	case 2:
+		sub_031839(object);
+		return u;
+	case 4:
+		sub_031848(object);
+		return u;
+	}
+	unreachable();
+}
+
+void sub_031839(uint16_t object)
+{
+	uint8_t action = 0;
+	uint16_t floor_z = 0;
+
+	floor_z = OBJECT(object)->floor_z;
+	OBJECT(object)->z = floor_z;
+	OBJECT(object)->animation_flags = 0x80u;
+	action = OBJECT(object)->action;
+	OBJECT(object)->action = action - 1u;
+	sub_031847();
+}
+
+void sub_031847(void)
+{
+}
+
+void sub_031848(uint16_t object)
+{
+	uint8_t action = 0;
+	uint16_t z = 0;
+
+	z = OBJECT(object)->z;
+	OBJECT(object)->z = 2u + z;
+	OBJECT(object)->animation_flags = 0x80u;
+	action = OBJECT(object)->action;
+	OBJECT(object)->action = action - 1u;
+}
+
+uint16_t sub_03185A(uint16_t object)
+{
+	uint32_t carry = 0;
+	uint16_t ignored16 = 0, ignored16_2 = 0, u = 0;
+	uint8_t state = 0;
+
+	OBJECT(object)->carried = 0u;
+	OBJECT(object)->y_speed = -0x100;
+	OBJECT(object)->z_speed = 0x600;
+	OBJECT(object)->flags = 0x80u;
+	leftover_y = woman_in_green_carrier_done_table_ADDRESS;
+	vector_set_hit_box(object);
+	leftover_y = woman_in_green_carrier_done_table_5_ADDRESS;
+	vector_spawn_child(object, &ignored16, &u, &ignored16_2, &carry);
+	state = OBJECT(object)->state;
+	OBJECT(object)->state = state + 1u;
+	return u;
+}
+
+void sub_03187E(uint16_t object)
+{
+	uint32_t zero = 0, negative = 0, overflow = 0, landed = 0;
+	uint16_t command = 0;
+	uint8_t state = 0;
+
+	landed = vector_apply_gravity(object);
+	if (landed == 0u)
+	{
+		check_hits_with_enemies(object);
+		return;
+	}
+	OBJECT(object)->y_speed = 0;
+	command = 0x6C00u;
+	vector_queue_sound(command, &zero, &negative, &overflow, &landed);
+	OBJECT(object)->animation = 0x80u;
+	state = OBJECT(object)->state;
+	OBJECT(object)->state = state + 1u;
+	check_hits_with_enemies(object);
+}
+
+void sub_031897(uint16_t object)
+{
+	uint8_t animation_flags = 0;
+
+	animation_flags = OBJECT(object)->animation_flags;
+	if (animation_flags & 1u)
+		OBJECT(object)->flags = 0u;
 }

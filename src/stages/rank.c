@@ -3,7 +3,7 @@
  *    Description: the game's rank (direct page 61) and the HURRY UP's timer
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    11-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -28,6 +28,17 @@ void rank_update(void)
 	start_rank = 0x1Fu;
 	if (rank > 0x1Fu)
 		rank = start_rank;
+}
+
+void sub_040015(uint16_t *p_value, uint32_t *p_past_99)
+{
+	uint16_t value = (uint16_t)*p_value;
+	uint32_t past_99 = *p_past_99;
+	uint16_t ignored16 = 0;
+
+	*p_value = value;
+	gauges_byte_to_bcd(&ignored16, p_value, &past_99);
+	*p_past_99 = past_99;
 }
 
 /* Counts the frames toward the rank's next time step */

@@ -3,7 +3,7 @@
  *    Description: the dogs and squirrels running across the stages
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    11-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -34,6 +34,9 @@ uint16_t running_animal_hit_steps(uint16_t object)
 			return step_handlers;
 		case 6:
 			break;
+		case -22:
+			sub_02D51E(object);
+			return step_handlers;
 		case -20:
 		case -18:
 			continue;
@@ -49,7 +52,7 @@ uint16_t running_animal_hit_steps(uint16_t object)
 			running_animal_picked_up(object);
 			return step_handlers;
 		case -8:
-			running_animal_thrown(object);
+			sub_02D6A6(object);
 			return step_handlers;
 		case -6:
 			running_animal_hurt_enemies(object);
@@ -291,9 +294,35 @@ void running_animal_picked_up(uint16_t object)
 	OBJECT(object)->state = state - 1u;
 }
 
+void sub_02D6A6(uint16_t object)
+{
+	uint32_t negative = 0;
+	uint8_t a = 0;
+	uint16_t d = 0;
+	uint8_t attributes = 0;
+
+	d = 0u;
+	vector_floor_at_offset(object, &d, &negative);
+	a = (uint8_t)(d >> 8);
+	if ((int8_t)a >= 0)
+	{
+		running_animal_thrown(object);
+		return;
+	}
+	OBJECT(object)->state = 0xFDu;
+	OBJECT(object)->action = 0u;
+	OBJECT(object)->action_step = 0u;
+	attributes = OBJECT(object)->attributes;
+	OBJECT(object)->attributes = attributes & 0x7Fu;
+	OBJECT(object)->x_speed = 0;
+	OBJECT(object)->kind = 4u;
+	OBJECT(object)->animation = 0x80u;
+}
+
 /* Thrown: yelps (sound 5F00) unless quiet, at half speed unless fast, with its hit box. */
 void running_animal_thrown(uint16_t object)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 	uint8_t quiet = 0, fast = 0, look_animation = 0, state = 0;
 	uint16_t x_speed = 0;
@@ -302,7 +331,7 @@ void running_animal_thrown(uint16_t object)
 	if (quiet == 0u)
 	{
 		command = 0x5F00u;
-		vector_queue_sound(command);
+		vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	}
 	fast = OBJECT(object)->running_animal.fast;
 	if (fast == 0u)

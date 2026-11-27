@@ -3,7 +3,7 @@
  *    Description: the attract's title screen (its end) and the title shown after a coin
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    11-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -78,34 +78,37 @@ void title_scroll_layers(void)
 }
 
 /* The attract's step after a coin that gave no credit yet: the title with INSERT COIN, by mode_phase */
-void attract_coin_title(uint16_t u)
+void attract_coin_title(uint16_t u, uint8_t d)
 {
 	for (;;)
 	{
 		switch ((int8_t)(uint8_t)((uint32_t)mode_phase << 1))
 		{
 		case 0:
-			coin_title_start();
+			sub_079E8D();
 			return;
 		case 2:
 			coin_title_draw();
 			return;
 		case 4:
 			break;
-		case -48:
-			attract_opening_scene(u);
+		case -54:
+			attract_opening_scene(u, d);
 			return;
+		case -52:
+		case -50:
+		case -48:
 		case -46:
-			attract_demo(u);
+			attract_demo(u, d);
 			return;
 		case -44:
-			attract_title(u);
+			attract_title(u, d);
 			return;
 		case -42:
-			attract_high_scores(u);
+			high_scores_start(u, d);
 			return;
 		case -40:
-			attract_warning(u);
+			warning_start(u, d);
 			return;
 		case -38:
 			continue;
@@ -116,7 +119,7 @@ void attract_coin_title(uint16_t u)
 			attract_wait_clear();
 			return;
 		case -32:
-			attract_opening_run(u);
+			attract_opening_run(u, d);
 			return;
 		case -30:
 			attract_next_scene();
@@ -140,7 +143,7 @@ void attract_coin_title(uint16_t u)
 			demo_play(u);
 			return;
 		case -16:
-			high_scores_start(u);
+			sub_079D52(u);
 			return;
 		case -14:
 			high_scores_draw_background();
@@ -152,7 +155,7 @@ void attract_coin_title(uint16_t u)
 			high_scores_close(u);
 			return;
 		case -8:
-			warning_skip(u);
+			sub_079E10(u);
 			return;
 		case -6:
 			warning_first_page();
@@ -169,6 +172,16 @@ void attract_coin_title(uint16_t u)
 	coin_title_blink();
 }
 
+void sub_079E8D(void)
+{
+	if (layer_clear_pending != 0u)
+	{
+		mode_phase++;
+		return;
+	}
+	coin_title_start();
+}
+
 /* Queues the tile layers' clear for the title after a coin */
 void coin_title_start(void)
 {
@@ -183,18 +196,45 @@ void coin_title_start(void)
    two halves apart */
 void coin_title_draw(void)
 {
-	uint16_t command = 0, ignored16 = 0, u = 0;
-	uint8_t discarded_read = 0;
+	uint32_t zero = 0, negative = 0, overflow = 0, past_99 = 0;
+	uint8_t a = 0, b = 0;
+	uint16_t command = 0, d = 0, ignored16 = 0, place = 0, text_number = 0, u = 0;
+	uint8_t stack = 0;
+	uint8_t t1 = 0;
+	uint16_t t2 = 0;
 
 	if (layer_clear_pending != 0u)
 		return;
 	reset_for_game();
-	discarded_read = io_read8(tile_chip_scroll_control);
+	t1 = io_read8(tile_chip_scroll_control);
 	io_write8(tile_chip_scroll_control, 0u);
 	command = 0u;
-	queue_sound(command);
+	queue_sound(command, &zero, &negative, &overflow, &past_99);
 	clear_objects(&ignored16, &u);
 	attract_title_draw(u);
+	if (separate_coin_slots != 0u)
+	{
+		layer_a_scroll_x = 0xFF80u;
+		layer_b_scroll_x = 0x80u;
+		return;
+	}
+	text_number = 0x14u;
+	print_game_text(text_number);
+	t2 = credits;
+	b = (uint8_t)t2;
+	if ((uint16_t)(((uint32_t)(t2 >> 8) << 8) | b) > 0xFFu)
+		b = 0xFFu;
+	stack = b;
+	window_bank = 0x20u;
+	set_lines(window_bank);
+	d = stack;
+	sub_040015(&d, &past_99);
+	a = (uint8_t)(d >> 8);
+	if (past_99)
+		a = 0x99u;
+	place = 0x2756u;
+	d = (uint32_t)a << 8;
+	sub_078F46(place, d);
 	layer_a_scroll_x = 0xFF80u;
 	layer_b_scroll_x = 0x80u;
 }
@@ -208,6 +248,9 @@ void coin_title_blink(void)
 	erase = 0u;
 	if ((frame_count & 0x20u) != 0u)
 		erase = 0x80u;
-	text_number = 0x8000u | (uint8_t)(erase + 0x12u);
+	erase += 0x12u;
+	if (((uint8_t)(credits >> 8u) | (uint8_t)credits) != 0u)
+		erase++;
+	text_number = 0x8000u | erase;
 	print_game_text(text_number);
 }

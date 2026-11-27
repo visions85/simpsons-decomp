@@ -3,7 +3,7 @@
  *    Description: stage 3's kind 9A object that hangs above and drops on the players
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    11-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -116,6 +116,7 @@ uint16_t ghost_on_rope_hurt(uint16_t object)
 /* Stops the hit object with the hit sound and a short wait. */
 void ghost_on_rope_hurt_start(uint16_t object)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 	uint8_t action_step = 0;
 
@@ -125,7 +126,7 @@ void ghost_on_rope_hurt_start(uint16_t object)
 	action_step = OBJECT(object)->action_step;
 	OBJECT(object)->action_step = action_step + 1u;
 	command = 0x6300u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 }
 
 /* Flashes the hit object for 8 frames, then lets it fall (step FE). */
@@ -153,10 +154,10 @@ void ghost_on_rope_hurt_flash(uint16_t object)
    and the knocked-down animation), left one vitality point. */
 uint16_t ghost_on_rope_fall(uint16_t object, uint16_t behaviour_address)
 {
-	uint32_t landed = 0;
-	uint16_t command = 0, ignored16 = 0, nearest_player = 0;
+	uint32_t zero = 0, negative = 0, overflow = 0, landed = 0;
+	uint16_t command = 0, nearest_player = 0;
 
-	vector_apply_gravity(object, &ignored16, &landed);
+	landed = vector_apply_gravity(object);
 	if (landed == 0u)
 		return behaviour_address;
 	OBJECT(object)->entrance_pending = 0u;
@@ -164,9 +165,10 @@ uint16_t ghost_on_rope_fall(uint16_t object, uint16_t behaviour_address)
 	OBJECT(object)->z_speed = 0;
 	OBJECT(object)->shadow_player = 0u;
 	OBJECT(object)->enemy_class = 0;
+	OBJECT(object)->entrance_pending = 0u;
 	nearest_player = vector_choose_nearest_player(object);
 	command = 0x6C00u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &landed);
 	vector_measure_target(object, nearest_player);
 	spawn_kind_90_effect(object);
 	behaviour_address = vector_enemy_hurt_become_goon(object);
@@ -229,6 +231,7 @@ void ghost_on_rope_wait_mode(uint16_t object)
    from its place, with a sound. */
 uint16_t ghost_on_rope_watch(uint16_t object, uint16_t u)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 	uint8_t state = 0;
 	uint16_t target_dx = 0, target_dy = 0, stage_x = 0, drop_x_offset = 0, drop_x_offset_2 = 0;
@@ -252,7 +255,7 @@ uint16_t ghost_on_rope_watch(uint16_t object, uint16_t u)
 			OBJECT(object)->ghost_on_rope.drop_x_offset = 0u - drop_x_offset_2;
 			OBJECT(object)->z_speed = -0x200;
 			command = 0x5000u;
-			vector_queue_sound(command);
+			vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 			state = OBJECT(object)->state;
 			OBJECT(object)->state = state + 1u;
 			vector_face_direction(object);

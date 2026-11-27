@@ -26,18 +26,31 @@ static const struct
 	uint8_t last_bank;          /* the chip's bank added up last */
 	uint16_t good_sum;          /* where the program keeps its sum */
 } k_chips[] = {
+#ifdef SIMPSONS_JAPAN
+	/* simpsons2pj's: the same test, its sums kept at E3A3-E3AA (CMPD $E3A3 at 078727...) */
+	{ 0x2F, 0xE3A3 },           /* banks 20-2F */
+	{ 0x3B, 0xE3A5 },           /* 8000-FFFF and banks 30-3B */
+	{ 0x0F, 0xE3A7 },           /* banks 00-0F */
+	{ 0x1F, 0xE3A9 },           /* banks 10-1F */
+#else
 	{ 0x2F, 0xE423 },           /* banks 20-2F */
 	{ 0x3B, 0xE425 },           /* 8000-FFFF and banks 30-3B */
 	{ 0x0F, 0xE427 },           /* banks 00-0F */
 	{ 0x1F, 0xE429 },           /* banks 10-1F */
+#endif
 };
+
+#ifdef SIMPSONS_JAPAN
+#define WATCHDOG        0x1FCAu     /* simpsons2pj's loop reads it (TST $1FCA) when U comes to 4000 */
+#define WATCHDOG_AT     0x4000u
+#endif
 
 static uint32_t read16(uint32_t address)
 {
 	return mem_read8(address) << 8 | mem_read8((address + 1u) & 0xFFFFu);
 }
 
-/* 078E68-078E79: adds the U bytes from X to the word <$FA ("LDD <$FA; ADDB ,X+; ADCA #$00; STD <$FA; LEAU -1,U;
+/* 078E68-078E79 (simpsons2pj: 07894C-078966): adds the U bytes from X to the word <$FA ("LDD <$FA; ADDB ,X+; ADCA #$00; STD <$FA; LEAU -1,U;
    CMPU #$0000; BNE"), and leaves X past them, U 0, D the sum, the flags of CMPU with U 0 (Z), and H the last ADCA's.
    After the last bank of a chip the sum is the chip's good one, and the last byte added (its last byte, which the
    game's data holds) gives H; along the way the sum stays as it was: no one reads it before the chip's last bank
@@ -47,6 +60,11 @@ void sum_rom_bytes(void)
 	const uint32_t at = (cpu.dp << 8 | SUM) & 0xFFFFu;
 	uint32_t sum = read16(at);
 
+#ifdef SIMPSONS_JAPAN
+	/* 07894C-078966: "CMPU #$4000; BNE; TST $1FCA" at the loop's top, then the same adding as the World set's */
+	if (cpu.u >= WATCHDOG_AT)
+		(void)mem_read8(WATCHDOG);
+#endif
 	if (cpu.x == WINDOW && cpu.u == BANK_BYTES)
 		for (size_t chip = 0; chip < sizeof(k_chips) / sizeof(k_chips[0]); chip++)
 			if (simpsons_board.bank == k_chips[chip].last_bank)

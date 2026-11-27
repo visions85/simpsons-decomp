@@ -3,7 +3,7 @@
  *    Description: the test mode's page runner
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    11-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -88,6 +88,9 @@ void test_run_page(uint8_t d)
 	case 44:
 		test_back_to_menu();
 		break;
+	case 48:
+		sub_05E3BC();
+		break;
 	}
 	enable_irq();
 	take_interrupts();
@@ -107,15 +110,16 @@ void test_menu_page(uint16_t d)
 		test_menu_open(&ignored16, &carry);
 		return;
 	case 0x6049u:
-	case 0x60CBu:
-	case 0x60F4u:
-	case 0x62CBu:
+	case 0x60CAu:
+	case 0x60F3u:
+	case 0x62ADu:
 		test_menu_update(&ignored16, &carry);
 		return;
 	case test_rom_check_page_steps_ADDRESS:
 		test_rom_check_open(page_steps);
 		return;
-	case 0x60A3u:
+	case 0x60A2u:
+	case 0x62FBu:
 		test_rom_check_run(&ignored16, &carry);
 		return;
 	case test_screen_check_page_steps_ADDRESS:
@@ -125,62 +129,62 @@ void test_menu_page(uint16_t d)
 		test_color_check_draw(&ignored16, &carry);
 		return;
 	case test_io_check_page_steps_ADDRESS:
-		test_io_check_open(page_steps, &ignored16, &carry);
+		test_io_check_open(page_steps);
 		return;
-	case 0x617Fu:
+	case 0x617Eu:
 		test_io_check_run(&ignored16, &carry);
 		return;
 	case test_music_page_steps_ADDRESS:
 		test_music_open(page_steps);
 		return;
-	case 0x621Du:
+	case 0x61FFu:
 		test_music_first_choice(&ignored16, &carry);
 		return;
-	case 0x621Fu:
+	case 0x6201u:
 		test_music_choice(&d, &carry);
 		return;
-	case 0x6221u:
+	case 0x6203u:
 		test_music_replay(&ignored16, &carry);
 		return;
 	case test_sound_page_steps_ADDRESS:
 		test_sound_open(page_steps);
 		return;
-	case 0x6279u:
+	case 0x625Bu:
 		test_sound_first_choice(&ignored16, &carry);
 		return;
-	case 0x627Bu:
+	case 0x625Du:
 		test_sound_choice(&d, &carry);
 		return;
-	case 0x627Du:
+	case 0x625Fu:
 		test_sound_replay(&ignored16, &carry);
 		return;
 	case test_options_page_steps_ADDRESS:
-		test_options_open(&ignored16, &carry);
+		sub_05E2FD(&ignored16, &carry);
 		return;
 	case test_choose_setting_steps_ADDRESS:
 		setting = (uint16_t)leftover_y;
 		test_choose_setting_open(page_steps, setting, &d, &carry);
 		return;
-	case 0x642Du:
+	case 0x6451u:
 		setting = (uint16_t)leftover_y;
 		test_choose_setting_run(setting, &d, &carry);
 		return;
 	case test_factory_setting_page_steps_ADDRESS:
 		test_factory_setting_apply(page_steps, &ignored16, &carry);
 		return;
-	case 0x646Fu:
+	case 0x6493u:
 		test_factory_setting_wait(&ignored16, &carry);
 		return;
 	}
 }
 
 /* Loads the test mode's palettes and prints the main menu and the start buttons' setting */
-void test_menu_open(uint16_t *p_d, uint32_t *p_carry)
+void test_menu_open(uint16_t *p_d, uint32_t *p_line_chosen)
 {
-	uint32_t carry = *p_carry;
+	uint32_t line_chosen = *p_line_chosen;
 	uint32_t zero = 0;
-	uint8_t colour = 0, control = 0, menu_text_number = 0, palettes_left = 0, print_colour = 0, start_buttons = 0;
-	uint16_t colour_place = 0, count = 0, d = 0, ignored16 = 0, ignored16_2 = 0, palette_data = 0, setting = 0, start_buttons_word = 0, text = 0, text_number = 0, tiles = 0, x = 0;
+	uint8_t colour = 0, control = 0, palettes_left = 0, print_colour = 0, start_buttons = 0;
+	uint16_t colour_place = 0, count = 0, ignored16 = 0, palette_data = 0, setting = 0, start_buttons_word = 0, text = 0, text_number = 0, tiles = 0;
 	uint8_t palettes_to_go = 0;
 	uint16_t palette_record = 0;
 
@@ -209,14 +213,9 @@ void test_menu_open(uint16_t *p_d, uint32_t *p_carry)
 	board_control = control;
 	io_write8(board_control_register, control);
 	test_silence();
-	vector_clear_text_layer(&x, &ignored16);
-	menu_text_number = 0u;
-	text_number = 0u;
-	test_open_page(x, text_number);
+	vector_clear_text_layer();
 	setting = 0x5A60u;
-	start_buttons_word = (uint32_t)menu_text_number << 8;
-	test_read_setting(&ignored16_2, &setting, &start_buttons_word, &zero);
-	menu_text_number = (uint8_t)(start_buttons_word >> 8);
+	test_read_setting(&ignored16, &setting, &start_buttons_word, &zero);
 	start_buttons = (uint8_t)start_buttons_word;
 	tiles = 0x255Bu;
 	text = test_text_without_ADDRESS;
@@ -224,10 +223,11 @@ void test_menu_open(uint16_t *p_d, uint32_t *p_carry)
 		text = test_text_with_ADDRESS;
 	print_colour = 0u;
 	colour = 0u;
-	test_print(colour, &tiles, &text, &carry);
-	d = ((uint32_t)menu_text_number << 8) | print_colour;
-	*p_d = d;
-	*p_carry = carry;
+	test_print(colour, &tiles, &text);
+	text_number = print_colour;
+	line_chosen = test_open_page(tiles, text_number);
+	*p_d = text_number;
+	*p_line_chosen = line_chosen;
 }
 
 /* Moves the cursor with the 1P joystick, and on SHOOT1 goes to the line's page or hands back its line */
@@ -236,7 +236,7 @@ void test_menu_update(uint16_t *p_d, uint32_t *p_line_chosen)
 	uint8_t d = (uint8_t)*p_d;
 	uint32_t line_chosen = *p_line_chosen;
 	uint8_t b = 0, cursor = 0, joystick = 0, old_cursor = 0, page = 0, repeat_delay = 0;
-	uint16_t cursor_place = 0, cursor_variable = 0, d_2 = 0, ignored16 = 0, menu_lines = 0;
+	uint16_t cursor_place = 0, cursor_variable = 0, d_2 = 0, menu_lines = 0;
 	uint8_t cursor_high = 0, cursor_low = 0;
 	uint16_t chosen_line = 0;
 	uint8_t player_1_port = 0, up_down_bits = 0, moved_cursor = 0;
@@ -304,7 +304,7 @@ void test_menu_update(uint16_t *p_d, uint32_t *p_line_chosen)
 			test_silence();
 			vector_clear_layer_a();
 			vector_clear_layer_b();
-			vector_clear_text_layer(&ignored16, &d_2);
+			d_2 = vector_clear_text_layer();
 			b = (uint8_t)d_2;
 			test_cursor = 0u;
 			line_chosen = 0u;
@@ -368,7 +368,7 @@ void test_colour_row(uint16_t *p_row, uint16_t *p_u, uint16_t *p_colour)
 		colour_place += 0x11u;
 	colour_byte = row_colour;
 	count = 0x24u;
-	if ((int8_t)page >= 0x14)
+	if (page == 0x14u)
 		count = 0x12u;
 	while (count != 0u)
 	{
@@ -456,7 +456,7 @@ uint32_t test_open_page(uint16_t tiles, uint16_t text_number)
 
 	text = test_mode_texts[(int8_t)((uint8_t)((uint32_t)(text_number >> 8) << 1)) / 2];
 	colour = 0u;
-	test_print(colour, &tiles, &text, &line_chosen);
+	test_print(colour, &tiles, &text);
 	page_menu = text;
 	test_menu_length = mem_read8(page_menu);
 	cursor_variable_place = page_menu + 1u;
@@ -470,12 +470,11 @@ uint32_t test_open_page(uint16_t tiles, uint16_t text_number)
 }
 
 /* The test mode's printer: letters, places, new lines, hex bytes and words, up to C0 */
-void test_print(uint16_t colour, uint16_t *p_tiles, uint16_t *p_text, uint32_t *p_carry)
+void test_print(uint16_t colour, uint16_t *p_tiles, uint16_t *p_text)
 {
 	uint16_t tiles = (uint16_t)*p_tiles;
 	uint16_t text = (uint16_t)*p_text;
-	uint32_t carry = *p_carry;
-	bool L_05E69F = false, L_05E6A6 = false, L_05E6AE = false, L_05E6C1 = false;
+	bool L_05E6C3 = false, L_05E6CA = false, L_05E6D2 = false, L_05E6E5 = false;
 	uint8_t character = 0, colour_byte = 0, command = 0, tile = 0;
 	uint8_t new_place_high = 0, new_place_low = 0, saved_word_number = 0, saved_colour = 0;
 	uint16_t line_start = 0, saved_text = 0;
@@ -509,26 +508,23 @@ void test_print(uint16_t colour, uint16_t *p_tiles, uint16_t *p_text, uint32_t *
 			command = command_character + 0x39u;
 			if (command_character < 0xC7u)
 			{
-				command += 7u;
-				carry = (int8_t)command < 0;
-				switch ((int8_t)(uint8_t)((uint32_t)command << 1))
+				switch ((int8_t)(uint8_t)((command + 7u) << 1))
 				{
 				case 0:
 					*p_tiles = tiles;
 					*p_text = text;
-					*p_carry = carry;
 					return;
 				case 2:
-					L_05E69F = true;
+					L_05E6C3 = true;
 					break;
 				case 4:
-					L_05E6A6 = true;
+					L_05E6CA = true;
 					break;
 				case 6:
-					L_05E6AE = true;
+					L_05E6D2 = true;
 					break;
 				case 8:
-					L_05E6C1 = true;
+					L_05E6E5 = true;
 					break;
 				case 10:
 					variable_address_place = text;
@@ -542,37 +538,36 @@ void test_print(uint16_t colour, uint16_t *p_tiles, uint16_t *p_text, uint32_t *
 					continue;
 				}
 			}
-			if (L_05E69F)
+			if (L_05E6C3)
 				break;
-			if (L_05E6A6)
+			if (L_05E6CA)
 				break;
-			if (L_05E6AE)
+			if (L_05E6D2)
 				break;
-			if (L_05E6C1)
+			if (L_05E6E5)
 				break;
 			saved_text = text;
 			saved_word_number = command;
 			saved_colour = colour_byte;
 			text = test_mode_words[(int8_t)((uint8_t)((uint32_t)command << 1)) / 2];
 			colour = colour_byte;
-			test_print(colour, &tiles, &text, &carry);
+			test_print(colour, &tiles, &text);
 			colour_byte = saved_colour;
 			text = saved_text;
 			if (saved_word_number == 0u)
 			{
 				*p_tiles = tiles;
 				*p_text = text;
-				*p_carry = carry;
 				return;
 			}
 		}
-		if (L_05E69F || L_05E6A6 || L_05E6AE || !L_05E6C1)
+		if (L_05E6C3 || L_05E6CA || L_05E6D2 || !L_05E6E5)
 		{
-			if (L_05E69F || L_05E6A6 || !L_05E6AE)
+			if (L_05E6C3 || L_05E6CA || !L_05E6D2)
 			{
-				if (L_05E69F || !L_05E6A6)
+				if (L_05E6C3 || !L_05E6CA)
 				{
-					if (!L_05E69F)
+					if (!L_05E6C3)
 					{
 						place_row_offset = (uint32_t)(uint8_t)(tile + 0x30u) << 6;
 						column_place = text;
@@ -583,15 +578,15 @@ void test_print(uint16_t colour, uint16_t *p_tiles, uint16_t *p_text, uint32_t *
 						tiles = ((uint32_t)new_place_high << 8) | new_place_low;
 						continue;
 					}
-					L_05E69F = false;
+					L_05E6C3 = false;
 					tiles = line_start + 0x40u;
 					continue;
 				}
-				L_05E6A6 = false;
+				L_05E6CA = false;
 				tiles = line_start + 0x80u;
 				continue;
 			}
-			L_05E6AE = false;
+			L_05E6D2 = false;
 			tiles = line_start;
 			if (test_print_down != 0u)
 			{
@@ -601,7 +596,7 @@ void test_print(uint16_t colour, uint16_t *p_tiles, uint16_t *p_text, uint32_t *
 			tiles += 0xC0u;
 			continue;
 		}
-		L_05E6C1 = false;
+		L_05E6E5 = false;
 		tiles = line_start;
 		if (test_print_down != 0u)
 		{
@@ -663,9 +658,10 @@ void test_print_hex(uint16_t *p_tiles, uint16_t *p_value)
 /* Queues sound command 0000 (all sounds off) */
 uint16_t test_silence(void)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 
 	command = 0u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	return command;
 }

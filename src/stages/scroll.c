@@ -3,7 +3,7 @@
  *    Description: the camera, the stages' scrolling and the screen shake
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    11-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -158,13 +158,14 @@ uint16_t cemetery_scroll_update(uint16_t u)
    music, and goes on. */
 void cemetery_scroll_start(void)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 
 	layer_a_edges_on = 1u;
 	layer_rows_on = 1u;
 	camera_main_layer = 1u;
 	command = 0x5A00u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	stage_part++;
 	vector_play_scene_music();
 	stage_scroll_step++;
@@ -204,6 +205,7 @@ void cemetery_scroll_cruise(void)
    map and queues sound 5B00. */
 void cemetery_scroll_slow_down(void)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint8_t tile_code = 0;
 	uint16_t command = 0, tile = 0;
 	uint16_t row_start = 0;
@@ -237,7 +239,7 @@ void cemetery_scroll_slow_down(void)
 		cemetery_floor_rows_left = rows_left - 1u;
 	} while (rows_left != 1u);
 	command = 0x5B00u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	stage_scroll_step++;
 }
 
@@ -392,6 +394,7 @@ uint16_t stage_5_scroll(void)
    to the stage's next part and queues its sound command (7F01-7F07, then 7F00). */
 uint16_t stage_5_next_part(uint16_t part)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 	uint16_t part_x_at = 0;
 
@@ -402,7 +405,7 @@ uint16_t stage_5_next_part(uint16_t part)
 		stage_scroll_step++;
 		stage_part++;
 		command = mem_read16(part);
-		vector_queue_sound(command);
+		vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	}
 	return part;
 }

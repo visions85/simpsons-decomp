@@ -3,7 +3,7 @@
  *    Description: the queues: the main loop's jobs and the sound commands for the Z80, and the jobs themselves
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    11-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -29,45 +29,82 @@ void queue_job(uint16_t job)
 }
 
 /* Queues the sound command D for the Z80, unless it is FFFF or the attract runs with its sound off. */
-uint32_t queue_sound(uint16_t command)
+void queue_sound(uint16_t command, uint32_t *p_zero, uint32_t *p_negative, uint32_t *p_overflow, uint32_t *p_carry)
 {
-	uint32_t carry = 0;
+	uint32_t zero = *p_zero;
+	uint32_t negative = *p_negative;
+	uint32_t overflow = *p_overflow;
+	uint32_t carry = *p_carry;
+	uint8_t t2 = 0;
+	uint16_t t1 = 0;
 
+	t1 = command + 1u;
+	negative = t1 >> 15;
+	zero = t1 == 0u;
+	overflow = (uint32_t)(int16_t)command - (int16_t)0xFFFFu != (uint32_t)(int16_t)(command + 1u);
 	carry = command < 0xFFFFu;
-	if (command == 0xFFFFu || (in_attract != 0u && attract_sound == 0u))
-		return carry;
-	return queue_sound_always(command);
+	if (command != 0xFFFFu)
+	{
+		if (in_attract == 0u)
+			queue_sound_always(command, &zero, &negative, &overflow, &carry);
+		else
+		{
+			t2 = attract_sound;
+			negative = t2 >> 7;
+			zero = t2 == 0u;
+			overflow = 0u;
+			if (t2 != 0u)
+				queue_sound_always(command, &zero, &negative, &overflow, &carry);
+		}
+	}
+	*p_zero = zero;
+	*p_negative = negative;
+	*p_overflow = overflow;
+	*p_carry = carry;
 }
 
 /* Queues the sound command D for the Z80, unless it is FFFF or the attract runs. */
-uint32_t queue_sound_unless_attract(uint16_t command)
+void queue_sound_unless_attract(uint16_t command)
 {
-	uint32_t carry = 0;
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 
-	carry = command < 0xFFFFu;
 	if (command == 0xFFFFu || in_attract != 0u)
-		return carry;
-	return queue_sound_always(command);
+		return;
+	queue_sound_always(command, &zero, &negative, &overflow, &carry);
 }
 
 /* Queues the sound command D for the Z80 unless it is FFFF. */
-uint32_t queue_sound_always(uint16_t command)
+void queue_sound_always(uint16_t command, uint32_t *p_zero, uint32_t *p_negative, uint32_t *p_overflow, uint32_t *p_carry)
 {
-	uint32_t carry = 0;
+	uint32_t zero = *p_zero;
+	uint32_t negative = *p_negative;
+	uint32_t overflow = *p_overflow;
+	uint32_t carry = *p_carry;
 	uint16_t queue_place = 0;
-	uint16_t sound_slot_place = 0;
+	uint16_t t1 = 0, sound_slot_place = 0;
 
+	t1 = command + 1u;
+	negative = t1 >> 15;
+	zero = t1 == 0u;
+	overflow = (uint32_t)(int16_t)command - (int16_t)0xFFFFu != (uint32_t)(int16_t)(command + 1u);
 	carry = command < 0xFFFFu;
-	if (command == 0xFFFFu)
-		return carry;
-	sound_slot_place = sound_queue_write;
-	queue_place = sound_slot_place + 2u;
-	mem_write16(sound_slot_place, command);
-	carry = queue_place < sound_queue_ADDRESS + 0x3Bu;
-	if (queue_place > sound_queue_ADDRESS + 0x3Bu)
-		queue_place = sound_queue_ADDRESS;
-	sound_queue_write = queue_place;
-	return carry;
+	if (command != 0xFFFFu)
+	{
+		sound_slot_place = sound_queue_write;
+		queue_place = sound_slot_place + 2u;
+		mem_write16(sound_slot_place, command);
+		carry = queue_place < sound_queue_ADDRESS + 0x3Bu;
+		if (queue_place > sound_queue_ADDRESS + 0x3Bu)
+			queue_place = sound_queue_ADDRESS;
+		sound_queue_write = queue_place;
+		negative = queue_place >> 15;
+		zero = queue_place == 0u;
+		overflow = 0u;
+	}
+	*p_zero = zero;
+	*p_negative = negative;
+	*p_overflow = overflow;
+	*p_carry = carry;
 }
 
 /* Job 0: clears the tile layers B names (0 all, 1 the text layer, 2 layer A, 3 layer B) and marks the
@@ -101,9 +138,7 @@ void job_clear_all_layers(void)
 /* Clears the text layer (job 0 with B 1). */
 void job_clear_text_layer(void)
 {
-	uint16_t ignored16 = 0, ignored16_2 = 0;
-
-	clear_text_layer(&ignored16, &ignored16_2);
+	clear_text_layer();
 }
 
 /* Clears layer A (job 0 with B 2). */

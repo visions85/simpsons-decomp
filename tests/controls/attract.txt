@@ -1,3 +1,4 @@
-# The attract mode from power-on, no input: the RAM and ROM check (the Z80's own test too), the
-# title, the family's profiles, the demo game, and the attract mode again
-7200 end
+# The attract mode from power-on, no input, once round and a little more: the RAM and ROM check (the
+# Z80's own test too), the family's opening, the four demo games of two players, the title, the high
+# scores, and the opening again
+13500 end

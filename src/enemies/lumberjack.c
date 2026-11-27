@@ -3,7 +3,7 @@
  *    Description: stage 5's lumberjack (type 2F) and its axe (action 22)
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    11-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -13,9 +13,9 @@
 
 /* Sets the lumberjack up with its behaviour lumberjack_behaviour, turned to its player: state 0 joins
    the fight at once, the others jump in first. */
-void lumberjack_setup(uint16_t object)
+uint16_t lumberjack_setup(uint16_t object)
 {
-	uint16_t nearest_player = 0, setup = 0;
+	uint16_t nearest_player = 0, setup = 0, u = 0;
 	uint8_t parameter = 0, attributes = 0, state = 0;
 
 	setup = lumberjack_object_setup_ADDRESS;
@@ -23,61 +23,64 @@ void lumberjack_setup(uint16_t object)
 	nearest_player = vector_choose_nearest_player(object);
 	vector_measure_target(object, nearest_player);
 	OBJECT(object)->lumberjack.vanishes = 1u;
-	OBJECT(object)->behaviour = 0x7B36u;
+	u = 0x7B57u;
+	OBJECT(object)->behaviour = 0x7B57u;
 	OBJECT(object)->retarget_time = 0x10u;
 	parameter = OBJECT(object)->parameter;
 	if (parameter == 0u)
 	{
 		OBJECT(object)->parameter = 0u;
 		OBJECT(object)->state = 2u;
-		return;
+		return u;
 	}
 	OBJECT(object)->flags = 0x80u;
 	attributes = OBJECT(object)->attributes;
 	OBJECT(object)->attributes = (attributes & 0xCFu) | 0x20u;
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;
+	return u;
 }
 
 /* The lumberjack's way in, by field 29: a walk, then a jump down into the stage. */
-void lumberjack_jump_in(uint16_t object)
+uint16_t lumberjack_jump_in(uint16_t object)
 {
+	uint16_t u = 0;
 	uint8_t action_step = 0;
 
+	u = lumberjack_jump_in_table_ADDRESS;
 	action_step = OBJECT(object)->action_step;
 	switch ((int8_t)(uint8_t)((uint32_t)action_step << 1))
 	{
 	case 0:
 		lumberjack_walk_in(object);
-		return;
+		return u;
 	case 2:
 		lumberjack_jump_down(object);
-		return;
+		return u;
 	case 4:
 		lumberjack_land(object);
-		return;
+		return u;
 	case 6:
 		lumberjack_axe_start(object);
-		return;
+		return u;
 	case 8:
 		lumberjack_axe_swing(object);
-		return;
+		return u;
 	case 10:
 		lumberjack_axe_recover(object);
-		return;
+		return u;
 	case 12:
 		enemy_end_action_with_animation(object);
-		return;
+		return u;
 	case 14:
-		lumberjack_axe_rest(object, 0u);
-		return;
+		return lumberjack_axe_rest(object, u);
 	case 16:
-		lumberjack_axe_pause(object, 0u);
-		return;
+		return lumberjack_axe_pause(object, u);
 	case 18:
 		lumberjack_axe_wait(object);
-		return;
+		return u;
 	}
+	unreachable();
 }
 
 /* Walks the lumberjack in toward its player for 96 frames. */
@@ -148,6 +151,7 @@ void lumberjack_land(uint16_t object)
 /* Starts the lumberjack's swing with its sound, turned to its player. */
 void lumberjack_axe_start(uint16_t object)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 	uint8_t action_step = 0;
 
@@ -155,7 +159,7 @@ void lumberjack_axe_start(uint16_t object)
 	action_step = OBJECT(object)->action_step;
 	OBJECT(object)->action_step = action_step + 1u;
 	command = 0x6A00u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	face_target(object);
 }
 
@@ -163,6 +167,7 @@ void lumberjack_axe_start(uint16_t object)
    the pause. */
 void lumberjack_axe_swing(uint16_t object)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 	uint8_t animation_flags = 0, action_step = 0, swings = 0, swings_2 = 0;
 
@@ -172,7 +177,7 @@ void lumberjack_axe_swing(uint16_t object)
 	action_step = OBJECT(object)->action_step;
 	OBJECT(object)->action_step = action_step + 1u;
 	command = 0x6A00u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	leftover_y = lumberjack_axe_swing_box_ADDRESS;
 	vector_set_hit_box(object);
 	swings = OBJECT(object)->lumberjack.swings;

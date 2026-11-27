@@ -3,7 +3,7 @@
  *    Description: the bank's jump table, then the scripted scenes at the ends of stages 1, 2, 5 and 6 and after bonus 2
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    11-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -598,37 +598,6 @@ void stage_5_end(uint16_t u)
 	case 104:
 		stage_8_end_finish(&ignored16, &ignored16_2);
 		return;
-	case 106:
-		stage_8_end_actor_rest();
-		return;
-	case 108:
-		stage_8_end_walker(&scene_steps, &ignored16_2);
-		return;
-	case 110:
-		stage_8_end_maggie_taker(&scene_steps, &ignored16_2);
-		return;
-	case 112:
-		stage_8_end_extra(&scene_steps, &ignored16_2);
-		return;
-	case 114:
-		stage_8_end_slow_extra(&scene_steps, &ignored16_2);
-		return;
-	case 116:
-	case 124:
-		stage_8_end_actor_start(scene_steps);
-		return;
-	case 118:
-		stage_8_end_walker_go(scene_steps);
-		return;
-	case 120:
-		stage_8_end_walker_arrive(scene_steps);
-		return;
-	case 122:
-		stage_8_end_actor_done();
-		return;
-	case 126:
-		stage_8_end_extra_go(scene_steps);
-		return;
 	case -38:
 		stage_1_end_start();
 		return;
@@ -811,59 +780,6 @@ void post_bonus_2_scene(uint16_t u)
 		return;
 	case 78:
 		stage_8_end_finish(&ignored16, &ignored16_2);
-		return;
-	case 80:
-		stage_8_end_actor_rest();
-		return;
-	case 82:
-		stage_8_end_walker(&scene_steps, &ignored16_2);
-		return;
-	case 84:
-		stage_8_end_maggie_taker(&scene_steps, &ignored16_2);
-		return;
-	case 86:
-		stage_8_end_extra(&scene_steps, &ignored16_2);
-		return;
-	case 88:
-		stage_8_end_slow_extra(&scene_steps, &ignored16_2);
-		return;
-	case 90:
-	case 98:
-	case 106:
-		stage_8_end_actor_start(scene_steps);
-		return;
-	case 92:
-		stage_8_end_walker_go(scene_steps);
-		return;
-	case 94:
-		stage_8_end_walker_arrive(scene_steps);
-		return;
-	case 96:
-	case 104:
-	case 112:
-		stage_8_end_actor_done();
-		return;
-	case 100:
-		stage_8_end_extra_go(scene_steps);
-		return;
-	case 102:
-	case 110:
-		stage_8_end_extra_arrive(scene_steps);
-		return;
-	case 108:
-		stage_8_end_slow_extra_go(scene_steps);
-		return;
-	case 114:
-		stage_8_end_taker_wait(scene_steps);
-		return;
-	case 116:
-		stage_8_end_take_maggie(scene_steps);
-		return;
-	case 118:
-		stage_8_end_holding_maggie(scene_steps);
-		return;
-	case 120:
-		stage_8_end_taker_done();
 		return;
 	case -64:
 		stage_1_end_start();
@@ -1073,59 +989,6 @@ uint16_t stage_7_scene(uint16_t u)
 	case 68:
 		stage_8_end_finish(&scene_steps, &u);
 		break;
-	case 70:
-		stage_8_end_actor_rest();
-		break;
-	case 72:
-		stage_8_end_walker(&scene_steps, &u);
-		break;
-	case 74:
-		stage_8_end_maggie_taker(&scene_steps, &u);
-		break;
-	case 76:
-		stage_8_end_extra(&scene_steps, &u);
-		break;
-	case 78:
-		stage_8_end_slow_extra(&scene_steps, &u);
-		break;
-	case 80:
-	case 88:
-	case 96:
-		stage_8_end_actor_start(scene_steps);
-		break;
-	case 82:
-		stage_8_end_walker_go(scene_steps);
-		break;
-	case 84:
-		stage_8_end_walker_arrive(scene_steps);
-		break;
-	case 86:
-	case 94:
-	case 102:
-		stage_8_end_actor_done();
-		break;
-	case 90:
-		stage_8_end_extra_go(scene_steps);
-		break;
-	case 92:
-	case 100:
-		stage_8_end_extra_arrive(scene_steps);
-		break;
-	case 98:
-		stage_8_end_slow_extra_go(scene_steps);
-		break;
-	case 104:
-		stage_8_end_taker_wait(scene_steps);
-		break;
-	case 106:
-		stage_8_end_take_maggie(scene_steps);
-		break;
-	case 108:
-		stage_8_end_holding_maggie(scene_steps);
-		break;
-	case 110:
-		stage_8_end_taker_done();
-		break;
 	case -74:
 		stage_1_end_start();
 		break;
@@ -1328,59 +1191,6 @@ uint16_t stage_7_scene(uint16_t u)
 		return u;
 	case 60:
 		stage_8_end_finish(&ignored16, &u);
-		return u;
-	case 62:
-		stage_8_end_actor_rest();
-		return u;
-	case 64:
-		stage_8_end_walker(&scene_steps, &u_2);
-		return u_2;
-	case 66:
-		stage_8_end_maggie_taker(&scene_steps, &u_2);
-		return u_2;
-	case 68:
-		stage_8_end_extra(&scene_steps, &u_2);
-		return u_2;
-	case 70:
-		stage_8_end_slow_extra(&scene_steps, &u_2);
-		return u_2;
-	case 72:
-	case 80:
-	case 88:
-		stage_8_end_actor_start(scene_steps);
-		return u;
-	case 74:
-		stage_8_end_walker_go(scene_steps);
-		return u;
-	case 76:
-		stage_8_end_walker_arrive(scene_steps);
-		return u;
-	case 78:
-	case 86:
-	case 94:
-		stage_8_end_actor_done();
-		return u;
-	case 82:
-		stage_8_end_extra_go(scene_steps);
-		return u;
-	case 84:
-	case 92:
-		stage_8_end_extra_arrive(scene_steps);
-		return u;
-	case 90:
-		stage_8_end_slow_extra_go(scene_steps);
-		return u;
-	case 96:
-		stage_8_end_taker_wait(scene_steps);
-		return u;
-	case 98:
-		stage_8_end_take_maggie(scene_steps);
-		return u;
-	case 100:
-		stage_8_end_holding_maggie(scene_steps);
-		return u;
-	case 102:
-		stage_8_end_taker_done();
 		return u;
 	case -82:
 		stage_1_end_start();
@@ -1601,59 +1411,6 @@ uint16_t stage_7_end(uint16_t u)
 	case 52:
 		stage_8_end_finish(&ignored16, &u);
 		return u;
-	case 54:
-		stage_8_end_actor_rest();
-		return u;
-	case 56:
-		stage_8_end_walker(&scene_steps, &u_2);
-		return u_2;
-	case 58:
-		stage_8_end_maggie_taker(&scene_steps, &u_2);
-		return u_2;
-	case 60:
-		stage_8_end_extra(&scene_steps, &u_2);
-		return u_2;
-	case 62:
-		stage_8_end_slow_extra(&scene_steps, &u_2);
-		return u_2;
-	case 64:
-	case 72:
-	case 80:
-		stage_8_end_actor_start(scene_steps);
-		return u;
-	case 66:
-		stage_8_end_walker_go(scene_steps);
-		return u;
-	case 68:
-		stage_8_end_walker_arrive(scene_steps);
-		return u;
-	case 70:
-	case 78:
-	case 86:
-		stage_8_end_actor_done();
-		return u;
-	case 74:
-		stage_8_end_extra_go(scene_steps);
-		return u;
-	case 76:
-	case 84:
-		stage_8_end_extra_arrive(scene_steps);
-		return u;
-	case 82:
-		stage_8_end_slow_extra_go(scene_steps);
-		return u;
-	case 88:
-		stage_8_end_taker_wait(scene_steps);
-		return u;
-	case 90:
-		stage_8_end_take_maggie(scene_steps);
-		return u;
-	case 92:
-		stage_8_end_holding_maggie(scene_steps);
-		return u;
-	case 94:
-		stage_8_end_taker_done();
-		return u;
 	case -90:
 		stage_1_end_start();
 		return u;
@@ -1817,59 +1574,6 @@ void stage_8_end(uint16_t u)
 		return;
 	case 14:
 		stage_8_end_finish(&ignored16, &ignored16_2);
-		return;
-	case 16:
-		stage_8_end_actor_rest();
-		return;
-	case 18:
-		stage_8_end_walker(&scene_steps, &ignored16_2);
-		return;
-	case 20:
-		stage_8_end_maggie_taker(&scene_steps, &ignored16_2);
-		return;
-	case 22:
-		stage_8_end_extra(&scene_steps, &ignored16_2);
-		return;
-	case 24:
-		stage_8_end_slow_extra(&scene_steps, &ignored16_2);
-		return;
-	case 26:
-	case 34:
-	case 42:
-		stage_8_end_actor_start(scene_steps);
-		return;
-	case 28:
-		stage_8_end_walker_go(scene_steps);
-		return;
-	case 30:
-		stage_8_end_walker_arrive(scene_steps);
-		return;
-	case 32:
-	case 40:
-	case 48:
-		stage_8_end_actor_done();
-		return;
-	case 36:
-		stage_8_end_extra_go(scene_steps);
-		return;
-	case 38:
-	case 46:
-		stage_8_end_extra_arrive(scene_steps);
-		return;
-	case 44:
-		stage_8_end_slow_extra_go(scene_steps);
-		return;
-	case 50:
-		stage_8_end_taker_wait(scene_steps);
-		return;
-	case 52:
-		stage_8_end_take_maggie(scene_steps);
-		return;
-	case 54:
-		stage_8_end_holding_maggie(scene_steps);
-		return;
-	case 56:
-		stage_8_end_taker_done();
 		return;
 	case -128:
 		stage_1_end_start();
@@ -2173,59 +1877,6 @@ void stage_8_start(uint16_t u)
 	case 40:
 		stage_8_end_finish(&ignored16, &ignored16_2);
 		return;
-	case 42:
-		stage_8_end_actor_rest();
-		return;
-	case 44:
-		stage_8_end_walker(&scene_steps, &ignored16_2);
-		return;
-	case 46:
-		stage_8_end_maggie_taker(&scene_steps, &ignored16_2);
-		return;
-	case 48:
-		stage_8_end_extra(&scene_steps, &ignored16_2);
-		return;
-	case 50:
-		stage_8_end_slow_extra(&scene_steps, &ignored16_2);
-		return;
-	case 52:
-	case 60:
-	case 68:
-		stage_8_end_actor_start(scene_steps);
-		return;
-	case 54:
-		stage_8_end_walker_go(scene_steps);
-		return;
-	case 56:
-		stage_8_end_walker_arrive(scene_steps);
-		return;
-	case 58:
-	case 66:
-	case 74:
-		stage_8_end_actor_done();
-		return;
-	case 62:
-		stage_8_end_extra_go(scene_steps);
-		return;
-	case 64:
-	case 72:
-		stage_8_end_extra_arrive(scene_steps);
-		return;
-	case 70:
-		stage_8_end_slow_extra_go(scene_steps);
-		return;
-	case 76:
-		stage_8_end_taker_wait(scene_steps);
-		return;
-	case 78:
-		stage_8_end_take_maggie(scene_steps);
-		return;
-	case 80:
-		stage_8_end_holding_maggie(scene_steps);
-		return;
-	case 82:
-		stage_8_end_taker_done();
-		return;
 	case -102:
 		stage_1_end_start();
 		return;
@@ -2377,9 +2028,9 @@ void stage_8_start(uint16_t u)
 }
 
 /* Runs the first part of stage 6's closing scene by its state: a long palette effect. */
-void stage_6_end(uint16_t u)
+uint16_t stage_6_end(uint16_t u)
 {
-	uint16_t ignored16 = 0, ignored16_2 = 0, scene_steps = 0;
+	uint16_t ignored16 = 0, scene_steps = 0, u_2 = 0;
 	uint8_t scene_step = 0;
 
 	scene_steps = stage_6_end_states_ADDRESS;
@@ -2388,256 +2039,212 @@ void stage_6_end(uint16_t u)
 	{
 	case 0:
 		stage_6_end_start();
-		return;
+		return u;
 	case 2:
-		stage_6_end_effect(u);
-		return;
+		return stage_6_end_effect(u);
 	case 4:
-		stage_6_end_finish(&ignored16, &ignored16_2);
-		return;
+		stage_6_end_finish(&ignored16, &u);
+		return u;
 	case 6:
 		stage_6_wake_set_up(&ignored16, &u);
-		return;
+		return u;
 	case 8:
 		stage_6_wake_show_players(&ignored16, &u);
-		return;
+		return u;
 	case 10:
 		stage_6_wake_start();
-		return;
+		return u;
 	case 12:
-		stage_6_wake_wave(&ignored16, &ignored16_2);
-		return;
+		stage_6_wake_wave(&ignored16, &u_2);
+		return u_2;
 	case 14:
 		post_bonus_2_scene_set_up(&ignored16, &u);
-		return;
+		return u;
 	case 16:
-		post_bonus_2_scene_show(&scene_steps, &ignored16_2);
-		return;
+		post_bonus_2_scene_show(&scene_steps, &u);
+		return u;
 	case 18:
 		post_bonus_2_scene_wait();
-		return;
+		return u;
 	case 20:
 		post_bonus_2_scene_pan();
-		return;
+		return u;
 	case 22:
 		post_bonus_2_scene_finish();
-		return;
+		return u;
 	case 24:
 		stage_7_scene_set_up();
-		return;
+		return u;
 	case 26:
 		stage_7_scene_wait_scroll();
-		return;
+		return u;
 	case 28:
 		stage_7_scene_wait_signal();
-		return;
+		return u;
 	case 30:
-		stage_7_scene_lift(&ignored16, &ignored16_2);
-		return;
+		stage_7_scene_lift(&ignored16, &u);
+		return u;
 	case 32:
 		stage_7_scene_wait_train();
-		return;
+		return u;
 	case 34:
-		stage_7_scene_put_chain(&ignored16, &ignored16_2);
-		return;
+		stage_7_scene_put_chain(&ignored16, &u_2);
+		return u_2;
 	case 36:
-		stage_7_scene_move_chain(&ignored16, &ignored16_2);
-		return;
+		stage_7_scene_move_chain(&ignored16, &u_2);
+		return u_2;
 	case 38:
 		stage_7_scene_chain_done();
-		return;
+		return u;
 	case 40:
 		stage_7_end_set_up(&ignored16, &u);
-		return;
+		return u;
 	case 42:
-		stage_7_end_show(&ignored16, &ignored16_2);
-		return;
+		stage_7_end_show(&ignored16, &u);
+		return u;
 	case 44:
 		stage_7_end_board(scene_steps);
-		return;
+		return u;
 	case 46:
 		stage_7_end_take_off();
-		return;
+		return u;
 	case 48:
-		stage_7_end_slow_down(&ignored16, &ignored16_2);
-		return;
+		stage_7_end_slow_down(&ignored16, &u);
+		return u;
 	case 50:
-		stage_7_end_finish(&ignored16, &ignored16_2);
-		return;
+		stage_7_end_finish(&ignored16, &u);
+		return u;
 	case 52:
 		stage_8_start_set_up(&ignored16, &u);
-		return;
+		return u;
 	case 54:
-		stage_8_start_show(&ignored16, &ignored16_2);
-		return;
+		stage_8_start_show(&ignored16, &u);
+		return u;
 	case 56:
-		stage_8_start_descend(&ignored16, &ignored16_2);
-		return;
+		stage_8_start_descend(&ignored16, &u);
+		return u;
 	case 58:
-		stage_8_start_stop(&ignored16, &ignored16_2);
-		return;
+		stage_8_start_stop(&ignored16, &u);
+		return u;
 	case 60:
 		stage_8_start_landing();
-		return;
+		return u;
 	case 62:
-		stage_8_start_run_off(&ignored16, &ignored16_2);
-		return;
+		stage_8_start_run_off(&ignored16, &u);
+		return u;
 	case 64:
-		stage_8_start_wait_end(&ignored16, &ignored16_2);
-		return;
+		stage_8_start_wait_end(&ignored16, &u);
+		return u;
 	case 66:
 		stage_8_start_player_ride(scene_steps);
-		return;
+		return u;
 	case 68:
 		stage_8_start_player_drop(scene_steps);
-		return;
+		return u;
 	case 70:
 		stage_8_start_player_look(scene_steps);
-		return;
+		return u;
 	case 72:
 		stage_8_start_player_turn(scene_steps);
-		return;
+		return u;
 	case 74:
 		stage_8_start_player_run(scene_steps);
-		return;
+		return u;
 	case 76:
 		stage_8_start_player_gone(scene_steps);
-		return;
+		return u;
 	case 78:
-		stage_8_end_set_up(&ignored16, &ignored16_2);
-		return;
+		stage_8_end_set_up(&ignored16, &u_2);
+		return u_2;
 	case 80:
-		stage_8_end_show(&ignored16, &ignored16_2);
-		return;
+		stage_8_end_show(&ignored16, &u);
+		return u;
 	case 82:
 		stage_8_end_hold();
-		return;
+		return u;
 	case 84:
-		stage_8_end_switch_view(&ignored16, &ignored16_2);
-		return;
+		stage_8_end_switch_view(&ignored16, &u_2);
+		return u_2;
 	case 86:
-		stage_8_end_show_kind_13(&ignored16, &ignored16_2);
-		return;
+		stage_8_end_show_kind_13(&ignored16, &u);
+		return u;
 	case 88:
 		stage_8_end_reunion(&ignored16, &u);
-		return;
+		return u;
 	case 90:
 		stage_8_end_run_family(&ignored16, &u);
-		return;
+		return u;
 	case 92:
-		stage_8_end_finish(&ignored16, &ignored16_2);
-		return;
-	case 94:
-		stage_8_end_actor_rest();
-		return;
-	case 96:
-		stage_8_end_walker(&scene_steps, &ignored16_2);
-		return;
-	case 98:
-		stage_8_end_maggie_taker(&scene_steps, &ignored16_2);
-		return;
-	case 100:
-		stage_8_end_extra(&scene_steps, &ignored16_2);
-		return;
-	case 102:
-		stage_8_end_slow_extra(&scene_steps, &ignored16_2);
-		return;
-	case 104:
-	case 112:
-	case 120:
-		stage_8_end_actor_start(scene_steps);
-		return;
-	case 106:
-		stage_8_end_walker_go(scene_steps);
-		return;
-	case 108:
-		stage_8_end_walker_arrive(scene_steps);
-		return;
-	case 110:
-	case 118:
-	case 126:
-		stage_8_end_actor_done();
-		return;
-	case 114:
-		stage_8_end_extra_go(scene_steps);
-		return;
-	case 116:
-	case 124:
-		stage_8_end_extra_arrive(scene_steps);
-		return;
-	case 122:
-		stage_8_end_slow_extra_go(scene_steps);
-		return;
+		stage_8_end_finish(&ignored16, &u);
+		return u;
 	case -50:
 		stage_1_end_start();
-		return;
+		return u;
 	case -48:
-		stage_1_end_put_police_car(u);
-		return;
+		return stage_1_end_put_police_car(u);
 	case -46:
 		stage_1_end_move_police_car(scene_steps);
-		return;
+		return u;
 	case -44:
 		stage_1_end_wait();
-		return;
+		return u;
 	case -42:
 		stage_1_end_car_sound(scene_steps);
-		return;
+		return u;
 	case -40:
 	case -12:
 		scene_clear(&ignored16, &u);
-		return;
+		return u;
 	case -38:
-		stage_2_end_set_up(&ignored16, &ignored16_2);
-		return;
+		stage_2_end_set_up(&ignored16, &u);
+		return u;
 	case -36:
 	case -8:
 		stage_end_jump_away(&ignored16, &u);
-		return;
+		return u;
 	case -34:
-		stage_2_end_show_area_3(&ignored16, &ignored16_2);
-		return;
+		stage_2_end_show_area_3(&ignored16, &u_2);
+		return u_2;
 	case -32:
 		stage_2_end_put_players(scene_steps);
-		return;
+		return u;
 	case -30:
 	case -28:
 		stage_2_end_players_look_around(&ignored16, &u);
-		return;
+		return u;
 	case -26:
-		scene_end(&ignored16, &ignored16_2);
-		return;
+		scene_end(&ignored16, &u_2);
+		return u_2;
 	case -24:
 		stage_end_put_jumpers(scene_steps);
-		return;
+		return u;
 	case -22:
-		stage_end_run_jumpers(&ignored16, &ignored16_2);
-		return;
+		stage_end_run_jumpers(&ignored16, &u_2);
+		return u_2;
 	case -20:
-		stage_end_jumper_wait(scene_steps, u);
-		return;
+		return stage_end_jumper_wait(scene_steps, u);
 	case -18:
 		stage_end_jumper_fly(scene_steps);
-		return;
+		return u;
 	case -16:
 		stage_end_jumper_last_leg(scene_steps);
-		return;
+		return u;
 	case -14:
 		stage_end_jumper_vanish(scene_steps);
-		return;
+		return u;
 	case -10:
 		stage_5_end_set_up(&ignored16, &u);
-		return;
+		return u;
 	case -6:
 		stage_5_end_show_players(&ignored16, &u);
-		return;
+		return u;
 	case -4:
-		stage_5_end_fade(u);
-		return;
+		return stage_5_end_fade(u);
 	case -2:
-		stage_5_end_finish(&ignored16, &ignored16_2);
-		return;
+		stage_5_end_finish(&ignored16, &u_2);
+		return u_2;
 	}
+	unreachable();
 }
 
 /* Runs the second part of stage 6's closing scene by its state: back in the gorge, the dream's wave
@@ -2798,56 +2405,6 @@ void stage_6_wake(uint16_t u)
 		return;
 	case 86:
 		stage_8_end_finish(&ignored16, &ignored16_2);
-		return;
-	case 88:
-		stage_8_end_actor_rest();
-		return;
-	case 90:
-		stage_8_end_walker(&scene_steps, &ignored16_2);
-		return;
-	case 92:
-		stage_8_end_maggie_taker(&scene_steps, &ignored16_2);
-		return;
-	case 94:
-		stage_8_end_extra(&scene_steps, &ignored16_2);
-		return;
-	case 96:
-		stage_8_end_slow_extra(&scene_steps, &ignored16_2);
-		return;
-	case 98:
-	case 106:
-	case 114:
-		stage_8_end_actor_start(scene_steps);
-		return;
-	case 100:
-		stage_8_end_walker_go(scene_steps);
-		return;
-	case 102:
-		stage_8_end_walker_arrive(scene_steps);
-		return;
-	case 104:
-	case 112:
-	case 120:
-		stage_8_end_actor_done();
-		return;
-	case 108:
-		stage_8_end_extra_go(scene_steps);
-		return;
-	case 110:
-	case 118:
-		stage_8_end_extra_arrive(scene_steps);
-		return;
-	case 116:
-		stage_8_end_slow_extra_go(scene_steps);
-		return;
-	case 122:
-		stage_8_end_taker_wait(scene_steps);
-		return;
-	case 124:
-		stage_8_end_take_maggie(scene_steps);
-		return;
-	case 126:
-		stage_8_end_holding_maggie(scene_steps);
 		return;
 	case -56:
 		stage_1_end_start();
@@ -3042,6 +2599,7 @@ void stage_1_end_wait(void)
    the time is up the scene is over. */
 uint16_t stage_1_end_car_sound(uint16_t first_part)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 	uint16_t saved_first_part = 0, part_z = 0, police_wait = 0;
 
@@ -3053,7 +2611,7 @@ uint16_t stage_1_end_car_sound(uint16_t first_part)
 		if ((int16_t)part_z <= 0xB0)
 		{
 			command = 0x4A00u;
-			vector_queue_sound(command);
+			vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 		}
 	}
 	police_wait = io_read16(scene_second_wait);
@@ -3313,21 +2871,6 @@ void stage_end_jump_away(uint16_t *p_jump_steps, uint16_t *p_u)
 			break;
 		case 116:
 			stage_8_end_finish(&jump_steps, &u);
-			break;
-		case 118:
-			stage_8_end_actor_rest();
-			break;
-		case 120:
-			stage_8_end_walker(&jump_steps, &u);
-			break;
-		case 122:
-			stage_8_end_maggie_taker(&jump_steps, &u);
-			break;
-		case 124:
-			stage_8_end_extra(&jump_steps, &u);
-			break;
-		case 126:
-			stage_8_end_slow_extra(&jump_steps, &u);
 			break;
 		case -26:
 			stage_1_end_start();
@@ -3645,27 +3188,6 @@ void stage_end_run_jumpers(uint16_t *p_object, uint16_t *p_steps)
 				case 0x778Eu:
 					stage_8_end_finish(&object, &steps);
 					break;
-				case stage_8_end_run_family_states_ADDRESS:
-					stage_8_end_actor_rest();
-					break;
-				case 0x7792u:
-					stage_8_end_walker(&object, &steps);
-					break;
-				case 0x7794u:
-					stage_8_end_maggie_taker(&object, &steps);
-					break;
-				case 0x7796u:
-					stage_8_end_extra(&object, &steps);
-					break;
-				case 0x7798u:
-					stage_8_end_slow_extra(&object, &steps);
-					break;
-				case stage_8_end_walker_actions_ADDRESS:
-					stage_8_end_actor_start(object);
-					break;
-				case 0x779Cu:
-					stage_8_end_walker_go(object);
-					break;
 				}
 			}
 			object += 0x60u;
@@ -3680,6 +3202,7 @@ void stage_end_run_jumpers(uint16_t *p_object, uint16_t *p_steps)
 /* A stage's closing scene: a jumper waits its turn, then jumps with a shout. */
 uint16_t stage_end_jumper_wait(uint16_t object, uint16_t u)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint8_t player = 0, wait_left = 0;
 	uint16_t command = 0, exit_speed = 0;
 	uint8_t jump_wait = 0, jump_wait_2 = 0, jumper_player = 0, parameter = 0, type = 0;
@@ -3699,7 +3222,7 @@ uint16_t stage_end_jumper_wait(uint16_t object, uint16_t u)
 	{
 		jump_shout = (((uint32_t)wait_left << 8) | player) + 0x3F28u;
 		command = jump_shout;
-		vector_queue_sound(command);
+		vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	}
 	parameter = OBJECT(object)->parameter;
 	exit_speed_record = stage_end_exit_speeds_ADDRESS + (int8_t)(((uint32_t)parameter << 1) << 1);
@@ -3717,6 +3240,7 @@ uint16_t stage_end_jumper_wait(uint16_t object, uint16_t u)
    (4E00) and its last animation. */
 void stage_end_jumper_last_leg(uint16_t object)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 	uint8_t legs_flown = 0, zoom_x = 0, type = 0;
 
@@ -3733,7 +3257,7 @@ void stage_end_jumper_last_leg(uint16_t object)
 		return;
 	}
 	command = 0x4E00u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	OBJECT(object)->animation = 0x9Cu;
 	OBJECT(object)->zoom_x = 0x40u;
 	OBJECT(object)->zoom_y = 0x40u;
@@ -3828,6 +3352,7 @@ void stage_2_end_show_area_3(uint16_t *p_x, uint16_t *p_u)
 /* Stage 2's closing scene: puts the players, each with its voice. */
 void stage_2_end_put_players(uint16_t default_object)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t record_number = 0, shout_command = 0;
 	uint8_t old_scene_state = 0;
 	uint16_t shout = 0;
@@ -3842,7 +3367,7 @@ void stage_2_end_put_players(uint16_t default_object)
 			scene_put_placement(default_object, record_number);
 			shout = scene_player + 0x3F28u;
 			shout_command = shout;
-			vector_queue_sound(shout_command);
+			vector_queue_sound(shout_command, &zero, &negative, &overflow, &carry);
 		}
 		scene_player_bit = (uint32_t)scene_player_bit << 1;
 		scene_player++;
@@ -3923,13 +3448,14 @@ void stage_5_end_set_up(uint16_t *p_default_object, uint16_t *p_u)
 {
 	uint16_t default_object = (uint16_t)*p_default_object;
 	uint16_t u = (uint16_t)*p_u;
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0, ignored16 = 0, ignored16_2 = 0, layer_and_columns = 0, record_number = 0, request = 0, u_2 = 0;
 	uint8_t old_scene_state = 0;
 
 	if (layer_clear_pending != 0u)
 		return;
 	command = 0x7E00u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	command = 0x9A00u;
 	vector_queue_sound_unless_attract(command);
 	palette_request_kind = 2u;
@@ -3994,6 +3520,7 @@ void stage_end_show_players(uint16_t *p_default_object, uint16_t *p_u)
 	map_area = 3u;
 	scroll_x = 0xFFF0u;
 	vector_set_scroll_x(scroll_x);
+	layer_a_scroll_x = 0u;
 	scroll_y = 0u;
 	vector_set_scroll_y(scroll_y);
 	io_write8(colour_bases_back_sprites_fixed, 0x3Fu);
@@ -4115,7 +3642,7 @@ void stage_6_end_start(void)
 /* Stage 6's closing scene: after the wait, a palette effect and a sound (AB00) for 512 frames. */
 uint16_t stage_6_end_effect(uint16_t u)
 {
-	uint16_t command = 0, request = 0;
+	uint16_t request = 0;
 	uint8_t effect_wait = 0, old_scene_state = 0;
 
 	effect_wait = io_read8(scene_wait);
@@ -4126,9 +3653,7 @@ uint16_t stage_6_end_effect(uint16_t u)
 	request = 0xEFFu;
 	u = vector_palette_request(u, request);
 	io_write16(scene_palette_effect, u);
-	command = 0xAB00u;
-	vector_queue_sound(command);
-	io_write16(scene_wait, 0x200u);
+	io_write16(scene_wait, 0x1B0u);
 	old_scene_state = io_read8(scene_state);
 	io_write8(scene_state, old_scene_state + 1u);
 	return u;

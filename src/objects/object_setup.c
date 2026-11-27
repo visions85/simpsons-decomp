@@ -3,7 +3,7 @@
  *    Description: an object's setup and hit box, gravity and landing, the screen's edges
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    22-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -48,9 +48,9 @@ void start_object_from_setup(uint16_t object, uint16_t setup)
 
 /* Pulls the object's height speed down by gravity and, once it falls, caps its fall and lands it on its
    floor (carry set when it lands). */
-void apply_gravity(uint16_t object, uint16_t *p_z_speed, uint32_t *p_landed)
+uint32_t apply_gravity(uint16_t object)
 {
-	uint32_t landed = *p_landed;
+	uint32_t landed = 0;
 	uint16_t z_speed = 0;
 	uint16_t z_speed_2 = 0;
 
@@ -60,23 +60,17 @@ void apply_gravity(uint16_t object, uint16_t *p_z_speed, uint32_t *p_landed)
 	if ((int16_t)z_speed >= 0)
 	{
 		landed = 0u;
-		z_speed &= 0xFFu;
+		return landed;
 	}
-	else
-		cap_fall_and_land(object, &z_speed, &landed);
-	*p_z_speed = z_speed;
-	*p_landed = landed;
+	return cap_fall_and_land(object, z_speed);
 }
 
 /* Caps the object's fall at 8 pixels a frame and, once it is within 7 pixels of its floor, lands it
    there (carry set): its height speed stopped, no longer in the air. */
-void cap_fall_and_land(uint16_t object, uint16_t *p_z_speed, uint32_t *p_landed)
+uint32_t cap_fall_and_land(uint16_t object, uint16_t z_speed)
 {
-	uint16_t z_speed = (uint16_t)*p_z_speed;
-	uint32_t landed = *p_landed;
-	uint8_t animation_flags = 0, floor_z_low = 0;
-	uint16_t height = 0;
-	uint8_t animation_flags_2 = 0;
+	uint32_t landed = 0;
+	uint8_t animation_flags = 0;
 	uint16_t floor_z = 0, landing_z = 0, z = 0, floor_z_2 = 0;
 
 	if (z_speed >> 8 < 0xF8u)
@@ -85,27 +79,19 @@ void cap_fall_and_land(uint16_t object, uint16_t *p_z_speed, uint32_t *p_landed)
 	landing_z = floor_z + 7u;
 	land_at_height = landing_z;
 	z = OBJECT(object)->z;
-	height = z;
-	if (land_at_height < (uint16_t)(((uint32_t)(z >> 8) << 8) | (height & 0xFFu)))
+	if (land_at_height < z)
 	{
 		landed = 0u;
-		height &= 0xFFu;
+		return landed;
 	}
-	else
-	{
-		OBJECT(object)->z_speed = 0;
-		floor_z_2 = OBJECT(object)->floor_z;
-		floor_z_low = (uint8_t)floor_z_2;
-		OBJECT(object)->z = ((uint32_t)(floor_z_2 >> 8) << 8) | (floor_z_low & 0xFFu);
-		OBJECT(object)->flags &= ~8u;
-		animation_flags_2 = OBJECT(object)->animation_flags;
-		animation_flags = animation_flags_2 | 0x80u;
-		OBJECT(object)->animation_flags = animation_flags;
-		landed = 1u;
-		height = (floor_z_low & 0xFFu) | ((uint32_t)(uint8_t)~animation_flags << 8);
-	}
-	*p_z_speed = height;
-	*p_landed = landed;
+	OBJECT(object)->z_speed = 0;
+	floor_z_2 = OBJECT(object)->floor_z;
+	OBJECT(object)->z = floor_z_2;
+	OBJECT(object)->flags &= ~8u;
+	animation_flags = OBJECT(object)->animation_flags;
+	OBJECT(object)->animation_flags = animation_flags | 0x80u;
+	landed = 1u;
+	return landed;
 }
 
 /* While the object falls (its height speed below 0), caps its fall and lands it on its floor (carry set
@@ -125,8 +111,7 @@ uint32_t land_if_falling(uint16_t object)
 		return landed;
 	}
 	z_speed = (uint32_t)z_speed_high << 8;
-	cap_fall_and_land(object, &z_speed, &landed);
-	return landed;
+	return cap_fall_and_land(object, z_speed);
 }
 
 /* Copies a hit box record into the object: its power and kind of hit, its half sizes and its offsets. */
@@ -168,16 +153,31 @@ void stop_beyond_screen_edge(uint16_t object)
 uint16_t enemy_remove_off_screen(uint16_t object, uint16_t target)
 {
 	uint8_t vitality = 0;
-	uint16_t screen_x = 0;
+	uint16_t z = 0, screen_x = 0;
 
 	if (OBJECT(object)->flags == 0u)
+	{
+		z = OBJECT(object)->z;
+		if ((uint16_t)(z + 0x200u) < 0x80u)
+			OBJECT(object)->z_speed = 0;
 		return target;
+	}
 	screen_x = OBJECT(object)->x;
 	if (X_BETWEEN(screen_x, PAST_LEFT(0x40), PAST_RIGHT(0x40)))
+	{
+		z = OBJECT(object)->z;
+		if ((uint16_t)(z + 0x200u) < 0x80u)
+			OBJECT(object)->z_speed = 0;
 		return target;
+	}
 	OBJECT(object)->flags = 0u;
 	if (object >= OBJECT_ADDRESS(22))
+	{
+		z = OBJECT(object)->z;
+		if ((uint16_t)(z + 0x200u) < 0x80u)
+			OBJECT(object)->z_speed = 0;
 		return target;
+	}
 	vitality = OBJECT(object)->vitality;
 	if (vitality == 0u)
 		return enemy_mark_defeated(object, target);

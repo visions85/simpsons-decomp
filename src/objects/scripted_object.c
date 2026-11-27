@@ -3,7 +3,7 @@
  *    Description: the object that runs a script of commands (types E8, E9, 2A)
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    22-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -14,7 +14,7 @@
 /* Runs a scripted object: moves it, then runs its script's commands until one waits */
 uint16_t scripted_object(uint16_t object, uint16_t rise_speed)
 {
-	bool L_03DC18 = false;
+	bool L_03DC2B = false;
 	uint32_t negative = 0;
 	uint8_t floor_height = 0, floor_value = 0, landing_height = 0, landing_z_high = 0, landing_z_low = 0, wait_x_high = 0, wait_x_low = 0, x_high = 0, x_low = 0, zoom = 0, zoom_bits = 0;
 	uint16_t command_handlers = 0, floor_cell = 0, script_cursor = 0;
@@ -36,9 +36,9 @@ uint16_t scripted_object(uint16_t object, uint16_t rise_speed)
 		OBJECT(object)->scripted_object.script = scripted_object_scripts[(int8_t)((uint8_t)((uint32_t)parameter << 1)) / 2];
 		OBJECT(object)->flags = 0x80u;
 		OBJECT(object)->scripted_object.landing_floor = -1;
-		L_03DC18 = true;
+		L_03DC2B = true;
 	}
-	if (!L_03DC18)
+	if (!L_03DC2B)
 	{
 		acceleration_x = OBJECT(object)->scripted_object.acceleration_x;
 		x_speed = OBJECT(object)->x_speed;
@@ -79,9 +79,9 @@ uint16_t scripted_object(uint16_t object, uint16_t rise_speed)
 			if ((int16_t)(((uint32_t)wait_x_high << 8) | wait_x_low) < (int16_t)current_x)
 				return rise_speed;
 			OBJECT(object)->scripted_object.wait_x = 0u;
-			L_03DC18 = true;
+			L_03DC2B = true;
 		}
-		if (!L_03DC18)
+		if (!L_03DC2B)
 		{
 			landing_floor = OBJECT(object)->scripted_object.landing_floor;
 			landing_height = landing_floor;
@@ -105,9 +105,9 @@ uint16_t scripted_object(uint16_t object, uint16_t rise_speed)
 				OBJECT(object)->scripted_object.acceleration_x = 0;
 				OBJECT(object)->scripted_object.acceleration_y = 0;
 				OBJECT(object)->scripted_object.acceleration_z = 0;
-				L_03DC18 = true;
+				L_03DC2B = true;
 			}
-			if (!L_03DC18)
+			if (!L_03DC2B)
 			{
 				wait = OBJECT(object)->scripted_object.wait;
 				OBJECT(object)->scripted_object.wait = wait - 1u;
@@ -693,6 +693,7 @@ void scripted_object_wait_landing(uint16_t object, uint16_t script_cursor)
 /* Command 0B: queues a sound command, unless its field 30 is negative */
 uint16_t scripted_object_play_sound(uint16_t object)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint8_t sound = 0, sound_argument = 0;
 	uint16_t command = 0, command_handlers = 0, script_cursor = 0;
 	uint16_t saved_script_cursor = 0;
@@ -710,7 +711,7 @@ uint16_t scripted_object_play_sound(uint16_t object)
 		{
 			saved_script_cursor = script_cursor;
 			command = (sound_argument & 0xFFu) | ((uint32_t)sound << 8);
-			vector_queue_sound(command);
+			vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 			script_cursor = saved_script_cursor;
 		}
 		command_place = script_cursor;

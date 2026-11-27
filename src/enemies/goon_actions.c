@@ -3,7 +3,7 @@
  *    Description: the goons' strikes, jumps, grabs and throws
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    11-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -23,6 +23,7 @@ uint16_t goon_wait_then_strike(uint16_t object, uint8_t step)
 	switch ((int8_t)(uint8_t)((uint32_t)step_2 << 1))
 	{
 	case 0:
+	case 16:
 		return goon_wait_for_target_on_floor(object);
 	case 2:
 		goon_wait_then_strike_swing(object);
@@ -91,6 +92,7 @@ uint16_t goon_wait_then_strike_2(uint16_t object, uint8_t step)
 	step_handlers = goon_wait_then_strike_2_steps_ADDRESS;
 	switch ((int8_t)(uint8_t)((uint32_t)step_2 << 1))
 	{
+	case -14:
 	case 0:
 		return goon_wait_for_target_on_floor(object);
 	case 2:
@@ -191,6 +193,7 @@ uint16_t goon_quick_strike(uint16_t object, uint8_t step)
 	case 24:
 		goon_jump_attack_run_end(object);
 		return step_handlers;
+	case -24:
 	case -10:
 		return goon_wait_for_target_on_floor(object);
 	case -8:
@@ -246,6 +249,7 @@ uint16_t goon_quick_strike_2(uint16_t object, uint8_t step)
 	case 16:
 		goon_jump_attack_run_end(object);
 		return step_handlers;
+	case -32:
 	case -18:
 		return goon_wait_for_target_on_floor(object);
 	case -16:
@@ -292,6 +296,7 @@ uint16_t goon_jump_attack(uint16_t object, uint8_t step)
 	case 8:
 		goon_jump_attack_run_end(object);
 		return step_handlers;
+	case -40:
 	case -26:
 		return goon_wait_for_target_on_floor(object);
 	case -24:
@@ -328,7 +333,7 @@ uint16_t goon_jump_attack(uint16_t object, uint8_t step)
 
 /* Action 05: by the rank's chance jumps straight up and comes down striking; else goes for a grab (no
    behaviour picks it). */
-void goon_jump_up_or_grab(uint16_t object, uint8_t step, uint16_t *p_step_handlers, uint32_t *p_left_caller)
+uint16_t goon_jump_up_or_grab(uint16_t object, uint8_t step)
 {
 	uint8_t step_2 = 0;
 	uint16_t step_handlers = 0;
@@ -339,33 +344,28 @@ void goon_jump_up_or_grab(uint16_t object, uint8_t step, uint16_t *p_step_handle
 	{
 	case -42:
 	case 0:
-		step_handlers = goon_jump_or_run(object);
-		break;
+		return goon_jump_or_run(object);
 	case 2:
 		goon_jump_up_leap(object);
-		break;
+		return step_handlers;
 	case -38:
 	case 4:
 		goon_jump_attack_fall(object);
-		break;
+		return step_handlers;
 	case -36:
 	case 6:
 		goon_jump_attack_land(object);
-		break;
+		return step_handlers;
 	case 8:
-		step_handlers = goon_grab_approach(object, step_handlers);
-		break;
+		return goon_grab_approach(object, step_handlers);
 	case 10:
-		step_handlers = goon_grab_try(object);
-		break;
+		return goon_grab_try(object);
 	case 12:
-		goon_grab_hold(object, &step_handlers, p_left_caller);
-		break;
+		return goon_grab_hold(object);
 	case 14:
-		goon_grab_squeeze(object, &step_handlers, p_left_caller);
-		break;
+		return goon_grab_squeeze(object);
 	}
-	*p_step_handlers = step_handlers;
+	unreachable();
 }
 
 /* Action 1B: throws a bomb (animation 91). */
@@ -433,7 +433,7 @@ uint16_t shovel_goon_close_strike(uint16_t object, uint8_t step)
 
 /* Action 0F: walks up to its target and grabs it, holding and squeezing the player until it breaks free
    or is beaten. */
-void goon_grab(uint16_t object, uint8_t step, uint16_t *p_step_handlers, uint32_t *p_left_caller)
+uint16_t goon_grab(uint16_t object, uint8_t step)
 {
 	uint8_t step_2 = 0;
 	uint16_t step_handlers = 0;
@@ -443,34 +443,29 @@ void goon_grab(uint16_t object, uint8_t step, uint16_t *p_step_handlers, uint32_
 	switch ((int8_t)(uint8_t)((uint32_t)step_2 << 1))
 	{
 	case 0:
-		step_handlers = goon_grab_approach(object, step_handlers);
-		break;
+		return goon_grab_approach(object, step_handlers);
 	case 2:
-		step_handlers = goon_grab_try(object);
-		break;
+		return goon_grab_try(object);
 	case 4:
-		goon_grab_hold(object, &step_handlers, p_left_caller);
-		break;
+		return goon_grab_hold(object);
 	case 6:
-		goon_grab_squeeze(object, &step_handlers, p_left_caller);
-		break;
+		return goon_grab_squeeze(object);
 	case -50:
 	case -8:
-		step_handlers = goon_jump_or_run(object);
-		break;
+		return goon_jump_or_run(object);
 	case -46:
 	case -4:
 		goon_jump_attack_fall(object);
-		break;
+		return step_handlers;
 	case -44:
 	case -2:
 		goon_jump_attack_land(object);
-		break;
+		return step_handlers;
 	case -6:
 		goon_jump_up_leap(object);
-		break;
+		return step_handlers;
 	}
-	*p_step_handlers = step_handlers;
+	unreachable();
 }
 
 /* Action 18: with fewer than 3 players present keeps 30 to 50 away from its target for 40 frames, facing
@@ -497,6 +492,7 @@ uint16_t goon_keep_distance(uint16_t object, uint8_t step)
 		goon_keep_distance_backing(object);
 		break;
 	case 8:
+	case 24:
 		step_handlers = goon_wait_for_target_on_floor(object);
 		break;
 	case 10:
@@ -561,7 +557,8 @@ uint16_t hat_goon_throw_hat(uint16_t object, uint8_t step)
 	case 2:
 		return hat_goon_throw_release(object, step_handlers);
 	case 4:
-		return hat_goon_throw_wait(object);
+		hat_goon_throw_wait(object);
+		return step_handlers;
 	case 6:
 		hat_goon_throw_end(object);
 		return step_handlers;
@@ -682,7 +679,8 @@ uint16_t umbrella_goon_strike(uint16_t object, uint8_t step)
 	case 22:
 		return hat_goon_throw_release(object, step_handlers);
 	case 24:
-		return hat_goon_throw_wait(object);
+		hat_goon_throw_wait(object);
+		return step_handlers;
 	case 26:
 		hat_goon_throw_end(object);
 		return step_handlers;
@@ -749,7 +747,8 @@ uint16_t umbrella_goon_charge(uint16_t object, uint8_t step)
 	case 14:
 		return hat_goon_throw_release(object, step_handlers);
 	case 16:
-		return hat_goon_throw_wait(object);
+		hat_goon_throw_wait(object);
+		return step_handlers;
 	case 18:
 		hat_goon_throw_end(object);
 		return step_handlers;
@@ -867,7 +866,8 @@ uint16_t umbrella_goon_long_strike(uint16_t object, uint8_t step)
 	case 30:
 		return hat_goon_throw_release(object, step_handlers);
 	case 32:
-		return hat_goon_throw_wait(object);
+		hat_goon_throw_wait(object);
+		return step_handlers;
 	case 34:
 		hat_goon_throw_end(object);
 		return step_handlers;
@@ -968,7 +968,8 @@ uint16_t shovel_goon_strike(uint16_t object, uint8_t step)
 	case 48:
 		return hat_goon_throw_release(object, step_handlers);
 	case 50:
-		return hat_goon_throw_wait(object);
+		hat_goon_throw_wait(object);
+		return step_handlers;
 	case 52:
 		hat_goon_throw_end(object);
 		return step_handlers;
@@ -1054,6 +1055,7 @@ uint16_t goon_back_off(uint16_t object, uint8_t step)
 		goon_keep_distance_backing(object);
 		return step_handlers;
 	case 22:
+	case 38:
 		return goon_wait_for_target_on_floor(object);
 	case 24:
 		goon_wait_then_strike_swing(object);
@@ -1100,7 +1102,8 @@ uint16_t goon_strike_and_run(uint16_t object, uint8_t step)
 	case 8:
 		return hat_goon_throw_release(object, step_handlers);
 	case 10:
-		return hat_goon_throw_wait(object);
+		hat_goon_throw_wait(object);
+		return step_handlers;
 	case 12:
 		hat_goon_throw_end(object);
 		return step_handlers;
@@ -1229,7 +1232,8 @@ uint16_t umbrella_goon_quick_strike(uint16_t object, uint8_t step)
 	case 38:
 		return hat_goon_throw_release(object, step_handlers);
 	case 40:
-		return hat_goon_throw_wait(object);
+		hat_goon_throw_wait(object);
+		return step_handlers;
 	case 42:
 		hat_goon_throw_end(object);
 		return step_handlers;
@@ -1289,6 +1293,7 @@ uint16_t goon_dash_strike(uint16_t object, uint8_t step)
 		goon_keep_distance_backing(object);
 		return step_handlers;
 	case 18:
+	case 34:
 		return goon_wait_for_target_on_floor(object);
 	case 20:
 		goon_wait_then_strike_swing(object);
@@ -1374,6 +1379,7 @@ uint16_t goon_approach_strike(uint16_t object, uint8_t step)
 		goon_keep_distance_backing(object);
 		return step_handlers;
 	case 34:
+	case 50:
 		return goon_wait_for_target_on_floor(object);
 	case 36:
 		goon_wait_then_strike_swing(object);
@@ -1402,6 +1408,7 @@ void unused_goon_wait_by_rank(uint16_t object)
    more in y) gives up, else strikes with sound 4800. */
 void goon_approach_until_close(uint16_t object)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 	uint8_t timer = 0, action_step = 0;
 	uint16_t target_dx = 0, target_dy = 0;
@@ -1423,7 +1430,7 @@ void goon_approach_until_close(uint16_t object)
 	}
 	OBJECT(object)->animation = 0xB9u;
 	command = 0x4800u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	OBJECT(object)->timer = 0x20u;
 	action_step = OBJECT(object)->action_step;
 	OBJECT(object)->action_step = action_step + 1u;
@@ -2245,10 +2252,10 @@ uint16_t goon_grab_try(uint16_t object)
 
 /* Action 0F, step 2: holds the player; the player breaking free leaves the goon 2 health less and hurt
    (reaction 2 or 3 by chance); the player beaten, done; on its turn squeezes (the next animation). */
-void goon_grab_hold(uint16_t object, uint16_t *p_target_player, uint32_t *p_left_caller)
+uint16_t goon_grab_hold(uint16_t object)
 {
 	uint8_t vitality = 0;
-	uint16_t target_player = 0, u = 0;
+	uint16_t target_player = 0;
 	uint8_t hold_presses = 0, vitality_2 = 0, vitality_3 = 0, squeeze_step = 0, squeeze_step_2 = 0, shadow_player = 0;
 	uint16_t target = 0;
 
@@ -2268,36 +2275,31 @@ void goon_grab_hold(uint16_t object, uint16_t *p_target_player, uint32_t *p_left
 		OBJECT(object)->state = 4u;
 		OBJECT(object)->action = (random_number & 1u) + 2u;
 		OBJECT(object)->action_step = 0u;
-		*p_target_player = u;
-		vector_enemy_react(object, p_target_player, p_left_caller);
-		return;
+		return vector_enemy_react(object);
 	}
 	vitality_3 = OBJECT(target_player)->vitality;
 	if (vitality_3 == 0u)
 	{
 		OBJECT(object)->state = 2u;
 		OBJECT(object)->timer = 0u;
+		return target_player;
 	}
-	else
+	squeeze_step = OBJECT(object)->goon.squeeze_step;
+	if (squeeze_step == 2u)
 	{
-		squeeze_step = OBJECT(object)->goon.squeeze_step;
-		if (squeeze_step == 2u)
-		{
-			squeeze_step_2 = OBJECT(object)->goon.squeeze_step;
-			OBJECT(object)->goon.squeeze_step = squeeze_step_2 + 1u;
-			leftover_y = goon_hold_animations_ADDRESS;
-			shadow_player = OBJECT(target_player)->shadow_player;
-			OBJECT(object)->animation = (goon_hold_animations[(((shadow_player >> 1) >> 1) >> 1) >> 1] + 1u) | 0x80u;
-			OBJECT(object)->action_step = 3u;
-		}
+		squeeze_step_2 = OBJECT(object)->goon.squeeze_step;
+		OBJECT(object)->goon.squeeze_step = squeeze_step_2 + 1u;
+		leftover_y = goon_hold_animations_ADDRESS;
+		shadow_player = OBJECT(target_player)->shadow_player;
+		OBJECT(object)->animation = (goon_hold_animations[(((shadow_player >> 1) >> 1) >> 1) >> 1] + 1u) | 0x80u;
+		OBJECT(object)->action_step = 3u;
 	}
-	*p_target_player = target_player;
+	return target_player;
 }
 
 /* Action 0F, step 3: at the squeeze's end goes back to holding. */
-void goon_grab_squeeze(uint16_t object, uint16_t *p_u, uint32_t *p_left_caller)
+uint16_t goon_grab_squeeze(uint16_t object)
 {
-	uint16_t u = 0;
 	uint8_t animation_flags = 0, action_step = 0;
 
 	animation_flags = OBJECT(object)->animation_flags;
@@ -2307,8 +2309,7 @@ void goon_grab_squeeze(uint16_t object, uint16_t *p_u, uint32_t *p_left_caller)
 		action_step = OBJECT(object)->action_step;
 		OBJECT(object)->action_step = action_step - 1u;
 	}
-	*p_u = u;
-	goon_grab_hold(object, p_u, p_left_caller);
+	return goon_grab_hold(object);
 }
 
 /* Action 1B, step 0: winds up (animation 91) facing its target. */
@@ -2724,28 +2725,17 @@ uint16_t hat_goon_throw_release(uint16_t object, uint16_t hat)
 		OBJECT(object)->timer = 0u;
 		return hat;
 	}
-	OBJECT(object)->hat_goon_throw.hat = hat;
-	OBJECT(object)->timer = 0x30u;
+	OBJECT(object)->timer = 0x10u;
 	action_step = OBJECT(object)->action_step;
 	OBJECT(object)->action_step = action_step + 1u;
 	return hat;
 }
 
 /* Action 06, step 2: done once the hat is gone; after 30 frames catches it (animation AC). */
-uint16_t hat_goon_throw_wait(uint16_t object)
+void hat_goon_throw_wait(uint16_t object)
 {
-	uint16_t object_2 = 0;
 	uint8_t timer = 0, action_step = 0;
-	uint16_t hat = 0;
 
-	hat = OBJECT(object)->hat_goon_throw.hat;
-	object_2 = hat;
-	if (OBJECT(object_2)->flags == 0u)
-	{
-		OBJECT(object)->state = 2u;
-		OBJECT(object)->timer = 0u;
-		return object_2;
-	}
 	timer = OBJECT(object)->timer;
 	OBJECT(object)->timer = timer - 1u;
 	if (timer == 1u)
@@ -2754,7 +2744,6 @@ uint16_t hat_goon_throw_wait(uint16_t object)
 		action_step = OBJECT(object)->action_step;
 		OBJECT(object)->action_step = action_step + 1u;
 	}
-	return object_2;
 }
 
 /* Action 06, step 3: done at the animation's end. */

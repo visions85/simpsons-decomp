@@ -3,7 +3,7 @@
  *    Description: the zombies of stage 3 and their actions: kinds 91 and 97 (types 10, 14, 23, 5280 18)
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    11-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -12,17 +12,18 @@
 #include "game.h"
 
 /* When a wandering zombie is hit: by field 28 it starts sinking, then goes when that ends. */
-void wandering_zombie_hit(uint16_t object)
+void wandering_zombie_hit(void)
 {
-	uint8_t action = 0;
+	uint16_t x = 0;
+	uint8_t t1 = 0;
 
 	for (;;)
 	{
-		action = OBJECT(object)->action;
-		switch ((int8_t)(uint8_t)((uint32_t)action << 1))
+		t1 = mem_read8(x + 0x28u);
+		switch ((int8_t)(uint8_t)((uint32_t)t1 << 1))
 		{
 		case 0:
-			wandering_zombie_start_sinking(object);
+			wandering_zombie_start_sinking();
 			return;
 		case 2:
 			break;
@@ -30,149 +31,153 @@ void wandering_zombie_hit(uint16_t object)
 		case -12:
 			continue;
 		case -10:
-			wandering_zombie_setup(object);
+			wandering_zombie_setup();
 			return;
 		case -8:
-			wandering_zombie_wait(object);
+			wandering_zombie_wait();
 			return;
 		case -6:
-			wandering_zombie_set_off(object);
+			wandering_zombie_set_off();
 			return;
 		case -4:
-			wandering_zombie_walk(object);
+			wandering_zombie_walk();
 			return;
 		case -2:
-			wandering_zombie_remove_when_gone(object);
+			wandering_zombie_remove_when_gone();
 			return;
 		}
 		break;
 	}
-	wandering_zombie_remove_when_sunk(object);
+	wandering_zombie_remove_when_sunk();
 }
 
 /* Starts the wandering zombie's sinking animation (its base animation in field 30, plus 2). */
-void wandering_zombie_start_sinking(uint16_t object)
+void wandering_zombie_start_sinking(void)
 {
-	uint8_t parameter = 0, action = 0;
+	uint16_t x = 0;
+	uint8_t t1 = 0, t2 = 0;
 
-	parameter = OBJECT(object)->parameter;
-	OBJECT(object)->animation = (parameter + 2u) | 0x80u;
-	action = OBJECT(object)->action;
-	OBJECT(object)->action = action + 1u;
+	t1 = mem_read8(x + 0x30u);
+	mem_write8(x + 5u, (t1 + 2u) | 0x80u);
+	t2 = mem_read8(x + 0x28u);
+	mem_write8(x + 0x28u, t2 + 1u);
 }
 
 /* Frees the wandering zombie's slot when its sinking animation ends. */
-void wandering_zombie_remove_when_sunk(uint16_t object)
+void wandering_zombie_remove_when_sunk(void)
 {
-	uint8_t animation_flags = 0;
+	uint16_t x = 0;
+	uint8_t t1 = 0;
 
-	animation_flags = OBJECT(object)->animation_flags;
-	if (animation_flags & 1u)
-		OBJECT(object)->flags = 0u;
+	t1 = mem_read8(x + 6u);
+	if (t1 & 1u)
+		mem_write8(x, 0u);
 }
 
 /* Sets the wandering zombie up, hidden, with its wait, how long it walks, its direction and its
    animation from kind_97_timed_moves by its state. */
-void wandering_zombie_setup(uint16_t object)
+void wandering_zombie_setup(void)
 {
 	uint8_t start_animation = 0;
-	uint16_t move = 0, setup = 0;
-	uint8_t parameter = 0, state = 0;
+	uint16_t move = 0, setup = 0, x = 0;
+	uint8_t t1 = 0, t2 = 0;
 	uint16_t delay = 0, direction = 0;
 
 	setup = wandering_zombie_object_setup_ADDRESS;
-	vector_object_setup(object, setup);
-	OBJECT(object)->flags = 4u;
-	parameter = OBJECT(object)->parameter;
-	move = kind_97_timed_moves_ADDRESS + (int8_t)(((uint32_t)parameter << 1) << 1);
+	vector_object_setup(0u, setup);
+	mem_write8(x, 4u);
+	t1 = mem_read8(x + 0x30u);
+	move = kind_97_timed_moves_ADDRESS + (int8_t)(((uint32_t)t1 << 1) << 1);
 	delay = (((uint32_t)TIMED_MOVE(move)->delay << 8u) | TIMED_MOVE(move)->travel);
-	OBJECT(object)->wandering_zombie.wait = delay >> 8;
-	OBJECT(object)->timer = delay;
+	mem_write8(x + 0x3Cu, delay >> 8);
+	mem_write8(x + 0x3Bu, delay);
 	direction = (((uint32_t)TIMED_MOVE(move)->direction << 8u) | TIMED_MOVE(move)->animation);
 	start_animation = (uint8_t)direction;
-	OBJECT(object)->wandering_zombie.direction = direction >> 8;
-	OBJECT(object)->parameter = start_animation;
-	OBJECT(object)->animation = start_animation;
-	state = OBJECT(object)->state;
-	OBJECT(object)->state = state + 1u;
+	mem_write8(x + 0x3Eu, direction >> 8);
+	mem_write8(x + 0x30u, start_animation);
+	mem_write8(x + 5u, start_animation);
+	t2 = mem_read8(x + 2u);
+	mem_write8(x + 2u, t2 + 1u);
 }
 
 /* Counts the wandering zombie's wait down, then shows it rising, turned to the nearest player. */
-void wandering_zombie_wait(uint16_t object)
+void wandering_zombie_wait(void)
 {
-	uint16_t nearest_player = 0;
-	uint8_t wait = 0, animation = 0, state = 0;
+	uint16_t nearest_player = 0, x = 0;
+	uint8_t t1 = 0, t2 = 0, t3 = 0;
 
-	wait = OBJECT(object)->wandering_zombie.wait;
-	OBJECT(object)->wandering_zombie.wait = wait - 1u;
-	if (wait != 1u)
+	t1 = mem_read8(x + 0x3Cu);
+	mem_write8(x + 0x3Cu, t1 - 1u);
+	if (t1 != 1u)
 		return;
-	nearest_player = vector_choose_nearest_player(object);
-	vector_measure_target(object, nearest_player);
-	OBJECT(object)->flags = 0x80u;
-	animation = OBJECT(object)->animation;
-	OBJECT(object)->animation = animation | 0x80u;
-	state = OBJECT(object)->state;
-	OBJECT(object)->state = state + 1u;
-	vector_face_direction(object);
+	nearest_player = vector_choose_nearest_player(0u);
+	vector_measure_target(0u, nearest_player);
+	mem_write8(x, 0x80u);
+	t2 = mem_read8(x + 5u);
+	mem_write8(x + 5u, t2 | 0x80u);
+	t3 = mem_read8(x + 2u);
+	mem_write8(x + 2u, t3 + 1u);
+	vector_face_direction(0u);
 }
 
 /* When the rising animation ends, sets the wandering zombie walking in its direction (field 3E), facing
    the way it goes. */
-void wandering_zombie_set_off(uint16_t object)
+void wandering_zombie_set_off(void)
 {
-	uint16_t direction = 0;
-	uint8_t animation_flags = 0, direction_2 = 0, parameter = 0, state = 0;
+	uint16_t direction = 0, x = 0;
+	uint8_t t1 = 0, t2 = 0, t3 = 0, t4 = 0;
 
-	animation_flags = OBJECT(object)->animation_flags;
-	if ((animation_flags & 1u) == 0u)
+	t1 = mem_read8(x + 6u);
+	if ((t1 & 1u) == 0u)
 		return;
-	OBJECT(object)->flags = 0xC0u;
-	direction_2 = OBJECT(object)->wandering_zombie.direction;
-	direction = (uint32_t)direction_2 << 8;
-	vector_set_walk_speed_by_direction(object, direction);
-	parameter = OBJECT(object)->parameter;
-	OBJECT(object)->animation = (parameter + 1u) | 0x80u;
-	state = OBJECT(object)->state;
-	OBJECT(object)->state = state + 1u;
-	face_movement(object);
+	mem_write8(x, 0xC0u);
+	t2 = mem_read8(x + 0x3Eu);
+	direction = (uint32_t)t2 << 8;
+	vector_set_walk_speed_by_direction(0u, 0u, direction);
+	t3 = mem_read8(x + 0x30u);
+	mem_write8(x + 5u, (t3 + 1u) | 0x80u);
+	t4 = mem_read8(x + 2u);
+	mem_write8(x + 2u, t4 + 1u);
+	face_movement(0u);
 }
 
 /* Counts the wandering zombie's walk down, then stops it and starts it sinking. */
-void wandering_zombie_walk(uint16_t object)
+void wandering_zombie_walk(void)
 {
 	uint8_t walk_animation = 0;
-	uint8_t timer = 0, parameter = 0, state = 0;
+	uint16_t x = 0;
+	uint8_t t1 = 0, t2 = 0, t3 = 0;
 
-	timer = OBJECT(object)->timer;
-	OBJECT(object)->timer = timer - 1u;
-	if (timer == 1u)
+	t1 = mem_read8(x + 0x3Bu);
+	mem_write8(x + 0x3Bu, t1 - 1u);
+	if (t1 == 1u)
 	{
-		OBJECT(object)->x_speed = 0;
-		OBJECT(object)->y_speed = 0;
-		parameter = OBJECT(object)->parameter;
-		walk_animation = (parameter + 2u) | 0x80u;
-		OBJECT(object)->animation = walk_animation;
-		OBJECT(object)->flags = walk_animation;
-		state = OBJECT(object)->state;
-		OBJECT(object)->state = state + 1u;
+		mem_write16(x + 0xFu, 0u);
+		mem_write16(x + 0x14u, 0u);
+		t2 = mem_read8(x + 0x30u);
+		walk_animation = (t2 + 2u) | 0x80u;
+		mem_write8(x + 5u, walk_animation);
+		mem_write8(x, walk_animation);
+		t3 = mem_read8(x + 2u);
+		mem_write8(x + 2u, t3 + 1u);
 	}
 }
 
 /* Frees the wandering zombie's slot when its sinking animation ends. */
-void wandering_zombie_remove_when_gone(uint16_t object)
+void wandering_zombie_remove_when_gone(void)
 {
-	uint8_t animation_flags = 0;
+	uint16_t x = 0;
+	uint8_t t1 = 0;
 
-	animation_flags = OBJECT(object)->animation_flags;
-	if (animation_flags & 1u)
-		OBJECT(object)->flags = 0u;
+	t1 = mem_read8(x + 6u);
+	if (t1 & 1u)
+		mem_write8(x, 0u);
 }
 
 /* Sets a zombie up: with field 30 bit 7 it comes in at once with the behaviour zombie_behaviour, turned
    to its player; otherwise it stays hidden and takes its next state, flags and behaviour from
    object_18_behaviours. */
-void zombie_setup(uint16_t object)
+uint16_t zombie_setup(uint16_t object)
 {
 	uint16_t choice = 0, nearest_player = 0, setup = 0;
 	uint8_t parameter = 0, parameter_2 = 0, attributes = 0, state_2 = 0;
@@ -184,12 +189,12 @@ void zombie_setup(uint16_t object)
 	parameter = OBJECT(object)->parameter;
 	if ((int8_t)parameter < 0)
 	{
-		OBJECT(object)->behaviour = 0x78C0u;
+		OBJECT(object)->behaviour = 0x78E1u;
 		nearest_player = vector_choose_nearest_player(object);
 		vector_measure_target(object, nearest_player);
 		OBJECT(object)->parameter = 0u;
 		OBJECT(object)->state = 2u;
-		return;
+		return nearest_player;
 	}
 	OBJECT(object)->flags = 4u;
 	parameter_2 = OBJECT(object)->parameter;
@@ -203,114 +208,113 @@ void zombie_setup(uint16_t object)
 	OBJECT(object)->behaviour = behaviour;
 	state_2 = OBJECT(object)->state;
 	OBJECT(object)->state = state_2 + 1u;
+	return choice;
 }
 
 /* The zombie's way in, by field 28: rising out of the ground (or walking in as kind 97) until it joins
    the fight. */
-void zombie_come_out(uint16_t object)
+uint16_t zombie_come_out(uint16_t object)
 {
+	uint16_t u = 0;
 	uint8_t action = 0;
 
+	u = zombie_come_out_table_ADDRESS;
 	action = OBJECT(object)->action;
 	switch ((int8_t)(uint8_t)((uint32_t)action << 1))
 	{
 	case 0:
-		zombie_start_coming_out(object);
-		return;
+		return zombie_start_coming_out(object);
 	case 2:
 		zombie_finish_rising(object);
-		return;
+		return u;
 	case 4:
 		zombie_finish_climbing(object);
-		return;
+		return u;
 	case 6:
 		zombie_remove_when_sunk(object);
-		return;
+		return u;
 	case 8:
 		zombie_walk_in(object);
-		return;
+		return u;
 	case 10:
 		zombie_burrow_start(object);
-		return;
+		return u;
 	case 12:
 		zombie_burrow_move(object);
-		return;
+		return u;
 	case 14:
 		zombie_burrow_surface(object);
-		return;
+		return u;
 	case 16:
 		zombie_burrow_end(object);
-		return;
+		return u;
 	case 18:
 		zombie_leap_start(object);
-		return;
+		return u;
 	case 20:
 		zombie_leap_take_off(object);
-		return;
+		return u;
 	case 22:
 		zombie_leap_rise(object);
-		return;
+		return u;
 	case 24:
 		zombie_leap_fall(object);
-		return;
+		return u;
 	case 26:
 		zombie_leap_turn(object);
-		return;
+		return u;
 	case 28:
 		zombie_leap_end(object);
-		return;
+		return u;
 	case 30:
 		zombie_swipe_start(object);
-		return;
+		return u;
 	case 32:
 		zombie_swipe_hit(object);
-		return;
+		return u;
 	case 34:
 		zombie_swipe_recover(object);
-		return;
+		return u;
 	case 36:
 		zombie_swipe_step_back(object);
-		return;
+		return u;
 	case 38:
 		zombie_swipe_end(object);
-		return;
+		return u;
 	case 40:
-		ghost_on_rope_fall(object, 0u);
-		return;
+		return ghost_on_rope_fall(object, u);
 	case 42:
-		ghost_on_rope_hurt(object);
-		return;
+		return ghost_on_rope_hurt(object);
 	case 44:
-		ghost_on_rope_setup(object);
-		return;
+		return ghost_on_rope_setup(object);
 	case 46:
 		ghost_on_rope_wait_mode(object);
-		return;
+		return u;
 	case 48:
-		ghost_on_rope_watch(object, 0u);
-		return;
+		return ghost_on_rope_watch(object, u);
 	case 50:
-		ghost_on_rope_drop(object, 0u);
-		return;
+		return ghost_on_rope_drop(object, u);
 	case 52:
 		ghost_on_rope_hang(object);
-		return;
+		return u;
 	case 54:
 		ghost_on_rope_climb(object);
-		return;
+		return u;
 	case 56:
 		ghost_on_rope_hurt_start(object);
-		return;
+		return u;
 	case 58:
 		ghost_on_rope_hurt_flash(object);
-		return;
+		return u;
 	}
+	unreachable();
 }
 
 /* Starts the zombie's way in: either walking in from the side's edge with kind 97's walk, or rising out
    of the ground with its sound. */
 uint16_t zombie_start_coming_out(uint16_t object)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint8_t start_parameter = 0;
 	uint16_t command = 0, nearest_player = 0;
 	uint8_t parameter = 0, parameter_2 = 0, action = 0;
@@ -345,7 +349,7 @@ uint16_t zombie_start_coming_out(uint16_t object)
 	action = OBJECT(object)->action;
 	OBJECT(object)->action = action + 1u;
 	command = 0x7B00u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	return nearest_player;
 }
 
@@ -416,6 +420,7 @@ void zombie_remove_when_sunk(uint16_t object)
    with its sound. */
 void zombie_walk_in(uint16_t object)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 	uint8_t timer = 0;
 
@@ -428,7 +433,7 @@ void zombie_walk_in(uint16_t object)
 	OBJECT(object)->animation = 0x92u;
 	OBJECT(object)->action = 1u;
 	command = 0x7B00u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 }
 
 /* Starts the zombie sinking into the ground (animation 93). */
@@ -486,6 +491,7 @@ void zombie_burrow_move(uint16_t object)
    facing its player. */
 void zombie_burrow_surface(uint16_t object)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 	uint8_t timer = 0, action_step = 0;
 
@@ -500,7 +506,7 @@ void zombie_burrow_surface(uint16_t object)
 	action_step = OBJECT(object)->action_step;
 	OBJECT(object)->action_step = action_step + 1u;
 	command = 0x7B00u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	vector_face_direction(object);
 }
 
@@ -536,6 +542,7 @@ void zombie_leap_start(uint16_t object)
 /* On the crouch's marked frame, sends the zombie leaping toward its player with a sound. */
 void zombie_leap_take_off(uint16_t object)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 	uint8_t animation_flags = 0, target_direction = 0, action_step = 0;
 	uint16_t x_speed = 0;
@@ -544,7 +551,7 @@ void zombie_leap_take_off(uint16_t object)
 	if ((animation_flags & 2u) == 0u)
 		return;
 	command = 0x301u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	OBJECT(object)->x_speed = 0x100;
 	OBJECT(object)->z_speed = 0x400;
 	target_direction = OBJECT(object)->target_direction;
@@ -594,7 +601,7 @@ void zombie_leap_fall(uint16_t object)
    a wait. */
 void zombie_leap_land(uint16_t object)
 {
-	uint32_t landed = 0;
+	uint32_t zero = 0, negative = 0, overflow = 0, landed = 0;
 	uint16_t command = 0;
 	uint8_t action_step = 0;
 
@@ -605,7 +612,7 @@ void zombie_leap_land(uint16_t object)
 	vector_set_hit_box(object);
 	OBJECT(object)->x_speed = 0;
 	command = 0x2000u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &landed);
 	OBJECT(object)->timer = 0x20u;
 	action_step = OBJECT(object)->action_step;
 	OBJECT(object)->action_step = action_step + 1u;

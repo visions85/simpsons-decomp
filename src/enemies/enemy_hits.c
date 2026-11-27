@@ -3,7 +3,7 @@
  *    Description: an enemy taking a hit, the reaction it starts, letting go of its target
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    11-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -28,7 +28,7 @@ void enemy_take_hit(uint16_t object, uint16_t *p_object_2, uint32_t *p_left_call
 	else
 	{
 		hit = OBJECT(object)->hit;
-		if (hit < 0x11 || hit > 0x14)
+		if (hit < 0x11 || hit > 0x15)
 			left_caller = 1u;
 		else
 		{
@@ -52,6 +52,7 @@ void enemy_take_hit(uint16_t object, uint16_t *p_object_2, uint32_t *p_left_call
 				}
 				OBJECT(object)->flags = 0x80u;
 				OBJECT(object)->state = 4u;
+				OBJECT(object)->z_speed = 0;
 				attributes = OBJECT(object)->attributes;
 				OBJECT(object)->hit_from_behind = attributes & 0x40u;
 				hit_by_2 = OBJECT(object)->hit_by;
@@ -109,33 +110,34 @@ void enemy_set_knock_direction(uint16_t object, uint16_t hitter, uint32_t hitter
 
 /* When the enemy was hit by an attack: takes the hit and starts the hit reaction its kind gives (kinds
    11 and 12 a flinch or a fall, 13 sent flying, 14 knocked down). */
-void enemy_check_hit(uint16_t object, uint16_t *p_reaction_handlers, uint32_t *p_left_caller)
+uint16_t enemy_check_hit(uint16_t object, uint16_t object_2)
 {
-	uint16_t reaction_handlers = (uint16_t)*p_reaction_handlers;
+	uint16_t reaction_handlers = 0;
+	uint32_t left_caller = 0;
 	uint8_t hit = 0;
 
-	enemy_take_hit(object, &reaction_handlers, p_left_caller);
-	if (*p_left_caller != 0u)
-		*p_left_caller = 0u;
-	else
+	enemy_take_hit(object, &object_2, &left_caller);
+	if (left_caller != 0u)
+		return object_2;
+	reaction_handlers = enemy_hit_kind_reactions_ADDRESS;
+	hit = OBJECT(object)->hit;
+	switch ((int8_t)(uint8_t)((hit - 0x11u) << 1))
 	{
-		reaction_handlers = enemy_hit_kind_reactions_ADDRESS;
-		hit = OBJECT(object)->hit;
-		switch ((int8_t)(uint8_t)((hit - 0x11u) << 1))
-		{
-		case 0:
-		case 2:
-			enemy_react_to_hit(object);
-			break;
-		case 4:
-			enemy_react_sent_flying(object);
-			break;
-		case 6:
-			enemy_react_knocked_down(object);
-			break;
-		}
+	case 0:
+	case 2:
+		enemy_react_to_hit(object);
+		return reaction_handlers;
+	case 4:
+		enemy_react_sent_flying(object);
+		return reaction_handlers;
+	case 6:
+		enemy_react_knocked_down(object);
+		return reaction_handlers;
+	case 8:
+		sub_07CD26(object);
+		return reaction_handlers;
 	}
-	*p_reaction_handlers = reaction_handlers;
+	unreachable();
 }
 
 /* Picks the reaction to a hit of kind 11 or 12: with no life left or in the air, knocked down or sent
@@ -143,8 +145,7 @@ void enemy_check_hit(uint16_t object, uint16_t *p_reaction_handlers, uint32_t *p
 void enemy_react_to_hit(uint16_t object)
 {
 	uint8_t action = 0;
-	uint8_t vitality = 0, knock_turn = 0, next_knock_turn = 0, hit_from_behind = 0, hit = 0;
-	uint16_t z_speed = 0;
+	uint8_t vitality = 0, knock_turn = 0, next_knock_turn = 0, blocked = 0, hit_from_behind = 0, hit = 0;
 
 	vitality = OBJECT(object)->vitality;
 	if (vitality == 0u)
@@ -160,8 +161,8 @@ void enemy_react_to_hit(uint16_t object)
 		enemy_react_sent_flying(object);
 		return;
 	}
-	z_speed = OBJECT(object)->z_speed;
-	if (z_speed != 0u)
+	blocked = OBJECT(object)->blocked;
+	if ((blocked & 0x40u) != 0u)
 	{
 		knock_turn = io_read8(knockdown_turn);
 		io_write8(knockdown_turn, knock_turn - 1u);
@@ -215,6 +216,20 @@ void enemy_react_knocked_down(uint16_t object)
 		action = 3u;
 	else
 		action = 2u;
+	OBJECT(object)->action = action;
+	OBJECT(object)->action_step = 0u;
+}
+
+void sub_07CD26(uint16_t object)
+{
+	uint8_t action = 0;
+	uint8_t hit_from_behind = 0;
+
+	hit_from_behind = OBJECT(object)->hit_from_behind;
+	if (hit_from_behind == 0u)
+		action = 0xEu;
+	else
+		action = 0xDu;
 	OBJECT(object)->action = action;
 	OBJECT(object)->action_step = 0u;
 }

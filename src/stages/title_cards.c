@@ -3,7 +3,7 @@
  *    Description: the stages' title cards
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    11-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -21,7 +21,7 @@ void stage_title_card(uint16_t u)
 	if (in_attract != 0u)
 	{
 		start_player_colour_cycles(u);
-		step_subphase = 0u;
+		step_timer &= 0xFF00u;
 		step_phase++;
 		return;
 	}
@@ -73,7 +73,7 @@ void stage_title_card(uint16_t u)
 		return;
 	case 30:
 	case 42:
-		title_card_ready_screen();
+		sub_026E5B();
 		return;
 	case 32:
 		stage_2_title_show(&ignored16, &u);
@@ -151,7 +151,7 @@ void stage_start_colour_cycles(uint16_t palette_job)
 uint16_t title_card_none(uint16_t palette_job)
 {
 	palette_job = start_player_colour_cycles(palette_job);
-	step_subphase = 0u;
+	step_timer &= 0xFF00u;
 	step_phase++;
 	return palette_job;
 }
@@ -167,8 +167,8 @@ void stage_1_title_card(uint16_t *p_x, uint16_t *p_u)
 
 	for (;;)
 	{
-		step_subphase++;
-		if (step_subphase == 0xC0u)
+		step_timer = (step_timer & 0xFF00u) | ((uint8_t)step_timer + 1u & 0xFFu);
+		if ((uint8_t)step_timer == 0xC0u)
 		{
 			title_card_end(&x, &u);
 			break;
@@ -184,7 +184,7 @@ void stage_1_title_card(uint16_t *p_x, uint16_t *p_u)
 		switch ((int8_t)(uint8_t)((uint32_t)title_card_step << 1))
 		{
 		case 0:
-			stage_1_title_sound();
+			x = stage_1_title_sound();
 			break;
 		case 2:
 			stage_1_title_show(&x, &u);
@@ -198,7 +198,7 @@ void stage_1_title_card(uint16_t *p_x, uint16_t *p_u)
 			break;
 		case 6:
 		case 18:
-			title_card_ready_screen();
+			x = sub_026E5B();
 			break;
 		case 8:
 			stage_2_title_show(&x, &u);
@@ -207,7 +207,7 @@ void stage_1_title_card(uint16_t *p_x, uint16_t *p_u)
 			x = stage_2_title_picture_sound();
 			break;
 		case 12:
-			stage_3_title_ready_screen();
+			x = stage_3_title_ready_screen();
 			break;
 		case 14:
 			stage_3_title_show(&x, &u);
@@ -222,19 +222,19 @@ void stage_1_title_card(uint16_t *p_x, uint16_t *p_u)
 			x = stage_4_title_picture_sound();
 			break;
 		case 24:
-			stage_5_title_ready_screen();
+			x = stage_5_title_ready_screen();
 			break;
 		case 26:
 			stage_5_title_show(&x, &u);
 			break;
 		case 30:
-			stage_6_title_sound();
+			x = stage_6_title_sound();
 			break;
 		case 32:
 			stage_6_title_show(&x, &u);
 			break;
 		case 36:
-			stage_7_title_sound();
+			x = stage_7_title_sound();
 			break;
 		case 38:
 			stage_7_title_show(&x, &u);
@@ -243,7 +243,7 @@ void stage_1_title_card(uint16_t *p_x, uint16_t *p_u)
 			x = stage_7_title_second_picture();
 			break;
 		case 44:
-			stage_8_title_sound();
+			x = stage_8_title_sound();
 			break;
 		case 46:
 			stage_8_title_show(&x, &u);
@@ -300,53 +300,79 @@ void stage_1_title_card(uint16_t *p_x, uint16_t *p_u)
 }
 
 /* Stage 1's card, step 0: queues sound 5400 and readies the screen. */
-void stage_1_title_sound(void)
+uint16_t stage_1_title_sound(void)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 
 	command = 0x5400u;
-	vector_queue_sound(command);
-	title_card_ready_screen();
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
+	return sub_026E5B();
 }
 
 /* Stage 8's card, step 0: queues sound 5800 and readies the screen. */
-void stage_8_title_sound(void)
+uint16_t stage_8_title_sound(void)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 
 	command = 0x5800u;
-	vector_queue_sound(command);
-	title_card_ready_screen();
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
+	return sub_026E5B();
 }
 
 /* Stage 7's card, step 0: queues sound 5700 and readies the screen. */
-void stage_7_title_sound(void)
+uint16_t stage_7_title_sound(void)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 
 	command = 0x5700u;
-	vector_queue_sound(command);
-	title_card_ready_screen();
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
+	return sub_026E5B();
 }
 
 /* Queues sound 5600 (stage 5's card) and readies the screen. */
-void stage_5_title_sound(void)
+uint16_t stage_5_title_sound(void)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 
 	command = 0x5600u;
-	vector_queue_sound(command);
-	title_card_ready_screen();
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
+	return sub_026E5B();
 }
 
 /* Stage 6's card, step 0: queues sound 3003 and readies the screen. */
-void stage_6_title_sound(void)
+uint16_t stage_6_title_sound(void)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 
 	command = 0x3003u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
+	return sub_026E5B();
+}
+
+uint16_t sub_026E5B(void)
+{
+	uint16_t x = 0;
+	uint8_t t1 = 0;
+
+	x = 0x49D2u;
+	scratch_f0(0) = players_playing;
+	scratch_f0(1) = 4u;
+	do
+	{
+		if ((scratch_f0(0) & 1u) != 0u)
+			mem_write8(x, 0x28u);
+		x += 8u;
+		scratch_f0(0) = scratch_f0(0) >> 1;
+		t1 = scratch_f0(1);
+		scratch_f0(1) = t1 - 1u;
+	} while (t1 != 1u);
 	title_card_ready_screen();
+	return x;
 }
 
 /* Puts the layers and the camera at x FFF0, y 0, queues job 1 (counted in direct page 5D, which the next
@@ -395,12 +421,13 @@ void stage_1_title_show(uint16_t *p_x, uint16_t *p_text)
    frames (title_card_count_frames). */
 uint16_t stage_3_title_picture_sound(void)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 
 	if ((OBJECT(OBJECT_ADDRESS(8))->animation_flags & 2u) == 0u)
 		return title_card_count_frames();
 	command = 0x5500u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	return title_card_count_frames();
 }
 
@@ -408,12 +435,13 @@ uint16_t stage_3_title_picture_sound(void)
    frames (title_card_count_frames). */
 uint16_t stage_4_title_picture_sound(void)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 
 	if ((OBJECT(OBJECT_ADDRESS(8))->animation_flags & 2u) == 0u)
 		return title_card_count_frames();
 	command = 0x2C02u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	return title_card_count_frames();
 }
 
@@ -421,12 +449,13 @@ uint16_t stage_4_title_picture_sound(void)
    frames (title_card_count_frames). */
 uint16_t stage_2_title_picture_sound(void)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 
 	if ((OBJECT(OBJECT_ADDRESS(8))->animation_flags & 2u) == 0u)
 		return title_card_count_frames();
 	command = 0xF00u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	return title_card_count_frames();
 }
 
@@ -434,6 +463,7 @@ uint16_t stage_2_title_picture_sound(void)
    in its field 28: past 40 sets its field 06 bit 6, at A0 queues sound 0700. */
 uint16_t title_card_count_frames(void)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint8_t action = 0;
 	uint16_t command = 0, object = 0;
 	uint8_t action_2 = 0, action_3 = 0, action_4 = 0, animation_flags = 0;
@@ -453,7 +483,7 @@ uint16_t title_card_count_frames(void)
 		action_3 = OBJECT(object)->action;
 		OBJECT(object)->action = action_3 + 1u;
 		command = 0x700u;
-		vector_queue_sound(command);
+		vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 		return object;
 	}
 	if (action >= 0xA0u)
@@ -475,8 +505,8 @@ void stage_2_title_card(uint16_t *p_x, uint16_t *p_u)
 
 	for (;;)
 	{
-		step_subphase++;
-		if (step_subphase == 0xC0u)
+		step_timer = (step_timer & 0xFF00u) | ((uint8_t)step_timer + 1u & 0xFFu);
+		if ((uint8_t)step_timer == 0xC0u)
 		{
 			title_card_end(&x, &u);
 			break;
@@ -488,12 +518,12 @@ void stage_2_title_card(uint16_t *p_x, uint16_t *p_u)
 			title_card_end(&x, &u);
 			break;
 		}
-		x = stage_2_title_card_steps_ADDRESS;
+		x = stage_2_title_card_table_ADDRESS;
 		switch ((int8_t)(uint8_t)((uint32_t)title_card_step << 1))
 		{
 		case 0:
 		case 12:
-			title_card_ready_screen();
+			x = sub_026E5B();
 			break;
 		case 2:
 			stage_2_title_show(&x, &u);
@@ -502,7 +532,7 @@ void stage_2_title_card(uint16_t *p_x, uint16_t *p_u)
 			x = stage_2_title_picture_sound();
 			break;
 		case 6:
-			stage_3_title_ready_screen();
+			x = stage_3_title_ready_screen();
 			break;
 		case 8:
 			stage_3_title_show(&x, &u);
@@ -517,7 +547,7 @@ void stage_2_title_card(uint16_t *p_x, uint16_t *p_u)
 			x = stage_4_title_picture_sound();
 			break;
 		case 18:
-			stage_5_title_ready_screen();
+			x = stage_5_title_ready_screen();
 			break;
 		case 20:
 			stage_5_title_show(&x, &u);
@@ -530,13 +560,13 @@ void stage_2_title_card(uint16_t *p_x, uint16_t *p_u)
 			x = title_card_count_frames();
 			break;
 		case 24:
-			stage_6_title_sound();
+			x = stage_6_title_sound();
 			break;
 		case 26:
 			stage_6_title_show(&x, &u);
 			break;
 		case 30:
-			stage_7_title_sound();
+			x = stage_7_title_sound();
 			break;
 		case 32:
 			stage_7_title_show(&x, &u);
@@ -545,7 +575,7 @@ void stage_2_title_card(uint16_t *p_x, uint16_t *p_u)
 			x = stage_7_title_second_picture();
 			break;
 		case 38:
-			stage_8_title_sound();
+			x = stage_8_title_sound();
 			break;
 		case 40:
 			stage_8_title_show(&x, &u);
@@ -595,7 +625,7 @@ void stage_2_title_card(uint16_t *p_x, uint16_t *p_u)
 			stage_8_title_card(&x, &u);
 			break;
 		case -6:
-			stage_1_title_sound();
+			x = stage_1_title_sound();
 			break;
 		case -4:
 			stage_1_title_show(&x, &u);
@@ -643,8 +673,8 @@ void stage_3_title_card(uint16_t *p_x, uint16_t *p_u)
 
 	for (;;)
 	{
-		step_subphase++;
-		if (step_subphase == 0xC0u)
+		step_timer = (step_timer & 0xFF00u) | ((uint8_t)step_timer + 1u & 0xFFu);
+		if ((uint8_t)step_timer == 0xC0u)
 		{
 			title_card_end(&x, &u);
 			break;
@@ -656,11 +686,11 @@ void stage_3_title_card(uint16_t *p_x, uint16_t *p_u)
 			title_card_end(&x, &u);
 			break;
 		}
-		x = stage_3_title_card_steps_ADDRESS;
+		x = stage_3_title_card_table_ADDRESS;
 		switch ((int8_t)(uint8_t)((uint32_t)title_card_step << 1))
 		{
 		case 0:
-			stage_3_title_ready_screen();
+			x = stage_3_title_ready_screen();
 			break;
 		case 2:
 			stage_3_title_show(&x, &u);
@@ -670,7 +700,7 @@ void stage_3_title_card(uint16_t *p_x, uint16_t *p_u)
 			break;
 		case -6:
 		case 6:
-			title_card_ready_screen();
+			x = sub_026E5B();
 			break;
 		case 8:
 			stage_4_title_show(&x, &u);
@@ -679,7 +709,7 @@ void stage_3_title_card(uint16_t *p_x, uint16_t *p_u)
 			x = stage_4_title_picture_sound();
 			break;
 		case 12:
-			stage_5_title_ready_screen();
+			x = stage_5_title_ready_screen();
 			break;
 		case 14:
 			stage_5_title_show(&x, &u);
@@ -692,13 +722,13 @@ void stage_3_title_card(uint16_t *p_x, uint16_t *p_u)
 			x = title_card_count_frames();
 			break;
 		case 18:
-			stage_6_title_sound();
+			x = stage_6_title_sound();
 			break;
 		case 20:
 			stage_6_title_show(&x, &u);
 			break;
 		case 24:
-			stage_7_title_sound();
+			x = stage_7_title_sound();
 			break;
 		case 26:
 			stage_7_title_show(&x, &u);
@@ -707,7 +737,7 @@ void stage_3_title_card(uint16_t *p_x, uint16_t *p_u)
 			x = stage_7_title_second_picture();
 			break;
 		case 32:
-			stage_8_title_sound();
+			x = stage_8_title_sound();
 			break;
 		case 34:
 			stage_8_title_show(&x, &u);
@@ -757,7 +787,7 @@ void stage_3_title_card(uint16_t *p_x, uint16_t *p_u)
 			stage_8_title_card(&x, &u);
 			break;
 		case -12:
-			stage_1_title_sound();
+			x = stage_1_title_sound();
 			break;
 		case -10:
 			stage_1_title_show(&x, &u);
@@ -776,10 +806,13 @@ void stage_3_title_card(uint16_t *p_x, uint16_t *p_u)
 }
 
 /* Stage 3's card, step 0: readies the screen with layer A's y scroll at 20. */
-void stage_3_title_ready_screen(void)
+uint16_t stage_3_title_ready_screen(void)
 {
-	title_card_ready_screen();
+	uint16_t x = 0;
+
+	x = sub_026E5B();
 	layer_a_scroll_y = 0x20u;
+	return x;
 }
 
 /* Stage 3's card, step 1: sets up the card's screen over the forest's area 1 (scene 86) drawn on layer
@@ -823,8 +856,8 @@ void stage_4_title_card(uint16_t *p_x, uint16_t *p_u)
 
 	for (;;)
 	{
-		step_subphase++;
-		if (step_subphase == 0xC0u)
+		step_timer = (step_timer & 0xFF00u) | ((uint8_t)step_timer + 1u & 0xFFu);
+		if ((uint8_t)step_timer == 0xC0u)
 		{
 			title_card_end(&x, &u);
 			break;
@@ -836,12 +869,12 @@ void stage_4_title_card(uint16_t *p_x, uint16_t *p_u)
 			title_card_end(&x, &u);
 			break;
 		}
-		x = stage_4_title_card_steps_ADDRESS;
+		x = stage_4_title_card_table_ADDRESS;
 		switch ((int8_t)(uint8_t)((uint32_t)title_card_step << 1))
 		{
 		case -12:
 		case 0:
-			title_card_ready_screen();
+			x = sub_026E5B();
 			break;
 		case 2:
 			stage_4_title_show(&x, &u);
@@ -850,7 +883,7 @@ void stage_4_title_card(uint16_t *p_x, uint16_t *p_u)
 			x = stage_4_title_picture_sound();
 			break;
 		case 6:
-			stage_5_title_ready_screen();
+			x = stage_5_title_ready_screen();
 			break;
 		case 8:
 			stage_5_title_show(&x, &u);
@@ -863,13 +896,13 @@ void stage_4_title_card(uint16_t *p_x, uint16_t *p_u)
 			x = title_card_count_frames();
 			break;
 		case 12:
-			stage_6_title_sound();
+			x = stage_6_title_sound();
 			break;
 		case 14:
 			stage_6_title_show(&x, &u);
 			break;
 		case 18:
-			stage_7_title_sound();
+			x = stage_7_title_sound();
 			break;
 		case 20:
 			stage_7_title_show(&x, &u);
@@ -878,7 +911,7 @@ void stage_4_title_card(uint16_t *p_x, uint16_t *p_u)
 			x = stage_7_title_second_picture();
 			break;
 		case 26:
-			stage_8_title_sound();
+			x = stage_8_title_sound();
 			break;
 		case 28:
 			stage_8_title_show(&x, &u);
@@ -928,7 +961,7 @@ void stage_4_title_card(uint16_t *p_x, uint16_t *p_u)
 			stage_8_title_card(&x, &u);
 			break;
 		case -18:
-			stage_1_title_sound();
+			x = stage_1_title_sound();
 			break;
 		case -16:
 			stage_1_title_show(&x, &u);
@@ -940,7 +973,7 @@ void stage_4_title_card(uint16_t *p_x, uint16_t *p_u)
 			x = stage_2_title_picture_sound();
 			break;
 		case -6:
-			stage_3_title_ready_screen();
+			x = stage_3_title_ready_screen();
 			break;
 		case -4:
 			stage_3_title_show(&x, &u);
@@ -991,8 +1024,8 @@ void stage_5_title_card(uint16_t *p_x, uint16_t *p_u)
 
 	for (;;)
 	{
-		step_subphase++;
-		if (step_subphase == 0xC0u)
+		step_timer = (step_timer & 0xFF00u) | ((uint8_t)step_timer + 1u & 0xFFu);
+		if ((uint8_t)step_timer == 0xC0u)
 		{
 			title_card_end(&x, &u);
 			break;
@@ -1008,7 +1041,7 @@ void stage_5_title_card(uint16_t *p_x, uint16_t *p_u)
 		switch ((int8_t)(uint8_t)((uint32_t)title_card_step << 1))
 		{
 		case 0:
-			stage_5_title_ready_screen();
+			x = stage_5_title_ready_screen();
 			break;
 		case 2:
 			stage_5_title_show(&x, &u);
@@ -1021,13 +1054,13 @@ void stage_5_title_card(uint16_t *p_x, uint16_t *p_u)
 			x = title_card_count_frames();
 			break;
 		case 6:
-			stage_6_title_sound();
+			x = stage_6_title_sound();
 			break;
 		case 8:
 			stage_6_title_show(&x, &u);
 			break;
 		case 12:
-			stage_7_title_sound();
+			x = stage_7_title_sound();
 			break;
 		case 14:
 			stage_7_title_show(&x, &u);
@@ -1036,7 +1069,7 @@ void stage_5_title_card(uint16_t *p_x, uint16_t *p_u)
 			x = stage_7_title_second_picture();
 			break;
 		case 20:
-			stage_8_title_sound();
+			x = stage_8_title_sound();
 			break;
 		case 22:
 			stage_8_title_show(&x, &u);
@@ -1086,14 +1119,14 @@ void stage_5_title_card(uint16_t *p_x, uint16_t *p_u)
 			stage_8_title_card(&x, &u);
 			break;
 		case -24:
-			stage_1_title_sound();
+			x = stage_1_title_sound();
 			break;
 		case -22:
 			stage_1_title_show(&x, &u);
 			break;
 		case -18:
 		case -6:
-			title_card_ready_screen();
+			x = sub_026E5B();
 			break;
 		case -16:
 			stage_2_title_show(&x, &u);
@@ -1102,7 +1135,7 @@ void stage_5_title_card(uint16_t *p_x, uint16_t *p_u)
 			x = stage_2_title_picture_sound();
 			break;
 		case -12:
-			stage_3_title_ready_screen();
+			x = stage_3_title_ready_screen();
 			break;
 		case -10:
 			stage_3_title_show(&x, &u);
@@ -1124,10 +1157,13 @@ void stage_5_title_card(uint16_t *p_x, uint16_t *p_u)
 }
 
 /* Stage 5's card, step 0: queues its sound and readies the screen with layer A's y scroll at 28. */
-void stage_5_title_ready_screen(void)
+uint16_t stage_5_title_ready_screen(void)
 {
-	stage_5_title_sound();
+	uint16_t x = 0;
+
+	x = stage_5_title_sound();
 	layer_a_scroll_y = 0x28u;
+	return x;
 }
 
 /* Stage 5's card, step 1: sets up the card's screen over the gorge (scene 89, area 2's tiles, area 4
@@ -1172,8 +1208,8 @@ void stage_6_title_card(uint16_t *p_x, uint16_t *p_u)
 
 	for (;;)
 	{
-		step_subphase++;
-		if (step_subphase == 0xC0u)
+		step_timer = (step_timer & 0xFF00u) | ((uint8_t)step_timer + 1u & 0xFFu);
+		if ((uint8_t)step_timer == 0xC0u)
 		{
 			title_card_end(&x, &u);
 			break;
@@ -1189,7 +1225,7 @@ void stage_6_title_card(uint16_t *p_x, uint16_t *p_u)
 		switch ((int8_t)(uint8_t)((uint32_t)title_card_step << 1))
 		{
 		case 0:
-			stage_6_title_sound();
+			x = stage_6_title_sound();
 			break;
 		case 2:
 			stage_6_title_show(&x, &u);
@@ -1202,7 +1238,7 @@ void stage_6_title_card(uint16_t *p_x, uint16_t *p_u)
 			x = title_card_count_frames();
 			break;
 		case 6:
-			stage_7_title_sound();
+			x = stage_7_title_sound();
 			break;
 		case 8:
 			stage_7_title_show(&x, &u);
@@ -1211,7 +1247,7 @@ void stage_6_title_card(uint16_t *p_x, uint16_t *p_u)
 			x = stage_7_title_second_picture();
 			break;
 		case 14:
-			stage_8_title_sound();
+			x = stage_8_title_sound();
 			break;
 		case 16:
 			stage_8_title_show(&x, &u);
@@ -1261,14 +1297,14 @@ void stage_6_title_card(uint16_t *p_x, uint16_t *p_u)
 			stage_8_title_card(&x, &u);
 			break;
 		case -30:
-			stage_1_title_sound();
+			x = stage_1_title_sound();
 			break;
 		case -28:
 			stage_1_title_show(&x, &u);
 			break;
 		case -24:
 		case -12:
-			title_card_ready_screen();
+			x = sub_026E5B();
 			break;
 		case -22:
 			stage_2_title_show(&x, &u);
@@ -1277,7 +1313,7 @@ void stage_6_title_card(uint16_t *p_x, uint16_t *p_u)
 			x = stage_2_title_picture_sound();
 			break;
 		case -18:
-			stage_3_title_ready_screen();
+			x = stage_3_title_ready_screen();
 			break;
 		case -16:
 			stage_3_title_show(&x, &u);
@@ -1292,7 +1328,7 @@ void stage_6_title_card(uint16_t *p_x, uint16_t *p_u)
 			x = stage_4_title_picture_sound();
 			break;
 		case -6:
-			stage_5_title_ready_screen();
+			x = stage_5_title_ready_screen();
 			break;
 		case -4:
 			stage_5_title_show(&x, &u);
@@ -1340,8 +1376,8 @@ void stage_7_title_card(uint16_t *p_x, uint16_t *p_u)
 
 	for (;;)
 	{
-		step_subphase++;
-		if (step_subphase == 0xC0u)
+		step_timer = (step_timer & 0xFF00u) | ((uint8_t)step_timer + 1u & 0xFFu);
+		if ((uint8_t)step_timer == 0xC0u)
 		{
 			title_card_end(&x, &u);
 			break;
@@ -1357,7 +1393,7 @@ void stage_7_title_card(uint16_t *p_x, uint16_t *p_u)
 		switch ((int8_t)(uint8_t)((uint32_t)title_card_step << 1))
 		{
 		case 0:
-			stage_7_title_sound();
+			x = stage_7_title_sound();
 			break;
 		case 2:
 			stage_7_title_show(&x, &u);
@@ -1373,7 +1409,7 @@ void stage_7_title_card(uint16_t *p_x, uint16_t *p_u)
 			x = title_card_count_frames();
 			break;
 		case 8:
-			stage_8_title_sound();
+			x = stage_8_title_sound();
 			break;
 		case 10:
 			stage_8_title_show(&x, &u);
@@ -1423,14 +1459,14 @@ void stage_7_title_card(uint16_t *p_x, uint16_t *p_u)
 			stage_8_title_card(&x, &u);
 			break;
 		case -36:
-			stage_1_title_sound();
+			x = stage_1_title_sound();
 			break;
 		case -34:
 			stage_1_title_show(&x, &u);
 			break;
 		case -30:
 		case -18:
-			title_card_ready_screen();
+			x = sub_026E5B();
 			break;
 		case -28:
 			stage_2_title_show(&x, &u);
@@ -1439,7 +1475,7 @@ void stage_7_title_card(uint16_t *p_x, uint16_t *p_u)
 			x = stage_2_title_picture_sound();
 			break;
 		case -24:
-			stage_3_title_ready_screen();
+			x = stage_3_title_ready_screen();
 			break;
 		case -22:
 			stage_3_title_show(&x, &u);
@@ -1454,13 +1490,13 @@ void stage_7_title_card(uint16_t *p_x, uint16_t *p_u)
 			x = stage_4_title_picture_sound();
 			break;
 		case -12:
-			stage_5_title_ready_screen();
+			x = stage_5_title_ready_screen();
 			break;
 		case -10:
 			stage_5_title_show(&x, &u);
 			break;
 		case -6:
-			stage_6_title_sound();
+			x = stage_6_title_sound();
 			break;
 		case -4:
 			stage_6_title_show(&x, &u);
@@ -1493,7 +1529,7 @@ void stage_7_title_show(uint16_t *p_x, uint16_t *p_text)
 	object = title_card_put_picture(record_number);
 	leftover_y = object;
 	OBJECT(leftover_y)->attributes = 0u;
-	step_countdown = 0x80u;
+	unused_mode_byte = 0x80u;
 	title_card_step++;
 	*p_x = x;
 	*p_text = text;
@@ -1505,7 +1541,7 @@ uint16_t stage_7_title_second_picture(void)
 {
 	uint8_t z_low = 0;
 	uint16_t object = 0, object_2 = 0, record_number = 0;
-	uint8_t picture_wait = 0;
+	uint8_t t1 = 0;
 	uint16_t picture_x = 0, z = 0;
 
 	OBJECT(OBJECT_ADDRESS(9))->animation_flags |= 0x40u;
@@ -1522,9 +1558,9 @@ uint16_t stage_7_title_second_picture(void)
 		z_low = 0u;
 		OBJECT(object)->z_speed = 0;
 	}
-	picture_wait = step_countdown;
-	step_countdown = picture_wait - 1u;
-	if (picture_wait != 1u)
+	t1 = unused_mode_byte;
+	unused_mode_byte = t1 - 1u;
+	if (t1 != 1u)
 		return title_card_count_frames();
 	record_number = (z_low & 0xFFu) | 0x700u;
 	object_2 = title_card_put_picture(record_number);
@@ -1544,8 +1580,8 @@ void stage_8_title_card(uint16_t *p_x, uint16_t *p_u)
 
 	for (;;)
 	{
-		step_subphase++;
-		if (step_subphase == 0xC0u)
+		step_timer = (step_timer & 0xFF00u) | ((uint8_t)step_timer + 1u & 0xFFu);
+		if ((uint8_t)step_timer == 0xC0u)
 		{
 			title_card_end(&x, &u);
 			break;
@@ -1561,7 +1597,7 @@ void stage_8_title_card(uint16_t *p_x, uint16_t *p_u)
 		switch ((int8_t)(uint8_t)((uint32_t)title_card_step << 1))
 		{
 		case 0:
-			stage_8_title_sound();
+			x = stage_8_title_sound();
 			break;
 		case 2:
 			stage_8_title_show(&x, &u);
@@ -1618,14 +1654,14 @@ void stage_8_title_card(uint16_t *p_x, uint16_t *p_u)
 		case -46:
 			continue;
 		case -44:
-			stage_1_title_sound();
+			x = stage_1_title_sound();
 			break;
 		case -42:
 			stage_1_title_show(&x, &u);
 			break;
 		case -38:
 		case -26:
-			title_card_ready_screen();
+			x = sub_026E5B();
 			break;
 		case -36:
 			stage_2_title_show(&x, &u);
@@ -1634,7 +1670,7 @@ void stage_8_title_card(uint16_t *p_x, uint16_t *p_u)
 			x = stage_2_title_picture_sound();
 			break;
 		case -32:
-			stage_3_title_ready_screen();
+			x = stage_3_title_ready_screen();
 			break;
 		case -30:
 			stage_3_title_show(&x, &u);
@@ -1649,19 +1685,19 @@ void stage_8_title_card(uint16_t *p_x, uint16_t *p_u)
 			x = stage_4_title_picture_sound();
 			break;
 		case -20:
-			stage_5_title_ready_screen();
+			x = stage_5_title_ready_screen();
 			break;
 		case -18:
 			stage_5_title_show(&x, &u);
 			break;
 		case -14:
-			stage_6_title_sound();
+			x = stage_6_title_sound();
 			break;
 		case -12:
 			stage_6_title_show(&x, &u);
 			break;
 		case -8:
-			stage_7_title_sound();
+			x = stage_7_title_sound();
 			break;
 		case -6:
 			stage_7_title_show(&x, &u);
@@ -1704,17 +1740,18 @@ void stage_8_title_show(uint16_t *p_x, uint16_t *p_text)
 void title_card_end(uint16_t *p_x, uint16_t *p_u)
 {
 	uint16_t u = (uint16_t)*p_u;
-	uint16_t command = 0, ignored16 = 0, ignored16_2 = 0, request = 0, u_2 = 0, x = 0;
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
+	uint16_t command = 0, request = 0, u_2 = 0, x = 0;
 
 	command = 0u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	palette_request_kind = 1u;
 	request = 0x880u;
 	vector_palette_request(u, request);
-	vector_clear_text_layer(&ignored16, &ignored16_2);
+	vector_clear_text_layer();
 	vector_clear_layer_a();
 	vector_clear_objects(&x, &u_2);
-	step_subphase = 0u;
+	step_timer &= 0xFF00u;
 	step_phase++;
 	*p_x = x;
 	*p_u = u_2;
@@ -1762,9 +1799,9 @@ uint16_t title_card_put_picture(uint16_t record_number)
    card's layer priorities. */
 void title_card_set_up_screen(void)
 {
-	uint16_t ignored16 = 0, ignored16_2 = 0, ignored16_3 = 0, layer_and_columns = 0;
+	uint16_t ignored16 = 0, ignored16_3 = 0, layer_and_columns = 0;
 
-	vector_clear_text_layer(&ignored16, &ignored16_2);
+	vector_clear_text_layer();
 	map_scene = 2u;
 	map_area = 0u;
 	vector_set_layer_modes();

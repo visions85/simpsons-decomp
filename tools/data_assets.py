@@ -46,6 +46,7 @@ structure a line: its name and its values' types in byte order, u8 s8 u16 s16), 
 symbols.txt; and data/layout.txt: each piece's name, place and length, by which the game (runtime/src/assets.c) and
 the decompiler (the names of the tables the C reads) find the pieces.
 """
+import os
 import re
 from collections import defaultdict
 from pathlib import Path
@@ -149,6 +150,9 @@ RECORD_LINES = {
     "tile picture place": ("picture", 5, ("u8", "u16", ("ref", ("byte", 0)))),
     "demo": ("demo", 12, ("u8", "u16", "u8") + (("ref", 0x2C),) * 4),
 }
+if os.environ.get("SIMPSONS_SET", "simpsons2pj") == "simpsons2pj":    # (tools/simpsons_rom.py's DEFAULT_SET)
+    # simpsons2pj's demo: the two players' inputs (tools/data_walk.py's DEMO)
+    RECORD_LINES["demo"] = ("demo", 8, ("u8", "u16", "u8") + (("ref", 0x2C),) * 2)
 LINE_FIELDS = {line: fields for line, _, fields in RECORD_LINES.values()}
 LINE_FIELDS["loop"] = (("ref", None), ("ref", None), "u8")
 # the walked kinds whose records are one of symbols.txt's structures

@@ -27,16 +27,29 @@ static const struct
 	uint8_t last_bank;          /* the chip's bank added up last */
 	uint16_t good_sum;          /* where the program keeps its sum */
 } k_chips[] = {
+#ifdef SIMPSONS_JAPAN
+	/* simpsons2pj's: the same test, its sums kept at E3A3-E3AA */
+	{ 0x2F, 0xE3A3 },           /* banks 20-2F */
+	{ 0x3B, 0xE3A5 },           /* 8000-FFFF and banks 30-3B */
+	{ 0x0F, 0xE3A7 },           /* banks 00-0F */
+	{ 0x1F, 0xE3A9 },           /* banks 10-1F */
+#else
 	{ 0x2F, 0xE423 },           /* banks 20-2F */
 	{ 0x3B, 0xE425 },           /* 8000-FFFF and banks 30-3B */
 	{ 0x0F, 0xE427 },           /* banks 00-0F */
 	{ 0x1F, 0xE429 },           /* banks 10-1F */
+#endif
 };
 
 /* Adds the 'u' bytes from 'x' on to the word at <$FA>, then kicks the watchdog. After the last bank of a chip the
    sum is the chip's good one; along the way it stays as it was: no one reads it before the chip's last bank */
 void add_rom_bytes(uint16_t x, uint16_t u)
 {
+#ifdef SIMPSONS_JAPAN
+	/* simpsons2pj's loop kicks the watchdog when its count comes to 4000 (07894C "CMPU #$4000; BNE; TST $1FCA") */
+	if (u >= 0x4000u)
+		(void)io_read8(WATCHDOG);
+#endif
 	if (x == WINDOW && u == BANK_BYTES)
 		for (size_t chip = 0; chip < sizeof(k_chips) / sizeof(k_chips[0]); chip++)
 			if (simpsons_board.bank == k_chips[chip].last_bank)

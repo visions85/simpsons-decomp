@@ -3,7 +3,7 @@
  *    Description: Krustyland's ride: its hub, its arms, the kind 88 enemies riding it
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    11-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -384,15 +384,15 @@ void teacup_goon_piece_blink(uint16_t object)
 }
 
 /* Beaten: goes away with sound 6C00, counted off the hub, shedding its piece. */
-void teacup_goon_beaten(uint16_t object)
+uint16_t teacup_goon_beaten(uint16_t object)
 {
-	uint32_t carry = 0;
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0, hub = 0, ignored16 = 0, piece_record = 0;
 	uint8_t riders_out = 0, riders_out_2 = 0, points = 0;
 	uint16_t hub_2 = 0;
 
 	command = 0x6C00u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	hub_2 = OBJECT(object)->teacup_goon.hub;
 	hub = hub_2;
 	riders_out = OBJECT(hub)->teacup_goon_ride.riders_out;
@@ -405,14 +405,16 @@ void teacup_goon_beaten(uint16_t object)
 	OBJECT(object)->points = points | 0x80u;
 	piece_record = teacup_goon_beaten_child_ADDRESS;
 	spawn_list_2_child(object, piece_record, &ignored16, &carry);
-	spawn_kind_90_effect(object);
+	return spawn_kind_90_effect(object);
 }
 
 /* Runs the enemy's knock-back by its substep, keeping it on screen. */
-void teacup_goon_hit_steps(uint16_t object)
+uint16_t teacup_goon_hit_steps(uint16_t object)
 {
+	uint16_t u = 0;
 	uint8_t action_step = 0;
 
+	u = teacup_goon_hit_steps_table_ADDRESS;
 	action_step = OBJECT(object)->action_step;
 	switch ((int8_t)(uint8_t)((uint32_t)action_step << 1))
 	{
@@ -420,17 +422,18 @@ void teacup_goon_hit_steps(uint16_t object)
 		teacup_goon_knocked(object);
 		break;
 	case 2:
-		teacup_goon_knocked_fall(object);
+		u = teacup_goon_knocked_fall(object, u);
 		break;
 	case 4:
 		teacup_goon_knocked_wait();
 		break;
 	}
 	teacup_goon_keep_on_screen(object);
+	return u;
 }
 
 /* Gives the enemy its weak colour once its life is under 7. */
-void teacup_goon_colour_by_health(uint16_t object)
+uint16_t teacup_goon_colour_by_health(uint16_t object)
 {
 	uint8_t healthy = 0;
 	uint16_t attributes = 0;
@@ -444,11 +447,13 @@ void teacup_goon_colour_by_health(uint16_t object)
 		healthy = 0u;
 	attributes_2 = OBJECT(object)->attributes;
 	OBJECT(object)->attributes = (attributes_2 & 0x30u) | TEACUP_GOON_ATTRIBUTES(attributes + healthy);
+	return attributes;
 }
 
 /* Knocked back: flies up and away with sound 6300. */
 void teacup_goon_knocked(uint16_t object)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 	uint8_t attributes = 0, blocked = 0, action_step = 0;
 	uint16_t screen_x = 0, x_speed = 0, x_speed_2 = 0;
@@ -478,13 +483,13 @@ void teacup_goon_knocked(uint16_t object)
 	action_step = OBJECT(object)->action_step;
 	OBJECT(object)->action_step = action_step + 1u;
 	command = 0x6300u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 }
 
 /* Falls back (blinking at the end) and lands with sound 6B00. */
-void teacup_goon_knocked_fall(uint16_t object)
+uint16_t teacup_goon_knocked_fall(uint16_t object, uint16_t u)
 {
-	uint32_t landed = 0;
+	uint32_t zero = 0, negative = 0, overflow = 0, landed = 0;
 	uint16_t command = 0;
 	uint8_t timer = 0, timer_2 = 0, attributes = 0, animation_flags = 0, action_step = 0;
 	uint16_t z_speed = 0, new_z_speed = 0;
@@ -493,7 +498,7 @@ void teacup_goon_knocked_fall(uint16_t object)
 	OBJECT(object)->timer = timer - 1u;
 	timer_2 = OBJECT(object)->timer;
 	if (timer_2 > 0x10u)
-		teacup_goon_colour_by_health(object);
+		u = teacup_goon_colour_by_health(object);
 	else
 	{
 		attributes = OBJECT(object)->attributes;
@@ -508,14 +513,14 @@ void teacup_goon_knocked_fall(uint16_t object)
 	if (landed == 0u)
 	{
 		teacup_goon_knocked_wait();
-		return;
+		return u;
 	}
 	command = 0x6B00u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &landed);
 	OBJECT(object)->animation = 0x83u;
 	action_step = OBJECT(object)->action_step;
 	OBJECT(object)->action_step = action_step + 1u;
-	teacup_goon_colour_by_health(object);
+	return teacup_goon_colour_by_health(object);
 }
 
 /* Does nothing after landing. */
@@ -524,9 +529,9 @@ void teacup_goon_knocked_wait(void)
 }
 
 /* Sets up a kind 88 rider, hidden, on its arm. */
-void teacup_goon_start(uint16_t object)
+uint16_t teacup_goon_start(uint16_t object)
 {
-	uint16_t arm = 0, setup = 0;
+	uint16_t arm = 0, setup = 0, u = 0;
 	uint8_t entrance_pending = 0, attributes = 0, enemy_class = 0, action = 0, state = 0;
 	uint16_t parent = 0, ride_hub = 0;
 
@@ -546,13 +551,14 @@ void teacup_goon_start(uint16_t object)
 	OBJECT(object)->enemy_class = enemy_class - 1u;
 	action = OBJECT(object)->action;
 	OBJECT(object)->action = action + 1u;
-	teacup_goon_follow_arm(object);
+	u = teacup_goon_follow_arm(object);
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;
+	return u;
 }
 
 /* Waits on its arm until the ride starts. */
-void teacup_goon_wait_ride(uint16_t object)
+uint16_t teacup_goon_wait_ride(uint16_t object)
 {
 	uint16_t arm = 0;
 	uint8_t action = 0, frame_offset = 0, state = 0, state_2 = 0;
@@ -569,14 +575,14 @@ void teacup_goon_wait_ride(uint16_t object)
 	arm = parent;
 	state = OBJECT(arm)->state;
 	if (state != 2u)
-		return;
+		return arm;
 	state_2 = OBJECT(object)->state;
 	OBJECT(object)->state = state_2 + 1u;
-	teacup_goon_follow_arm(object);
+	return teacup_goon_follow_arm(object);
 }
 
 /* Shows the rider and follows its arm until the arm's next step. */
-void teacup_goon_shown_on_ride(uint16_t object)
+uint16_t teacup_goon_shown_on_ride(uint16_t object)
 {
 	uint16_t arm = 0;
 	uint8_t timer = 0, state = 0, state_2 = 0;
@@ -600,10 +606,11 @@ void teacup_goon_shown_on_ride(uint16_t object)
 		state_2 = OBJECT(object)->state;
 		OBJECT(object)->state = state_2 + 1u;
 	}
+	return arm;
 }
 
 /* Rides round with its arm until the arm turns for good. */
-void teacup_goon_riding(uint16_t object)
+uint16_t teacup_goon_riding(uint16_t object)
 {
 	uint16_t arm = 0;
 	uint8_t timer = 0, state = 0, state_2 = 0;
@@ -624,10 +631,11 @@ void teacup_goon_riding(uint16_t object)
 		state_2 = OBJECT(object)->state;
 		OBJECT(object)->state = state_2 + 1u;
 	}
+	return arm;
 }
 
 /* Moves the rider one step round its arm. */
-void teacup_goon_follow_arm(uint16_t object)
+uint16_t teacup_goon_follow_arm(uint16_t object)
 {
 	uint8_t angle = 0;
 	uint16_t angle_and_radius = 0, arm = 0;
@@ -661,10 +669,11 @@ void teacup_goon_follow_arm(uint16_t object)
 	arm_y = OBJECT(arm)->y;
 	own_y = OBJECT(object)->y;
 	OBJECT(object)->y_speed = (uint32_t)(uint8_t)((((uint32_t)angle << 8) | (uint8_t)((((uint32_t)angle << 8) | (uint8_t)arm_y) + orbit_y_offset)) - own_y) << 8;
+	return arm;
 }
 
 /* Rides round until its turn comes with the arm at the front, then leaps off towards the players. */
-void teacup_goon_leap_off(uint16_t object)
+uint16_t teacup_goon_leap_off(uint16_t object)
 {
 	uint16_t arm = 0, hub = 0;
 	uint8_t riders = 0, leave_turn = 0, too_many_out = 0, angle = 0, angle_2 = 0, riders_on = 0, riders_out = 0, attributes = 0, state = 0;
@@ -688,7 +697,7 @@ void teacup_goon_leap_off(uint16_t object)
 			{
 				angle_2 = OBJECT(object)->teacup_goon.angle;
 				if ((angle_2 & 0x7Fu) < 8u)
-					return;
+					return arm;
 				riders_on = OBJECT(arm)->teacup_goon_ride_arm.riders_on;
 				OBJECT(arm)->teacup_goon_ride_arm.riders_on = riders_on - 1u;
 				riders_out = OBJECT(hub)->teacup_goon_ride.riders_out;
@@ -714,13 +723,14 @@ void teacup_goon_leap_off(uint16_t object)
 			}
 		}
 	}
+	return arm;
 }
 
 /* Lands with sound 6B00, counted off its arm, and is in play. */
-void teacup_goon_leap_land(uint16_t object)
+uint16_t teacup_goon_leap_land(uint16_t object, uint16_t arm)
 {
-	uint32_t landed = 0;
-	uint16_t arm = 0, command = 0;
+	uint32_t zero = 0, negative = 0, overflow = 0, landed = 0;
+	uint16_t command = 0;
 	uint8_t riders = 0, state = 0;
 	uint16_t z_speed = 0, new_z_speed = 0, parent = 0;
 
@@ -729,9 +739,9 @@ void teacup_goon_leap_land(uint16_t object)
 	OBJECT(object)->z_speed = new_z_speed;
 	landed = vector_check_landing(object);
 	if (landed == 0u)
-		return;
+		return arm;
 	command = 0x6B00u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &landed);
 	parent = OBJECT(object)->parent;
 	arm = parent;
 	riders = OBJECT(arm)->teacup_goon_ride_arm.riders;
@@ -745,10 +755,11 @@ void teacup_goon_leap_land(uint16_t object)
 	OBJECT(object)->parameter = 0u;
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;
+	return arm;
 }
 
 /* Takes its standing hit box. */
-void teacup_goon_ready(uint16_t object)
+uint16_t teacup_goon_ready(uint16_t object, uint16_t arm)
 {
 	uint8_t state = 0;
 
@@ -756,11 +767,11 @@ void teacup_goon_ready(uint16_t object)
 	vector_set_hit_box(object);
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;
-	teacup_goon_ready_wait(object);
+	return teacup_goon_ready_wait(object, arm);
 }
 
 /* After 64 frames faces the nearest player and starts fighting. */
-void teacup_goon_ready_wait(uint16_t object)
+uint16_t teacup_goon_ready_wait(uint16_t object, uint16_t arm)
 {
 	uint16_t target = 0;
 	uint8_t timer = 0, state = 0;
@@ -770,7 +781,7 @@ void teacup_goon_ready_wait(uint16_t object)
 	if (timer != 1u)
 	{
 		teacup_goon_keep_on_screen(object);
-		return;
+		return arm;
 	}
 	OBJECT(object)->animation = 0x81u;
 	target = vector_choose_nearest_player(object);
@@ -779,6 +790,7 @@ void teacup_goon_ready_wait(uint16_t object)
 	OBJECT(object)->state = state + 1u;
 	OBJECT(object)->action_step = 0u;
 	teacup_goon_keep_on_screen(object);
+	return target;
 }
 
 /* Turns the enemy back with a hop when it goes off the screen's sides, and off walls up and down. */
@@ -837,9 +849,9 @@ void teacup_goon_keep_on_screen(uint16_t object)
 }
 
 /* Runs the kind 88 enemy's fight by its substep, keeping track of the nearest player. */
-uint32_t teacup_goon_fight_steps(uint16_t object, uint32_t left_caller)
+uint16_t teacup_goon_fight_steps(uint16_t object)
 {
-	uint16_t ignored16 = 0, target = 0;
+	uint16_t target = 0;
 	uint8_t action_step = 0;
 	uint16_t target_2 = 0;
 
@@ -864,12 +876,12 @@ uint32_t teacup_goon_fight_steps(uint16_t object, uint32_t left_caller)
 	case 12:
 	case 24:
 	case 86:
-		vector_enemy_think(object, &ignored16, &left_caller);
+		vector_enemy_think(object);
 		break;
 	case 14:
 	case 26:
 	case 88:
-		vector_enemy_act(object, &ignored16, &left_caller);
+		vector_enemy_act(object);
 		break;
 	case 16:
 	case 28:
@@ -879,7 +891,7 @@ uint32_t teacup_goon_fight_steps(uint16_t object, uint32_t left_caller)
 	case 18:
 	case 30:
 	case 92:
-		vector_enemy_climb(object, &ignored16, &left_caller);
+		vector_enemy_climb(object);
 		break;
 	case 20:
 		one_eared_rabbit_start(object);
@@ -894,7 +906,7 @@ uint32_t teacup_goon_fight_steps(uint16_t object, uint32_t left_caller)
 	target = target_2;
 	vector_measure_target(object, target);
 	teacup_goon_keep_on_screen(object);
-	return left_caller;
+	return target;
 }
 
 /* Switches the side it comes at its target from. */
@@ -1030,26 +1042,27 @@ void teacup_goon_charge_hit(uint16_t object)
 }
 
 /* Lands from its hop with sound 6B00. */
-void teacup_goon_hop_land(uint16_t object)
+uint16_t teacup_goon_hop_land(uint16_t object, uint16_t arm)
 {
-	uint32_t landed = 0;
-	uint16_t command = 0, ignored16 = 0;
+	uint32_t zero = 0, negative = 0, overflow = 0, landed = 0;
+	uint16_t command = 0;
 	uint8_t state = 0;
 
-	vector_apply_gravity(object, &ignored16, &landed);
+	landed = vector_apply_gravity(object);
 	if (landed == 0u)
 	{
 		teacup_goon_keep_on_screen(object);
-		return;
+		return arm;
 	}
-	teacup_goon_colour_by_health(object);
+	arm = teacup_goon_colour_by_health(object);
 	command = 0x6B00u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &landed);
 	OBJECT(object)->timer = 0x40u;
 	OBJECT(object)->flags = 0xC0u;
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;
 	teacup_goon_keep_on_screen(object);
+	return arm;
 }
 
 /* After 64 frames, gets ready to fight again. */

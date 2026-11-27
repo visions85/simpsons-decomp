@@ -3,7 +3,7 @@
  *    Description: the hit reaction of the enemies with their own hit animations, and the plain goon they turn into
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    11-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -33,14 +33,14 @@ uint16_t enemy_hurt_become_goon(uint16_t object)
    actions 0 and 1, else knocked up and away from the hitter; with no vitality left, the defeat. */
 uint16_t enemy_hurt_start(uint16_t object, uint16_t hurt_step_table)
 {
-	uint32_t hitter_still = 0;
+	uint32_t hitter_still = 0, negative = 0, overflow = 0, carry = 0;
 	uint8_t reaction = 0;
 	uint16_t animations = 0, command = 0, hitter = 0;
-	uint8_t vitality = 0, action = 0, action_step = 0;
+	uint8_t vitality = 0, action = 0, action_step = 0, action_2 = 0;
 	uint16_t hit_by = 0, x_speed = 0, hitter_x = 0, enemy_x = 0, x_speed_2 = 0;
 
 	command = 0x6300u;
-	queue_sound(command);
+	queue_sound(command, &hitter_still, &negative, &overflow, &carry);
 	vitality = OBJECT(object)->vitality;
 	if (vitality == 0u)
 	{
@@ -61,9 +61,18 @@ uint16_t enemy_hurt_start(uint16_t object, uint16_t hurt_step_table)
 		return animations;
 	}
 	OBJECT(object)->animation = HIT_ANIMATION(animations + (int8_t)reaction) | 0x80u;
-	OBJECT(object)->y_speed = 0;
-	OBJECT(object)->z_speed = 0x400;
-	OBJECT(object)->x_speed = -0x200;
+	action_2 = OBJECT(object)->action;
+	if (action_2 >= 0xDu)
+	{
+		OBJECT(object)->z_speed = 0x800;
+		OBJECT(object)->x_speed = -0x600;
+	}
+	else
+	{
+		OBJECT(object)->y_speed = 0;
+		OBJECT(object)->z_speed = 0x400;
+		OBJECT(object)->x_speed = -0x200;
+	}
 	hit_by = OBJECT(object)->hit_by;
 	hitter = hit_by;
 	x_speed = OBJECT(hitter)->x_speed;
@@ -114,10 +123,9 @@ void enemy_hurt_recover(uint16_t object)
 void enemy_hurt_fall_defeated(uint16_t object)
 {
 	uint32_t landed = 0;
-	uint16_t ignored16 = 0;
 	uint8_t action_step = 0;
 
-	apply_gravity(object, &ignored16, &landed);
+	landed = apply_gravity(object);
 	if (landed)
 	{
 		OBJECT(object)->x_speed = 0;
@@ -132,6 +140,7 @@ void enemy_hurt_fall_defeated(uint16_t object)
    it gets up as a plain goon, or (field vanishes) it starts to blink out. */
 uint16_t enemy_hurt_lie_defeated(uint16_t object, uint16_t hurt_step_table)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint8_t sound_high = 0, sound_low = 0;
 	uint16_t command = 0;
 	uint8_t animation_flags = 0, animation_flags_2 = 0, vanishes = 0, action_step = 0;
@@ -149,7 +158,7 @@ uint16_t enemy_hurt_lie_defeated(uint16_t object, uint16_t hurt_step_table)
 			if (frame_sound != 0u)
 			{
 				command = (sound_low & 0xFFu) | ((uint32_t)sound_high << 8);
-				queue_sound(command);
+				queue_sound(command, &zero, &negative, &overflow, &carry);
 				return hurt_step_table;
 			}
 		}
@@ -173,7 +182,7 @@ uint16_t enemy_hurt_lie_defeated(uint16_t object, uint16_t hurt_step_table)
 		if (frame_sound != 0u)
 		{
 			command = (sound_low & 0xFFu) | ((uint32_t)sound_high << 8);
-			queue_sound(command);
+			queue_sound(command, &zero, &negative, &overflow, &carry);
 			return hurt_step_table;
 		}
 	}
@@ -200,10 +209,9 @@ uint16_t enemy_hurt_vanish(uint16_t object, uint16_t target)
 void enemy_hurt_fall(uint16_t object)
 {
 	uint32_t landed = 0;
-	uint16_t ignored16 = 0;
 	uint8_t action_step = 0;
 
-	apply_gravity(object, &ignored16, &landed);
+	landed = apply_gravity(object);
 	if (landed)
 	{
 		OBJECT(object)->x_speed = 0;

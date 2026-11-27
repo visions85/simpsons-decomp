@@ -28,7 +28,12 @@
 #define ZIP_STORED          0
 #define ZIP_DEFLATED        8
 #define ZIP_COMMENT_MOST    0xFFFFu
-#define SET_ZIP             "simpsons.zip"    /* MAME's name for the set's .zip */
+#define SET_ZIP             "simpsons.zip"    /* MAME's name for the set's .zip (a merged one holds the clones) */
+#ifdef SIMPSONS_JAPAN
+#define SET_NAME            "simpsons2pj"     /* 2 Players Japan */
+#else
+#define SET_NAME            "simpsons"        /* 4 Players World, set 1 */
+#endif
 
 typedef struct
 {
@@ -41,12 +46,22 @@ enum
 	G02, G01, J13, J12, E03, B07, B06, B08, B09, B10, B11, D05, D04, NV, FILES
 };
 
+/* Each chip by its role on the board (the World set's names in the enum); simpsons2pj's program, sound program and
+   EEPROM are its own (ROM_START( simpsons2pj ): the sound program is simpsons2p's 072-g03.6g) */
 static const rom_file files[FILES] = {
+#ifdef SIMPSONS_JAPAN
+	{ "072-s02.16c", 0x265f7a47u, 0x020000u },
+	{ "072-t01.17c", 0x91de5c2du, 0x020000u },
+	{ "072-213.13c", 0xb326a9aeu, 0x020000u },
+	{ "072-212.15c", 0x584d9d37u, 0x020000u },
+	{ "072-g03.6g", 0x76c1850cu, 0x020000u },
+#else
 	{ "072-g02.16c", 0x580ce1d6u, 0x020000u },
 	{ "072-g01.17c", 0x9f843defu, 0x020000u },
 	{ "072-j13.13c", 0xaade2abdu, 0x020000u },
 	{ "072-j12.15c", 0x479e12f2u, 0x020000u },
 	{ "072-e03.6g", 0x866b7a35u, 0x020000u },
+#endif
 	{ "072-b07.18h", 0xba1ec910u, 0x080000u },
 	{ "072-b06.16h", 0xcf2bbcabu, 0x080000u },
 	{ "072-b08.3n", 0x7de500adu, 0x100000u },
@@ -55,7 +70,11 @@ static const rom_file files[FILES] = {
 	{ "072-b11.16l", 0x55fab05du, 0x100000u },
 	{ "072-d05.1f", 0x1397a73bu, 0x100000u },
 	{ "072-d04.1d", 0x78778013u, 0x040000u },
+#ifdef SIMPSONS_JAPAN
+	{ "simpsons2pj.12c.nv", 0x3550a54eu, 0x000080u },
+#else
 	{ "simpsons.12c.nv", 0xec3f0449u, 0x000080u },
+#endif
 };
 
 static uint32_t crc32_of(const uint8_t *data, uint32_t size)
@@ -209,9 +228,24 @@ const char *game_rom_set_load(const char *source)
 	}
 	else
 	{
-		char zip_path[1024];
+		char zip_path[1024], set_folder[1024];
 
-		read_folder(source, chips);
+		/* (a folder that holds one named after the set, rom/simpsons2pj/, as tools/simpsons_rom.py reads it) */
+		snprintf(set_folder, sizeof(set_folder), "%s/" SET_NAME, source);
+		read_folder(set_folder, chips);
+		for (file = 0; file < FILES && chips[file]; file++)
+			;
+		if (file == FILES)
+			source = set_folder;
+		else
+		{
+			for (file = 0; file < FILES; file++)
+			{
+				free(chips[file]);
+				chips[file] = NULL;
+			}
+			read_folder(source, chips);
+		}
 		/* (a folder that holds the set's .zip, as MAME keeps it) */
 		snprintf(zip_path, sizeof(zip_path), "%s/" SET_ZIP, source);
 		if ((whole = read_whole(zip_path, &size)) != NULL)

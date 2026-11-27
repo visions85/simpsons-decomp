@@ -3,7 +3,7 @@
  *    Description: objects nothing puts in
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    11-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -12,13 +12,13 @@
 #include "game.h"
 
 /* Unused: sets the kind B7 object moving left; state 0 only slides. */
-void unused_kind_b7_start(uint16_t object)
+uint16_t unused_kind_b7_start(uint16_t object)
 {
-	uint16_t setup = 0;
+	uint16_t u = 0;
 	uint8_t parameter = 0, state = 0;
 
-	setup = unused_kind_b7_setup_ADDRESS;
-	vector_object_setup(object, setup);
+	u = unused_kind_b7_setup_ADDRESS;
+	vector_object_setup(object, u);
 	OBJECT(object)->flags = 0xC8u;
 	OBJECT(object)->floor_z = 0u;
 	OBJECT(object)->x_speed = -0x200;
@@ -27,15 +27,16 @@ void unused_kind_b7_start(uint16_t object)
 	{
 		state = OBJECT(object)->state;
 		OBJECT(object)->state = state + 1u;
-		return;
+		return u;
 	}
 	OBJECT(object)->state = 3u;
+	return u;
 }
 
 /* Unused: falls and bounces high with sound 2000. */
 void unused_kind_b7_bounce(uint16_t object)
 {
-	uint32_t landed = 0;
+	uint32_t zero = 0, negative = 0, overflow = 0, landed = 0;
 	uint16_t command = 0;
 	uint8_t state = 0;
 	uint16_t z_speed = 0;
@@ -48,7 +49,7 @@ void unused_kind_b7_bounce(uint16_t object)
 	OBJECT(object)->flags = 0xC8u;
 	OBJECT(object)->z_speed = 0x600;
 	command = 0x2000u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &landed);
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;
 }
@@ -56,7 +57,7 @@ void unused_kind_b7_bounce(uint16_t object)
 /* Unused: falls and lands with sound 2000. */
 void unused_kind_b7_land(uint16_t object)
 {
-	uint32_t landed = 0;
+	uint32_t zero = 0, negative = 0, overflow = 0, landed = 0;
 	uint16_t command = 0;
 	uint8_t state = 0;
 	uint16_t z_speed = 0;
@@ -67,7 +68,7 @@ void unused_kind_b7_land(uint16_t object)
 	if (landed == 0u)
 		return;
 	command = 0x2000u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &landed);
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;
 	unused_kind_b7_speed_up(object);
@@ -80,6 +81,37 @@ void unused_kind_b7_speed_up(uint16_t object)
 
 	x_speed = OBJECT(object)->x_speed;
 	OBJECT(object)->x_speed = x_speed - 0x10u;
+}
+
+uint16_t sub_02E1BD(uint16_t object)
+{
+	uint16_t u = 0;
+	uint8_t state = 0;
+
+	u = unused_obstacle_setup_ADDRESS;
+	vector_object_setup(object, u);
+	OBJECT(object)->flags = 0x80u;
+	state = OBJECT(object)->state;
+	OBJECT(object)->state = state + 1u;
+	return u;
+}
+
+uint16_t sub_02E1CC(uint16_t object, uint16_t object_2)
+{
+	uint32_t zero = 0, negative = 0, overflow = 0, slot_found = 0;
+	uint16_t command = 0, ignored16 = 0, ignored16_2 = 0;
+
+	if ((frame_count & 0xFu) != 0u)
+		return object_2;
+	leftover_y = unused_kind_b7_speed_up_table_2_ADDRESS;
+	vector_spawn_child(object, &ignored16, &object_2, &ignored16_2, &slot_found);
+	if (slot_found)
+	{
+		OBJECT(object_2)->parameter = random_number & 1u;
+		command = 0x1C00u;
+		vector_queue_sound(command, &zero, &negative, &overflow, &slot_found);
+	}
+	return object_2;
 }
 
 /* Unused: runs the unused obstacle by its state, then takes a special hit. */
@@ -140,12 +172,13 @@ void unused_obstacle_break_steps(uint16_t object)
 /* Unused: breaks the obstacle with sound 6C00. */
 void unused_obstacle_break(uint16_t object)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 	uint8_t action_step = 0;
 
 	OBJECT(object)->animation = 0x80u;
 	command = 0x6C00u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	action_step = OBJECT(object)->action_step;
 	OBJECT(object)->action_step = action_step + 1u;
 }
@@ -163,6 +196,7 @@ void unused_obstacle_break_end(uint16_t object)
 /* Unused: sets up an obstacle at x 0200 with sound 6700. */
 void unused_obstacle_start(uint16_t object)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0, setup = 0;
 	uint8_t state = 0;
 
@@ -171,7 +205,7 @@ void unused_obstacle_start(uint16_t object)
 	OBJECT(object)->x = 0x200u;
 	OBJECT(object)->attributes = 0x10u;
 	command = 0x6700u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;
 }

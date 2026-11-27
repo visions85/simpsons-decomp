@@ -1,41 +1,94 @@
-# The test mode's coin and game options: each setting changed three times, then the factory
-# setting chosen (the EEPROM written)
+# The test mode's coin and game options: each of its seven settings' pages opened and another
+# value than the factory's taken, then the factory setting chosen (the EEPROM written)
 700 press service 10
-900 press down1 6
-960 press down1 6
-1020 press down1 6
-1080 press down1 6
-1140 press down1 6
-1200 press down1 6
-1260 press down1 6
-1320 press attack1 6
-1380 press right1 6    # the setting changed
-1440 press right1 6    # the setting changed
-1500 press right1 6    # the setting changed
-1560 press down1 6    # the next setting
-1620 press right1 6    # the setting changed
-1680 press right1 6    # the setting changed
-1740 press right1 6    # the setting changed
-1800 press down1 6    # the next setting
-1860 press right1 6    # the setting changed
-1920 press right1 6    # the setting changed
-1980 press right1 6    # the setting changed
-2040 press down1 6    # the next setting
-2100 press right1 6    # the setting changed
-2160 press right1 6    # the setting changed
-2220 press right1 6    # the setting changed
-2280 press down1 6    # the next setting
-2340 press right1 6    # the setting changed
-2400 press right1 6    # the setting changed
-2460 press right1 6    # the setting changed
-2520 press down1 6    # the next setting
-2580 press right1 6    # the setting changed
-2640 press right1 6    # the setting changed
-2700 press right1 6    # the setting changed
-2760 press down1 6    # the next setting
-2820 press right1 6    # the setting changed
-2880 press right1 6    # the setting changed
-2940 press right1 6    # the setting changed
-3000 press down1 6    # the next setting
-3060 press attack1 6    # the factory setting
-3660 end
+900 press down1 8
+960 press down1 8
+1020 press down1 8
+1080 press down1 8
+1140 press down1 8
+1200 press down1 8
+1260 press down1 8
+1320 press attack1 8
+1380 press attack1 8    # the setting's page
+1440 press down1 8
+1500 press down1 8
+1560 press attack1 8    # its value 2 taken
+1620 press up1 8
+1680 press up1 8
+1740 press attack1 8    # EXIT: the options again
+1800 press down1 8
+1860 press attack1 8    # the setting's page
+1920 press down1 8
+1980 press down1 8
+2040 press down1 8
+2100 press attack1 8    # its value 3 taken
+2160 press up1 8
+2220 press up1 8
+2280 press up1 8
+2340 press attack1 8    # EXIT: the options again
+2400 press down1 8
+2460 press down1 8
+2520 press attack1 8    # the setting's page
+2580 press down1 8
+2640 press down1 8
+2700 press down1 8
+2760 press attack1 8    # its value 3 taken
+2820 press up1 8
+2880 press up1 8
+2940 press up1 8
+3000 press attack1 8    # EXIT: the options again
+3060 press down1 8
+3120 press down1 8
+3180 press down1 8
+3240 press attack1 8    # the setting's page
+3300 press down1 8
+3360 press down1 8
+3420 press down1 8
+3480 press down1 8
+3540 press attack1 8    # its value 4 taken
+3600 press up1 8
+3660 press up1 8
+3720 press up1 8
+3780 press up1 8
+3840 press attack1 8    # EXIT: the options again
+3900 press down1 8
+3960 press down1 8
+4020 press down1 8
+4080 press down1 8
+4140 press attack1 8    # the setting's page
+4200 press down1 8
+4260 press attack1 8    # its value 1 taken
+4320 press up1 8
+4380 press attack1 8    # EXIT: the options again
+4440 press down1 8
+4500 press down1 8
+4560 press down1 8
+4620 press down1 8
+4680 press down1 8
+4740 press attack1 8    # the setting's page
+4800 press down1 8
+4860 press down1 8
+4920 press attack1 8    # its value 2 taken
+4980 press up1 8
+5040 press up1 8
+5100 press attack1 8    # EXIT: the options again
+5160 press down1 8
+5220 press down1 8
+5280 press down1 8
+5340 press down1 8
+5400 press down1 8
+5460 press down1 8
+5520 press attack1 8    # the setting's page
+5580 press down1 8
+5640 press attack1 8    # its value 1 taken
+5700 press up1 8
+5760 press attack1 8    # EXIT: the options again
+5820 press down1 8
+5880 press down1 8
+5940 press down1 8
+6000 press down1 8
+6060 press down1 8
+6120 press down1 8
+6180 press down1 8
+6240 press attack1 8    # the factory setting
+6840 end

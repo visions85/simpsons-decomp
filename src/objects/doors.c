@@ -3,7 +3,7 @@
  *    Description: the doors that open when the stage reaches them and let out enemies (kinds 0F, 10, 12), the car whose doors let enemies out, the kind-93 passer-by
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    22-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -129,56 +129,6 @@ uint16_t door_kind_12_run(uint16_t object, uint8_t state)
 	return states;
 }
 
-/* The kind-93 passer-by of stage 1 (5280 type 2A): runs its step and leaves the screen with it. */
-uint16_t kid_in_sunglasses_run(uint16_t object, uint8_t state)
-{
-	uint32_t carry = 0;
-	uint8_t state_2 = 0;
-	uint16_t states = 0;
-
-	state_2 = (uint8_t)state;
-	states = kid_in_sunglasses_states_ADDRESS;
-	switch ((int8_t)(uint8_t)((uint32_t)state_2 << 1))
-	{
-	case 0:
-		states = kid_in_sunglasses_start(object);
-		break;
-	case 2:
-		kid_in_sunglasses_wait_for_scroll(object);
-		break;
-	case 4:
-		kid_in_sunglasses_run_in(object);
-		break;
-	case 6:
-		kid_in_sunglasses_turn_away(object);
-		break;
-	case 8:
-		kid_in_sunglasses_wait_for_floor(object);
-		break;
-	case 10:
-		kid_in_sunglasses_walk_down(object);
-		break;
-	case 12:
-		kid_in_sunglasses_stop(object);
-		break;
-	case 14:
-	case 20:
-		kid_in_sunglasses_walk_left(object);
-		break;
-	case 16:
-		kid_in_sunglasses_dash_left(object);
-		break;
-	case 18:
-		kid_in_sunglasses_stand(object);
-		break;
-	case 22:
-		kid_in_sunglasses_idle();
-		break;
-	}
-	remove_off_screen(object, carry);
-	return states;
-}
-
 /* The car whose doors open and let enemies out (5280 type 12, kind 0F police_car_and_doors, stage 1):
    runs its step and is gone once its x is below 30. */
 uint16_t car_doors_run(uint16_t object, uint8_t state)
@@ -232,175 +182,44 @@ uint16_t car_doors_run(uint16_t object, uint8_t state)
 	return states;
 }
 
-/* Sets kind 93 up from its setup record, shown, at its first priority, and goes on to wait for the
-   scroll. */
-uint16_t kid_in_sunglasses_start(uint16_t object)
+/* Runs the kind 87 character's device, which strikes when its keeper works it. */
+uint16_t woman_in_apron_device_update(uint16_t object, uint8_t state)
 {
-	uint16_t setup = 0;
-	uint8_t attributes = 0, state = 0;
+	uint32_t carry = 0;
+	uint8_t state_2 = 0;
+	uint16_t states = 0;
 
-	setup = kid_in_sunglasses_setup_ADDRESS;
-	vector_object_setup(object, setup);
-	OBJECT(object)->flags = 0x80u;
-	attributes = OBJECT(object)->attributes;
-	OBJECT(object)->attributes = (attributes & 0xCFu) | 0x20u;
-	state = OBJECT(object)->state;
-	OBJECT(object)->state = state + 1u;
-	return setup;
-}
-
-/* Waits until the stage has scrolled to 120. */
-void kid_in_sunglasses_wait_for_scroll(uint16_t object)
-{
-	uint8_t state = 0;
-
-	if (camera_x >= 0x120u)
+	state_2 = (uint8_t)state;
+	states = woman_in_apron_device_states_ADDRESS;
+	switch ((int8_t)(uint8_t)((uint32_t)state_2 << 1))
 	{
-		state = OBJECT(object)->state;
-		OBJECT(object)->state = state + 1u;
+	case 0:
+		states = woman_in_apron_device_start(object);
+		break;
+	case 2:
+		states = woman_in_apron_device_wait_hit(object, states);
+		break;
+	case 4:
+		woman_in_apron_device_idle();
+		break;
+	case 6:
+		woman_in_apron_device_strike(object);
+		break;
+	case 8:
+		woman_in_apron_device_strike_end(object);
+		break;
+	case 10:
+		woman_in_apron_device_reset(object);
+		break;
+	case 12:
+		woman_in_apron_device_reset_end(object);
+		break;
+	case 14:
+		sub_036354(object);
+		break;
 	}
-}
-
-/* Runs right (x speed 0200, animation 82) for 44 frames. */
-void kid_in_sunglasses_run_in(uint16_t object)
-{
-	uint8_t state = 0;
-
-	OBJECT(object)->x_speed = 0x200;
-	OBJECT(object)->animation = 0x82u;
-	OBJECT(object)->timer = 0x2Cu;
-	state = OBJECT(object)->state;
-	OBJECT(object)->state = state + 1u;
-	face_movement(object);
-}
-
-/* When its frames run out, heads off at speed 30 in direction E8 with animation 81. */
-void kid_in_sunglasses_turn_away(uint16_t object)
-{
-	uint16_t heading = 0;
-	uint8_t timer = 0, state = 0;
-
-	timer = OBJECT(object)->timer;
-	OBJECT(object)->timer = timer - 1u;
-	if (timer != 1u)
-		return;
-	heading = 0xE830u;
-	vector_set_speed_by_direction(object, heading);
-	OBJECT(object)->animation = 0x81u;
-	state = OBJECT(object)->state;
-	OBJECT(object)->state = state + 1u;
-}
-
-/* Waits until it stands on a floor of height 0, then takes the second priority. */
-void kid_in_sunglasses_wait_for_floor(uint16_t object)
-{
-	uint32_t negative = 0;
-	uint8_t cell = 0;
-	uint16_t floor_cell = 0;
-	uint8_t attributes = 0, state = 0;
-
-	floor_cell = 0u;
-	vector_floor_at_offset(object, &floor_cell, &negative);
-	cell = (uint8_t)(floor_cell >> 8);
-	if ((int8_t)cell < 0 || (cell & 0xFu) != 0u)
-		return;
-	attributes = OBJECT(object)->attributes;
-	OBJECT(object)->attributes = (attributes & 0xCFu) | 0x10u;
-	state = OBJECT(object)->state;
-	OBJECT(object)->state = state + 1u;
-}
-
-/* Walks right and down (x speed 0140, y speed 0080, animation 82) for 12 frames. */
-void kid_in_sunglasses_walk_down(uint16_t object)
-{
-	uint8_t state = 0;
-
-	OBJECT(object)->y_speed = 0x80;
-	OBJECT(object)->x_speed = 0x140;
-	OBJECT(object)->animation = 0x82u;
-	OBJECT(object)->timer = 0xCu;
-	state = OBJECT(object)->state;
-	OBJECT(object)->state = state + 1u;
-	face_movement(object);
-}
-
-/* When its frames run out, stops facing left (animation 83) for 64 frames. */
-void kid_in_sunglasses_stop(uint16_t object)
-{
-	uint8_t timer = 0, attributes = 0, state = 0;
-
-	timer = OBJECT(object)->timer;
-	OBJECT(object)->timer = timer - 1u;
-	if (timer == 1u)
-	{
-		OBJECT(object)->x_speed = 0;
-		OBJECT(object)->y_speed = 0;
-		OBJECT(object)->animation = 0x83u;
-		attributes = OBJECT(object)->attributes;
-		OBJECT(object)->attributes = attributes | 0x40u;
-		OBJECT(object)->timer = 0x40u;
-		state = OBJECT(object)->state;
-		OBJECT(object)->state = state + 1u;
-	}
-}
-
-/* When its frames run out, stops (animation 83) for 64 frames, after its dash. */
-void kid_in_sunglasses_stand(uint16_t object)
-{
-	uint8_t timer = 0, state = 0;
-
-	timer = OBJECT(object)->timer;
-	OBJECT(object)->timer = timer - 1u;
-	if (timer == 1u)
-	{
-		OBJECT(object)->animation = 0x83u;
-		OBJECT(object)->x_speed = 0;
-		OBJECT(object)->timer = 0x40u;
-		state = OBJECT(object)->state;
-		OBJECT(object)->state = state + 1u;
-	}
-}
-
-/* When its frames run out, walks left (x speed FE00, animation 82) for 16 frames (after each stop). */
-void kid_in_sunglasses_walk_left(uint16_t object)
-{
-	uint8_t timer = 0, state = 0;
-
-	timer = OBJECT(object)->timer;
-	OBJECT(object)->timer = timer - 1u;
-	if (timer != 1u)
-	{
-		kid_in_sunglasses_idle();
-		return;
-	}
-	OBJECT(object)->animation = 0x82u;
-	OBJECT(object)->x_speed = -0x200;
-	OBJECT(object)->timer = 0x10u;
-	state = OBJECT(object)->state;
-	OBJECT(object)->state = state + 1u;
-	face_movement(object);
-}
-
-/* Its last step: nothing (it walks on at its speed until it leaves the screen). */
-void kid_in_sunglasses_idle(void)
-{
-}
-
-/* When its frames run out, dashes left (x speed FB00, animation 84) for 24 frames. */
-void kid_in_sunglasses_dash_left(uint16_t object)
-{
-	uint8_t timer = 0, state = 0;
-
-	timer = OBJECT(object)->timer;
-	OBJECT(object)->timer = timer - 1u;
-	if (timer == 1u)
-	{
-		OBJECT(object)->animation = 0x84u;
-		OBJECT(object)->timer = 0x18u;
-		OBJECT(object)->x_speed = -0x500;
-		state = OBJECT(object)->state;
-		OBJECT(object)->state = state + 1u;
-	}
+	remove_off_screen(object, carry);
+	return states;
 }
 
 /* Sets the car up from its setup record and shows it. */
@@ -449,12 +268,13 @@ void car_doors_wait(uint16_t object)
 /* Opens its doors (animation 8A, sound 60) and can be hit while they open, for 16 frames. */
 void car_doors_open(uint16_t object)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 	uint8_t state = 0;
 
 	OBJECT(object)->flags = 0xC0u;
 	command = 0x6000u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	OBJECT(object)->animation = 0x8Au;
 	OBJECT(object)->timer = 0x10u;
 	state = OBJECT(object)->state;
@@ -557,6 +377,7 @@ uint16_t car_doors_let_out_enemies(uint16_t object)
    (animation 8C, sound 60). */
 void car_doors_close(uint16_t object)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 	uint8_t timer = 0, spawned = 0, state = 0;
 
@@ -568,7 +389,7 @@ void car_doors_close(uint16_t object)
 	spawned = OBJECT(object)->car_doors.spawned;
 	OBJECT(object)->timer = spawned;
 	command = 0x6000u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	OBJECT(object)->animation = 0x8Cu;
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;
@@ -647,13 +468,14 @@ uint16_t door_kind_12_start(uint16_t object)
 /* Opens (animation 8A, sound 60), hitting what it touches with strength 08 (a player is knocked down). */
 void door_kind_12_open(uint16_t object)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 	uint8_t state = 0;
 
 	OBJECT(object)->flags = 0xC0u;
 	OBJECT(object)->attack = 8u;
 	command = 0x6000u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	OBJECT(object)->animation = 0x8Au;
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;
@@ -712,6 +534,7 @@ uint16_t door_kind_10_start(uint16_t object)
    08. */
 void door_kind_10_open(uint16_t object)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 	uint8_t timer = 0, attributes = 0, state = 0;
 
@@ -722,7 +545,7 @@ void door_kind_10_open(uint16_t object)
 	OBJECT(object)->flags = 0xC0u;
 	OBJECT(object)->attack = 8u;
 	command = 0x6000u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	OBJECT(object)->kind = 0xFu;
 	OBJECT(object)->animation = 0x95u;
 	attributes = OBJECT(object)->attributes;
@@ -792,13 +615,14 @@ void door_wait_for_place(uint16_t object)
 /* Opens (animation 8F, sound 60), hitting what it touches with strength 08. */
 void door_kind_0f_open(uint16_t object)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 	uint8_t state = 0;
 
 	OBJECT(object)->flags = 0xC0u;
 	OBJECT(object)->attack = 8u;
 	command = 0x6000u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	OBJECT(object)->animation = 0x8Fu;
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;

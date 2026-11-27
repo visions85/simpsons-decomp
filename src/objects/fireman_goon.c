@@ -3,7 +3,7 @@
  *    Description: stage 1's kind 90 enemy that throws, and what it throws
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    11-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -13,7 +13,7 @@
 
 /* Sets up the hidden kind 90 enemy, out of play: its x and facing, its wait and its throws by its
    spawn's state. */
-void fireman_goon_setup(uint16_t object)
+uint16_t fireman_goon_setup(uint16_t object)
 {
 	uint8_t attributes = 0, start_x_high = 0, start_x_low = 0;
 	uint16_t fireman_goon_start = 0, setup = 0;
@@ -32,7 +32,7 @@ void fireman_goon_setup(uint16_t object)
 	OBJECT(object)->flags = 4u;
 	OBJECT(object)->enemy_class = -1;
 	OBJECT(object)->fireman_goon.vanishes = 1u;
-	OBJECT(object)->behaviour = 0x7BEFu;
+	OBJECT(object)->behaviour = 0x7BADu;
 	OBJECT(object)->retarget_time = 0x10u;
 	parameter = OBJECT(object)->parameter;
 	fireman_goon_start = fireman_goon_starts_ADDRESS + (int8_t)(((uint32_t)parameter << 1) << 1);
@@ -57,38 +57,40 @@ void fireman_goon_setup(uint16_t object)
 	OBJECT(object)->parameter = 0u;
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;
+	return fireman_goon_start;
 }
 
 /* Runs the kind 90 enemy's entrance by its substep. */
-void fireman_goon_entrance_steps(uint16_t object)
+uint16_t fireman_goon_entrance_steps(uint16_t object)
 {
+	uint16_t u = 0;
 	uint8_t action_step = 0;
 
+	u = fireman_goon_entrance_steps_table_ADDRESS;
 	action_step = OBJECT(object)->action_step;
 	switch ((int8_t)(uint8_t)((uint32_t)action_step << 1))
 	{
 	case 0:
-		fireman_goon_wait_camera(object, 0u);
-		return;
+		return fireman_goon_wait_camera(object, u);
 	case 2:
 		fireman_goon_walk_out(object);
-		return;
+		return u;
 	case 4:
 		fireman_goon_find_floor(object);
-		return;
+		return u;
 	case 6:
 		fireman_goon_land(object);
-		return;
+		return u;
 	case 8:
 		fireman_goon_throw_wind_up(object);
-		return;
+		return u;
 	case 10:
-		fireman_goon_throw(object, 0u);
-		return;
+		return fireman_goon_throw(object, u);
 	case 12:
 		fireman_goon_throw_end(object);
-		return;
+		return u;
 	}
+	unreachable();
 }
 
 /* Waits for the camera to reach 03D0, then shows the enemy in play facing the nearest player. */
@@ -150,9 +152,8 @@ void fireman_goon_find_floor(uint16_t object)
 void fireman_goon_land(uint16_t object)
 {
 	uint32_t landed = 0;
-	uint16_t ignored16 = 0;
 
-	vector_apply_gravity(object, &ignored16, &landed);
+	landed = vector_apply_gravity(object);
 	if (landed == 0u)
 		return;
 	OBJECT(object)->flags = 0xC0u;
@@ -175,7 +176,7 @@ void fireman_goon_throw_wind_up(uint16_t object)
 /* When the animation ends, throws (sound 6100): always from difficulty 3, else three times out of four. */
 uint16_t fireman_goon_throw(uint16_t object, uint16_t u)
 {
-	uint32_t carry = 0;
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 	uint8_t animation_flags = 0, action_step = 0, throws_left = 0, throws_left_2 = 0;
 
@@ -193,7 +194,7 @@ uint16_t fireman_goon_throw(uint16_t object, uint16_t u)
 		action_step = OBJECT(object)->action_step;
 		OBJECT(object)->action_step = action_step + 1u;
 		command = 0x6100u;
-		vector_queue_sound(command);
+		vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 		return u;
 	}
 	throws_left = OBJECT(object)->fireman_goon.throws_left;
@@ -213,7 +214,7 @@ uint16_t fireman_goon_throw(uint16_t object, uint16_t u)
 	action_step = OBJECT(object)->action_step;
 	OBJECT(object)->action_step = action_step + 1u;
 	command = 0x6100u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	return u;
 }
 

@@ -1,0 +1,10 @@
+# The Japanese sound program's own sound_symbols.txt lines (tools/port_symbols.py --sound): a line here whose name a
+# ported line has takes its place; the others are added after the ported ones.
+
+# the songs' headers, sounds 80-AF: song_headers_by_sound (5D4C) at sound 80, as in the World program (5CB2 + 100)
+5E4C  data   song_headers  u16[48]
+
+# The FM effects: 60 in the Japanese driver (the World one's 56 and four more, 39-3C: 283C 2823 28B2 2924, which the
+# game plays: a stage's end reaches 28B2 and 2924), their handlers from entry 1 and their priorities
+109E  jumps  effect_handlers  61  first=1
+1118  data   effect_priorities  u8[60]

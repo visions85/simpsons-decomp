@@ -3,7 +3,7 @@
  *    Description: the players' scores and the high score table
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    11-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -74,9 +74,8 @@ void high_score_rank(uint16_t *p_score, uint32_t *p_in_high_scores)
 }
 
 /* Puts the initials and score at 48F0 into the high score table at place A, moving the lower ones down. */
-uint16_t insert_high_score(uint16_t place)
+void insert_high_score(uint16_t place)
 {
-	uint8_t insert_place = 0;
 	uint16_t new_entry = 0, record_place = 0;
 	uint8_t moved_place = 0, words_left = 0, words_left_2 = 0;
 	uint16_t moved_word = 0, word_place = 0, entry_word_place = 0, entry_word = 0, word_place_2 = 0;
@@ -84,26 +83,19 @@ uint16_t insert_high_score(uint16_t place)
 	new_high_score_place = place >> 8;
 	high_score_moved_place = 9u;
 	record_place = high_scores_ADDRESS + 0x48u;
-	for (;;)
+	while (new_high_score_place != high_score_moved_place)
 	{
-		insert_place = new_high_score_place;
-		if (insert_place == high_score_moved_place)
-			break;
 		moved_place = high_score_moved_place - 1u;
 		high_score_moved_place = moved_place;
 		if ((int8_t)moved_place < 0)
-		{
-			place = (place & 0xFFu) | ((uint32_t)insert_place << 8);
-			return place;
-		}
+			return;
 		high_score_words_left = 4u;
 		do
 		{
 			moved_word = mem_read16(record_place - 8u);
-			place = moved_word;
 			word_place = record_place;
 			record_place = word_place + 2u;
-			mem_write16(word_place, ((uint32_t)(moved_word >> 8) << 8) | (place & 0xFFu));
+			mem_write16(word_place, moved_word);
 			words_left = high_score_words_left;
 			high_score_words_left = words_left - 1u;
 		} while (words_left != 1u);
@@ -116,14 +108,10 @@ uint16_t insert_high_score(uint16_t place)
 		entry_word_place = new_entry;
 		new_entry = entry_word_place + 2u;
 		entry_word = mem_read16(entry_word_place);
-		place = entry_word;
-		insert_place = (uint8_t)(entry_word >> 8);
 		word_place_2 = record_place;
 		record_place = word_place_2 + 2u;
-		mem_write16(word_place_2, ((uint32_t)insert_place << 8) | (place & 0xFFu));
+		mem_write16(word_place_2, entry_word);
 		words_left_2 = high_score_words_left;
 		high_score_words_left = words_left_2 - 1u;
 	} while (words_left_2 != 1u);
-	place = (place & 0xFFu) | ((uint32_t)insert_place << 8);
-	return place;
 }

@@ -1,0 +1,18 @@
+# The test mode's coin mechanism page: the two coin slots for common credits chosen, then the two
+# independent ones again, then its exit
+700 press service 10
+900 press down1 8
+960 press down1 8
+1020 press down1 8
+1080 press down1 8
+1140 press down1 8
+1200 press down1 8
+1260 press attack1 8
+1320 press down1 8    # to the two independent coin slots
+1380 press down1 8    # to the two for common credits
+1440 press attack1 8    # taken
+1500 press up1 8    # to the two independent ones
+1560 press attack1 8    # taken again
+1620 press up1 8    # round to EXIT
+1680 press attack1 8    # the menu again
+2340 end

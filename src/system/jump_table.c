@@ -3,7 +3,7 @@
  *    Description: the fixed program's entry points for the banks (an LBRA each) and the routines the decompiler folded into them
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    22-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -25,7 +25,7 @@ uint16_t object_take_special_hit(uint16_t object, uint16_t hitter)
 	if ((OBJECT(object)->flags & 0x20u) == 0u)
 		return hitter;
 	hit = OBJECT(object)->hit;
-	if (hit < 0x11 || hit > 0x15)
+	if (hit < 0x11 || hit > 0x16)
 		return hitter;
 	state_2 = OBJECT(object)->state;
 	if ((int8_t)state_2 < 0)
@@ -61,12 +61,9 @@ uint16_t object_take_special_hit(uint16_t object, uint16_t hitter)
 
 /* Jumps to the enemies' hit check: an attack of kind 11 to 14 starts the reaction it calls for (a
    flinch, a knock-down, a spin or a knock-back). */
-void vector_enemy_take_special_hit(uint16_t object, uint16_t *p_reaction_handlers, uint32_t *p_left_caller)
+uint16_t vector_enemy_take_special_hit(uint16_t object, uint16_t object_2)
 {
-	uint16_t reaction_handlers = (uint16_t)*p_reaction_handlers;
-
-	*p_reaction_handlers = reaction_handlers;
-	enemy_check_hit(object, p_reaction_handlers, p_left_caller);
+	return enemy_check_hit(object, object_2);
 }
 
 /* Jumps to the routine that marks a gone enemy's points to be scored and frees its place by the player
@@ -134,14 +131,9 @@ void unused_vector_no_op_1(void)
 
 /* Jumps to the routine that takes gravity off the object's z speed and lands it on the floor (carry when
    it lands). */
-void vector_apply_gravity(uint16_t object, uint16_t *p_d, uint32_t *p_landed)
+uint32_t vector_apply_gravity(uint16_t object)
 {
-	uint32_t landed = *p_landed;
-	uint16_t d = 0;
-
-	*p_d = d;
-	apply_gravity(object, p_d, &landed);
-	*p_landed = landed;
+	return apply_gravity(object);
 }
 
 /* Jumps to the routine that copies the hit box record at Y into the object's attack and box fields. */
@@ -230,39 +222,27 @@ uint16_t vector_goon_start(uint16_t object)
 
 /* Jumps to the enemies' state 2: they go after a player, take a place by it and pick an action by their
    behaviour. */
-void vector_enemy_think(uint16_t object, uint16_t *p_u, uint32_t *p_left_caller)
+uint16_t vector_enemy_think(uint16_t object)
 {
-	uint16_t u = 0;
-
-	*p_u = u;
-	enemy_think(object, p_u, p_left_caller);
+	return enemy_think(object);
 }
 
 /* Jumps to the enemies' state 3: they run the action in field action. */
-void vector_enemy_act(uint16_t object, uint16_t *p_u, uint32_t *p_left_caller)
+uint16_t vector_enemy_act(uint16_t object)
 {
-	uint16_t u = 0;
-
-	*p_u = u;
-	enemy_attack(object, p_u, p_left_caller);
+	return enemy_attack(object);
 }
 
 /* Jumps to the enemies' state 4: they run the shared hit reaction in field action. */
-void vector_enemy_react(uint16_t object, uint16_t *p_u, uint32_t *p_left_caller)
+uint16_t vector_enemy_react(uint16_t object)
 {
-	uint16_t u = 0;
-
-	*p_u = u;
-	enemy_hit_reaction(object, p_u, p_left_caller);
+	return enemy_hit_reaction(object);
 }
 
 /* Jumps to the enemies' state 5: they climb or jump to the floor field blocked found. */
-void vector_enemy_climb(uint16_t object, uint16_t *p_u, uint32_t *p_left_caller)
+uint16_t vector_enemy_climb(uint16_t object)
 {
-	uint16_t u = 0;
-
-	*p_u = u;
-	enemy_climb(object, p_u, p_left_caller);
+	return enemy_climb(object);
 }
 
 /* Unused: jumps to enemy_become_goon. */
@@ -274,23 +254,7 @@ void unused_vector_enemy_become_goon(uint16_t object)
 /* Prints the BCD byte in A as two digits at the tile RAM's X in colour B, a blank for a leading 0. */
 void print_bcd_byte(uint16_t place, uint16_t value)
 {
-	uint8_t bcd_byte = 0, high_digit = 0;
-	uint8_t saved_bcd_byte = 0;
-	uint8_t high_nibble = 0;
-	uint16_t tile_place = 0;
-
-	bcd_byte = (uint8_t)(value >> 8);
-	saved_bcd_byte = bcd_byte;
-	high_nibble = (((bcd_byte >> 1) >> 1) >> 1) >> 1;
-	high_digit = high_nibble;
-	if (high_nibble == 0u)
-		high_digit = 0x10u;
-	io_write8(place - 0x2000u, (uint8_t)value);
-	tile_place = place;
-	place = tile_place + 1u;
-	io_write8(tile_place, high_digit);
-	mem_write8(place - 0x2000u, (uint8_t)value);
-	mem_write8(place, saved_bcd_byte & 0xFu);
+	sub_078F46(place, value);
 }
 
 /* Unused: jumps to fireman_goon_effect. */
@@ -300,14 +264,15 @@ void unused_vector_kind_90_effect(uint16_t object, uint8_t state)
 }
 
 /* Puts in a fireman_goon_effect object at the object's place. */
-void spawn_kind_90_effect(uint16_t object)
+uint16_t spawn_kind_90_effect(uint16_t object)
 {
 	uint32_t slot_found = 0;
-	uint16_t ignored16 = 0, ignored16_2 = 0, record = 0;
+	uint16_t ignored16 = 0, record = 0, u = 0;
 
 	leftover_y = fireman_goon_effect_child_ADDRESS;
 	record = fireman_goon_effect_child_ADDRESS;
-	spawn_child_object(object, record, &ignored16, &ignored16_2, &slot_found);
+	spawn_child_object(object, record, &u, &ignored16, &slot_found);
+	return u;
 }
 
 /* Jumps to enemy_hurt_become_goon. */
@@ -318,18 +283,18 @@ uint16_t vector_enemy_hurt_become_goon(uint16_t object)
 
 /* Jumps to the plain goon's setup (object_setup_07F1A8, kind 80): facing left, after the nearest player,
    the goon's behaviour and its retarget time. */
-void vector_goon_setup(uint16_t object)
+uint16_t vector_goon_setup(uint16_t object)
 {
-	enemy_goon_set_up(object);
+	return enemy_goon_set_up(object);
 }
 
 /* Runs the enemy's shared hit reaction by field action; then, while work RAM 48B8 is under 0500, sends
    it into the pit reaction when there is no floor under it, else stops it at the walls. */
-void enemy_react_with_pits(uint16_t object)
+uint16_t enemy_react_with_pits(uint16_t object)
 {
 	uint32_t negative = 0;
 	uint8_t action_step = 0, floor_cell = 0;
-	uint16_t floor_probe = 0, ignored16 = 0;
+	uint16_t floor_probe = 0, u = 0;
 	uint32_t left_caller = 0;
 	uint8_t action_2 = 0;
 	uint16_t action = 0, cemetery_position = 0;
@@ -339,56 +304,59 @@ void enemy_react_with_pits(uint16_t object)
 	switch ((int8_t)(uint8_t)((uint32_t)(action >> 8) << 1))
 	{
 	case 0:
-		enemy_flinch_from_behind(object, action_step, &ignored16, &left_caller);
+		enemy_flinch_from_behind(object, action_step, &u, &left_caller);
 		break;
 	case 2:
-		enemy_flinch_kind_12(object, action_step, &ignored16, &left_caller);
+		enemy_flinch_kind_12(object, action_step, &u, &left_caller);
 		break;
 	case 4:
-		enemy_knocked_forward(object, action_step, &ignored16, &left_caller);
+		enemy_knocked_far_forward(object, action_step, &u, &left_caller);
 		break;
 	case 6:
-		enemy_knocked_back(object, action_step, &ignored16, &left_caller);
+		enemy_knocked_far_back(object, action_step, &u, &left_caller);
 		break;
 	case 8:
-		enemy_get_up(object, action_step, &ignored16, &left_caller);
+		enemy_get_up(object, action_step, &u, &left_caller);
 		break;
 	case 10:
-		enemy_die(object, action_step, &ignored16, &left_caller);
+		enemy_die(object, action_step, &u, &left_caller);
 		break;
 	case 12:
-		enemy_drop(object, action_step, &ignored16, &left_caller);
+		enemy_drop(object, action_step, &u, &left_caller);
 		break;
 	case 14:
-		enemy_sent_flying(object, action_step, &ignored16, &left_caller);
+		enemy_sent_flying(object, action_step, &u, &left_caller);
 		break;
 	case 16:
-		enemy_spin_backward(object, action_step, &ignored16, &left_caller);
+		enemy_spin_backward(object, action_step, &u, &left_caller);
 		break;
 	case 18:
-		enemy_flinch_kind_11(object, action_step, &ignored16, &left_caller);
+		enemy_flinch_kind_11(object, action_step, &u, &left_caller);
 		break;
 	case 20:
-		enemy_defeated_forward(object, action_step, &ignored16, &left_caller);
+		enemy_defeated_forward(object, action_step, &u, &left_caller);
 		break;
 	case 22:
-		enemy_defeated_backward(object, action_step, &ignored16, &left_caller);
+		enemy_defeated_backward(object, action_step, &u, &left_caller);
 		break;
 	case 24:
-		enemy_pit(object, action_step, &ignored16, &left_caller);
+		enemy_pit(object, action_step, &u, &left_caller);
+		break;
+	case 26:
+		enemy_knocked_forward(object, action_step, &u, &left_caller);
+		break;
+	case 28:
+		enemy_knocked_back(object, action_step, &u, &left_caller);
 		break;
 	}
 	if (left_caller != 0u)
-		return;
+		return u;
 	cemetery_position = cemetery_scroll;
 	if (cemetery_position >= 0x500u)
-	{
-		check_floor(object, ignored16);
-		return;
-	}
+		return check_floor(object, u);
 	action_2 = OBJECT(object)->action;
 	if (action_2 == 0xCu)
-		return;
+		return u;
 	floor_probe = 0u;
 	floor_at_offset(object, &floor_probe, &negative);
 	floor_cell = (uint8_t)(floor_probe >> 8);
@@ -397,54 +365,26 @@ void enemy_react_with_pits(uint16_t object)
 		OBJECT(object)->action = 0xCu;
 		OBJECT(object)->action_step = 0u;
 	}
+	return u;
 }
 
 /* Clears the 6 objects of list 2 (4D40), all but the ones lending their sprites (flags 1), keeping their
    sprite slots. */
 uint16_t clear_child_objects(void)
 {
-	uint8_t clear_value = 0, clear_value_high = 0;
 	uint16_t object_place = 0;
-	uint8_t saved_sprites_high = 0, saved_sprites_low = 0;
-	uint8_t object_words_left_was = 0, objects_left_was = 0;
-	uint16_t kept_sprites = 0, cleared_word_place = 0;
 
 	object_place = OBJECT_ADDRESS(8);
 	cleared_objects_left = 6u;
-	do
-	{
-		if (mem_read8(object_place) != 1u)
-		{
-			cleared_object_words_left = 0x30u;
-			kept_sprites = mem_read16(object_place + 0x59u);
-			saved_sprites_high = kept_sprites >> 8;
-			saved_sprites_low = kept_sprites;
-			clear_value = 0u;
-			clear_value_high = 0u;
-			do
-			{
-				cleared_word_place = object_place;
-				object_place = cleared_word_place + 2u;
-				mem_write16(cleared_word_place, (uint32_t)clear_value_high << 8);
-				object_words_left_was = cleared_object_words_left;
-				cleared_object_words_left = object_words_left_was - 1u;
-			} while (object_words_left_was != 1u);
-			mem_write16(object_place - 7u, ((uint32_t)saved_sprites_high << 8) | saved_sprites_low);
-		}
-		else
-			object_place += 0x60u;
-		objects_left_was = cleared_objects_left;
-		cleared_objects_left = objects_left_was - 1u;
-	} while (objects_left_was != 1u);
-	return object_place;
+	return sub_0790E2(object_place);
 }
 
 /* Runs the enemy's shared hit reaction by field action; then, for the actions under 0A, stops it at the
    walls. */
-void enemy_react_with_walls(uint16_t object)
+uint16_t enemy_react_with_walls(uint16_t object)
 {
 	uint8_t action_step = 0;
-	uint16_t ignored16 = 0;
+	uint16_t u = 0;
 	uint32_t left_caller = 0;
 	uint8_t action_2 = 0;
 	uint16_t action = 0;
@@ -454,63 +394,63 @@ void enemy_react_with_walls(uint16_t object)
 	switch ((int8_t)(uint8_t)((uint32_t)(action >> 8) << 1))
 	{
 	case 0:
-		enemy_flinch_from_behind(object, action_step, &ignored16, &left_caller);
+		enemy_flinch_from_behind(object, action_step, &u, &left_caller);
 		break;
 	case 2:
-		enemy_flinch_kind_12(object, action_step, &ignored16, &left_caller);
+		enemy_flinch_kind_12(object, action_step, &u, &left_caller);
 		break;
 	case 4:
-		enemy_knocked_forward(object, action_step, &ignored16, &left_caller);
+		enemy_knocked_far_forward(object, action_step, &u, &left_caller);
 		break;
 	case 6:
-		enemy_knocked_back(object, action_step, &ignored16, &left_caller);
+		enemy_knocked_far_back(object, action_step, &u, &left_caller);
 		break;
 	case 8:
-		enemy_get_up(object, action_step, &ignored16, &left_caller);
+		enemy_get_up(object, action_step, &u, &left_caller);
 		break;
 	case 10:
-		enemy_die(object, action_step, &ignored16, &left_caller);
+		enemy_die(object, action_step, &u, &left_caller);
 		break;
 	case 12:
-		enemy_drop(object, action_step, &ignored16, &left_caller);
+		enemy_drop(object, action_step, &u, &left_caller);
 		break;
 	case 14:
-		enemy_sent_flying(object, action_step, &ignored16, &left_caller);
+		enemy_sent_flying(object, action_step, &u, &left_caller);
 		break;
 	case 16:
-		enemy_spin_backward(object, action_step, &ignored16, &left_caller);
+		enemy_spin_backward(object, action_step, &u, &left_caller);
 		break;
 	case 18:
-		enemy_flinch_kind_11(object, action_step, &ignored16, &left_caller);
+		enemy_flinch_kind_11(object, action_step, &u, &left_caller);
 		break;
 	case 20:
-		enemy_defeated_forward(object, action_step, &ignored16, &left_caller);
+		enemy_defeated_forward(object, action_step, &u, &left_caller);
 		break;
 	case 22:
-		enemy_defeated_backward(object, action_step, &ignored16, &left_caller);
+		enemy_defeated_backward(object, action_step, &u, &left_caller);
 		break;
 	case 24:
-		enemy_pit(object, action_step, &ignored16, &left_caller);
+		enemy_pit(object, action_step, &u, &left_caller);
+		break;
+	case 26:
+		enemy_knocked_forward(object, action_step, &u, &left_caller);
+		break;
+	case 28:
+		enemy_knocked_back(object, action_step, &u, &left_caller);
 		break;
 	}
 	if (left_caller != 0u)
-		return;
+		return u;
 	action_2 = OBJECT(object)->action;
 	if (action_2 < 0xAu)
-	{
-		check_floor(object, ignored16);
-		return;
-	}
+		return check_floor(object, u);
+	return u;
 }
 
 /* Jumps to ask_sound_cpu_check. */
-void vector_ask_sound_cpu_check(uint16_t *p_x, uint16_t *p_d)
+uint16_t vector_ask_sound_cpu_check(void)
 {
-	uint16_t d = 0, x = 0;
-
-	*p_x = x;
-	*p_d = d;
-	ask_sound_cpu_check(p_x, p_d);
+	return ask_sound_cpu_check();
 }
 
 /* Asks the Z80 to check the K053260's sample ROMs (command FE88), without waiting. */
@@ -526,25 +466,39 @@ uint16_t start_sample_rom_check(void)
 }
 
 /* Asks the Z80 for the check of the sample ROM 1F (commands F585 and F484), waiting for each answer. */
-void check_sample_rom_1f(void)
+uint16_t check_sample_rom_1f(void)
 {
-	uint16_t command = 0;
+	uint8_t a = 0;
+	uint16_t d = 0;
+	uint8_t stack = 0;
 
-	command = 0xF585u;
-	send_sound_command_and_wait(command);
-	command = 0xF484u;
-	send_sound_command_and_wait(command);
+	d = 0xF585u;
+	d = send_sound_command_and_wait(d);
+	a = (uint8_t)(d >> 8);
+	stack = a;
+	d = 0xF484u;
+	d = send_sound_command_and_wait(d);
+	a = (uint8_t)(d >> 8);
+	d = ((uint32_t)stack << 8) | a;
+	return d;
 }
 
 /* Asks the Z80 for the check of the sample ROM 1D (commands F787 and F686), waiting for each answer. */
-void check_sample_rom_1d(void)
+uint16_t check_sample_rom_1d(void)
 {
-	uint16_t command = 0;
+	uint8_t a = 0;
+	uint16_t d = 0;
+	uint8_t stack = 0;
 
-	command = 0xF787u;
-	send_sound_command_and_wait(command);
-	command = 0xF686u;
-	send_sound_command_and_wait(command);
+	d = 0xF787u;
+	d = send_sound_command_and_wait(d);
+	a = (uint8_t)(d >> 8);
+	stack = a;
+	d = 0xF686u;
+	d = send_sound_command_and_wait(d);
+	a = (uint8_t)(d >> 8);
+	d = ((uint32_t)stack << 8) | a;
+	return d;
 }
 
 /* Sets Z when the Z80 has answered start_sample_rom_check (88 in 1FC7). */
@@ -823,6 +777,12 @@ uint32_t vector_check_landing(uint16_t object)
 	return land_if_falling(object);
 }
 
+/* Jumps to print_big_digit. */
+void vector_print_big_digit(uint16_t x, uint16_t d)
+{
+	print_big_digit(x, d);
+}
+
 /* Unused: jumps to unused_take_floor_priority. */
 void unused_vector_take_floor_priority(uint16_t object)
 {
@@ -831,9 +791,9 @@ void unused_vector_take_floor_priority(uint16_t object)
 
 /* Jumps to the routine that sets the object's x and y speeds from a direction (A) at the walk's speed
    (sines_20). */
-void vector_set_walk_speed_by_direction(uint16_t object, uint16_t heading)
+uint16_t vector_set_walk_speed_by_direction(uint16_t object, uint16_t u, uint16_t heading)
 {
-	set_walk_speeds_from_direction(object, 0u, heading);
+	return set_walk_speeds_from_direction(object, u, heading);
 }
 
 /* Unused: does nothing. */
@@ -853,7 +813,7 @@ uint16_t vector_direction_to_offset(uint16_t object, uint16_t other, uint16_t x_
 void check_hits_with_enemies(uint16_t object)
 {
 	uint32_t carry = 0;
-	uint16_t ignored16 = 0, object_2 = 0;
+	uint16_t object_2 = 0;
 	uint8_t enemies_left_was = 0;
 
 	OBJECT(object)->flags &= 0xDFu;
@@ -864,7 +824,7 @@ void check_hits_with_enemies(uint16_t object)
 	{
 		if ((OBJECT(object_2)->flags & 0x40u) != 0u)
 		{
-			boxes_overlap(object, object_2, &ignored16, &carry);
+			carry = boxes_overlap(object, object_2);
 			if (carry)
 				trade_hits(object, object_2);
 		}
@@ -898,9 +858,18 @@ void vector_find_free_slot(uint16_t list_number, uint16_t *p_u, uint32_t *p_slot
 }
 
 /* Jumps to queue_sound. */
-uint32_t vector_queue_sound(uint16_t command)
+void vector_queue_sound(uint16_t command, uint32_t *p_zero, uint32_t *p_negative, uint32_t *p_overflow, uint32_t *p_carry)
 {
-	return queue_sound(command);
+	uint32_t zero = *p_zero;
+	uint32_t negative = *p_negative;
+	uint32_t overflow = *p_overflow;
+	uint32_t carry = *p_carry;
+
+	queue_sound(command, &zero, &negative, &overflow, &carry);
+	*p_zero = zero;
+	*p_negative = negative;
+	*p_overflow = overflow;
+	*p_carry = carry;
 }
 
 /* Removes the object when its x is outside 0040-01BF; carry while it is inside. */
@@ -991,9 +960,9 @@ void find_nearest_player(uint16_t object, uint16_t *p_nearest, uint16_t *p_neare
 }
 
 /* Jumps to queue_sound_unless_attract. */
-uint32_t vector_queue_sound_unless_attract(uint16_t command)
+void vector_queue_sound_unless_attract(uint16_t command)
 {
-	return queue_sound_unless_attract(command);
+	queue_sound_unless_attract(command);
 }
 
 /* Jumps to clear_objects. */
@@ -1031,19 +1000,17 @@ void vector_clear_layer_b(void)
 }
 
 /* Jumps to clear_text_layer. */
-void vector_clear_text_layer(uint16_t *p_x, uint16_t *p_d)
+uint16_t vector_clear_text_layer(void)
 {
-	uint16_t d = 0, x = 0;
-
-	*p_x = x;
-	*p_d = d;
-	clear_text_layer(p_x, p_d);
+	return clear_text_layer();
 }
 
 /* Jumps to queue_sound_always. */
 void vector_queue_sound_always(uint16_t command)
 {
-	queue_sound_always(command);
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
+
+	queue_sound_always(command, &zero, &negative, &overflow, &carry);
 }
 
 /* Jumps to insert_high_score. */
@@ -1064,9 +1031,9 @@ uint16_t vector_high_score_rank(uint16_t score)
 /* Prints the BCD word in D as four digits at the tile RAM's X, blanks for the leading zeros. */
 void print_bcd_word(uint16_t place, uint16_t value)
 {
-	uint8_t digit = 0, digit_2 = 0, digit_3 = 0, high_byte = 0, low_byte = 0;
+	uint8_t a = 0, digit = 0, digit_3 = 0, high_byte = 0, low_byte = 0;
 	uint8_t high_digits = 0, low_digits = 0;
-	uint8_t nibble = 0, nibble_2 = 0, nibble_3 = 0;
+	uint8_t nibble = 0, nibble_3 = 0;
 	uint16_t tile_place = 0, tile_place_2 = 0, tile_place_3 = 0;
 
 	high_byte = (uint8_t)(value >> 8);
@@ -1079,14 +1046,15 @@ void print_bcd_word(uint16_t place, uint16_t value)
 	tile_place = place;
 	place = tile_place + 1u;
 	mem_write8(tile_place, digit);
-	nibble_2 = high_digits & 0xFu;
-	digit_2 = nibble_2;
-	if (nibble_2 == 0u)
-		digit_2 = 0x10u;
+	a = high_digits;
+	if (high_digits != 0u)
+		a &= 0xFu;
+	else
+		a = 0x10u;
 	mem_write8(place - 0x2000u, 0u);
 	tile_place_2 = place;
 	place = tile_place_2 + 1u;
-	mem_write8(tile_place_2, digit_2);
+	mem_write8(tile_place_2, a);
 	low_byte = (uint8_t)value;
 	low_digits = low_byte;
 	nibble_3 = (((low_byte >> 1) >> 1) >> 1) >> 1;
@@ -1175,19 +1143,16 @@ void vector_erase_text(uint16_t text)
 
 /* The enemies' hit check: an attack of kind 11 to 14 starts the reaction it calls for, or the defeat
    when the enemy's vitality is gone. */
-uint32_t enemy_take_special_hit_or_fall(uint16_t object)
+uint16_t enemy_take_special_hit_or_fall(uint16_t object, uint16_t object_2)
 {
 	uint8_t action = 0;
-	uint16_t ignored16 = 0;
+	uint16_t u = 0;
 	uint32_t left_caller = 0;
 	uint8_t vitality = 0, hit_from_behind = 0, hit = 0;
 
-	enemy_take_hit(object, &ignored16, &left_caller);
+	enemy_take_hit(object, &object_2, &left_caller);
 	if (left_caller != 0u)
-	{
-		left_caller = 0u;
-		return left_caller;
-	}
+		return object_2;
 	vitality = OBJECT(object)->vitality;
 	if (vitality == 0u)
 	{
@@ -1198,21 +1163,25 @@ uint32_t enemy_take_special_hit_or_fall(uint16_t object)
 			action = 0xAu;
 		OBJECT(object)->action = action;
 		OBJECT(object)->action_step = 0u;
-		return left_caller;
+		return object_2;
 	}
+	u = enemy_hit_kind_reactions_ADDRESS;
 	hit = OBJECT(object)->hit;
 	switch ((int8_t)(uint8_t)((hit - 0x11u) << 1))
 	{
 	case 0:
 	case 2:
 		enemy_react_to_hit(object);
-		return left_caller;
+		return u;
 	case 4:
 		enemy_react_sent_flying(object);
-		return left_caller;
+		return u;
 	case 6:
 		enemy_react_knocked_down(object);
-		return left_caller;
+		return u;
+	case 8:
+		sub_07CD26(object);
+		return u;
 	}
 	unreachable();
 }
@@ -1314,10 +1283,10 @@ void vector_set_scroll_y(uint16_t scroll_y)
 }
 
 /* Prints the text at U (an address, its characters, '/' a new address, ' */
-void print_big_text(uint16_t text, uint16_t colour)
+uint16_t print_big_text(uint16_t text, uint16_t colour)
 {
 	uint8_t attribute = 0, character = 0;
-	uint16_t place = 0;
+	uint16_t d = 0, x = 0;
 	uint16_t place_source = 0, character_source = 0;
 
 	attribute = (uint8_t)(colour >> 8);
@@ -1326,30 +1295,22 @@ void print_big_text(uint16_t text, uint16_t colour)
 	{
 		place_source = text;
 		text = place_source + 2u;
-		place = mem_read16(place_source);
+		x = mem_read16(place_source);
 		for (;;)
 		{
 			character_source = text;
 			text = character_source + 1u;
 			character = mem_read8(character_source);
 			if (character == 0x23u)
-				return;
+				return text;
 			if (character == 0x2Fu)
 				break;
-			character = ((character - 0x30u) << 1) << 1;
-			mem_write8(place - 0x2000u, attribute);
-			mem_write8(place, character);
-			character++;
-			mem_write8(place - 0x1FFFu, attribute);
-			mem_write8(place + 1u, character);
-			character++;
-			mem_write8(place - 0x1FC0u, attribute);
-			mem_write8(place + 0x40u, character);
-			mem_write8(place - 0x1FBFu, attribute);
-			mem_write8(place + 0x41u, character + 1u);
-			place += 2u;
+			d = ((uint32_t)attribute << 8) | character;
+			print_big_digit(x, d);
+			x += 2u;
 		}
 	}
+	unreachable();
 }
 
 /* Blanks a text that print_big_text printed, 2 x 2 tiles a character. */

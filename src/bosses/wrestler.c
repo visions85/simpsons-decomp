@@ -3,7 +3,7 @@
  *    Description: stage 1's boss, the wrestler
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    11-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -140,6 +140,7 @@ void wrestler_beaten(uint16_t object, uint8_t d)
 /* The wrestler beaten: waits, then a palette flash and a sound (6700). */
 void wrestler_beaten_wait(uint16_t object, uint16_t palette_job)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0, palette_effect_number = 0;
 	uint8_t action_step = 0, action = 0;
 
@@ -151,7 +152,7 @@ void wrestler_beaten_wait(uint16_t object, uint16_t palette_job)
 	palette_effect_number = 0x20u;
 	vector_palette_request(palette_job, palette_effect_number);
 	command = 0x6700u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	action = OBJECT(object)->action;
 	OBJECT(object)->action = action + 1u;
 }
@@ -177,7 +178,7 @@ void wrestler_blink_out(uint16_t object, uint8_t d, uint32_t carry)
 	if (action_step_2 == 0x40u)
 	{
 		points = OBJECT(object)->points;
-		OBJECT(object)->points = points | 0x81u;
+		OBJECT(object)->points = points | 0x86u;
 		OBJECT(object)->flags = 0u;
 		partner = OBJECT(object)->wrestler.partner;
 		partner_object = partner;
@@ -320,11 +321,11 @@ void wrestler_knocked_down(uint16_t object, uint8_t d)
 void wrestler_fall(uint16_t object)
 {
 	uint32_t landed = 0;
-	uint16_t animation_number = 0, command = 0, ignored16 = 0, partner_object = 0;
+	uint16_t animation_number = 0, command = 0, partner_object = 0;
 	uint8_t vitality = 0, shadow_player = 0, action = 0;
 	uint16_t partner = 0, hit_by = 0;
 
-	vector_apply_gravity(object, &ignored16, &landed);
+	landed = vector_apply_gravity(object);
 	if (landed == 0u)
 		return;
 	OBJECT(object)->x_speed = 0;
@@ -529,9 +530,9 @@ void wrestler_flinch_wait(uint16_t object)
 void wrestler_flinch_land(uint16_t object)
 {
 	uint32_t landed = 0;
-	uint16_t box_end = 0, ignored16 = 0;
+	uint16_t box_end = 0;
 
-	vector_apply_gravity(object, &ignored16, &landed);
+	landed = vector_apply_gravity(object);
 	if (landed == 0u)
 		return;
 	box_end = wrestler_stand(object);
@@ -689,7 +690,6 @@ void wrestler_put_in(uint16_t object)
 	OBJECT(object)->z = entrance_z;
 	OBJECT(object)->z_speed = -0x100;
 	OBJECT(object)->vitality = 0xC0u;
-	OBJECT(object)->wrestler.last_health = 0xC0u;
 	boss_arrived++;
 	slot_list = 2u;
 	vector_find_free_slot(slot_list, &partner_object, &carry);
@@ -741,7 +741,7 @@ void wrestler_entrance_drop(uint16_t object)
 /* The wrestler's entrance: a palette flash, a sound (6700) and a pose. */
 void wrestler_entrance_pose(uint16_t object, uint16_t palette_job)
 {
-	uint32_t carry = 0;
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t animation_number = 0, command = 0, palette_effect_number = 0;
 	uint8_t action_step = 0, action = 0;
 
@@ -753,7 +753,7 @@ void wrestler_entrance_pose(uint16_t object, uint16_t palette_job)
 	palette_effect_number = 0xCu;
 	vector_palette_request(palette_job, palette_effect_number);
 	command = 0x6700u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	animation_number = 0xF00u;
 	wrestler_set_animation(object, &animation_number, &carry);
 	OBJECT(object)->action_step = 0x40u;
@@ -782,11 +782,11 @@ void wrestler_entrance_step_out(uint16_t object)
 /* The wrestler's entrance: lands shaking the screen, with a thud (6400). */
 void wrestler_entrance_land(uint16_t object, uint16_t palette_job)
 {
-	uint32_t landed = 0;
-	uint16_t animation_number = 0, command = 0, ignored16 = 0, palette_effect_number = 0;
+	uint32_t zero = 0, negative = 0, overflow = 0, landed = 0;
+	uint16_t animation_number = 0, command = 0, palette_effect_number = 0;
 	uint8_t action = 0;
 
-	vector_apply_gravity(object, &ignored16, &landed);
+	landed = vector_apply_gravity(object);
 	if (landed == 0u)
 		return;
 	palette_request_kind = 2u;
@@ -797,7 +797,7 @@ void wrestler_entrance_land(uint16_t object, uint16_t palette_job)
 	vector_palette_request(palette_job, palette_effect_number);
 	screen_shake_on = 1u;
 	command = 0x6400u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &landed);
 	OBJECT(object)->y_speed = 0;
 	animation_number = 0xB00u;
 	wrestler_set_animation(object, &animation_number, &landed);
@@ -826,7 +826,7 @@ void wrestler_entrance_stand(uint16_t object)
 /* The wrestler's entrance: shouts (3F2D) with its taunt. */
 void wrestler_entrance_shout(uint16_t object)
 {
-	uint32_t carry = 0;
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t animation_number = 0, command = 0;
 	uint8_t animation_flags = 0, action = 0;
 
@@ -834,7 +834,7 @@ void wrestler_entrance_shout(uint16_t object)
 	if ((animation_flags & 1u) == 0u)
 		return;
 	command = 0x3F2Du;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	OBJECT(object)->flags = 0xC0u;
 	animation_number = 0xA00u;
 	wrestler_set_animation(object, &animation_number, &carry);
@@ -1024,7 +1024,6 @@ void wrestler_punch_wind_up(uint16_t object)
 	}
 	animation_number = 0x200u;
 	wrestler_set_animation(object, &animation_number, &carry);
-	OBJECT(object)->flags |= 4u;
 	action = OBJECT(object)->action;
 	OBJECT(object)->action = action + 1u;
 }
@@ -1348,10 +1347,10 @@ void wrestler_jump(uint16_t object, uint8_t d)
 void wrestler_jump_rise(uint16_t object)
 {
 	uint32_t carry = 0;
-	uint16_t animation_number = 0, ignored16 = 0;
+	uint16_t animation_number = 0;
 	uint8_t z_speed = 0, action = 0;
 
-	vector_apply_gravity(object, &ignored16, &carry);
+	vector_apply_gravity(object);
 	z_speed = (uint8_t)(OBJECT(object)->z_speed >> 8u);
 	if (z_speed != 0u)
 		return;
@@ -1364,17 +1363,17 @@ void wrestler_jump_rise(uint16_t object)
 /* The wrestler jumps: lands shaking the screen (6400), hitting around it. */
 void wrestler_jump_land(uint16_t object)
 {
-	uint32_t landed = 0;
-	uint16_t box_number = 0, command = 0, ignored16 = 0;
+	uint32_t zero = 0, negative = 0, overflow = 0, landed = 0;
+	uint16_t box_number = 0, command = 0;
 	uint8_t action = 0;
 
-	vector_apply_gravity(object, &ignored16, &landed);
+	landed = vector_apply_gravity(object);
 	if (landed == 0u)
 		return;
 	OBJECT(object)->flags |= 0x40u;
 	screen_shake_on = 1u;
 	command = 0x6400u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &landed);
 	OBJECT(object)->flags |= 0x40u;
 	box_number = 0x300u;
 	wrestler_set_hit_box(object, box_number);
@@ -1636,9 +1635,9 @@ uint16_t wrestler_check_hit(uint16_t object, uint8_t state)
 void wrestler_approach(uint16_t object, uint16_t *p_object_2, uint32_t *p_carry)
 {
 	uint32_t carry = *p_carry;
-	uint8_t jump_chance = 0, leap_speed_high = 0, leap_speed_low = 0;
+	uint8_t a = 0, leap_speed_high = 0, leap_speed_low = 0;
 	uint16_t animation_number = 0, chance_table = 0, target = 0;
-	uint8_t attributes = 0, attributes_2 = 0, state = 0, last_health = 0, vitality = 0, vitality_2 = 0, attributes_3 = 0;
+	uint8_t attributes = 0, attributes_2 = 0, state = 0, attributes_3 = 0;
 	uint16_t walk_target = 0, own_x = 0, target_x = 0, attack_target = 0;
 
 	walk_target = OBJECT(object)->wrestler.target;
@@ -1692,28 +1691,22 @@ void wrestler_approach(uint16_t object, uint16_t *p_object_2, uint32_t *p_carry)
 	chance_table = wrestler_quick_attack_chances_by_players_ADDRESS;
 	if (wrestler_quick_attack_chances_by_players[(int8_t)((uint8_t)(player_count - 1u))] <= random_number)
 	{
-		last_health = OBJECT(object)->wrestler.last_health;
-		vitality = OBJECT(object)->vitality;
-		if ((uint8_t)(last_health - vitality) < 0xCu)
-		{
-			OBJECT(object)->state = 2u;
-			OBJECT(object)->action = 0u;
-			OBJECT(object)->action_step = 0x20u;
-			carry = 1u;
-			*p_object_2 = chance_table;
-			*p_carry = carry;
-			return;
-		}
+		OBJECT(object)->state = 2u;
+		OBJECT(object)->action = 0u;
+		OBJECT(object)->action_step = 0x20u;
+		carry = 1u;
+		*p_object_2 = chance_table;
+		*p_carry = carry;
+		return;
 	}
-	vitality_2 = OBJECT(object)->vitality;
-	OBJECT(object)->wrestler.last_health = vitality_2;
 	carry = wrestler_surrounded(object);
 	if (carry)
 	{
 		chance_table = wrestler_guard_chances_by_players_ADDRESS;
-		if (random_number < wrestler_guard_chances_by_players[(int8_t)((uint8_t)(player_count - 1u))])
+		a = wrestler_guard_chances_by_players[(int8_t)((uint8_t)(player_count - 1u))];
+		attack_roll = random_number + (uint8_t)frame_count;
+		if (attack_roll < a)
 		{
-			OBJECT(object)->flags |= 4u;
 			OBJECT(object)->action_step = 0x40u;
 			OBJECT(object)->state = 3u;
 			OBJECT(object)->action = 0u;
@@ -1727,9 +1720,9 @@ void wrestler_approach(uint16_t object, uint16_t *p_object_2, uint32_t *p_carry)
 		}
 	}
 	chance_table = wrestler_jump_chances_by_rank_ADDRESS;
-	jump_chance = wrestler_jump_chances_by_rank[rank >> 1];
-	attack_roll = random_number + (uint8_t)frame_count;
-	if (jump_chance <= attack_roll)
+	a = wrestler_jump_chances_by_rank[(int8_t)((uint8_t)(player_count - 1u))];
+	attack_roll = random_number * 2u;
+	if (a <= attack_roll)
 	{
 		OBJECT(object)->state = 2u;
 		OBJECT(object)->action = 0u;
@@ -1986,7 +1979,7 @@ uint16_t wrestler_stand(uint16_t object)
 
 	look_numbers = 0x100u;
 	wrestler_set_animation(object, &look_numbers, &carry);
-	OBJECT(object)->flags = (OBJECT(object)->flags | 0x40u) & ~4u;
+	OBJECT(object)->flags |= 0x40u;
 	look_numbers &= 0xFFu;
 	box_end = wrestler_set_hit_box(object, look_numbers);
 	OBJECT(object)->state = 1u;
@@ -1998,11 +1991,11 @@ uint16_t wrestler_stand(uint16_t object)
 /* The wrestler has no target left: laughs (6800) and waits. */
 uint32_t wrestler_go_idle(uint16_t object)
 {
-	uint32_t carry = 0;
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t animation_number = 0, command = 0;
 
 	command = 0x6800u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	OBJECT(object)->state = 6u;
 	OBJECT(object)->action = 0u;
 	animation_number = 0x100u;
@@ -2015,7 +2008,7 @@ uint32_t wrestler_go_idle(uint16_t object)
    knocked down, else it flinches. */
 uint16_t wrestler_take_hit(uint16_t object)
 {
-	uint32_t carry = 0;
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t animation_number = 0, box_number = 0, command = 0, d = 0, object_2 = 0, palette_effect_number = 0;
 	uint8_t vitality = 0, hit = 0, hits = 0, hits_2 = 0, direction = 0;
 	uint16_t hit_by = 0;
@@ -2032,7 +2025,7 @@ uint16_t wrestler_take_hit(uint16_t object)
 	palette_effect_number = 2u;
 	vector_palette_request(object_2, palette_effect_number);
 	command = 0x6600u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	box_number = 0u;
 	wrestler_set_hit_box(object, box_number);
 	vitality = OBJECT(object)->vitality;
@@ -2060,7 +2053,7 @@ uint16_t wrestler_take_hit(uint16_t object)
 			}
 		}
 		command = 0x6900u;
-		vector_queue_sound(command);
+		vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	}
 	OBJECT(object)->wrestler.hits = 0u;
 	animation_number = 0x400u;

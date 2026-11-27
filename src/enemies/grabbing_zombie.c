@@ -3,7 +3,7 @@
  *    Description: stage 3's zombie that takes hold of the players (type 14, action 31)
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    11-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -13,9 +13,9 @@
 
 /* Sets the grabbing zombie up with its behaviour grabbing_zombie_behaviour, turned to its player: state
    0 joins the fight at once, the others stay hidden for their way out. */
-void grabbing_zombie_setup(uint16_t object)
+uint16_t grabbing_zombie_setup(uint16_t object)
 {
-	uint16_t nearest_player = 0, setup = 0;
+	uint16_t nearest_player = 0, setup = 0, u = 0;
 	uint8_t parameter = 0, state = 0;
 
 	setup = grabbing_zombie_object_setup_ADDRESS;
@@ -24,47 +24,53 @@ void grabbing_zombie_setup(uint16_t object)
 	vector_measure_target(object, nearest_player);
 	OBJECT(object)->grabbing_zombie.frame_sound = 0x5100u;
 	OBJECT(object)->grabbing_zombie.vanishes = 1u;
-	OBJECT(object)->behaviour = 0x7A88u;
+	u = 0x7AA9u;
+	OBJECT(object)->behaviour = 0x7AA9u;
 	OBJECT(object)->retarget_time = 0x10u;
 	parameter = OBJECT(object)->parameter;
 	if (parameter == 0u)
 	{
 		OBJECT(object)->parameter = 0u;
 		OBJECT(object)->state = 2u;
-		return;
+		return u;
 	}
 	OBJECT(object)->flags = 4u;
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;
+	return u;
 }
 
 /* The grabbing zombie's way out of the ground, by field 29. */
-void grabbing_zombie_come_out(uint16_t object)
+uint16_t grabbing_zombie_come_out(uint16_t object)
 {
+	uint16_t u = 0;
 	uint8_t action_step = 0;
 
+	u = grabbing_zombie_come_out_table_ADDRESS;
 	action_step = OBJECT(object)->action_step;
 	switch ((int8_t)(uint8_t)((uint32_t)action_step << 1))
 	{
 	case 0:
-		grabbing_zombie_place(object);
-		return;
+		return grabbing_zombie_place(object);
 	case 2:
 		grabbing_zombie_rise(object);
-		return;
+		return u;
 	case 4:
 		grabbing_zombie_join_fight(object);
-		return;
+		return u;
 	}
+	unreachable();
 }
 
 /* Shows the zombie's hand coming out at its place from kind_97_entrances, for its wait. */
-void grabbing_zombie_place(uint16_t object)
+uint16_t grabbing_zombie_place(uint16_t object)
 {
+	uint16_t u = 0;
 	uint8_t parameter = 0, action_step = 0;
 	uint16_t wait = 0, start_x = 0;
 
 	OBJECT(object)->flags = 0x80u;
+	u = kind_97_entrances_ADDRESS;
 	parameter = OBJECT(object)->parameter;
 	wait = (((uint32_t)kind_97_entrances[(int8_t)((uint32_t)parameter << 1) / 2].wait << 8u) | kind_97_entrances[(int8_t)((uint32_t)parameter << 1) / 2].x);
 	OBJECT(object)->timer = wait >> 8;
@@ -73,11 +79,13 @@ void grabbing_zombie_place(uint16_t object)
 	OBJECT(object)->animation = 0x90u;
 	action_step = OBJECT(object)->action_step;
 	OBJECT(object)->action_step = action_step + 1u;
+	return u;
 }
 
 /* Counts the wait down, then plays the zombie climbing out, with a sound. */
 void grabbing_zombie_rise(uint16_t object)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 	uint8_t timer = 0, action_step = 0;
 
@@ -89,7 +97,7 @@ void grabbing_zombie_rise(uint16_t object)
 	action_step = OBJECT(object)->action_step;
 	OBJECT(object)->action_step = action_step + 1u;
 	command = 0x4800u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 }
 
 /* When the climbing-out animation ends, makes the zombie hittable and lets it join the fight. */

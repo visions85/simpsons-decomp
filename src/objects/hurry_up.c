@@ -3,7 +3,7 @@
  *    Description: the HURRY UP that comes for idle players
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    11-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -29,10 +29,10 @@ uint16_t hurry_up(uint16_t object, uint16_t child_handlers)
 		OBJECT(object)->x_speed = 0;
 		OBJECT(object)->y_speed = 0;
 		OBJECT(object)->z_speed = 0;
-		OBJECT(object)->box_width = 0x24u;
-		OBJECT(object)->box_depth = 0x24u;
-		OBJECT(object)->box_height = 0x24u;
-		OBJECT(object)->box_dz = 0x24u;
+		OBJECT(object)->box_width = 0x30u;
+		OBJECT(object)->box_depth = 0x30u;
+		OBJECT(object)->box_height = 0x30u;
+		OBJECT(object)->box_dz = 0x30u;
 		OBJECT(object)->hurry_up.time = 0x200u;
 		player_offset = (random_number & 3u) * 0xC0u;
 		player_object = player_offset + OBJECT_ADDRESS(0);
@@ -101,10 +101,10 @@ uint16_t hurry_up(uint16_t object, uint16_t child_handlers)
 	case 52:
 		return stage_3_boss_knocked(object, child_handlers);
 	case 54:
-		stage_3_boss_down(object);
+		stage_3_boss_defeated(object);
 		return child_handlers;
 	case 56:
-		stage_3_boss_defeated(object);
+		sub_03D4F6(object);
 		return child_handlers;
 	case 58:
 		return stage_3_boss_push(object, child_handlers);
@@ -115,6 +115,7 @@ uint16_t hurry_up(uint16_t object, uint16_t child_handlers)
 /* Comes in with its sound, keeping pace with the camera */
 void hurry_up_enter(uint16_t object)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 	uint8_t animation_flags = 0, step = 0, animation = 0;
 	uint16_t camera_speed = 0, against_camera = 0, time = 0;
@@ -129,7 +130,7 @@ void hurry_up_enter(uint16_t object)
 	if (animation_flags == 2u)
 	{
 		command = 0x1F00u;
-		vector_queue_sound(command);
+		vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	}
 	time = OBJECT(object)->hurry_up.time;
 	OBJECT(object)->hurry_up.time = time - 1u;
@@ -330,14 +331,19 @@ void hurry_up_after_hit(uint16_t object)
 void hurry_up_check_scroll(uint16_t object)
 {
 	uint16_t scroll_x = 0;
+	uint8_t t1 = 0;
 	uint16_t scroll_x_2 = 0;
 
 	scroll_x = camera_x;
 	scroll_x_2 = OBJECT(object)->hurry_up.scroll_x;
 	if (scroll_x == scroll_x_2)
 	{
-		OBJECT(object)->hurry_up.scroll_x = scroll_x;
-		return;
+		t1 = io_read8(enemies_entered);
+		if (t1 == 0u)
+		{
+			OBJECT(object)->hurry_up.scroll_x = scroll_x;
+			return;
+		}
 	}
 	OBJECT(object)->hurry_up.step = 7u;
 	OBJECT(object)->kind = 4u;

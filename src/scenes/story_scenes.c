@@ -3,7 +3,7 @@
  *    Description: the stages' story scenes and events, the story actors' types
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    11-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -80,13 +80,14 @@ void story_follower(uint16_t *p_object, uint16_t *p_object_2)
 }
 
 /* Runs stage 2's closing story on the actor at 5640 */
-void story_stage_2_end(void)
+uint16_t story_stage_2_end(uint16_t object_2)
 {
-	uint16_t ignored16 = 0, object = 0;
+	uint16_t object = 0;
 
 	object = OBJECT_ADDRESS(32);
 	OBJECT(OBJECT_ADDRESS(32))->story_actor.script_number = 0x2Cu;
-	story_actor_run(&object, &ignored16);
+	story_actor_run(&object, &object_2);
+	return object_2;
 }
 
 /* Unused: a slot of the stories' bank that does nothing. */
@@ -270,13 +271,14 @@ void stage_6_events(void)
 }
 
 /* Unused: runs the stage's events object (list 3's) as a story actor on script 50. */
-void unused_events_actor_50(void)
+uint16_t unused_events_actor_50(uint16_t object_2)
 {
-	uint16_t ignored16 = 0, object = 0;
+	uint16_t object = 0;
 
 	object = OBJECT_ADDRESS(32);
 	OBJECT(OBJECT_ADDRESS(32))->parameter = 0x50u;
-	story_actor_run(&object, &ignored16);
+	story_actor_run(&object, &object_2);
+	return object_2;
 }
 
 /* Stage 3's cemetery events: the actor at 5640 on its script */
@@ -327,7 +329,7 @@ void stage_8_events(void)
 /* Runs the story after Mr. Burns' robot, the players' second sprites lined up by the object in 1852 */
 uint16_t story_stage_8_end(void)
 {
-	uint32_t none_left = 0;
+	uint32_t zero = 0;
 	uint8_t flags = 0, noted_x_high = 0, noted_x_low = 0, speed_high = 0, speed_low = 0;
 	uint16_t actor = 0, noted_actor = 0, player = 0;
 	uint16_t saved_actor = 0;
@@ -375,8 +377,8 @@ uint16_t story_stage_8_end(void)
 			partner_y = noted_y + 0x10u;
 			OBJECT(player + 0x60u)->y = partner_y;
 		}
-		story_next_player(&player, &none_left);
-	} while (none_left == 0u);
+		sub_03E969(&player, &zero);
+	} while (zero == 0u);
 	actor = saved_actor;
 	OBJECT(actor)->story_actor.script_number = 0x60u;
 	story_actor_run(&actor, &noted_actor);
@@ -387,7 +389,7 @@ uint16_t story_stage_8_end(void)
    the screen */
 uint16_t story_burns_robot_entrance(uint16_t object_2)
 {
-	uint32_t none_left = 0;
+	uint32_t zero = 0;
 	uint8_t camera_x_high = 0, camera_x_low = 0, flags = 0, speed_high = 0, speed_low = 0;
 	uint16_t actor = 0, player = 0;
 	uint16_t saved_actor = 0;
@@ -429,8 +431,8 @@ uint16_t story_burns_robot_entrance(uint16_t object_2)
 			partner_y = 0xB0u + camera_y;
 			OBJECT(player + 0x60u)->y = partner_y;
 		}
-		story_next_player(&player, &none_left);
-	} while (none_left == 0u);
+		sub_03E969(&player, &zero);
+	} while (zero == 0u);
 	actor = saved_actor;
 	OBJECT(actor)->story_actor.acceleration_y = 0x100;
 	story_actor_run(&actor, &object_2);
@@ -438,7 +440,7 @@ uint16_t story_burns_robot_entrance(uint16_t object_2)
 }
 
 /* Copies the scene's 8 bytes of settings to 1840-1847 and clears the stories' flags */
-void scene_load_story_settings(uint16_t *p_copy_to, uint16_t *p_count)
+void scene_load_story_settings(void)
 {
 	uint16_t copy_to = 0, count = 0, settings = 0;
 	uint8_t discarded_read = 0, discarded_read_2 = 0, discarded_read_3 = 0, discarded_read_4 = 0;
@@ -461,7 +463,4 @@ void scene_load_story_settings(uint16_t *p_copy_to, uint16_t *p_count)
 	io_write8(0x1850u, 0u);
 	discarded_read_4 = io_read8(player_balloons_off);
 	io_write8(player_balloons_off, 0u);
-	leftover_y = settings;
-	*p_copy_to = copy_to;
-	*p_count = count;
 }

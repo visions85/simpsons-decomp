@@ -3,7 +3,7 @@
  *    Description: stage 6's walking donut (type FD), its actions 3A and 3B and what it throws
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    11-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -13,9 +13,9 @@
 
 /* Sets the donut up with its behaviour donut_behaviour, turned to its player: with state bit 7 it stays
    hidden for its way in, otherwise it fights at once. */
-void donut_setup(uint16_t object)
+uint16_t donut_setup(uint16_t object)
 {
-	uint16_t nearest_player = 0, setup = 0;
+	uint16_t nearest_player = 0, setup = 0, u = 0;
 	uint8_t parameter = 0, state = 0;
 
 	setup = donut_object_setup_ADDRESS;
@@ -23,69 +23,76 @@ void donut_setup(uint16_t object)
 	nearest_player = vector_choose_nearest_player(object);
 	vector_measure_target(object, nearest_player);
 	OBJECT(object)->donut.vanishes = 1u;
-	OBJECT(object)->behaviour = 0x7DB6u;
+	u = 0x7D12u;
+	OBJECT(object)->behaviour = 0x7D12u;
 	OBJECT(object)->retarget_time = 0x10u;
 	parameter = OBJECT(object)->parameter;
 	if ((int8_t)parameter >= 0)
 	{
 		OBJECT(object)->parameter = 0u;
 		OBJECT(object)->state = 2u;
-		return;
+		return u;
 	}
 	OBJECT(object)->flags = 4u;
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;
+	return u;
 }
 
 /* The donut's way in, by field 29 (kind_b7_entrances gives where it starts). */
-void donut_come_in(uint16_t object)
+uint16_t donut_come_in(uint16_t object)
 {
+	uint16_t u = 0;
 	uint8_t action_step = 0;
 
+	u = donut_come_in_table_ADDRESS;
 	action_step = OBJECT(object)->action_step;
 	switch ((int8_t)(uint8_t)((uint32_t)action_step << 1))
 	{
 	case 0:
-		donut_choose_entrance(object);
-		return;
+		return donut_choose_entrance(object);
 	case 2:
 		donut_fall_in_start(object);
-		return;
+		return u;
 	case 4:
 		donut_fly_across(object);
-		return;
+		return u;
 	case 6:
 		donut_fly_into_distance(object);
-		return;
+		return u;
 	case 8:
 		donut_drop_down(object);
-		return;
+		return u;
 	case 10:
 		donut_drop_slow(object);
-		return;
+		return u;
 	case 12:
 		donut_land(object);
-		return;
+		return u;
 	case 14:
 		donut_walk_in(object);
-		return;
+		return u;
 	case 16:
 		donut_walk_in_end(object);
-		return;
+		return u;
 	}
+	unreachable();
 }
 
 /* Takes the donut's wait and the step its way in starts at from kind_b7_entrances. */
-void donut_choose_entrance(uint16_t object)
+uint16_t donut_choose_entrance(uint16_t object)
 {
+	uint16_t u = 0;
 	uint8_t parameter = 0;
 	uint16_t wait = 0;
 
+	u = kind_b7_entrances_ADDRESS;
 	parameter = OBJECT(object)->parameter;
 	wait = (((uint32_t)kind_b7_entrances[(int8_t)((uint32_t)parameter << 1) / 2].wait << 8u) | kind_b7_entrances[(int8_t)((uint32_t)parameter << 1) / 2].step);
 	OBJECT(object)->timer = wait >> 8;
 	OBJECT(object)->action_step = wait;
 	OBJECT(object)->parameter = 0u;
+	return u;
 }
 
 /* Places the donut, big (zoom 6060), at x 00E0 for its way in. */
@@ -104,6 +111,7 @@ void donut_fall_in_start(uint16_t object)
 /* Counts its wait down, then sends the donut flying across with a sound. */
 void donut_fly_across(uint16_t object)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 	uint8_t timer = 0, action_step = 0;
 
@@ -116,7 +124,7 @@ void donut_fly_across(uint16_t object)
 	OBJECT(object)->x_speed = 0x400;
 	OBJECT(object)->timer = 0x30u;
 	command = 0x2600u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	action_step = OBJECT(object)->action_step;
 	OBJECT(object)->action_step = action_step + 1u;
 }
@@ -203,9 +211,8 @@ void donut_drop_slow(uint16_t object)
 void donut_land(uint16_t object)
 {
 	uint32_t landed = 0;
-	uint16_t ignored16 = 0;
 
-	vector_apply_gravity(object, &ignored16, &landed);
+	landed = vector_apply_gravity(object);
 	if (landed)
 	{
 		OBJECT(object)->flags = 0xC0u;
@@ -350,6 +357,7 @@ void donut_throw_end(uint16_t object)
 /* Sets the thrown small donut up flying fast the way it faces, with a sound. */
 uint16_t donut_shot_setup(uint16_t object)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0, setup = 0;
 	uint8_t attributes = 0, state = 0;
 	uint16_t x_speed = 0;
@@ -365,7 +373,7 @@ uint16_t donut_shot_setup(uint16_t object)
 		OBJECT(object)->x_speed = 0u - x_speed;
 	}
 	command = 0x2600u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;
 	donut_shot_fly();

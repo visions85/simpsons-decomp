@@ -3,7 +3,7 @@
  *    Description: the kind 05 prop a stage event drops in (5280 type FB)
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    11-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -192,7 +192,7 @@ void bouncing_prop_bounce_start(uint16_t object)
 		OBJECT(object)->action_step = 0u;
 		return;
 	}
-	OBJECT(object)->flags = 0x80u;
+	OBJECT(object)->flags = 0x88u;
 	OBJECT(object)->animation = 0x93u;
 	leftover_y = bouncing_prop_bounce_start_box_ADDRESS;
 	vector_set_hit_box(object);
@@ -404,10 +404,9 @@ void bouncing_prop_bounce_off_edge(uint16_t object)
 void bouncing_prop_land(uint16_t object)
 {
 	uint32_t landed = 0;
-	uint16_t ignored16 = 0;
 	uint8_t bounces_left = 0;
 
-	vector_apply_gravity(object, &ignored16, &landed);
+	landed = vector_apply_gravity(object);
 	if (landed == 0u)
 		return;
 	OBJECT(object)->x_speed = 0;

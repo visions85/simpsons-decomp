@@ -223,6 +223,11 @@ MAX_PATH = 0x400
 DEMOS = "demos"
 DEMO = 12
 DEMO_PLAYERS = 4
+if game_profile.rom.JAPAN:
+    # simpsons2pj's (079BDE "LDX #$E641; LDA <$01; DECA; ASLA; LDX A,X"): 4 demos of 2 players, a record the players'
+    # bits, the frames, the step and the two players' inputs (079C41 "LDU ,X++" for each player bit set)
+    DEMO = 8
+    DEMO_PLAYERS = 2
 DEMO_BANK = 0x2C
 DEMO_STEP = 2
 DEMO_PADDING = 4                # the zeros a recording ends with, at least

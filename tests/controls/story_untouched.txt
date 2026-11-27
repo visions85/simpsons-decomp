@@ -1,7 +1,10 @@
 # A one-player game in which no button is pressed through the story before the first
-# stage, to its end, then Marge plays a while
+# stage, to its end, then Bart plays a while
 700 press coin1
 760 press start1
+840 press right1 8
+870 press right1 8
+1000 press attack1 8    # bart taken
 3600 hold right1
 3600 hold down1
 3660 release down1

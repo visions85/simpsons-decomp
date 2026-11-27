@@ -3,7 +3,7 @@
  *    Description: the four object lists' dispatchers and the share of attackers per player
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    11-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -14,10 +14,10 @@
 /* Runs the enemies' list by type through enemy_banks and their handlers, after sharing out the attackers
    per player, counting the enemies again (last frame's count kept) and those of them in play (no
    entrance still to come), the count that holds off the HURRY UP. */
-uint32_t run_enemies(uint32_t left_caller)
+uint16_t run_enemies(uint16_t enemy_handlers)
 {
 	uint8_t object_type = 0, state = 0;
-	uint16_t enemy_handlers = 0, object = 0;
+	uint16_t object = 0;
 	uint8_t kept_state = 0;
 	uint8_t enemies_last_frame = 0, old_enemy_count = 0, old_entered_count = 0, old_walk_delays = 0, enemy_class = 0, enemies_so_far = 0, entrance_pending = 0, entered_so_far = 0;
 	uint16_t type = 0;
@@ -25,7 +25,7 @@ uint32_t run_enemies(uint32_t left_caller)
 	window_bank = 0x1Au;
 	set_lines(window_bank);
 	empty_object_handler_1a();
-	share_out_attackers();
+	enemy_handlers = share_out_attackers(enemy_handlers);
 	enemies_last_frame = io_read8(enemies_present);
 	io_write8(enemies_present_last_frame, enemies_last_frame);
 	old_enemy_count = io_read8(enemies_present);
@@ -50,277 +50,277 @@ uint32_t run_enemies(uint32_t left_caller)
 			switch ((int8_t)object_type)
 			{
 			case 0:
-				left_caller = enemy_goon_run(object, state);
+				enemy_handlers = enemy_goon_run(object, state);
 				break;
 			case 2:
-				left_caller = hat_goon(object, state);
+				enemy_handlers = hat_goon(object, state);
 				break;
 			case 4:
-				left_caller = fireman_goon_update(object, state);
+				enemy_handlers = fireman_goon_update(object, state);
 				break;
 			case 6:
-				left_caller = goon_close_grabber(object, state);
+				enemy_handlers = goon_close_grabber(object, state);
 				break;
 			case 8:
 				object_does_nothing();
 				break;
 			case 10:
-				object = krusty_balloon(object);
+				krusty_balloon(&object, &enemy_handlers);
 				break;
 			case 12:
-				left_caller = hat_goon_waiting(object, state);
+				enemy_handlers = hat_goon_waiting(object, state);
 				break;
 			case 14:
-				left_caller = one_eared_rabbit_update(object, state);
+				enemy_handlers = one_eared_rabbit_update(object, state);
 				break;
 			case 16:
-				left_caller = umbrella_goon_float_down(object, state);
+				enemy_handlers = umbrella_goon_float_down(object, state);
 				break;
 			case 18:
-				left_caller = clown_on_ball_update(object, state);
+				enemy_handlers = clown_on_ball_update(object, state);
 				break;
 			case 20:
-				left_caller = umbrella_goon(object, state);
+				enemy_handlers = umbrella_goon(object, state);
 				break;
 			case 22:
 				bear_part(object);
 				break;
 			case 24:
-				left_caller = goon_striker(object, state);
+				enemy_handlers = goon_striker(object, state);
 				break;
 			case 26:
-				left_caller = shovel_goon(object, state);
+				enemy_handlers = shovel_goon(object, state);
 				break;
 			case 28:
-				left_caller = fat_goon_update(object, state);
+				enemy_handlers = fat_goon_update(object, state);
 				break;
 			case 30:
-				left_caller = kind_85_update(object, state);
+				enemy_handlers = kind_85_update(object, state);
 				break;
 			case 32:
-				left_caller = zombie_update(object, state);
+				enemy_handlers = zombie_update(object, state);
 				break;
 			case 34:
-				ghost_on_rope_update(object, state);
+				enemy_handlers = ghost_on_rope_update(object, state);
 				break;
 			case 36:
-				left_caller = fat_goon_thrower_update(object, state);
+				enemy_handlers = fat_goon_thrower_update(object, state);
 				break;
 			case 38:
-				left_caller = fat_goon_drop_update(object, state);
+				enemy_handlers = fat_goon_drop_update(object, state);
 				break;
 			case 40:
-				left_caller = grabbing_zombie_update(object, state);
+				enemy_handlers = grabbing_zombie_update(object, state);
 				break;
 			case 42:
-				left_caller = goon_walk_in(object, state);
+				enemy_handlers = goon_walk_in(object, state);
 				break;
 			case 44:
-				left_caller = goon_step_out(object, state);
+				enemy_handlers = goon_step_out(object, state);
 				break;
 			case 46:
-				left_caller = goon_run_in(object, state);
+				enemy_handlers = goon_run_in(object, state);
 				break;
 			case 48:
-				left_caller = hat_goon_jump_in(object, state);
+				enemy_handlers = hat_goon_jump_in(object, state);
 				break;
 			case 50:
-				football_player(object, enemy_handlers);
+				enemy_handlers = football_player(object, enemy_handlers);
 				break;
 			case 52:
-				left_caller = teacup_goon_update(object, state, left_caller);
+				enemy_handlers = teacup_goon_update(object, state);
 				break;
 			case 54:
-				left_caller = shovel_goon_step_out(object, state);
+				enemy_handlers = shovel_goon_step_out(object, state);
 				break;
 			case 56:
-				left_caller = goon_from_timed_list(object, state);
+				enemy_handlers = goon_from_timed_list(object, state);
 				break;
 			case 58:
-				left_caller = goon_delayed(object, state);
+				enemy_handlers = goon_delayed(object, state);
 				break;
 			case 60:
-				left_caller = goon_drop(object, state);
+				enemy_handlers = goon_drop(object, state);
 				break;
 			case 62:
-				wrestler_update(object, state);
+				enemy_handlers = wrestler_update(object, state);
 				break;
 			case 64:
-				object = bear(object, enemy_handlers);
+				bear(&object, &enemy_handlers);
 				break;
 			case 66:
-				woman_in_green_carrier_update(object, state);
+				enemy_handlers = woman_in_green_carrier_update(object, state);
 				break;
 			case 68:
-				barney_bystander_update(object, state);
+				enemy_handlers = barney_bystander_update(object, state);
 				break;
 			case 70:
-				wandering_zombie_update(object, state);
+				wandering_zombie_update();
 				break;
 			case 72:
-				belly_dancer_thrower_update(object, state);
+				enemy_handlers = belly_dancer_thrower_update(object, state);
 				break;
 			case 74:
-				left_caller = goon_rush_in(object, state);
+				enemy_handlers = goon_rush_in(object, state);
 				break;
 			case 76:
-				left_caller = goon_from_back(object, state);
+				enemy_handlers = goon_from_back(object, state);
 				break;
 			case 78:
-				left_caller = hat_goon_run_across(object, state);
+				enemy_handlers = hat_goon_run_across(object, state);
 				break;
 			case 80:
-				left_caller = fat_goon_walk_in_update(object, state);
+				enemy_handlers = fat_goon_walk_in_update(object, state);
 				break;
 			case 82:
-				left_caller = shovel_goon_rush_in(object, state);
+				enemy_handlers = shovel_goon_rush_in(object, state);
 				break;
 			case 84:
-				left_caller = umbrella_goon_rush_in(object, state);
+				enemy_handlers = umbrella_goon_rush_in(object, state);
 				break;
 			case 86:
-				left_caller = goon_descent(object, state);
+				enemy_handlers = goon_descent(object, state);
 				break;
 			case 88:
-				left_caller = fat_goon_delayed_update(object, state);
+				enemy_handlers = fat_goon_delayed_update(object, state);
 				break;
 			case 90:
-				left_caller = fat_goon_from_back_update(object, state);
+				enemy_handlers = fat_goon_from_back_update(object, state);
 				break;
 			case 92:
-				left_caller = goon_bomb_run_in(object, state);
+				enemy_handlers = goon_bomb_run_in(object, state);
 				break;
 			case 94:
-				left_caller = lumberjack_update(object, state);
+				enemy_handlers = lumberjack_update(object, state);
 				break;
 			case 96:
-				left_caller = robot_update(object, state);
+				enemy_handlers = robot_update(object, state);
 				break;
 			case 98:
-				left_caller = gorilla_update(object, state);
+				enemy_handlers = gorilla_update(object, state);
 				break;
 			case 100:
-				left_caller = ninja_update(object, state);
+				enemy_handlers = ninja_update(object, state);
 				break;
 			case 102:
-				left_caller = ninja_fighter_update(object, state);
+				enemy_handlers = ninja_fighter_update(object, state);
 				break;
 			case 104:
-				left_caller = goon_striker_rush_in(object, state);
+				enemy_handlers = goon_striker_rush_in(object, state);
 				break;
 			case 106:
-				left_caller = fat_goon_descent_update(object, state);
+				enemy_handlers = fat_goon_descent_update(object, state);
 				break;
 			case 108:
-				left_caller = fat_goon_entrance_update(object, state);
+				enemy_handlers = fat_goon_entrance_update(object, state);
 				break;
 			case 110:
-				stage_7_boss_update(object);
+				stage_7_boss_update(&object, &enemy_handlers);
 				break;
 			case 112:
-				left_caller = fat_goon_entrance_to_floor_update(object, state);
+				enemy_handlers = fat_goon_entrance_to_floor_update(object, state);
 				break;
 			case 114:
-				left_caller = goon_walk_up(object, state);
+				enemy_handlers = goon_walk_up(object, state);
 				break;
 			case 116:
-				left_caller = fat_goon_waiting_update(object, state);
+				enemy_handlers = fat_goon_waiting_update(object, state);
 				break;
 			case 118:
-				left_caller = bomb_goon(object, state);
+				enemy_handlers = bomb_goon(object, state);
 				break;
 			case 120:
-				left_caller = hat_goon_step_out(object, state);
+				enemy_handlers = hat_goon_step_out(object, state);
 				break;
 			case 122:
-				left_caller = ninja_thrower_update(object, state);
+				enemy_handlers = ninja_thrower_update(object, state);
 				break;
 			case 124:
-				stage_3_boss(object);
+				enemy_handlers = stage_3_boss(object, enemy_handlers);
 				break;
 			case 126:
-				left_caller = goon_from_side(object, state);
+				enemy_handlers = goon_from_side(object, state);
 				break;
 			case -54:
-				unused_kind_b7_update(object, state);
+				enemy_handlers = unused_kind_b7_update(object, state);
 				break;
 			case -52:
-				left_caller = fat_goon_jumper_update(object, state);
+				enemy_handlers = fat_goon_jumper_update(object, state);
 				break;
 			case -50:
-				left_caller = hat_goon_brawler(object, state);
+				enemy_handlers = hat_goon_brawler(object, state);
 				break;
 			case -48:
-				scripted_object(object, enemy_handlers);
+				enemy_handlers = scripted_object(object, enemy_handlers);
 				break;
 			case -46:
-				police_car_update(object, state);
+				enemy_handlers = police_car_update(object, state);
 				break;
 			case -44:
-				burns_held_part_run(object);
+				enemy_handlers = burns_held_part_run(object);
 				break;
 			case -42:
-				left_caller = goon_keeps_away(object, state);
+				enemy_handlers = goon_keeps_away(object, state);
 				break;
 			case -40:
-				burns_robot_run(object);
+				enemy_handlers = burns_robot_run(object);
 				break;
 			case -38:
-				left_caller = cemetery_umbrella_goon(object, state);
+				enemy_handlers = cemetery_umbrella_goon(object, state);
 				break;
 			case -36:
-				left_caller = goon_striker_jump_in(object, state);
+				enemy_handlers = goon_striker_jump_in(object, state);
 				break;
 			case -34:
-				left_caller = fat_goon_jump_in_update(object, state);
+				enemy_handlers = fat_goon_jump_in_update(object, state);
 				break;
 			case -32:
-				left_caller = fat_goon_from_below_update(object, state);
+				enemy_handlers = fat_goon_from_below_update(object, state);
 				break;
 			case -30:
-				left_caller = goon_from_below(object, state);
+				enemy_handlers = goon_from_below(object, state);
 				break;
 			case -28:
-				cloud_devil_update(object, state);
+				enemy_handlers = cloud_devil_update(object, state);
 				break;
 			case -26:
-				left_caller = goon_jump_in(object, state);
+				enemy_handlers = goon_jump_in(object, state);
 				break;
 			case -24:
-				left_caller = goon_striker_from_side(object, state);
+				enemy_handlers = goon_striker_from_side(object, state);
 				break;
 			case -22:
-				left_caller = knight_update(object, state, left_caller);
+				enemy_handlers = knight_update(object, state);
 				break;
 			case -20:
-				stage_8_boss_run(object, enemy_handlers);
+				enemy_handlers = stage_8_boss_run(object, enemy_handlers);
 				break;
 			case -18:
-				chain_holder_update(object, state);
+				enemy_handlers = chain_holder_update(object, state);
 				break;
 			case -16:
-				dreamland_boss_update(object, state);
+				enemy_handlers = dreamland_boss_update(object, state);
 				break;
 			case -14:
-				marge_cloud(object);
+				enemy_handlers = marge_cloud(object);
 				break;
 			case -12:
-				left_caller = fat_goon_puncher_update(object, state);
+				enemy_handlers = fat_goon_puncher_update(object, state);
 				break;
 			case -10:
-				left_caller = fat_goon_grabber_update(object, state);
+				enemy_handlers = fat_goon_grabber_update(object, state);
 				break;
 			case -8:
-				flying_saxophone_update(object, state);
+				enemy_handlers = flying_saxophone_update(object, state);
 				break;
 			case -6:
-				left_caller = donut_update(object, state);
+				enemy_handlers = donut_update(object, state);
 				break;
 			case -4:
-				dreamland_boss_chain_head_update(object, state);
+				enemy_handlers = dreamland_boss_chain_head_update(object, state);
 				break;
 			case -2:
-				dreamland_boss_chain_update(object, state);
+				enemy_handlers = dreamland_boss_chain_update(object, state);
 				break;
 			}
 			enemy_class = OBJECT(object)->enemy_class;
@@ -338,13 +338,12 @@ uint32_t run_enemies(uint32_t left_caller)
 		}
 		object += 0x60u;
 	} while (object < OBJECT_ADDRESS(22));
-	return left_caller;
+	return enemy_handlers;
 }
 
 /* Runs list 1's objects by type through object_list_1_banks and their handlers, counting them. */
-void run_list_1_objects(uint16_t *p_list_1_handlers, uint32_t *p_left_caller)
+uint16_t run_list_1_objects(uint16_t list_1_handlers)
 {
-	uint16_t list_1_handlers = (uint16_t)*p_list_1_handlers;
 	uint32_t carry = 0;
 	uint8_t object_type = 0, state = 0;
 	uint16_t object = 0;
@@ -371,7 +370,7 @@ void run_list_1_objects(uint16_t *p_list_1_handlers, uint32_t *p_left_caller)
 			switch ((int8_t)object_type)
 			{
 			case 0:
-				obstacle_update(object, carry, &list_1_handlers, p_left_caller);
+				list_1_handlers = obstacle_update(object, list_1_handlers, carry);
 				break;
 			case 2:
 				list_1_handlers = throwable_update(object, list_1_handlers, carry);
@@ -467,7 +466,7 @@ void run_list_1_objects(uint16_t *p_list_1_handlers, uint32_t *p_left_caller)
 				list_1_handlers = belly_dancer_watcher_update(object, state);
 				break;
 			case 66:
-				moes_street_scenery_riser_update(object, state, &list_1_handlers, p_left_caller);
+				list_1_handlers = moes_street_scenery_riser_update(object, state);
 				break;
 			case 68:
 				list_1_handlers = moe_update(object, state);
@@ -539,13 +538,13 @@ void run_list_1_objects(uint16_t *p_list_1_handlers, uint32_t *p_left_caller)
 				list_1_handlers = door_kind_12_run(object, state);
 				break;
 			case 114:
-				goon_lift_update(state, &object, &list_1_handlers, p_left_caller);
+				list_1_handlers = goon_lift_update(object, state);
 				break;
 			case 116:
 				list_1_handlers = goon_lift_part_update(object, state);
 				break;
 			case 118:
-				unused_goon_update(object, state, &list_1_handlers, p_left_caller);
+				list_1_handlers = unused_goon_update(object, state);
 				break;
 			case 120:
 				list_1_handlers = caged_gorilla_update(object, state);
@@ -559,6 +558,30 @@ void run_list_1_objects(uint16_t *p_list_1_handlers, uint32_t *p_left_caller)
 			case 126:
 				list_1_handlers = krustyland_bear_update(object, state);
 				break;
+			case -86:
+				list_1_handlers = sub_034021(object, state);
+				break;
+			case -84:
+				list_1_handlers = sub_034024(object, state);
+				break;
+			case -82:
+				list_1_handlers = sub_030054(object, state);
+				break;
+			case -80:
+				list_1_handlers = sub_034000(object, state);
+				break;
+			case -78:
+				list_1_handlers = sub_034003(object, state);
+				break;
+			case -76:
+				list_1_handlers = sub_02C030(object, list_1_handlers, carry);
+				break;
+			case -74:
+				list_1_handlers = sub_02E078(object, state);
+				break;
+			case -72:
+				list_1_handlers = sub_02E075(object, state);
+				break;
 			case -70:
 				list_1_handlers = moe_spawner_update(object, state);
 				break;
@@ -566,13 +589,13 @@ void run_list_1_objects(uint16_t *p_list_1_handlers, uint32_t *p_left_caller)
 				list_1_handlers = donut_shot_update(object, state);
 				break;
 			case -66:
-				cemetery_obstacle_update(object, state, &list_1_handlers, p_left_caller);
+				list_1_handlers = cemetery_obstacle_update(object, state);
 				break;
 			case -64:
-				heavy_obstacle_update(object, carry, &list_1_handlers, p_left_caller);
+				list_1_handlers = heavy_obstacle_update(object, list_1_handlers, carry);
 				break;
 			case -62:
-				timed_throwable_update(object, state, &list_1_handlers, p_left_caller);
+				list_1_handlers = timed_throwable_update(object, list_1_handlers);
 				break;
 			case -60:
 				list_1_handlers = mr_burns_run(object, state);
@@ -670,7 +693,7 @@ void run_list_1_objects(uint16_t *p_list_1_handlers, uint32_t *p_left_caller)
 		}
 		object += 0x60u;
 	} while (object < OBJECT_ADDRESS(32));
-	*p_list_1_handlers = list_1_handlers;
+	return list_1_handlers;
 }
 
 /* Runs the child objects' list by type through child_object_banks and their handlers, counting them. */
@@ -814,7 +837,7 @@ uint16_t run_child_objects(uint16_t child_handlers)
 				child_handlers = lightning_bolt_update(object, state);
 				break;
 			case 82:
-				child_handlers = speech_balloon_update(object);
+				speech_balloon_update(state, &object, &child_handlers);
 				break;
 			case 84:
 				child_handlers = scripted_object(object, child_handlers);
@@ -915,7 +938,7 @@ void find_least_attacked_player(void)
 
 /* Works out how many enemies may go after one player: by the enemies in play shared out between the
    players in the game (attackers_per_player), all of them with one player, 4 from 16 enemies. */
-void share_out_attackers(void)
+uint16_t share_out_attackers(uint16_t enemy_handlers)
 {
 	uint8_t enemies = 0, other_players = 0, players = 0;
 	uint8_t enemy_count = 0, enemies_now = 0, players_now = 0, players_counted = 0;
@@ -924,22 +947,24 @@ void share_out_attackers(void)
 	if (enemy_count >= 0x10u)
 	{
 		io_write8(attackers_per_player_limit, 4u);
-		return;
+		return enemy_handlers;
 	}
 	enemies_now = io_read8(enemies_present);
 	enemies = enemies_now;
 	players_now = io_read8(stage_player_count);
 	players = players_now;
 	if (players_now == 0u)
-		return;
+		return enemy_handlers;
 	players_counted = players;
 	other_players = players_counted - 1u;
 	if (players_counted != 1u)
 	{
-		io_write8(attackers_per_player_limit, TABLE8(attackers_per_player, (uint16_t)((int8_t)(((((other_players - 1u) << 1) << 1) << 1) << 1) + (int8_t)enemies)));
-		return;
+		enemy_handlers = attackers_per_player_ADDRESS + (int8_t)(((((other_players - 1u) << 1) << 1) << 1) << 1);
+		io_write8(attackers_per_player_limit, DATA8(enemy_handlers + (int8_t)enemies));
+		return enemy_handlers;
 	}
 	io_write8(attackers_per_player_limit, enemies);
+	return enemy_handlers;
 }
 
 /* The handler of an object type that does nothing. */

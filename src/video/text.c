@@ -3,7 +3,7 @@
  *    Description: the text printers: the game's texts, texts at an address, hex digits
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    11-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -113,6 +113,46 @@ uint16_t erase_text(uint16_t text)
 	unreachable();
 }
 
+/* Prints the digit in B (its character) as four tiles, two by two, at the tile RAM's X in colour A. */
+void print_big_digit(uint16_t x, uint16_t d)
+{
+	uint8_t tile = 0;
+
+	tile = ((d - 0x30u) << 1) << 1;
+	io_write8(x - 0x2000u, ((d & ~0xFFu) | tile) >> 8);
+	io_write8(x, tile);
+	tile++;
+	io_write8(x - 0x1FFFu, ((d & ~0xFFu) | tile) >> 8);
+	mem_write8(x + 1u, tile);
+	tile++;
+	io_write8(x - 0x1FC0u, ((d & ~0xFFu) | tile) >> 8);
+	mem_write8(x + 0x40u, tile);
+	tile++;
+	io_write8(x - 0x1FBFu, ((d & ~0xFFu) | tile) >> 8);
+	mem_write8(x + 0x41u, tile);
+}
+
+void sub_078F46(uint16_t place, uint16_t d)
+{
+	uint8_t a = 0, high_digit = 0;
+	uint8_t saved_bcd_byte = 0;
+	uint8_t high_nibble = 0;
+	uint16_t tile_place = 0;
+
+	a = (uint8_t)(d >> 8);
+	saved_bcd_byte = a;
+	high_nibble = (((a >> 1) >> 1) >> 1) >> 1;
+	high_digit = high_nibble;
+	if (high_nibble == 0u)
+		high_digit = 0x10u;
+	io_write8(place - 0x2000u, (uint8_t)d);
+	tile_place = place;
+	place = tile_place + 1u;
+	io_write8(tile_place, high_digit);
+	mem_write8(place - 0x2000u, (uint8_t)d);
+	mem_write8(place, saved_bcd_byte & 0xFu);
+}
+
 /* Prints A as two hex digits at the tile RAM's X in colour B. */
 uint16_t print_hex_byte(uint16_t place, uint16_t value)
 {
@@ -138,17 +178,12 @@ uint16_t print_hex_byte(uint16_t place, uint16_t value)
 /* Prints D as four hex digits at the tile RAM's X in the colour at 48F0. */
 uint16_t print_hex_word(uint16_t place, uint16_t value)
 {
-	uint8_t colour = 0, low_byte = 0;
-	uint16_t low_byte_and_colour = 0;
 	uint8_t kept_low_byte = 0;
 
 	kept_low_byte = (uint8_t)value;
 	value = (value & ~0xFFu) | hex_colour;
 	place = print_hex_byte(place, value);
-	colour = hex_colour;
-	low_byte_and_colour = ((uint32_t)kept_low_byte << 8) | colour;
-	print_hex_byte(place, low_byte_and_colour);
-	low_byte = (uint8_t)(low_byte_and_colour >> 8);
-	value = ((uint32_t)low_byte << 8) | colour;
+	value = ((uint32_t)kept_low_byte << 8) | hex_colour;
+	print_hex_byte(place, value);
 	return value;
 }

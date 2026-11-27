@@ -3,7 +3,7 @@
  *    Description: stage 7's robot (type 30), its actions, its pieces, sparks and launched part
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    11-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -168,20 +168,21 @@ void robot_spark_fade(uint16_t object)
 
 /* Sets the robot up with its behaviour robot_behaviour (less vitality with 1 or 3 players), turned to
    its player, fighting at once; sets direct page 80 and starts its music. */
-void robot_setup(uint16_t object)
+uint16_t robot_setup(uint16_t object)
 {
-	uint16_t command = 0, nearest_player = 0, setup = 0;
+	uint16_t command = 0, nearest_player = 0, setup = 0, u = 0;
 	uint8_t attributes = 0;
 
 	setup = robot_object_setup_ADDRESS;
 	vector_object_setup(object, setup);
 	if (player_count & 1u)
-		OBJECT(object)->vitality = 0x30u;
+		OBJECT(object)->vitality = 0x20u;
 	nearest_player = vector_choose_nearest_player(object);
 	vector_measure_target(object, nearest_player);
 	OBJECT(object)->robot.spare_count = 4u;
 	OBJECT(object)->robot.flashing = 1u;
-	OBJECT(object)->behaviour = 0x7B70u;
+	u = 0x7ACCu;
+	OBJECT(object)->behaviour = 0x7ACCu;
 	OBJECT(object)->retarget_time = 0x10u;
 	attributes = OBJECT(object)->attributes;
 	OBJECT(object)->attributes = (attributes & ~0xFu) | 7u;
@@ -190,11 +191,13 @@ void robot_setup(uint16_t object)
 	stage_part = 1u;
 	command = 0x9B00u;
 	vector_queue_sound_unless_attract(command);
+	return u;
 }
 
 /* Plays the robot's wind-up for 64 frames, with a sound. */
 void robot_combo_wind_up(uint16_t object)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 	uint8_t action_step = 0;
 
@@ -203,7 +206,7 @@ void robot_combo_wind_up(uint16_t object)
 	action_step = OBJECT(object)->action_step;
 	OBJECT(object)->action_step = action_step + 1u;
 	command = 0x2700u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 }
 
 /* Counts the wind-up down, then makes the robot hittable. */
@@ -224,6 +227,7 @@ void robot_combo_ready(uint16_t object)
 /* Plays the robot's wind-up again for 32 frames, with a sound. */
 void robot_combo_pause(uint16_t object)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 	uint8_t action_step = 0;
 
@@ -232,7 +236,7 @@ void robot_combo_pause(uint16_t object)
 	action_step = OBJECT(object)->action_step;
 	OBJECT(object)->action_step = action_step + 1u;
 	command = 0x2700u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 }
 
 /* Turns the robot round. */
@@ -388,7 +392,7 @@ void robot_advance_shock_start(uint16_t object)
    6 and 0E. */
 uint16_t robot_advance_shock_sparks(uint16_t object, uint16_t steps)
 {
-	uint32_t carry = 0;
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint8_t animation_frame = 0;
 	uint16_t command = 0, ignored16 = 0, ignored16_2 = 0;
 	uint8_t animation_flags = 0, animation_flags_2 = 0, action_step = 0, frame = 0, frame_2 = 0;
@@ -410,7 +414,7 @@ uint16_t robot_advance_shock_sparks(uint16_t object, uint16_t steps)
 	if (animation_frame == 6u || animation_frame == 0xEu)
 	{
 		command = 0x2300u;
-		vector_queue_sound(command);
+		vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	}
 	frame_2 = OBJECT(object)->frame;
 	spark_record = robot_sparks_by_frame_9d[(int8_t)((uint8_t)((uint32_t)frame_2 << 1)) / 2];
@@ -455,7 +459,7 @@ void robot_shock_92_begin(uint16_t object)
 /* On the shock's marked frames puts in its sparks by robot_sparks_by_frame_92. */
 uint16_t robot_shock_92_sparks(uint16_t object, uint16_t steps)
 {
-	uint32_t carry = 0;
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0, ignored16 = 0, ignored16_2 = 0;
 	uint8_t animation_flags = 0, animation_flags_2 = 0, action_step = 0, frame = 0, frame_2 = 0;
 	uint16_t spark_record = 0;
@@ -475,7 +479,7 @@ uint16_t robot_shock_92_sparks(uint16_t object, uint16_t steps)
 	if (frame == 6u)
 	{
 		command = 0x2300u;
-		vector_queue_sound(command);
+		vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	}
 	frame_2 = OBJECT(object)->frame;
 	spark_record = robot_sparks_by_frame_92[(int8_t)((uint8_t)((uint32_t)frame_2 << 1)) / 2];
@@ -520,7 +524,7 @@ void robot_shock_91_begin(uint16_t object)
 /* On the shock's marked frames puts in its sparks by robot_sparks_by_frame_91. */
 uint16_t robot_shock_91_sparks(uint16_t object, uint16_t steps)
 {
-	uint32_t carry = 0;
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0, ignored16 = 0, ignored16_2 = 0;
 	uint8_t animation_flags = 0, animation_flags_2 = 0, action_step = 0, frame = 0, frame_2 = 0, animation_flags_3 = 0, action_step_2 = 0;
 	uint16_t spark_record = 0;
@@ -540,7 +544,7 @@ uint16_t robot_shock_91_sparks(uint16_t object, uint16_t steps)
 	if (frame == 6u)
 	{
 		command = 0x2300u;
-		vector_queue_sound(command);
+		vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	}
 	frame_2 = OBJECT(object)->frame;
 	spark_record = robot_sparks_by_frame_91[(int8_t)((uint8_t)((uint32_t)frame_2 << 1)) / 2];
@@ -557,10 +561,12 @@ uint16_t robot_shock_91_sparks(uint16_t object, uint16_t steps)
 }
 
 /* The robot's own hit reaction (step 4), by field 29. */
-void robot_hit_reaction(uint16_t object)
+uint16_t robot_hit_reaction(uint16_t object)
 {
+	uint16_t u = 0;
 	uint8_t action_step = 0;
 
+	u = robot_hit_reaction_table_ADDRESS;
 	action_step = OBJECT(object)->action_step;
 	switch ((int8_t)(uint8_t)((uint32_t)action_step << 1))
 	{
@@ -577,25 +583,25 @@ void robot_hit_reaction(uint16_t object)
 		robot_hit_strike_back_second(object);
 		break;
 	case 8:
-		robot_hit_choose_action(object);
+		u = robot_hit_choose_action(object, u);
 		break;
 	case 10:
 		robot_break_down(object);
 		break;
 	case 12:
-		robot_explode(object);
+		u = robot_explode(object, u);
 		break;
 	}
 	vector_stop_at_screen_edges(object);
-	check_floor(object, 0u);
+	return check_floor(object, u);
 }
 
 /* Flashes the hit robot with the hit sound until it lands; beaten, it plays its breaking down, otherwise
    it strikes back. */
 void robot_hit_land(uint16_t object)
 {
-	uint32_t landed = 0;
-	uint16_t command = 0, ignored16 = 0;
+	uint32_t zero = 0, negative = 0, overflow = 0, landed = 0;
+	uint16_t command = 0;
 	uint8_t vitality = 0, action_step = 0;
 	uint16_t hit_box = 0;
 
@@ -604,8 +610,8 @@ void robot_hit_land(uint16_t object)
 	leftover_y = hit_box;
 	vector_set_hit_box(object);
 	command = 0x6300u;
-	vector_queue_sound(command);
-	vector_apply_gravity(object, &ignored16, &landed);
+	vector_queue_sound(command, &zero, &negative, &overflow, &landed);
+	landed = vector_apply_gravity(object);
 	if (landed == 0u)
 		return;
 	OBJECT(object)->x_speed = 0;
@@ -643,7 +649,7 @@ void robot_hit_strike_back_second(uint16_t object)
 
 /* When the strike back ends, takes the robot's next action and status from robot_actions_after_hit and
    robot_status_after_hit, flashing until it acts. */
-void robot_hit_choose_action(uint16_t object)
+uint16_t robot_hit_choose_action(uint16_t object, uint16_t statuses)
 {
 	uint8_t hit_index = 0;
 	uint8_t animation_flags = 0, attributes = 0, animation_flags_2 = 0, hit_round = 0, hit_round_2 = 0;
@@ -667,9 +673,11 @@ void robot_hit_choose_action(uint16_t object)
 		hit_index = hit_round_2 & 7u;
 		OBJECT(object)->action = robot_actions_after_hit[hit_index];
 		OBJECT(object)->action_step = 0u;
+		statuses = robot_status_after_hit_ADDRESS;
 		OBJECT(object)->flags = (uint8_t)(CHILD_OBJECT(robot_piece_children_ADDRESS + hit_index - 0x8u)->dx >> 8u);
 		OBJECT(object)->state = 3u;
 	}
+	return statuses;
 }
 
 /* Flashes the beaten robot until its breaking down ends, then waits 64 frames. */
@@ -692,35 +700,36 @@ void robot_break_down(uint16_t object)
 }
 
 /* Flashes the beaten robot for its wait, then bursts it into pieces and counts it beaten. */
-void robot_explode(uint16_t object)
+uint16_t robot_explode(uint16_t object, uint16_t u)
 {
+	uint16_t u_2 = 0;
 	uint8_t timer = 0;
 
 	robot_flash(object);
 	timer = OBJECT(object)->timer;
 	OBJECT(object)->timer = timer - 1u;
 	if (timer != 1u)
-		return;
-	robot_put_in_pieces(object);
+		return u;
+	u_2 = robot_put_in_pieces(object);
 	OBJECT(object)->flags = 0u;
-	vector_enemy_score_and_release(object, 0u);
+	return vector_enemy_score_and_release(object, u_2);
 }
 
 /* Puts in the robot's 8 pieces (5280 type 33, states 0-7) with the explosion's sound. */
-void robot_put_in_pieces(uint16_t object)
+uint16_t robot_put_in_pieces(uint16_t object)
 {
-	uint32_t slot_found = 0;
-	uint16_t child_record = 0, command = 0, ignored16 = 0, ignored16_2 = 0;
+	uint32_t zero = 0, negative = 0, overflow = 0, slot_found = 0;
+	uint16_t child_record = 0, command = 0, ignored16 = 0, u = 0;
 	uint8_t pieces_before = 0;
 
 	command = 0x6E00u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &slot_found);
 	robot_pieces_left = 8u;
 	child_record = robot_piece_children_ADDRESS;
 	do
 	{
 		leftover_y = child_record;
-		vector_spawn_child(object, &child_record, &ignored16, &ignored16_2, &slot_found);
+		vector_spawn_child(object, &child_record, &u, &ignored16, &slot_found);
 		if (slot_found == 0u)
 			break;
 		child_record += 8u;
@@ -728,11 +737,13 @@ void robot_put_in_pieces(uint16_t object)
 		robot_pieces_left = pieces_before - 1u;
 	} while (pieces_before != 1u);
 	leftover_y = child_record;
+	return u;
 }
 
 /* Starts the robot's launch with a sound. */
 void robot_launch_part_start(uint16_t object)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 	uint8_t action_step = 0;
 
@@ -740,7 +751,7 @@ void robot_launch_part_start(uint16_t object)
 	action_step = OBJECT(object)->action_step;
 	OBJECT(object)->action_step = action_step + 1u;
 	command = 0x2700u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 }
 
 /* When that animation ends, makes the robot hittable and sends off its part (4D40 type 17), then waits
@@ -767,6 +778,7 @@ uint16_t robot_launch_part_release(uint16_t object, uint16_t steps)
 /* Counts the wait down and goes on with a sound. */
 void robot_launch_part_wait(uint16_t object)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 	uint8_t timer = 0, action_step = 0;
 
@@ -777,7 +789,7 @@ void robot_launch_part_wait(uint16_t object)
 	action_step = OBJECT(object)->action_step;
 	OBJECT(object)->action_step = action_step + 1u;
 	command = 0x2700u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 }
 
 /* Sets the launched part up, big, for 32 frames. */
@@ -800,6 +812,7 @@ uint16_t robot_part_setup(uint16_t object)
 /* Counts down, then sends the part off into the back with a sound. */
 void robot_part_launch(uint16_t object)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
 	uint8_t timer = 0, state = 0;
 
@@ -814,7 +827,7 @@ void robot_part_launch(uint16_t object)
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;
 	command = 0x2300u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 }
 
 /* Shrinks the part by robot_part_zooms as it goes, stops it, and frees its slot at the end. */

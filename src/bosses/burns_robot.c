@@ -3,7 +3,7 @@
  *    Description: Mr. Burns' robot (4F80 type EC, kinds CC-D4): its entrance, its forms and attacks, how each form breaks
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    11-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -13,13 +13,14 @@
 
 /* Mr. Burns' robot (type EC): counts its timers up, takes the players' blows, runs its handler by its
    handler number (field 02), and while it walks turns round at walls. */
-void burns_robot_run(uint16_t robot)
+uint16_t burns_robot_run(uint16_t robot)
 {
-	uint32_t negative = 0;
-	uint8_t cell = 0, look_ahead_high = 0, look_ahead_low = 0;
+	uint32_t negative = 0, carry = 0;
+	uint8_t b = 0, cell = 0, look_ahead_high = 0;
 	uint16_t floor_cell = 0, handlers = 0;
-	uint8_t state = 0, state_2 = 0, state_3 = 0, walk_direction = 0, walk_direction_2 = 0, walk_direction_3 = 0;
-	uint16_t lob_frames = 0, new_lob_frames = 0, volley_frames = 0, new_volley_frames = 0, part_frames = 0, new_part_frames = 0, x_speed = 0, look_ahead_left = 0, look_ahead_right = 0, saved_look_ahead = 0, y_speed = 0;
+	uint8_t stack = 0;
+	uint8_t state = 0, state_2 = 0, state_3 = 0, walk_direction = 0, walk_direction_2 = 0, walk_direction_3 = 0, y_speed_3 = 0, t3 = 0;
+	uint16_t lob_frames = 0, new_lob_frames = 0, volley_frames = 0, new_volley_frames = 0, part_frames = 0, new_part_frames = 0, x_speed = 0, look_ahead_left = 0, look_ahead_right = 0, saved_look_ahead = 0, y_speed = 0, t1 = 0, y_speed_2 = 0, t2 = 0, t4 = 0, y_speed_4 = 0;
 
 	lob_frames = OBJECT(robot)->burns_robot.lob_frames;
 	new_lob_frames = lob_frames + 1u;
@@ -38,50 +39,50 @@ void burns_robot_run(uint16_t robot)
 	switch ((int8_t)(uint8_t)((uint32_t)state_2 << 1))
 	{
 	case 0:
-		burns_robot_entrance(robot);
+		handlers = burns_robot_entrance(robot);
 		break;
 	case 2:
-		burns_robot_walk_form_0(robot);
+		handlers = burns_robot_walk_form_0(robot);
 		break;
 	case 4:
-		burns_robot_walk_form_1(robot);
+		handlers = burns_robot_walk_form_1(robot);
 		break;
 	case 6:
 	case 8:
 	case 10:
-		burns_robot_walk_late_forms(robot);
+		handlers = burns_robot_walk_late_forms(robot);
 		break;
 	case 12:
 	case 14:
 	case 16:
-		burns_robot_swing(robot);
+		handlers = burns_robot_swing(robot);
 		break;
 	case 18:
-		burns_robot_volley(robot);
+		handlers = burns_robot_volley(robot);
 		break;
 	case 20:
-		burns_robot_lunge(robot);
+		handlers = burns_robot_lunge(robot);
 		break;
 	case 22:
-		burns_robot_part_attack(robot);
+		handlers = burns_robot_part_attack(robot);
 		break;
 	case 24:
-		burns_robot_lob_bombs(robot);
+		handlers = burns_robot_lob_bombs(robot);
 		break;
 	case 26:
-		burns_robot_gloat(robot);
+		handlers = burns_robot_gloat(robot);
 		break;
 	case 28:
-		burns_robot_drop_maggie(robot);
+		handlers = burns_robot_drop_maggie(robot);
 		break;
 	case 30:
-		burns_robot_walk_to_maggie(robot);
+		handlers = burns_robot_walk_to_maggie(robot);
 		break;
 	case 32:
 		burns_robot_stop_at_maggie(robot);
 		break;
 	case 34:
-		burns_robot_let_burns_out(robot);
+		handlers = burns_robot_let_burns_out(robot, handlers);
 		break;
 	case 36:
 		burns_robot_leave(robot);
@@ -91,10 +92,10 @@ void burns_robot_run(uint16_t robot)
 		burns_robot_start_breaking(robot);
 		break;
 	case 40:
-		burns_robot_shed_form_3(robot);
+		handlers = burns_robot_shed_form_3(robot, handlers);
 		break;
 	case 44:
-		burns_robot_shed_form_2(robot);
+		handlers = burns_robot_shed_form_2(robot, handlers);
 		break;
 	case 46:
 	case 60:
@@ -105,7 +106,7 @@ void burns_robot_run(uint16_t robot)
 		burns_robot_broken_cry(robot);
 		break;
 	case 50:
-		burns_robot_shed_form_1(robot);
+		handlers = burns_robot_shed_form_1(robot, handlers);
 		break;
 	case 52:
 	case 66:
@@ -121,16 +122,16 @@ void burns_robot_run(uint16_t robot)
 		break;
 	case 58:
 	case 72:
-		burns_robot_start_form(robot);
+		handlers = burns_robot_start_form(robot, handlers);
 		break;
 	case 64:
-		burns_robot_shed_form_0(robot);
+		handlers = burns_robot_shed_form_0(robot, handlers);
 		break;
 	case 74:
-		burns_robot_hurt_flash(robot, handlers);
+		handlers = burns_robot_hurt_flash(robot, handlers);
 		break;
 	case 76:
-		burns_robot_hurt_end(robot);
+		handlers = burns_robot_hurt_end(robot, handlers);
 		break;
 	case 78:
 		burns_robot_place(robot);
@@ -139,16 +140,16 @@ void burns_robot_run(uint16_t robot)
 		burns_robot_wait_for_story(robot);
 		break;
 	case 82:
-		burns_robot_appear(robot);
+		handlers = burns_robot_appear(robot, handlers);
 		break;
 	case 84:
 		burns_robot_step_up(robot);
 		break;
 	case 86:
-		burns_robot_speak(robot);
+		handlers = burns_robot_speak(robot, handlers);
 		break;
 	case 88:
-		burns_robot_toss_part(robot);
+		handlers = burns_robot_toss_part(robot, handlers);
 		break;
 	case 90:
 		burns_robot_start_fight(robot);
@@ -162,60 +163,60 @@ void burns_robot_run(uint16_t robot)
 		break;
 	case 96:
 	case 116:
-		burns_robot_swing_hit(robot);
+		handlers = burns_robot_swing_hit(robot, handlers);
 		break;
 	case 98:
 	case 118:
-		burns_robot_walk_on(robot);
+		handlers = burns_robot_walk_on(robot);
 		break;
 	case 102:
-		burns_robot_fire_shot(robot);
+		handlers = burns_robot_fire_shot(robot, handlers);
 		break;
 	case 104:
-		burns_robot_volley_next(robot);
+		handlers = burns_robot_volley_next(robot, handlers);
 		break;
 	case 106:
-		burns_robot_volley_end(robot);
+		handlers = burns_robot_volley_end(robot, handlers);
 		break;
 	case -12:
-		burns_robot_final_defeat(robot);
+		handlers = burns_robot_final_defeat(robot);
 		break;
 	case -10:
-		burns_robot_form_3_broken(robot);
+		handlers = burns_robot_form_3_broken(robot);
 		break;
 	case -8:
-		burns_robot_form_2_broken(robot);
+		handlers = burns_robot_form_2_broken(robot);
 		break;
 	case -6:
-		burns_robot_form_1_broken(robot);
+		handlers = burns_robot_form_1_broken(robot);
 		break;
 	case -4:
-		burns_robot_form_0_broken(robot);
+		handlers = burns_robot_form_0_broken(robot);
 		break;
 	case -2:
-		burns_robot_hurt(robot);
+		handlers = burns_robot_hurt(robot);
 		break;
 	}
 	state_3 = OBJECT(robot)->state;
 	if (state_3 == 0u)
-		return;
+		return handlers;
 	x_speed = OBJECT(robot)->x_speed;
-	look_ahead_low = (uint8_t)x_speed;
 	look_ahead_high = (uint8_t)(x_speed >> 8);
+	b = (uint8_t)x_speed;
 	if ((int16_t)x_speed < 0)
 	{
-		look_ahead_left = (((uint32_t)look_ahead_high << 8) | (look_ahead_low & 0xFFu)) - 0x20u;
-		look_ahead_low = (uint8_t)look_ahead_left;
+		look_ahead_left = (((uint32_t)look_ahead_high << 8) | b) - 0x20u;
 		look_ahead_high = (uint8_t)(look_ahead_left >> 8);
+		b = (uint8_t)look_ahead_left;
 	}
 	else
 	{
-		look_ahead_right = (((uint32_t)look_ahead_high << 8) | (look_ahead_low & 0xFFu)) + 0x20u;
-		look_ahead_low = (uint8_t)look_ahead_right;
+		look_ahead_right = (((uint32_t)look_ahead_high << 8) | b) + 0x20u;
 		look_ahead_high = (uint8_t)(look_ahead_right >> 8);
+		b = (uint8_t)look_ahead_right;
 	}
-	floor_probe_dx = ((uint32_t)look_ahead_high << 8) | (look_ahead_low & 0xFFu);
-	wall_probe_dx = ((uint32_t)look_ahead_high << 8) | (look_ahead_low & 0xFFu);
+	floor_probe_dx = ((uint32_t)look_ahead_high << 8) | b;
+	wall_probe_dx = ((uint32_t)look_ahead_high << 8) | b;
 	floor_probe_dy = 0;
 	floor_cell = floor_at_scratch_offset(robot);
 	cell = (uint8_t)(floor_cell >> 8);
@@ -223,17 +224,17 @@ void burns_robot_run(uint16_t robot)
 	{
 		walk_direction = OBJECT(robot)->burns_robot.walk_direction;
 		OBJECT(robot)->burns_robot.walk_direction = 0x80u - walk_direction;
-		burns_robot_stop(robot);
-		return;
+		sub_03B39B(robot);
+		return handlers;
 	}
 	vector_floor_ahead_y(robot, &floor_cell, &negative);
 	cell = (uint8_t)(floor_cell >> 8);
 	if ((int8_t)cell < 0)
 	{
+		sub_03B39B(robot);
 		walk_direction_2 = OBJECT(robot)->burns_robot.walk_direction;
 		OBJECT(robot)->burns_robot.walk_direction = 0u - walk_direction_2;
-		burns_robot_stop(robot);
-		return;
+		return handlers;
 	}
 	saved_look_ahead = wall_probe_dx;
 	floor_probe_dx = saved_look_ahead;
@@ -241,15 +242,32 @@ void burns_robot_run(uint16_t robot)
 	floor_probe_dy = y_speed;
 	floor_cell = floor_at_scratch_offset(robot);
 	cell = (uint8_t)(floor_cell >> 8);
-	if ((int8_t)cell >= 0)
-		return;
-	walk_direction_3 = OBJECT(robot)->burns_robot.walk_direction;
-	OBJECT(robot)->burns_robot.walk_direction = walk_direction_3 - 0x80u;
-	burns_robot_stop(robot);
+	if ((int8_t)cell < 0)
+	{
+		walk_direction_3 = OBJECT(robot)->burns_robot.walk_direction;
+		OBJECT(robot)->burns_robot.walk_direction = walk_direction_3 - 0x80u;
+		sub_03B39B(robot);
+		return handlers;
+	}
+	t1 = (((uint32_t)(OBJECT(robot)->y & 0xFFu) << 8u) | OBJECT(robot)->y_fraction);
+	y_speed_2 = OBJECT(robot)->y_speed;
+	t2 = t1;
+	carry = (uint16_t)(t2 + y_speed_2) < t2;
+	stack = (uint16_t)(t2 + y_speed_2) >> 8;
+	y_speed_3 = (uint8_t)(OBJECT(robot)->y_speed >> 8u);
+	t3 = (uint8_t)(OBJECT(robot)->y >> 8u);
+	t4 = (((uint32_t)(uint8_t)(((uint16_t)(int8_t)y_speed_3 >> 8) + t3 + carry) << 8) | stack) - camera_y;
+	if ((int16_t)t4 >= 0x79)
+		return handlers;
+	y_speed_4 = OBJECT(robot)->y_speed;
+	OBJECT(robot)->y_speed = 0u - y_speed_4;
+	walk_direction_2 = OBJECT(robot)->burns_robot.walk_direction;
+	OBJECT(robot)->burns_robot.walk_direction = 0u - walk_direction_2;
+	return handlers;
 }
 
 /* Its last form broken: drops Maggie's object, walks to it, stops and lets Mr. Burns out, then is gone. */
-void burns_robot_final_defeat(uint16_t robot)
+uint16_t burns_robot_final_defeat(uint16_t robot)
 {
 	uint16_t steps = 0;
 	uint8_t step = 0;
@@ -261,170 +279,138 @@ void burns_robot_final_defeat(uint16_t robot)
 		switch ((int8_t)(uint8_t)((uint32_t)step << 1))
 		{
 		case 0:
-			burns_robot_drop_maggie(robot);
-			return;
+			return burns_robot_drop_maggie(robot);
 		case 2:
-			burns_robot_walk_to_maggie(robot);
-			return;
+			return burns_robot_walk_to_maggie(robot);
 		case 4:
 			burns_robot_stop_at_maggie(robot);
-			return;
+			return steps;
 		case 6:
-			burns_robot_let_burns_out(robot);
-			return;
+			return burns_robot_let_burns_out(robot, steps);
 		case 8:
 			burns_robot_leave(robot);
-			return;
+			return steps;
 		case 10:
 		case 14:
 			burns_robot_start_breaking(robot);
-			return;
+			return steps;
 		case 12:
-			burns_robot_shed_form_3(robot);
-			return;
+			return burns_robot_shed_form_3(robot, steps);
 		case 16:
-			burns_robot_shed_form_2(robot);
-			return;
+			return burns_robot_shed_form_2(robot, steps);
 		case 18:
 		case 32:
 			burns_robot_broken_shake(robot);
-			return;
+			return steps;
 		case 20:
 		case 34:
 			burns_robot_broken_cry(robot);
-			return;
+			return steps;
 		case 22:
-			burns_robot_shed_form_1(robot);
-			return;
+			return burns_robot_shed_form_1(robot, steps);
 		case 24:
 		case 38:
 			burns_robot_fall_down(robot);
-			return;
+			return steps;
 		case 26:
 		case 40:
 			burns_robot_lie_broken(robot);
-			return;
+			return steps;
 		case 28:
 		case 42:
 			burns_robot_rise_as_next_form(robot);
-			return;
+			return steps;
 		case 30:
 		case 44:
-			burns_robot_start_form(robot);
-			return;
+			return burns_robot_start_form(robot, steps);
 		case 36:
-			burns_robot_shed_form_0(robot);
-			return;
+			return burns_robot_shed_form_0(robot, steps);
 		case 46:
-			burns_robot_hurt_flash(robot, steps);
-			return;
+			return burns_robot_hurt_flash(robot, steps);
 		case 48:
-			burns_robot_hurt_end(robot);
-			return;
+			return burns_robot_hurt_end(robot, steps);
 		case 50:
 			burns_robot_place(robot);
-			return;
+			return steps;
 		case 52:
 			burns_robot_wait_for_story(robot);
-			return;
+			return steps;
 		case 54:
-			burns_robot_appear(robot);
-			return;
+			return burns_robot_appear(robot, steps);
 		case 56:
 			burns_robot_step_up(robot);
-			return;
+			return steps;
 		case 58:
-			burns_robot_speak(robot);
-			return;
+			return burns_robot_speak(robot, steps);
 		case 60:
-			burns_robot_toss_part(robot);
-			return;
+			return burns_robot_toss_part(robot, steps);
 		case 62:
 			burns_robot_start_fight(robot);
-			return;
+			return steps;
 		case 64:
 			burns_robot_ready(robot);
-			return;
+			return steps;
 		case 66:
 		case 72:
 			burns_robot_stop_and_wind_up(robot);
-			return;
+			return steps;
 		case 68:
 		case 88:
-			burns_robot_swing_hit(robot);
-			return;
+			return burns_robot_swing_hit(robot, steps);
 		case 70:
 		case 90:
-			burns_robot_walk_on(robot);
-			return;
+			return burns_robot_walk_on(robot);
 		case 74:
-			burns_robot_fire_shot(robot);
-			return;
+			return burns_robot_fire_shot(robot, steps);
 		case 76:
-			burns_robot_volley_next(robot);
-			return;
+			return burns_robot_volley_next(robot, steps);
 		case 78:
 			break;
 		case -40:
 			continue;
 		case -38:
-			burns_robot_form_3_broken(robot);
-			return;
+			return burns_robot_form_3_broken(robot);
 		case -36:
-			burns_robot_form_2_broken(robot);
-			return;
+			return burns_robot_form_2_broken(robot);
 		case -34:
-			burns_robot_form_1_broken(robot);
-			return;
+			return burns_robot_form_1_broken(robot);
 		case -32:
-			burns_robot_form_0_broken(robot);
-			return;
+			return burns_robot_form_0_broken(robot);
 		case -30:
-			burns_robot_hurt(robot);
-			return;
+			return burns_robot_hurt(robot);
 		case -28:
-			burns_robot_entrance(robot);
-			return;
+			return burns_robot_entrance(robot);
 		case -26:
-			burns_robot_walk_form_0(robot);
-			return;
+			return burns_robot_walk_form_0(robot);
 		case -24:
-			burns_robot_walk_form_1(robot);
-			return;
+			return burns_robot_walk_form_1(robot);
 		case -22:
 		case -20:
 		case -18:
-			burns_robot_walk_late_forms(robot);
-			return;
+			return burns_robot_walk_late_forms(robot);
 		case -16:
 		case -14:
 		case -12:
-			burns_robot_swing(robot);
-			return;
+			return burns_robot_swing(robot);
 		case -10:
-			burns_robot_volley(robot);
-			return;
+			return burns_robot_volley(robot);
 		case -8:
-			burns_robot_lunge(robot);
-			return;
+			return burns_robot_lunge(robot);
 		case -6:
-			burns_robot_part_attack(robot);
-			return;
+			return burns_robot_part_attack(robot);
 		case -4:
-			burns_robot_lob_bombs(robot);
-			return;
+			return burns_robot_lob_bombs(robot);
 		case -2:
-			burns_robot_gloat(robot);
-			return;
+			return burns_robot_gloat(robot);
 		}
 		break;
 	}
-	burns_robot_volley_end(robot);
+	return burns_robot_volley_end(robot, steps);
 }
 
 /* Puts in Maggie's object (5280 type E7) at the stage's x 420 and keeps it; walks 192 frames, then up to
    256 more until there. */
-void burns_robot_drop_maggie(uint16_t robot)
+uint16_t burns_robot_drop_maggie(uint16_t robot)
 {
 	uint32_t carry = 0;
 	uint8_t list = 0;
@@ -445,11 +431,13 @@ void burns_robot_drop_maggie(uint16_t robot)
 	OBJECT(robot)->burns_robot.walk_frames = 0x100u;
 	step = OBJECT(robot)->burns_robot.step;
 	OBJECT(robot)->burns_robot.step = step + 1u;
+	return maggie_object;
 }
 
 /* Walks to Maggie's object, staggering; once there (or out of time) sound 6E and the next step. */
-void burns_robot_walk_to_maggie(uint16_t robot)
+uint16_t burns_robot_walk_to_maggie(uint16_t robot)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0, direction = 0, distance = 0, object = 0;
 	uint8_t wait_frames = 0, wait_frames_2 = 0, step = 0;
 	uint16_t maggie = 0, walk_frames = 0, robot_x = 0, maggie_x = 0, robot_y = 0, maggie_y = 0, x_speed = 0;
@@ -469,10 +457,10 @@ void burns_robot_walk_to_maggie(uint16_t robot)
 		if (walk_frames == 1u)
 		{
 			command = 0x6E00u;
-			vector_queue_sound(command);
+			vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 			step = OBJECT(robot)->burns_robot.step;
 			OBJECT(robot)->burns_robot.step = step + 1u;
-			return;
+			return object;
 		}
 		robot_x = OBJECT(robot)->x;
 		maggie_x = OBJECT(object)->x;
@@ -485,10 +473,10 @@ void burns_robot_walk_to_maggie(uint16_t robot)
 			if ((int16_t)(distance >> 15 ? 0u - distance : distance) <= 0x20)
 			{
 				command = 0x6E00u;
-				vector_queue_sound(command);
+				vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 				step = OBJECT(robot)->burns_robot.step;
 				OBJECT(robot)->burns_robot.step = step + 1u;
-				return;
+				return object;
 			}
 		}
 	}
@@ -500,6 +488,7 @@ void burns_robot_walk_to_maggie(uint16_t robot)
 		stagger_speed = 0u - stagger_speed;
 	x_speed = OBJECT(robot)->x_speed;
 	OBJECT(robot)->x_speed = x_speed + stagger_speed;
+	return object;
 }
 
 /* Starts breaking down (sound 6E, its look) and stops. */
@@ -511,17 +500,17 @@ void burns_robot_stop_at_maggie(uint16_t robot)
 
 /* When its animation ends, Mr. Burns comes out of it (5280 type E2), he and Maggie's object linked; the
    robot shows kind D4. */
-void burns_robot_let_burns_out(uint16_t robot)
+uint16_t burns_robot_let_burns_out(uint16_t robot, uint16_t burns_object)
 {
 	uint32_t carry = 0;
 	uint8_t list = 0;
-	uint16_t burns_object = 0, maggie_object = 0, part_code = 0;
+	uint16_t maggie_object = 0, part_code = 0;
 	uint8_t animation_flags = 0, step = 0;
 	uint16_t maggie = 0;
 
 	animation_flags = OBJECT(robot)->animation_flags;
 	if ((animation_flags & 1u) == 0u)
-		return;
+		return burns_object;
 	list = 1u;
 	vector_find_free_slot(list, &burns_object, &carry);
 	part_code = 0x701u;
@@ -536,6 +525,7 @@ void burns_robot_let_burns_out(uint16_t robot)
 	OBJECT(robot)->animation = 0x89u;
 	step = OBJECT(robot)->burns_robot.step;
 	OBJECT(robot)->burns_robot.step = step + 1u;
+	return burns_object;
 }
 
 /* When its animation ends, gives its score and is gone. */
@@ -547,13 +537,13 @@ void burns_robot_leave(uint16_t robot)
 	if ((animation_flags & 1u) != 0u)
 	{
 		points = OBJECT(robot)->points;
-		OBJECT(robot)->points = points | 0x81u;
+		OBJECT(robot)->points = points | 0x8Au;
 		OBJECT(robot)->flags = 0u;
 	}
 }
 
 /* Form 3 broken: slows, sheds its pieces and goes on as form 4. */
-void burns_robot_form_3_broken(uint16_t robot)
+uint16_t burns_robot_form_3_broken(uint16_t robot)
 {
 	uint16_t steps = 0;
 	uint8_t step = 0;
@@ -567,176 +557,145 @@ void burns_robot_form_3_broken(uint16_t robot)
 		case 0:
 		case 4:
 			burns_robot_start_breaking(robot);
-			return;
+			return steps;
 		case 2:
-			burns_robot_shed_form_3(robot);
-			return;
+			return burns_robot_shed_form_3(robot, steps);
 		case 6:
-			burns_robot_shed_form_2(robot);
-			return;
+			return burns_robot_shed_form_2(robot, steps);
 		case 8:
 		case 22:
 			burns_robot_broken_shake(robot);
-			return;
+			return steps;
 		case 10:
 		case 24:
 			burns_robot_broken_cry(robot);
-			return;
+			return steps;
 		case 12:
-			burns_robot_shed_form_1(robot);
-			return;
+			return burns_robot_shed_form_1(robot, steps);
 		case 14:
 		case 28:
 			burns_robot_fall_down(robot);
-			return;
+			return steps;
 		case 16:
 		case 30:
 			burns_robot_lie_broken(robot);
-			return;
+			return steps;
 		case 18:
 		case 32:
 			burns_robot_rise_as_next_form(robot);
-			return;
+			return steps;
 		case 20:
 		case 34:
-			burns_robot_start_form(robot);
-			return;
+			return burns_robot_start_form(robot, steps);
 		case 26:
-			burns_robot_shed_form_0(robot);
-			return;
+			return burns_robot_shed_form_0(robot, steps);
 		case 36:
-			burns_robot_hurt_flash(robot, steps);
-			return;
+			return burns_robot_hurt_flash(robot, steps);
 		case 38:
-			burns_robot_hurt_end(robot);
-			return;
+			return burns_robot_hurt_end(robot, steps);
 		case 40:
 			burns_robot_place(robot);
-			return;
+			return steps;
 		case 42:
 			burns_robot_wait_for_story(robot);
-			return;
+			return steps;
 		case 44:
-			burns_robot_appear(robot);
-			return;
+			return burns_robot_appear(robot, steps);
 		case 46:
 			burns_robot_step_up(robot);
-			return;
+			return steps;
 		case 48:
-			burns_robot_speak(robot);
-			return;
+			return burns_robot_speak(robot, steps);
 		case 50:
-			burns_robot_toss_part(robot);
-			return;
+			return burns_robot_toss_part(robot, steps);
 		case 52:
 			burns_robot_start_fight(robot);
-			return;
+			return steps;
 		case 54:
 			burns_robot_ready(robot);
-			return;
+			return steps;
 		case 56:
 		case 62:
 			burns_robot_stop_and_wind_up(robot);
-			return;
+			return steps;
 		case 58:
 		case 78:
-			burns_robot_swing_hit(robot);
-			return;
+			return burns_robot_swing_hit(robot, steps);
 		case 60:
 		case 80:
-			burns_robot_walk_on(robot);
-			return;
+			return burns_robot_walk_on(robot);
 		case 64:
-			burns_robot_fire_shot(robot);
-			return;
+			return burns_robot_fire_shot(robot, steps);
 		case 66:
-			burns_robot_volley_next(robot);
-			return;
+			return burns_robot_volley_next(robot, steps);
 		case 68:
 			break;
 		case -50:
-			burns_robot_final_defeat(robot);
-			return;
+			return burns_robot_final_defeat(robot);
 		case -48:
 			continue;
 		case -46:
-			burns_robot_form_2_broken(robot);
-			return;
+			return burns_robot_form_2_broken(robot);
 		case -44:
-			burns_robot_form_1_broken(robot);
-			return;
+			return burns_robot_form_1_broken(robot);
 		case -42:
-			burns_robot_form_0_broken(robot);
-			return;
+			return burns_robot_form_0_broken(robot);
 		case -40:
-			burns_robot_hurt(robot);
-			return;
+			return burns_robot_hurt(robot);
 		case -38:
-			burns_robot_entrance(robot);
-			return;
+			return burns_robot_entrance(robot);
 		case -36:
-			burns_robot_walk_form_0(robot);
-			return;
+			return burns_robot_walk_form_0(robot);
 		case -34:
-			burns_robot_walk_form_1(robot);
-			return;
+			return burns_robot_walk_form_1(robot);
 		case -32:
 		case -30:
 		case -28:
-			burns_robot_walk_late_forms(robot);
-			return;
+			return burns_robot_walk_late_forms(robot);
 		case -26:
 		case -24:
 		case -22:
-			burns_robot_swing(robot);
-			return;
+			return burns_robot_swing(robot);
 		case -20:
-			burns_robot_volley(robot);
-			return;
+			return burns_robot_volley(robot);
 		case -18:
-			burns_robot_lunge(robot);
-			return;
+			return burns_robot_lunge(robot);
 		case -16:
-			burns_robot_part_attack(robot);
-			return;
+			return burns_robot_part_attack(robot);
 		case -14:
-			burns_robot_lob_bombs(robot);
-			return;
+			return burns_robot_lob_bombs(robot);
 		case -12:
-			burns_robot_gloat(robot);
-			return;
+			return burns_robot_gloat(robot);
 		case -10:
-			burns_robot_drop_maggie(robot);
-			return;
+			return burns_robot_drop_maggie(robot);
 		case -8:
-			burns_robot_walk_to_maggie(robot);
-			return;
+			return burns_robot_walk_to_maggie(robot);
 		case -6:
 			burns_robot_stop_at_maggie(robot);
-			return;
+			return steps;
 		case -4:
-			burns_robot_let_burns_out(robot);
-			return;
+			return burns_robot_let_burns_out(robot, steps);
 		case -2:
 			burns_robot_leave(robot);
-			return;
+			return steps;
 		}
 		break;
 	}
-	burns_robot_volley_end(robot);
+	return burns_robot_volley_end(robot, steps);
 }
 
 /* At its frame: the next music, pieces 3 and 4 fly off both ways, and it goes on as the next form with
    that form's health, walking at a target. */
-void burns_robot_shed_form_3(uint16_t robot)
+uint16_t burns_robot_shed_form_3(uint16_t robot, uint16_t u)
 {
-	uint8_t health = 0, piece_word_high = 0;
-	uint16_t piece = 0, piece_number = 0, piece_word = 0, u = 0;
+	uint32_t carry = 0;
+	uint8_t piece_word_high = 0;
+	uint16_t piece = 0, piece_number = 0, piece_word = 0, u_2 = 0;
 	uint8_t animation_flags = 0, form_extra = 0, form_base = 0, form_extra_2 = 0;
 
 	animation_flags = OBJECT(robot)->animation_flags;
 	if ((animation_flags & 2u) == 0u)
-		return;
+		return u;
 	boss_arrived++;
 	piece_number = 0x300u;
 	burns_robot_throw_piece(robot, &piece, &piece_number);
@@ -756,12 +715,11 @@ void burns_robot_shed_form_3(uint16_t robot)
 	OBJECT(robot)->burns_robot.form_extra = form_extra + 1u;
 	form_base = OBJECT(robot)->burns_robot.form_base;
 	form_extra_2 = OBJECT(robot)->burns_robot.form_extra;
-	health = burns_robot_healths[(int8_t)((uint8_t)(form_base + form_extra_2))];
-	OBJECT(robot)->vitality = health;
-	OBJECT(robot)->burns_robot.health_mark = health;
+	OBJECT(robot)->vitality = burns_robot_healths[(int8_t)((uint8_t)(form_base + form_extra_2))];
 	burns_robot_reset_timers(robot);
-	u = burns_robot_start_walking(robot);
-	burns_robot_choose_target(robot, u);
+	u_2 = burns_robot_start_walking(robot);
+	burns_robot_choose_target(robot, &u_2, &carry);
+	return u_2;
 }
 
 /* Throws off piece A of object_1d_parts (in the 5280 list), up at 0500. */
@@ -786,7 +744,7 @@ void burns_robot_throw_piece(uint16_t robot, uint16_t *p_piece, uint16_t *p_piec
 }
 
 /* Form 2 broken: slows, sheds its pieces and goes on as form 3. */
-void burns_robot_form_2_broken(uint16_t robot)
+uint16_t burns_robot_form_2_broken(uint16_t robot)
 {
 	uint16_t steps = 0;
 	uint8_t step = 0;
@@ -800,169 +758,139 @@ void burns_robot_form_2_broken(uint16_t robot)
 		case -4:
 		case 0:
 			burns_robot_start_breaking(robot);
-			return;
+			return steps;
 		case 2:
-			burns_robot_shed_form_2(robot);
-			return;
+			return burns_robot_shed_form_2(robot, steps);
 		case 4:
 		case 18:
 			burns_robot_broken_shake(robot);
-			return;
+			return steps;
 		case 6:
 		case 20:
 			burns_robot_broken_cry(robot);
-			return;
+			return steps;
 		case 8:
-			burns_robot_shed_form_1(robot);
-			return;
+			return burns_robot_shed_form_1(robot, steps);
 		case 10:
 		case 24:
 			burns_robot_fall_down(robot);
-			return;
+			return steps;
 		case 12:
 		case 26:
 			burns_robot_lie_broken(robot);
-			return;
+			return steps;
 		case 14:
 		case 28:
 			burns_robot_rise_as_next_form(robot);
-			return;
+			return steps;
 		case 16:
 		case 30:
-			burns_robot_start_form(robot);
-			return;
+			return burns_robot_start_form(robot, steps);
 		case 22:
-			burns_robot_shed_form_0(robot);
-			return;
+			return burns_robot_shed_form_0(robot, steps);
 		case 32:
-			burns_robot_hurt_flash(robot, steps);
-			return;
+			return burns_robot_hurt_flash(robot, steps);
 		case 34:
-			burns_robot_hurt_end(robot);
-			return;
+			return burns_robot_hurt_end(robot, steps);
 		case 36:
 			burns_robot_place(robot);
-			return;
+			return steps;
 		case 38:
 			burns_robot_wait_for_story(robot);
-			return;
+			return steps;
 		case 40:
-			burns_robot_appear(robot);
-			return;
+			return burns_robot_appear(robot, steps);
 		case 42:
 			burns_robot_step_up(robot);
-			return;
+			return steps;
 		case 44:
-			burns_robot_speak(robot);
-			return;
+			return burns_robot_speak(robot, steps);
 		case 46:
-			burns_robot_toss_part(robot);
-			return;
+			return burns_robot_toss_part(robot, steps);
 		case 48:
 			burns_robot_start_fight(robot);
-			return;
+			return steps;
 		case 50:
 			burns_robot_ready(robot);
-			return;
+			return steps;
 		case 52:
 		case 58:
 			burns_robot_stop_and_wind_up(robot);
-			return;
+			return steps;
 		case 54:
 		case 74:
-			burns_robot_swing_hit(robot);
-			return;
+			return burns_robot_swing_hit(robot, steps);
 		case 56:
 		case 76:
-			burns_robot_walk_on(robot);
-			return;
+			return burns_robot_walk_on(robot);
 		case 60:
-			burns_robot_fire_shot(robot);
-			return;
+			return burns_robot_fire_shot(robot, steps);
 		case 62:
-			burns_robot_volley_next(robot);
-			return;
+			return burns_robot_volley_next(robot, steps);
 		case 64:
 			break;
 		case -54:
-			burns_robot_final_defeat(robot);
-			return;
+			return burns_robot_final_defeat(robot);
 		case -52:
-			burns_robot_form_3_broken(robot);
-			return;
+			return burns_robot_form_3_broken(robot);
 		case -50:
 			continue;
 		case -48:
-			burns_robot_form_1_broken(robot);
-			return;
+			return burns_robot_form_1_broken(robot);
 		case -46:
-			burns_robot_form_0_broken(robot);
-			return;
+			return burns_robot_form_0_broken(robot);
 		case -44:
-			burns_robot_hurt(robot);
-			return;
+			return burns_robot_hurt(robot);
 		case -42:
-			burns_robot_entrance(robot);
-			return;
+			return burns_robot_entrance(robot);
 		case -40:
-			burns_robot_walk_form_0(robot);
-			return;
+			return burns_robot_walk_form_0(robot);
 		case -38:
-			burns_robot_walk_form_1(robot);
-			return;
+			return burns_robot_walk_form_1(robot);
 		case -36:
 		case -34:
 		case -32:
-			burns_robot_walk_late_forms(robot);
-			return;
+			return burns_robot_walk_late_forms(robot);
 		case -30:
 		case -28:
 		case -26:
-			burns_robot_swing(robot);
-			return;
+			return burns_robot_swing(robot);
 		case -24:
-			burns_robot_volley(robot);
-			return;
+			return burns_robot_volley(robot);
 		case -22:
-			burns_robot_lunge(robot);
-			return;
+			return burns_robot_lunge(robot);
 		case -20:
-			burns_robot_part_attack(robot);
-			return;
+			return burns_robot_part_attack(robot);
 		case -18:
-			burns_robot_lob_bombs(robot);
-			return;
+			return burns_robot_lob_bombs(robot);
 		case -16:
-			burns_robot_gloat(robot);
-			return;
+			return burns_robot_gloat(robot);
 		case -14:
-			burns_robot_drop_maggie(robot);
-			return;
+			return burns_robot_drop_maggie(robot);
 		case -12:
-			burns_robot_walk_to_maggie(robot);
-			return;
+			return burns_robot_walk_to_maggie(robot);
 		case -10:
 			burns_robot_stop_at_maggie(robot);
-			return;
+			return steps;
 		case -8:
-			burns_robot_let_burns_out(robot);
-			return;
+			return burns_robot_let_burns_out(robot, steps);
 		case -6:
 			burns_robot_leave(robot);
-			return;
+			return steps;
 		case -2:
-			burns_robot_shed_form_3(robot);
-			return;
+			return burns_robot_shed_form_3(robot, steps);
 		}
 		break;
 	}
-	burns_robot_volley_end(robot);
+	return burns_robot_volley_end(robot, steps);
 }
 
 /* Starts breaking: its breaking look for its form, sound 6E, slowed to a quarter. */
 void burns_robot_start_breaking(uint16_t robot)
 {
-	uint16_t command = 0, look = 0;
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
+	uint8_t a = 0;
+	uint16_t command = 0, d = 0, look = 0;
 	uint8_t form_base = 0, form_extra = 0, step = 0;
 
 	form_base = OBJECT(robot)->burns_robot.form_base;
@@ -970,18 +898,21 @@ void burns_robot_start_breaking(uint16_t robot)
 	look = (uint32_t)(uint8_t)(0xAu + form_base + form_extra) << 8;
 	burns_robot_set_look(robot, look);
 	command = 0x6E00u;
-	vector_queue_sound(command);
-	burns_robot_slow_down(robot);
+	a = 0x6Eu;
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
+	d = (uint32_t)a << 8;
+	sub_03B53D(robot, d, zero, negative, overflow, carry);
 	step = OBJECT(robot)->burns_robot.step;
 	OBJECT(robot)->burns_robot.step = step + 1u;
 }
 
 /* At its frame: pieces 2 fly off, and it goes on as the next form with that form's health, walking at a
    target. */
-void burns_robot_shed_form_2(uint16_t robot)
+uint16_t burns_robot_shed_form_2(uint16_t robot, uint16_t u)
 {
-	uint8_t first_piece = 0, health = 0;
-	uint16_t piece = 0, piece_number = 0, u = 0;
+	uint32_t carry = 0;
+	uint8_t first_piece = 0;
+	uint16_t piece = 0, piece_number = 0, u_2 = 0;
 	uint8_t animation_flags = 0, shed_frame = 0, form_extra = 0, form_base = 0, form_extra_2 = 0;
 	uint16_t robot_x = 0, piece_x = 0;
 
@@ -989,7 +920,7 @@ void burns_robot_shed_form_2(uint16_t robot)
 	shed_frame = animation_flags & 2u;
 	first_piece = shed_frame;
 	if (shed_frame == 0u)
-		return;
+		return u;
 	piece_number = (uint32_t)first_piece << 8;
 	piece = burns_robot_throw_piece_2(robot, piece_number);
 	robot_x = OBJECT(robot)->x;
@@ -1006,12 +937,11 @@ void burns_robot_shed_form_2(uint16_t robot)
 	OBJECT(robot)->burns_robot.form_extra = form_extra + 1u;
 	form_base = OBJECT(robot)->burns_robot.form_base;
 	form_extra_2 = OBJECT(robot)->burns_robot.form_extra;
-	health = burns_robot_healths[(int8_t)((uint8_t)(form_base + form_extra_2))];
-	OBJECT(robot)->vitality = health;
-	OBJECT(robot)->burns_robot.health_mark = health;
+	OBJECT(robot)->vitality = burns_robot_healths[(int8_t)((uint8_t)(form_base + form_extra_2))];
 	burns_robot_reset_timers(robot);
-	u = burns_robot_start_walking(robot);
-	burns_robot_choose_target(robot, u);
+	u_2 = burns_robot_start_walking(robot);
+	burns_robot_choose_target(robot, &u_2, &carry);
+	return u_2;
 }
 
 /* Throws off piece A, up at 0500 (as burns_robot_throw_piece). */
@@ -1033,7 +963,7 @@ uint16_t burns_robot_throw_piece_2(uint16_t robot, uint16_t piece_number)
 }
 
 /* Form 1 broken: shakes, sheds its pieces, falls, lies, and gets up as form 2. */
-void burns_robot_form_1_broken(uint16_t robot)
+uint16_t burns_robot_form_1_broken(uint16_t robot)
 {
 	uint16_t steps = 0;
 	uint8_t step = 0;
@@ -1047,167 +977,135 @@ void burns_robot_form_1_broken(uint16_t robot)
 		case 0:
 		case 14:
 			burns_robot_broken_shake(robot);
-			return;
+			return steps;
 		case 2:
 		case 16:
 			burns_robot_broken_cry(robot);
-			return;
+			return steps;
 		case 4:
-			burns_robot_shed_form_1(robot);
-			return;
+			return burns_robot_shed_form_1(robot, steps);
 		case 6:
 		case 20:
 			burns_robot_fall_down(robot);
-			return;
+			return steps;
 		case 8:
 		case 22:
 			burns_robot_lie_broken(robot);
-			return;
+			return steps;
 		case 10:
 		case 24:
 			burns_robot_rise_as_next_form(robot);
-			return;
+			return steps;
 		case 12:
 		case 26:
-			burns_robot_start_form(robot);
-			return;
+			return burns_robot_start_form(robot, steps);
 		case 18:
-			burns_robot_shed_form_0(robot);
-			return;
+			return burns_robot_shed_form_0(robot, steps);
 		case 28:
-			burns_robot_hurt_flash(robot, steps);
-			return;
+			return burns_robot_hurt_flash(robot, steps);
 		case 30:
-			burns_robot_hurt_end(robot);
-			return;
+			return burns_robot_hurt_end(robot, steps);
 		case 32:
 			burns_robot_place(robot);
-			return;
+			return steps;
 		case 34:
 			burns_robot_wait_for_story(robot);
-			return;
+			return steps;
 		case 36:
-			burns_robot_appear(robot);
-			return;
+			return burns_robot_appear(robot, steps);
 		case 38:
 			burns_robot_step_up(robot);
-			return;
+			return steps;
 		case 40:
-			burns_robot_speak(robot);
-			return;
+			return burns_robot_speak(robot, steps);
 		case 42:
-			burns_robot_toss_part(robot);
-			return;
+			return burns_robot_toss_part(robot, steps);
 		case 44:
 			burns_robot_start_fight(robot);
-			return;
+			return steps;
 		case 46:
 			burns_robot_ready(robot);
-			return;
+			return steps;
 		case 48:
 		case 54:
 			burns_robot_stop_and_wind_up(robot);
-			return;
+			return steps;
 		case 50:
 		case 70:
-			burns_robot_swing_hit(robot);
-			return;
+			return burns_robot_swing_hit(robot, steps);
 		case 52:
 		case 72:
-			burns_robot_walk_on(robot);
-			return;
+			return burns_robot_walk_on(robot);
 		case 56:
-			burns_robot_fire_shot(robot);
-			return;
+			return burns_robot_fire_shot(robot, steps);
 		case 58:
-			burns_robot_volley_next(robot);
-			return;
+			return burns_robot_volley_next(robot, steps);
 		case 60:
 			break;
 		case -58:
-			burns_robot_final_defeat(robot);
-			return;
+			return burns_robot_final_defeat(robot);
 		case -56:
-			burns_robot_form_3_broken(robot);
-			return;
+			return burns_robot_form_3_broken(robot);
 		case -54:
-			burns_robot_form_2_broken(robot);
-			return;
+			return burns_robot_form_2_broken(robot);
 		case -52:
 			continue;
 		case -50:
-			burns_robot_form_0_broken(robot);
-			return;
+			return burns_robot_form_0_broken(robot);
 		case -48:
-			burns_robot_hurt(robot);
-			return;
+			return burns_robot_hurt(robot);
 		case -46:
-			burns_robot_entrance(robot);
-			return;
+			return burns_robot_entrance(robot);
 		case -44:
-			burns_robot_walk_form_0(robot);
-			return;
+			return burns_robot_walk_form_0(robot);
 		case -42:
-			burns_robot_walk_form_1(robot);
-			return;
+			return burns_robot_walk_form_1(robot);
 		case -40:
 		case -38:
 		case -36:
-			burns_robot_walk_late_forms(robot);
-			return;
+			return burns_robot_walk_late_forms(robot);
 		case -34:
 		case -32:
 		case -30:
-			burns_robot_swing(robot);
-			return;
+			return burns_robot_swing(robot);
 		case -28:
-			burns_robot_volley(robot);
-			return;
+			return burns_robot_volley(robot);
 		case -26:
-			burns_robot_lunge(robot);
-			return;
+			return burns_robot_lunge(robot);
 		case -24:
-			burns_robot_part_attack(robot);
-			return;
+			return burns_robot_part_attack(robot);
 		case -22:
-			burns_robot_lob_bombs(robot);
-			return;
+			return burns_robot_lob_bombs(robot);
 		case -20:
-			burns_robot_gloat(robot);
-			return;
+			return burns_robot_gloat(robot);
 		case -18:
-			burns_robot_drop_maggie(robot);
-			return;
+			return burns_robot_drop_maggie(robot);
 		case -16:
-			burns_robot_walk_to_maggie(robot);
-			return;
+			return burns_robot_walk_to_maggie(robot);
 		case -14:
 			burns_robot_stop_at_maggie(robot);
-			return;
+			return steps;
 		case -12:
-			burns_robot_let_burns_out(robot);
-			return;
+			return burns_robot_let_burns_out(robot, steps);
 		case -10:
 			burns_robot_leave(robot);
-			return;
+			return steps;
 		case -8:
 		case -4:
 			burns_robot_start_breaking(robot);
-			return;
+			return steps;
 		case -6:
-			burns_robot_shed_form_3(robot);
-			return;
+			return burns_robot_shed_form_3(robot, steps);
 		case -2:
-			burns_robot_shed_form_2(robot);
-			return;
+			return burns_robot_shed_form_2(robot, steps);
 		}
 		break;
 	}
-	burns_robot_volley_end(robot);
+	return burns_robot_volley_end(robot, steps);
 }
 
 /* At its frame: stops, rises 32, throws off pieces 1 both ways, and takes its falling look. */
-void burns_robot_shed_form_1(uint16_t robot)
+uint16_t burns_robot_shed_form_1(uint16_t robot, uint16_t u)
 {
 	uint8_t raised_z_low = 0;
 	uint16_t look = 0, piece = 0, piece_number = 0;
@@ -1223,7 +1121,7 @@ void burns_robot_shed_form_1(uint16_t robot)
 			x_speed = OBJECT(robot)->x_speed;
 			OBJECT(robot)->x_speed = 0u - x_speed;
 		}
-		return;
+		return u;
 	}
 	OBJECT(robot)->x_speed = 0;
 	z = OBJECT(robot)->z;
@@ -1244,6 +1142,7 @@ void burns_robot_shed_form_1(uint16_t robot)
 	burns_robot_set_look(robot, look);
 	step = OBJECT(robot)->burns_robot.step;
 	OBJECT(robot)->burns_robot.step = step + 1u;
+	return piece;
 }
 
 /* Puts in piece A, shown. */
@@ -1264,7 +1163,7 @@ uint16_t burns_robot_throw_piece_3(uint16_t robot, uint16_t piece_number)
 }
 
 /* Form 0 broken: shakes, sheds its pieces, falls, lies, and gets up as form 1. */
-void burns_robot_form_0_broken(uint16_t robot)
+uint16_t burns_robot_form_0_broken(uint16_t robot)
 {
 	uint16_t steps = 0;
 	uint8_t step = 0;
@@ -1278,163 +1177,131 @@ void burns_robot_form_0_broken(uint16_t robot)
 		case -14:
 		case 0:
 			burns_robot_broken_shake(robot);
-			return;
+			return steps;
 		case -12:
 		case 2:
 			burns_robot_broken_cry(robot);
-			return;
+			return steps;
 		case 4:
-			burns_robot_shed_form_0(robot);
-			return;
+			return burns_robot_shed_form_0(robot, steps);
 		case -8:
 		case 6:
 			burns_robot_fall_down(robot);
-			return;
+			return steps;
 		case -6:
 		case 8:
 			burns_robot_lie_broken(robot);
-			return;
+			return steps;
 		case -4:
 		case 10:
 			burns_robot_rise_as_next_form(robot);
-			return;
+			return steps;
 		case -2:
 		case 12:
-			burns_robot_start_form(robot);
-			return;
+			return burns_robot_start_form(robot, steps);
 		case 14:
-			burns_robot_hurt_flash(robot, steps);
-			return;
+			return burns_robot_hurt_flash(robot, steps);
 		case 16:
-			burns_robot_hurt_end(robot);
-			return;
+			return burns_robot_hurt_end(robot, steps);
 		case 18:
 			burns_robot_place(robot);
-			return;
+			return steps;
 		case 20:
 			burns_robot_wait_for_story(robot);
-			return;
+			return steps;
 		case 22:
-			burns_robot_appear(robot);
-			return;
+			return burns_robot_appear(robot, steps);
 		case 24:
 			burns_robot_step_up(robot);
-			return;
+			return steps;
 		case 26:
-			burns_robot_speak(robot);
-			return;
+			return burns_robot_speak(robot, steps);
 		case 28:
-			burns_robot_toss_part(robot);
-			return;
+			return burns_robot_toss_part(robot, steps);
 		case 30:
 			burns_robot_start_fight(robot);
-			return;
+			return steps;
 		case 32:
 			burns_robot_ready(robot);
-			return;
+			return steps;
 		case 34:
 		case 40:
 			burns_robot_stop_and_wind_up(robot);
-			return;
+			return steps;
 		case 36:
 		case 56:
-			burns_robot_swing_hit(robot);
-			return;
+			return burns_robot_swing_hit(robot, steps);
 		case 38:
 		case 58:
-			burns_robot_walk_on(robot);
-			return;
+			return burns_robot_walk_on(robot);
 		case 42:
-			burns_robot_fire_shot(robot);
-			return;
+			return burns_robot_fire_shot(robot, steps);
 		case 44:
-			burns_robot_volley_next(robot);
-			return;
+			return burns_robot_volley_next(robot, steps);
 		case 46:
 			break;
 		case -72:
-			burns_robot_final_defeat(robot);
-			return;
+			return burns_robot_final_defeat(robot);
 		case -70:
-			burns_robot_form_3_broken(robot);
-			return;
+			return burns_robot_form_3_broken(robot);
 		case -68:
-			burns_robot_form_2_broken(robot);
-			return;
+			return burns_robot_form_2_broken(robot);
 		case -66:
-			burns_robot_form_1_broken(robot);
-			return;
+			return burns_robot_form_1_broken(robot);
 		case -64:
 			continue;
 		case -62:
-			burns_robot_hurt(robot);
-			return;
+			return burns_robot_hurt(robot);
 		case -60:
-			burns_robot_entrance(robot);
-			return;
+			return burns_robot_entrance(robot);
 		case -58:
-			burns_robot_walk_form_0(robot);
-			return;
+			return burns_robot_walk_form_0(robot);
 		case -56:
-			burns_robot_walk_form_1(robot);
-			return;
+			return burns_robot_walk_form_1(robot);
 		case -54:
 		case -52:
 		case -50:
-			burns_robot_walk_late_forms(robot);
-			return;
+			return burns_robot_walk_late_forms(robot);
 		case -48:
 		case -46:
 		case -44:
-			burns_robot_swing(robot);
-			return;
+			return burns_robot_swing(robot);
 		case -42:
-			burns_robot_volley(robot);
-			return;
+			return burns_robot_volley(robot);
 		case -40:
-			burns_robot_lunge(robot);
-			return;
+			return burns_robot_lunge(robot);
 		case -38:
-			burns_robot_part_attack(robot);
-			return;
+			return burns_robot_part_attack(robot);
 		case -36:
-			burns_robot_lob_bombs(robot);
-			return;
+			return burns_robot_lob_bombs(robot);
 		case -34:
-			burns_robot_gloat(robot);
-			return;
+			return burns_robot_gloat(robot);
 		case -32:
-			burns_robot_drop_maggie(robot);
-			return;
+			return burns_robot_drop_maggie(robot);
 		case -30:
-			burns_robot_walk_to_maggie(robot);
-			return;
+			return burns_robot_walk_to_maggie(robot);
 		case -28:
 			burns_robot_stop_at_maggie(robot);
-			return;
+			return steps;
 		case -26:
-			burns_robot_let_burns_out(robot);
-			return;
+			return burns_robot_let_burns_out(robot, steps);
 		case -24:
 			burns_robot_leave(robot);
-			return;
+			return steps;
 		case -22:
 		case -18:
 			burns_robot_start_breaking(robot);
-			return;
+			return steps;
 		case -20:
-			burns_robot_shed_form_3(robot);
-			return;
+			return burns_robot_shed_form_3(robot, steps);
 		case -16:
-			burns_robot_shed_form_2(robot);
-			return;
+			return burns_robot_shed_form_2(robot, steps);
 		case -10:
-			burns_robot_shed_form_1(robot);
-			return;
+			return burns_robot_shed_form_1(robot, steps);
 		}
 		break;
 	}
-	burns_robot_volley_end(robot);
+	return burns_robot_volley_end(robot, steps);
 }
 
 /* Shakes in its form's look for 64 frames. */
@@ -1462,6 +1329,7 @@ void burns_robot_broken_shake(uint16_t robot)
 /* After the shaking: the next music (but in form 1), sound 6E, its breaking look. */
 void burns_robot_broken_cry(uint16_t robot)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0, look = 0;
 	uint8_t wait_frames = 0, form_base = 0, form_base_2 = 0, form_extra = 0, step = 0;
 	uint16_t x_speed = 0;
@@ -1482,7 +1350,7 @@ void burns_robot_broken_cry(uint16_t robot)
 	if (form_base != 1u)
 		boss_arrived++;
 	command = 0x6E00u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	form_base_2 = OBJECT(robot)->burns_robot.form_base;
 	form_extra = OBJECT(robot)->burns_robot.form_extra;
 	look = (uint32_t)(uint8_t)(0xAu + form_base_2 + form_extra) << 8;
@@ -1492,7 +1360,7 @@ void burns_robot_broken_cry(uint16_t robot)
 }
 
 /* At its frame: stops, rises 32, throws off pieces 0 both ways, and takes its falling look. */
-void burns_robot_shed_form_0(uint16_t robot)
+uint16_t burns_robot_shed_form_0(uint16_t robot, uint16_t u)
 {
 	uint16_t first_piece_word = 0, look = 0, piece = 0, piece_number = 0;
 	uint8_t animation_flags = 0, step = 0;
@@ -1507,7 +1375,7 @@ void burns_robot_shed_form_0(uint16_t robot)
 			x_speed = OBJECT(robot)->x_speed;
 			OBJECT(robot)->x_speed = 0u - x_speed;
 		}
-		return;
+		return u;
 	}
 	OBJECT(robot)->x_speed = 0;
 	z = OBJECT(robot)->z;
@@ -1524,16 +1392,16 @@ void burns_robot_shed_form_0(uint16_t robot)
 	burns_robot_set_look(robot, look);
 	step = OBJECT(robot)->burns_robot.step;
 	OBJECT(robot)->burns_robot.step = step + 1u;
+	return piece;
 }
 
 /* Falls to the floor, then lies 128 frames. */
 void burns_robot_fall_down(uint16_t robot)
 {
 	uint32_t landed = 0;
-	uint16_t ignored16 = 0;
 	uint8_t step = 0;
 
-	vector_apply_gravity(robot, &ignored16, &landed);
+	landed = vector_apply_gravity(robot);
 	if (landed)
 	{
 		OBJECT(robot)->burns_robot.wait_frames = 0x80u;
@@ -1566,6 +1434,7 @@ void burns_robot_lie_broken(uint16_t robot)
 /* When its animation ends, rises as its next form (field 30 one more), with Mr. Burns' voice (3F35). */
 void burns_robot_rise_as_next_form(uint16_t robot)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0, look = 0;
 	uint8_t animation_flags = 0, form_base = 0, form_base_2 = 0, step = 0;
 
@@ -1578,31 +1447,30 @@ void burns_robot_rise_as_next_form(uint16_t robot)
 	look = (uint32_t)form_base_2 << 8;
 	burns_robot_set_look(robot, look);
 	command = 0x3F35u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	OBJECT(robot)->burns_robot.wait_frames = 0x40u;
 	step = OBJECT(robot)->burns_robot.step;
 	OBJECT(robot)->burns_robot.step = step + 1u;
 }
 
 /* After 64 frames: its new form's health, its timers back to 0, walking at a target. */
-void burns_robot_start_form(uint16_t robot)
+uint16_t burns_robot_start_form(uint16_t robot, uint16_t u)
 {
-	uint8_t health = 0;
-	uint16_t u = 0;
+	uint32_t carry = 0;
+	uint16_t u_2 = 0;
 	uint8_t wait_frames = 0, form_base = 0, form_extra = 0;
 
 	wait_frames = OBJECT(robot)->burns_robot.wait_frames;
 	OBJECT(robot)->burns_robot.wait_frames = wait_frames - 1u;
 	if (wait_frames != 1u)
-		return;
+		return u;
 	form_base = OBJECT(robot)->burns_robot.form_base;
 	form_extra = OBJECT(robot)->burns_robot.form_extra;
-	health = burns_robot_healths[(int8_t)((uint8_t)(form_base + form_extra))];
-	OBJECT(robot)->vitality = health;
-	OBJECT(robot)->burns_robot.health_mark = health;
+	OBJECT(robot)->vitality = burns_robot_healths[(int8_t)((uint8_t)(form_base + form_extra))];
 	burns_robot_reset_timers(robot);
-	u = burns_robot_start_walking(robot);
-	burns_robot_choose_target(robot, u);
+	u_2 = burns_robot_start_walking(robot);
+	burns_robot_choose_target(robot, &u_2, &carry);
+	return u_2;
 }
 
 /* Throws off piece A, up at 0500 (as burns_robot_throw_piece). */
@@ -1624,7 +1492,7 @@ uint16_t burns_robot_throw_piece_4(uint16_t robot, uint16_t piece_number)
 }
 
 /* Hurt by a blow: flashes and reels for 16 frames. */
-void burns_robot_hurt(uint16_t robot)
+uint16_t burns_robot_hurt(uint16_t robot)
 {
 	uint16_t steps = 0;
 	uint8_t step = 0;
@@ -1636,176 +1504,144 @@ void burns_robot_hurt(uint16_t robot)
 		switch ((int8_t)(uint8_t)((uint32_t)step << 1))
 		{
 		case 0:
-			burns_robot_hurt_flash(robot, steps);
-			return;
+			return burns_robot_hurt_flash(robot, steps);
 		case 2:
-			burns_robot_hurt_end(robot);
-			return;
+			return burns_robot_hurt_end(robot, steps);
 		case 4:
 			burns_robot_place(robot);
-			return;
+			return steps;
 		case 6:
 			burns_robot_wait_for_story(robot);
-			return;
+			return steps;
 		case 8:
-			burns_robot_appear(robot);
-			return;
+			return burns_robot_appear(robot, steps);
 		case 10:
 			burns_robot_step_up(robot);
-			return;
+			return steps;
 		case 12:
-			burns_robot_speak(robot);
-			return;
+			return burns_robot_speak(robot, steps);
 		case 14:
-			burns_robot_toss_part(robot);
-			return;
+			return burns_robot_toss_part(robot, steps);
 		case 16:
 			burns_robot_start_fight(robot);
-			return;
+			return steps;
 		case 18:
 			burns_robot_ready(robot);
-			return;
+			return steps;
 		case 20:
 		case 26:
 			burns_robot_stop_and_wind_up(robot);
-			return;
+			return steps;
 		case 22:
 		case 42:
-			burns_robot_swing_hit(robot);
-			return;
+			return burns_robot_swing_hit(robot, steps);
 		case 24:
 		case 44:
-			burns_robot_walk_on(robot);
-			return;
+			return burns_robot_walk_on(robot);
 		case 28:
-			burns_robot_fire_shot(robot);
-			return;
+			return burns_robot_fire_shot(robot, steps);
 		case 30:
-			burns_robot_volley_next(robot);
-			return;
+			return burns_robot_volley_next(robot, steps);
 		case 32:
 			break;
 		case -86:
-			burns_robot_final_defeat(robot);
-			return;
+			return burns_robot_final_defeat(robot);
 		case -84:
-			burns_robot_form_3_broken(robot);
-			return;
+			return burns_robot_form_3_broken(robot);
 		case -82:
-			burns_robot_form_2_broken(robot);
-			return;
+			return burns_robot_form_2_broken(robot);
 		case -80:
-			burns_robot_form_1_broken(robot);
-			return;
+			return burns_robot_form_1_broken(robot);
 		case -78:
-			burns_robot_form_0_broken(robot);
-			return;
+			return burns_robot_form_0_broken(robot);
 		case -76:
 			continue;
 		case -74:
-			burns_robot_entrance(robot);
-			return;
+			return burns_robot_entrance(robot);
 		case -72:
-			burns_robot_walk_form_0(robot);
-			return;
+			return burns_robot_walk_form_0(robot);
 		case -70:
-			burns_robot_walk_form_1(robot);
-			return;
+			return burns_robot_walk_form_1(robot);
 		case -68:
 		case -66:
 		case -64:
-			burns_robot_walk_late_forms(robot);
-			return;
+			return burns_robot_walk_late_forms(robot);
 		case -62:
 		case -60:
 		case -58:
-			burns_robot_swing(robot);
-			return;
+			return burns_robot_swing(robot);
 		case -56:
-			burns_robot_volley(robot);
-			return;
+			return burns_robot_volley(robot);
 		case -54:
-			burns_robot_lunge(robot);
-			return;
+			return burns_robot_lunge(robot);
 		case -52:
-			burns_robot_part_attack(robot);
-			return;
+			return burns_robot_part_attack(robot);
 		case -50:
-			burns_robot_lob_bombs(robot);
-			return;
+			return burns_robot_lob_bombs(robot);
 		case -48:
-			burns_robot_gloat(robot);
-			return;
+			return burns_robot_gloat(robot);
 		case -46:
-			burns_robot_drop_maggie(robot);
-			return;
+			return burns_robot_drop_maggie(robot);
 		case -44:
-			burns_robot_walk_to_maggie(robot);
-			return;
+			return burns_robot_walk_to_maggie(robot);
 		case -42:
 			burns_robot_stop_at_maggie(robot);
-			return;
+			return steps;
 		case -40:
-			burns_robot_let_burns_out(robot);
-			return;
+			return burns_robot_let_burns_out(robot, steps);
 		case -38:
 			burns_robot_leave(robot);
-			return;
+			return steps;
 		case -36:
 		case -32:
 			burns_robot_start_breaking(robot);
-			return;
+			return steps;
 		case -34:
-			burns_robot_shed_form_3(robot);
-			return;
+			return burns_robot_shed_form_3(robot, steps);
 		case -30:
-			burns_robot_shed_form_2(robot);
-			return;
+			return burns_robot_shed_form_2(robot, steps);
 		case -28:
 		case -14:
 			burns_robot_broken_shake(robot);
-			return;
+			return steps;
 		case -26:
 		case -12:
 			burns_robot_broken_cry(robot);
-			return;
+			return steps;
 		case -24:
-			burns_robot_shed_form_1(robot);
-			return;
+			return burns_robot_shed_form_1(robot, steps);
 		case -22:
 		case -8:
 			burns_robot_fall_down(robot);
-			return;
+			return steps;
 		case -20:
 		case -6:
 			burns_robot_lie_broken(robot);
-			return;
+			return steps;
 		case -18:
 		case -4:
 			burns_robot_rise_as_next_form(robot);
-			return;
+			return steps;
 		case -16:
 		case -2:
-			burns_robot_start_form(robot);
-			return;
+			return burns_robot_start_form(robot, steps);
 		case -10:
-			burns_robot_shed_form_0(robot);
-			return;
+			return burns_robot_shed_form_0(robot, steps);
 		}
 		break;
 	}
-	burns_robot_volley_end(robot);
+	return burns_robot_volley_end(robot, steps);
 }
 
 /* Flashes its palette and takes its hurt look for 16 frames. */
-void burns_robot_hurt_flash(uint16_t robot, uint16_t palette_job)
+uint16_t burns_robot_hurt_flash(uint16_t robot, uint16_t palette_job)
 {
 	uint16_t look = 0, request = 0;
 	uint8_t form_base = 0, form_extra = 0, step = 0;
 
 	palette_request_kind = 2u;
 	request = 0x3Fu;
-	vector_palette_request(palette_job, request);
+	palette_job = vector_palette_request(palette_job, request);
 	form_base = OBJECT(robot)->burns_robot.form_base;
 	form_extra = OBJECT(robot)->burns_robot.form_extra;
 	look = 0x3Fu | ((uint32_t)(uint8_t)(0x17u + form_base + form_extra) << 8);
@@ -1813,24 +1649,26 @@ void burns_robot_hurt_flash(uint16_t robot, uint16_t palette_job)
 	OBJECT(robot)->burns_robot.wait_frames = 0x10u;
 	step = OBJECT(robot)->burns_robot.step;
 	OBJECT(robot)->burns_robot.step = step + 1u;
+	return palette_job;
 }
 
 /* When the 16 frames are up, walks at a target again. */
-void burns_robot_hurt_end(uint16_t robot)
+uint16_t burns_robot_hurt_end(uint16_t robot, uint16_t u)
 {
-	uint16_t u = 0;
+	uint32_t carry = 0;
 	uint8_t wait_frames = 0;
 
 	wait_frames = OBJECT(robot)->burns_robot.wait_frames;
 	OBJECT(robot)->burns_robot.wait_frames = wait_frames - 1u;
 	if (wait_frames != 1u)
-		return;
+		return u;
 	u = burns_robot_start_walking(robot);
-	burns_robot_choose_target(robot, u);
+	burns_robot_choose_target(robot, &u, &carry);
+	return u;
 }
 
 /* Its entrance, step by step until it can be fought. */
-void burns_robot_entrance(uint16_t robot)
+uint16_t burns_robot_entrance(uint16_t robot)
 {
 	uint16_t steps = 0;
 	uint8_t step = 0;
@@ -1843,180 +1681,144 @@ void burns_robot_entrance(uint16_t robot)
 		{
 		case 0:
 			burns_robot_place(robot);
-			return;
+			return steps;
 		case 2:
 			burns_robot_wait_for_story(robot);
-			return;
+			return steps;
 		case 4:
-			burns_robot_appear(robot);
-			return;
+			return burns_robot_appear(robot, steps);
 		case 6:
 			burns_robot_step_up(robot);
-			return;
+			return steps;
 		case 8:
-			burns_robot_speak(robot);
-			return;
+			return burns_robot_speak(robot, steps);
 		case 10:
-			burns_robot_toss_part(robot);
-			return;
+			return burns_robot_toss_part(robot, steps);
 		case 12:
 			burns_robot_start_fight(robot);
-			return;
+			return steps;
 		case 14:
 			burns_robot_ready(robot);
-			return;
+			return steps;
 		case 16:
 		case 22:
 			burns_robot_stop_and_wind_up(robot);
-			return;
+			return steps;
 		case 18:
 		case 38:
-			burns_robot_swing_hit(robot);
-			return;
+			return burns_robot_swing_hit(robot, steps);
 		case 20:
 		case 40:
-			burns_robot_walk_on(robot);
-			return;
+			return burns_robot_walk_on(robot);
 		case 24:
-			burns_robot_fire_shot(robot);
-			return;
+			return burns_robot_fire_shot(robot, steps);
 		case 26:
-			burns_robot_volley_next(robot);
-			return;
+			return burns_robot_volley_next(robot, steps);
 		case 28:
 			break;
 		case -90:
-			burns_robot_final_defeat(robot);
-			return;
+			return burns_robot_final_defeat(robot);
 		case -88:
-			burns_robot_form_3_broken(robot);
-			return;
+			return burns_robot_form_3_broken(robot);
 		case -86:
-			burns_robot_form_2_broken(robot);
-			return;
+			return burns_robot_form_2_broken(robot);
 		case -84:
-			burns_robot_form_1_broken(robot);
-			return;
+			return burns_robot_form_1_broken(robot);
 		case -82:
-			burns_robot_form_0_broken(robot);
-			return;
+			return burns_robot_form_0_broken(robot);
 		case -80:
-			burns_robot_hurt(robot);
-			return;
+			return burns_robot_hurt(robot);
 		case -78:
 			continue;
 		case -76:
-			burns_robot_walk_form_0(robot);
-			return;
+			return burns_robot_walk_form_0(robot);
 		case -74:
-			burns_robot_walk_form_1(robot);
-			return;
+			return burns_robot_walk_form_1(robot);
 		case -72:
 		case -70:
 		case -68:
-			burns_robot_walk_late_forms(robot);
-			return;
+			return burns_robot_walk_late_forms(robot);
 		case -66:
 		case -64:
 		case -62:
-			burns_robot_swing(robot);
-			return;
+			return burns_robot_swing(robot);
 		case -60:
-			burns_robot_volley(robot);
-			return;
+			return burns_robot_volley(robot);
 		case -58:
-			burns_robot_lunge(robot);
-			return;
+			return burns_robot_lunge(robot);
 		case -56:
-			burns_robot_part_attack(robot);
-			return;
+			return burns_robot_part_attack(robot);
 		case -54:
-			burns_robot_lob_bombs(robot);
-			return;
+			return burns_robot_lob_bombs(robot);
 		case -52:
-			burns_robot_gloat(robot);
-			return;
+			return burns_robot_gloat(robot);
 		case -50:
-			burns_robot_drop_maggie(robot);
-			return;
+			return burns_robot_drop_maggie(robot);
 		case -48:
-			burns_robot_walk_to_maggie(robot);
-			return;
+			return burns_robot_walk_to_maggie(robot);
 		case -46:
 			burns_robot_stop_at_maggie(robot);
-			return;
+			return steps;
 		case -44:
-			burns_robot_let_burns_out(robot);
-			return;
+			return burns_robot_let_burns_out(robot, steps);
 		case -42:
 			burns_robot_leave(robot);
-			return;
+			return steps;
 		case -40:
 		case -36:
 			burns_robot_start_breaking(robot);
-			return;
+			return steps;
 		case -38:
-			burns_robot_shed_form_3(robot);
-			return;
+			return burns_robot_shed_form_3(robot, steps);
 		case -34:
-			burns_robot_shed_form_2(robot);
-			return;
+			return burns_robot_shed_form_2(robot, steps);
 		case -32:
 		case -18:
 			burns_robot_broken_shake(robot);
-			return;
+			return steps;
 		case -30:
 		case -16:
 			burns_robot_broken_cry(robot);
-			return;
+			return steps;
 		case -28:
-			burns_robot_shed_form_1(robot);
-			return;
+			return burns_robot_shed_form_1(robot, steps);
 		case -26:
 		case -12:
 			burns_robot_fall_down(robot);
-			return;
+			return steps;
 		case -24:
 		case -10:
 			burns_robot_lie_broken(robot);
-			return;
+			return steps;
 		case -22:
 		case -8:
 			burns_robot_rise_as_next_form(robot);
-			return;
+			return steps;
 		case -20:
 		case -6:
-			burns_robot_start_form(robot);
-			return;
+			return burns_robot_start_form(robot, steps);
 		case -14:
-			burns_robot_shed_form_0(robot);
-			return;
+			return burns_robot_shed_form_0(robot, steps);
 		case -4:
-			burns_robot_hurt_flash(robot, steps);
-			return;
+			return burns_robot_hurt_flash(robot, steps);
 		case -2:
-			burns_robot_hurt_end(robot);
-			return;
+			return burns_robot_hurt_end(robot, steps);
 		}
 		break;
 	}
-	burns_robot_volley_end(robot);
+	return burns_robot_volley_end(robot, steps);
 }
 
 /* Puts the robot at the stage's x 420 with health A0, and keeps it in 1854. */
 void burns_robot_place(uint16_t robot)
 {
 	uint8_t step = 0;
-	uint16_t robot_x = 0, robot_y = 0;
 
 	io_write16(stage_kept_object_2, robot);
 	OBJECT(robot)->shadow_player = 1u;
-	robot_x = 0x420u - camera_x;
-	OBJECT(robot)->x = robot_x;
-	robot_y = 0xE8u + camera_y;
-	OBJECT(robot)->y = robot_y;
+	OBJECT(robot)->x = 0x420u - camera_x;
+	OBJECT(robot)->y = 0xE8u + camera_y;
 	OBJECT(robot)->vitality = 0xA0u;
-	OBJECT(robot)->burns_robot.health_mark = 0xA0u;
 	step = OBJECT(robot)->burns_robot.step;
 	OBJECT(robot)->burns_robot.step = step + 1u;
 }
@@ -2035,7 +1837,7 @@ void burns_robot_wait_for_story(uint16_t robot)
 }
 
 /* After 32 frames shows itself (look 32), harmless. */
-void burns_robot_appear(uint16_t robot)
+uint16_t burns_robot_appear(uint16_t robot, uint16_t u)
 {
 	uint16_t look_word = 0;
 	uint8_t wait_frames = 0, step = 0;
@@ -2043,14 +1845,15 @@ void burns_robot_appear(uint16_t robot)
 	wait_frames = OBJECT(robot)->burns_robot.wait_frames;
 	OBJECT(robot)->burns_robot.wait_frames = wait_frames - 1u;
 	if (wait_frames != 1u)
-		return;
+		return u;
 	OBJECT(robot)->flags = 0x80u;
 	look_word = 0x3200u;
 	look_word = burns_robot_set_look(robot, look_word);
 	look_word &= 0xFFu;
-	burns_robot_set_box(robot, look_word);
+	u = burns_robot_set_box(robot, look_word);
 	step = OBJECT(robot)->burns_robot.step;
 	OBJECT(robot)->burns_robot.step = step + 1u;
+	return u;
 }
 
 /* Steps 16 up the screen and waits 64 frames. */
@@ -2073,17 +1876,17 @@ void burns_robot_step_up(uint16_t robot)
 
 /* Mr. Burns speaks: a speech balloon (4D40 type 29, kind B0 animation 83) on the robot and his voice
    (3F36). */
-void burns_robot_speak(uint16_t robot)
+uint16_t burns_robot_speak(uint16_t robot, uint16_t balloon)
 {
-	uint32_t slot_found = 0;
+	uint32_t zero = 0, negative = 0, overflow = 0, slot_found = 0;
 	uint8_t list = 0;
-	uint16_t balloon = 0, command = 0, look = 0;
+	uint16_t command = 0, look = 0;
 	uint8_t wait_frames = 0, step = 0;
 
 	wait_frames = OBJECT(robot)->burns_robot.wait_frames;
 	OBJECT(robot)->burns_robot.wait_frames = wait_frames - 1u;
 	if (wait_frames != 1u)
-		return;
+		return balloon;
 	list = 2u;
 	vector_find_free_slot(list, &balloon, &slot_found);
 	if (slot_found)
@@ -2096,24 +1899,25 @@ void burns_robot_speak(uint16_t robot)
 		OBJECT(balloon)->behaviour = (OBJECT(balloon)->behaviour & 0xFFu) | ((robot & 0xFFu) << 8u);
 	}
 	command = 0x3F36u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &slot_found);
 	look = 0x3336u;
 	burns_robot_set_look(robot, look);
 	step = OBJECT(robot)->burns_robot.step;
 	OBJECT(robot)->burns_robot.step = step + 1u;
+	return balloon;
 }
 
 /* At its frame tosses away a part (object_1d_parts 8, 5280 type E4) at full size, with sound 0301. */
-void burns_robot_toss_part(uint16_t robot)
+uint16_t burns_robot_toss_part(uint16_t robot, uint16_t part)
 {
-	uint32_t slot_found = 0;
+	uint32_t zero = 0, negative = 0, overflow = 0, slot_found = 0;
 	uint8_t list = 0;
-	uint16_t command = 0, part = 0, part_code = 0;
+	uint16_t command = 0, part_code = 0;
 	uint8_t animation_flags = 0, step = 0;
 
 	animation_flags = OBJECT(robot)->animation_flags;
 	if ((animation_flags & 2u) == 0u)
-		return;
+		return part;
 	list = 1u;
 	vector_find_free_slot(list, &part, &slot_found);
 	if (slot_found)
@@ -2125,15 +1929,17 @@ void burns_robot_toss_part(uint16_t robot)
 		OBJECT(part)->zoom_y = 0x40u;
 		OBJECT(robot)->burns_robot.wait_frames = 0x40u;
 		command = 0x301u;
-		vector_queue_sound(command);
+		vector_queue_sound(command, &zero, &negative, &overflow, &slot_found);
 	}
 	step = OBJECT(robot)->burns_robot.step;
 	OBJECT(robot)->burns_robot.step = step + 1u;
+	return part;
 }
 
 /* After 64 frames: sound 14, the scene's next music, its fighting look, and the step moves on. */
 void burns_robot_start_fight(uint16_t robot)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint8_t look_kind = 0;
 	uint16_t command = 0, look_word = 0;
 	uint8_t wait_frames = 0, step = 0;
@@ -2144,7 +1950,7 @@ void burns_robot_start_fight(uint16_t robot)
 	if (wait_frames != 1u)
 		return;
 	command = 0x1400u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	boss_arrived = 1u;
 	look_word = 0x3400u;
 	look_word = burns_robot_set_look(robot, look_word);
@@ -2172,18 +1978,19 @@ void burns_robot_ready(uint16_t robot)
 }
 
 /* Form 0 walking straight at its target with heavy steps (sound 5A), attacking when it can. */
-void burns_robot_walk_form_0(uint16_t robot)
+uint16_t burns_robot_walk_form_0(uint16_t robot)
 {
-	uint32_t action_started = 0;
+	uint32_t zero = 0, negative = 0, overflow = 0, action_started = 0;
+	uint8_t a = 0, walk_direction = 0;
 	uint16_t command = 0, look = 0, u = 0;
-	uint8_t animation = 0, form_base = 0, aim = 0, animation_flags = 0;
+	uint8_t animation = 0, form_base = 0, aim = 0, walk_direction_2 = 0, animation_flags = 0, walk_direction_3 = 0;
 
 	burns_robot_decide_form_0(robot, &u, &action_started);
 	if (action_started)
-		return;
-	action_started = burns_robot_choose_target(robot, u);
+		return u;
+	burns_robot_choose_target(robot, &u, &action_started);
 	if (action_started)
-		return;
+		return u;
 	animation = OBJECT(robot)->animation;
 	if (animation != 4u)
 	{
@@ -2191,37 +1998,56 @@ void burns_robot_walk_form_0(uint16_t robot)
 		look = (uint32_t)(uint8_t)(5u + form_base) << 8;
 		burns_robot_set_look(robot, look);
 	}
-	burns_robot_aim_at_target(robot);
+	u = burns_robot_aim_at_target(robot);
+	a = 8u;
 	aim = OBJECT(robot)->burns_robot.aim;
-	OBJECT(robot)->burns_robot.walk_direction = aim;
+	walk_direction = aim;
+	walk_direction_2 = OBJECT(robot)->burns_robot.walk_direction;
+	negative = (uint8_t)(walk_direction - walk_direction_2) >> 7;
+	if (walk_direction == walk_direction_2)
+	{
+		burns_robot_walk(robot);
+		animation_flags = OBJECT(robot)->animation_flags;
+		if ((animation_flags & 2u) != 0u)
+		{
+			command = 0x5A00u;
+			vector_queue_sound(command, &zero, &negative, &overflow, &action_started);
+		}
+		return u;
+	}
+	if (negative)
+		a = 0u - a;
+	walk_direction_3 = OBJECT(robot)->burns_robot.walk_direction;
+	OBJECT(robot)->burns_robot.walk_direction = a + walk_direction_3;
 	burns_robot_walk(robot);
 	animation_flags = OBJECT(robot)->animation_flags;
 	if ((animation_flags & 2u) != 0u)
 	{
 		command = 0x5A00u;
-		vector_queue_sound(command);
+		vector_queue_sound(command, &zero, &negative, &overflow, &action_started);
 	}
+	return u;
 }
 
 /* Form 1 walking at its target, turning a step at a time, sound 13 every 64 frames, attacking when it
    can. */
-void burns_robot_walk_form_1(uint16_t robot)
+uint16_t burns_robot_walk_form_1(uint16_t robot)
 {
-	uint32_t aim_below = 0, action_started = 0;
+	uint32_t zero = 0, aim_below = 0, overflow = 0, action_started = 0;
 	uint8_t turn = 0, walk_direction = 0;
 	uint16_t command = 0, look = 0, u = 0;
 	uint8_t animation = 0, form_base = 0, aim = 0, walk_direction_2 = 0, walk_direction_3 = 0;
 
 	burns_robot_decide_form_1(robot, &u, &action_started);
 	if (action_started)
-		return;
-	action_started = burns_robot_choose_target(robot, u);
+		return u;
+	burns_robot_choose_target(robot, &u, &action_started);
 	if (action_started)
-		return;
+		return u;
 	if ((frame_count & 0x3Fu) == 0u)
 	{
 		command = 0x1300u;
-		vector_queue_sound(command);
+		vector_queue_sound(command, &zero, &aim_below, &overflow, &action_started);
 	}
 	animation = OBJECT(robot)->animation;
 	if (animation != 0u)
@@ -2230,7 +2056,7 @@ void burns_robot_walk_form_1(uint16_t robot)
 		look = (uint32_t)(uint8_t)(5u + form_base) << 8;
 		burns_robot_set_look(robot, look);
 	}
-	burns_robot_aim_at_target(robot);
+	u = burns_robot_aim_at_target(robot);
 	turn = 1u;
 	aim = OBJECT(robot)->burns_robot.aim;
 	walk_direction = aim;
@@ -2239,17 +2065,18 @@ void burns_robot_walk_form_1(uint16_t robot)
 	if (walk_direction == walk_direction_2)
 	{
 		burns_robot_walk(robot);
-		return;
+		return u;
 	}
 	if (aim_below)
 		turn = 0u - turn;
 	walk_direction_3 = OBJECT(robot)->burns_robot.walk_direction;
 	OBJECT(robot)->burns_robot.walk_direction = turn + walk_direction_3;
 	burns_robot_walk(robot);
+	return u;
 }
 
 /* Forms 2-4 walking at their target, turning 3 steps at a time, attacking when they can. */
-void burns_robot_walk_late_forms(uint16_t robot)
+uint16_t burns_robot_walk_late_forms(uint16_t robot)
 {
 	uint32_t action_started = 0;
 	uint16_t look = 0, u = 0;
@@ -2257,10 +2084,10 @@ void burns_robot_walk_late_forms(uint16_t robot)
 
 	burns_robot_decide_late_forms(robot, &u, &action_started);
 	if (action_started)
-		return;
-	action_started = burns_robot_choose_target(robot, u);
+		return u;
+	burns_robot_choose_target(robot, &u, &action_started);
 	if (action_started)
-		return;
+		return u;
 	animation = OBJECT(robot)->animation;
 	if (animation != 1u)
 	{
@@ -2269,8 +2096,9 @@ void burns_robot_walk_late_forms(uint16_t robot)
 		look = (uint32_t)(uint8_t)(5u + form_base + form_extra) << 8;
 		burns_robot_set_look(robot, look);
 	}
-	burns_robot_aim_at_target(robot);
+	u = burns_robot_aim_at_target(robot);
 	burns_robot_steer(robot);
+	return u;
 }
 
 /* Turns its walking direction up to 3 steps toward its aim and walks that way. */
@@ -2298,7 +2126,7 @@ void burns_robot_steer(uint16_t robot)
 }
 
 /* A swing (forms 0 and 1, and form 2's other attack): stops, winds up, hits at its frames, walks on. */
-void burns_robot_swing(uint16_t robot)
+uint16_t burns_robot_swing(uint16_t robot)
 {
 	uint16_t steps = 0;
 	uint8_t step = 0;
@@ -2312,163 +2140,131 @@ void burns_robot_swing(uint16_t robot)
 		case 0:
 		case 6:
 			burns_robot_stop_and_wind_up(robot);
-			return;
+			return steps;
 		case 2:
 		case 22:
-			burns_robot_swing_hit(robot);
-			return;
+			return burns_robot_swing_hit(robot, steps);
 		case 4:
 		case 24:
-			burns_robot_walk_on(robot);
-			return;
+			return burns_robot_walk_on(robot);
 		case 8:
-			burns_robot_fire_shot(robot);
-			return;
+			return burns_robot_fire_shot(robot, steps);
 		case 10:
-			burns_robot_volley_next(robot);
-			return;
+			return burns_robot_volley_next(robot, steps);
 		case 12:
 			break;
 		case -106:
-			burns_robot_final_defeat(robot);
-			return;
+			return burns_robot_final_defeat(robot);
 		case -104:
-			burns_robot_form_3_broken(robot);
-			return;
+			return burns_robot_form_3_broken(robot);
 		case -102:
-			burns_robot_form_2_broken(robot);
-			return;
+			return burns_robot_form_2_broken(robot);
 		case -100:
-			burns_robot_form_1_broken(robot);
-			return;
+			return burns_robot_form_1_broken(robot);
 		case -98:
-			burns_robot_form_0_broken(robot);
-			return;
+			return burns_robot_form_0_broken(robot);
 		case -96:
-			burns_robot_hurt(robot);
-			return;
+			return burns_robot_hurt(robot);
 		case -94:
-			burns_robot_entrance(robot);
-			return;
+			return burns_robot_entrance(robot);
 		case -92:
-			burns_robot_walk_form_0(robot);
-			return;
+			return burns_robot_walk_form_0(robot);
 		case -90:
-			burns_robot_walk_form_1(robot);
-			return;
+			return burns_robot_walk_form_1(robot);
 		case -88:
 		case -86:
 		case -84:
-			burns_robot_walk_late_forms(robot);
-			return;
+			return burns_robot_walk_late_forms(robot);
 		case -82:
 		case -80:
 		case -78:
 			continue;
 		case -76:
-			burns_robot_volley(robot);
-			return;
+			return burns_robot_volley(robot);
 		case -74:
-			burns_robot_lunge(robot);
-			return;
+			return burns_robot_lunge(robot);
 		case -72:
-			burns_robot_part_attack(robot);
-			return;
+			return burns_robot_part_attack(robot);
 		case -70:
-			burns_robot_lob_bombs(robot);
-			return;
+			return burns_robot_lob_bombs(robot);
 		case -68:
-			burns_robot_gloat(robot);
-			return;
+			return burns_robot_gloat(robot);
 		case -66:
-			burns_robot_drop_maggie(robot);
-			return;
+			return burns_robot_drop_maggie(robot);
 		case -64:
-			burns_robot_walk_to_maggie(robot);
-			return;
+			return burns_robot_walk_to_maggie(robot);
 		case -62:
 			burns_robot_stop_at_maggie(robot);
-			return;
+			return steps;
 		case -60:
-			burns_robot_let_burns_out(robot);
-			return;
+			return burns_robot_let_burns_out(robot, steps);
 		case -58:
 			burns_robot_leave(robot);
-			return;
+			return steps;
 		case -56:
 		case -52:
 			burns_robot_start_breaking(robot);
-			return;
+			return steps;
 		case -54:
-			burns_robot_shed_form_3(robot);
-			return;
+			return burns_robot_shed_form_3(robot, steps);
 		case -50:
-			burns_robot_shed_form_2(robot);
-			return;
+			return burns_robot_shed_form_2(robot, steps);
 		case -48:
 		case -34:
 			burns_robot_broken_shake(robot);
-			return;
+			return steps;
 		case -46:
 		case -32:
 			burns_robot_broken_cry(robot);
-			return;
+			return steps;
 		case -44:
-			burns_robot_shed_form_1(robot);
-			return;
+			return burns_robot_shed_form_1(robot, steps);
 		case -42:
 		case -28:
 			burns_robot_fall_down(robot);
-			return;
+			return steps;
 		case -40:
 		case -26:
 			burns_robot_lie_broken(robot);
-			return;
+			return steps;
 		case -38:
 		case -24:
 			burns_robot_rise_as_next_form(robot);
-			return;
+			return steps;
 		case -36:
 		case -22:
-			burns_robot_start_form(robot);
-			return;
+			return burns_robot_start_form(robot, steps);
 		case -30:
-			burns_robot_shed_form_0(robot);
-			return;
+			return burns_robot_shed_form_0(robot, steps);
 		case -20:
-			burns_robot_hurt_flash(robot, steps);
-			return;
+			return burns_robot_hurt_flash(robot, steps);
 		case -18:
-			burns_robot_hurt_end(robot);
-			return;
+			return burns_robot_hurt_end(robot, steps);
 		case -16:
 			burns_robot_place(robot);
-			return;
+			return steps;
 		case -14:
 			burns_robot_wait_for_story(robot);
-			return;
+			return steps;
 		case -12:
-			burns_robot_appear(robot);
-			return;
+			return burns_robot_appear(robot, steps);
 		case -10:
 			burns_robot_step_up(robot);
-			return;
+			return steps;
 		case -8:
-			burns_robot_speak(robot);
-			return;
+			return burns_robot_speak(robot, steps);
 		case -6:
-			burns_robot_toss_part(robot);
-			return;
+			return burns_robot_toss_part(robot, steps);
 		case -4:
 			burns_robot_start_fight(robot);
-			return;
+			return steps;
 		case -2:
 			burns_robot_ready(robot);
-			return;
+			return steps;
 		}
 		break;
 	}
-	burns_robot_volley_end(robot);
+	return burns_robot_volley_end(robot, steps);
 }
 
 /* Stops and winds up. */
@@ -2482,6 +2278,7 @@ void burns_robot_stop_and_wind_up(uint16_t robot)
    form and attack; it can not be hurt. */
 void burns_robot_wind_up(uint16_t robot)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0, look = 0;
 	uint8_t wait_frames = 0, wait_frames_2 = 0, form_base = 0, form_extra = 0, attack_choice = 0, step = 0;
 
@@ -2493,8 +2290,7 @@ void burns_robot_wind_up(uint16_t robot)
 		return;
 	}
 	command = 0x7D00u;
-	vector_queue_sound(command);
-	OBJECT(robot)->flags |= 4u;
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	form_base = OBJECT(robot)->burns_robot.form_base;
 	form_extra = OBJECT(robot)->burns_robot.form_extra;
 	attack_choice = OBJECT(robot)->burns_robot.attack_choice;
@@ -2506,10 +2302,10 @@ void burns_robot_wind_up(uint16_t robot)
 
 /* Hits with its attack's box at the animation's hit frames, none between; the next step when the
    animation ends. */
-void burns_robot_swing_hit(uint16_t robot)
+uint16_t burns_robot_swing_hit(uint16_t robot, uint16_t u)
 {
 	uint8_t box = 0;
-	uint16_t box_number = 0;
+	uint16_t box_number = 0, u_2 = 0;
 	uint8_t animation_flags = 0, step = 0, animation_flags_2 = 0, form_base = 0, form_extra = 0, attack_choice = 0;
 
 	animation_flags = OBJECT(robot)->animation_flags;
@@ -2517,7 +2313,7 @@ void burns_robot_swing_hit(uint16_t robot)
 	{
 		step = OBJECT(robot)->burns_robot.step;
 		OBJECT(robot)->burns_robot.step = step + 1u;
-		return;
+		return u;
 	}
 	box = 0u;
 	animation_flags_2 = OBJECT(robot)->animation_flags;
@@ -2529,20 +2325,23 @@ void burns_robot_swing_hit(uint16_t robot)
 		box = ((uint32_t)(form_base + form_extra) << 1) + attack_choice + 3u;
 	}
 	box_number = (uint32_t)box << 8;
-	burns_robot_set_box(robot, box_number);
+	u_2 = burns_robot_set_box(robot, box_number);
+	return u_2;
 }
 
 /* Walks at a target again. */
-void burns_robot_walk_on(uint16_t robot)
+uint16_t burns_robot_walk_on(uint16_t robot)
 {
+	uint32_t carry = 0;
 	uint16_t u = 0;
 
 	u = burns_robot_start_walking(robot);
-	burns_robot_choose_target(robot, u);
+	burns_robot_choose_target(robot, &u, &carry);
+	return u;
 }
 
 /* A volley of shots (form 1's second attack): winds up, fires shot after shot, walks on. */
-void burns_robot_volley(uint16_t robot)
+uint16_t burns_robot_volley(uint16_t robot)
 {
 	uint16_t steps = 0;
 	uint8_t step = 0;
@@ -2556,169 +2355,137 @@ void burns_robot_volley(uint16_t robot)
 		case -6:
 		case 0:
 			burns_robot_stop_and_wind_up(robot);
-			return;
+			return steps;
 		case 2:
-			burns_robot_fire_shot(robot);
-			return;
+			return burns_robot_fire_shot(robot, steps);
 		case 4:
-			burns_robot_volley_next(robot);
-			return;
+			return burns_robot_volley_next(robot, steps);
 		case 6:
 			break;
 		case -4:
 		case 16:
-			burns_robot_swing_hit(robot);
-			return;
+			return burns_robot_swing_hit(robot, steps);
 		case -2:
 		case 18:
-			burns_robot_walk_on(robot);
-			return;
+			return burns_robot_walk_on(robot);
 		case -112:
-			burns_robot_final_defeat(robot);
-			return;
+			return burns_robot_final_defeat(robot);
 		case -110:
-			burns_robot_form_3_broken(robot);
-			return;
+			return burns_robot_form_3_broken(robot);
 		case -108:
-			burns_robot_form_2_broken(robot);
-			return;
+			return burns_robot_form_2_broken(robot);
 		case -106:
-			burns_robot_form_1_broken(robot);
-			return;
+			return burns_robot_form_1_broken(robot);
 		case -104:
-			burns_robot_form_0_broken(robot);
-			return;
+			return burns_robot_form_0_broken(robot);
 		case -102:
-			burns_robot_hurt(robot);
-			return;
+			return burns_robot_hurt(robot);
 		case -100:
-			burns_robot_entrance(robot);
-			return;
+			return burns_robot_entrance(robot);
 		case -98:
-			burns_robot_walk_form_0(robot);
-			return;
+			return burns_robot_walk_form_0(robot);
 		case -96:
-			burns_robot_walk_form_1(robot);
-			return;
+			return burns_robot_walk_form_1(robot);
 		case -94:
 		case -92:
 		case -90:
-			burns_robot_walk_late_forms(robot);
-			return;
+			return burns_robot_walk_late_forms(robot);
 		case -88:
 		case -86:
 		case -84:
-			burns_robot_swing(robot);
-			return;
+			return burns_robot_swing(robot);
 		case -82:
 			continue;
 		case -80:
-			burns_robot_lunge(robot);
-			return;
+			return burns_robot_lunge(robot);
 		case -78:
-			burns_robot_part_attack(robot);
-			return;
+			return burns_robot_part_attack(robot);
 		case -76:
-			burns_robot_lob_bombs(robot);
-			return;
+			return burns_robot_lob_bombs(robot);
 		case -74:
-			burns_robot_gloat(robot);
-			return;
+			return burns_robot_gloat(robot);
 		case -72:
-			burns_robot_drop_maggie(robot);
-			return;
+			return burns_robot_drop_maggie(robot);
 		case -70:
-			burns_robot_walk_to_maggie(robot);
-			return;
+			return burns_robot_walk_to_maggie(robot);
 		case -68:
 			burns_robot_stop_at_maggie(robot);
-			return;
+			return steps;
 		case -66:
-			burns_robot_let_burns_out(robot);
-			return;
+			return burns_robot_let_burns_out(robot, steps);
 		case -64:
 			burns_robot_leave(robot);
-			return;
+			return steps;
 		case -62:
 		case -58:
 			burns_robot_start_breaking(robot);
-			return;
+			return steps;
 		case -60:
-			burns_robot_shed_form_3(robot);
-			return;
+			return burns_robot_shed_form_3(robot, steps);
 		case -56:
-			burns_robot_shed_form_2(robot);
-			return;
+			return burns_robot_shed_form_2(robot, steps);
 		case -54:
 		case -40:
 			burns_robot_broken_shake(robot);
-			return;
+			return steps;
 		case -52:
 		case -38:
 			burns_robot_broken_cry(robot);
-			return;
+			return steps;
 		case -50:
-			burns_robot_shed_form_1(robot);
-			return;
+			return burns_robot_shed_form_1(robot, steps);
 		case -48:
 		case -34:
 			burns_robot_fall_down(robot);
-			return;
+			return steps;
 		case -46:
 		case -32:
 			burns_robot_lie_broken(robot);
-			return;
+			return steps;
 		case -44:
 		case -30:
 			burns_robot_rise_as_next_form(robot);
-			return;
+			return steps;
 		case -42:
 		case -28:
-			burns_robot_start_form(robot);
-			return;
+			return burns_robot_start_form(robot, steps);
 		case -36:
-			burns_robot_shed_form_0(robot);
-			return;
+			return burns_robot_shed_form_0(robot, steps);
 		case -26:
-			burns_robot_hurt_flash(robot, steps);
-			return;
+			return burns_robot_hurt_flash(robot, steps);
 		case -24:
-			burns_robot_hurt_end(robot);
-			return;
+			return burns_robot_hurt_end(robot, steps);
 		case -22:
 			burns_robot_place(robot);
-			return;
+			return steps;
 		case -20:
 			burns_robot_wait_for_story(robot);
-			return;
+			return steps;
 		case -18:
-			burns_robot_appear(robot);
-			return;
+			return burns_robot_appear(robot, steps);
 		case -16:
 			burns_robot_step_up(robot);
-			return;
+			return steps;
 		case -14:
-			burns_robot_speak(robot);
-			return;
+			return burns_robot_speak(robot, steps);
 		case -12:
-			burns_robot_toss_part(robot);
-			return;
+			return burns_robot_toss_part(robot, steps);
 		case -10:
 			burns_robot_start_fight(robot);
-			return;
+			return steps;
 		case -8:
 			burns_robot_ready(robot);
-			return;
+			return steps;
 		}
 		break;
 	}
-	burns_robot_volley_end(robot);
+	return burns_robot_volley_end(robot, steps);
 }
 
 /* At its frame fires a shot (4D40 type 25) at x speed 0500 the way it faces, sound 1D. */
-void burns_robot_fire_shot(uint16_t robot)
+uint16_t burns_robot_fire_shot(uint16_t robot, uint16_t u)
 {
-	uint32_t slot_found = 0;
+	uint32_t zero = 0, negative = 0, overflow = 0, slot_found = 0;
 	uint8_t facing = 0, list = 0, turned_part = 0;
 	uint16_t box_number = 0, command = 0, object = 0, part_code = 0, self = 0, shot = 0;
 	uint16_t saved_robot = 0;
@@ -2727,14 +2494,11 @@ void burns_robot_fire_shot(uint16_t robot)
 
 	animation_flags = OBJECT(robot)->animation_flags;
 	if ((animation_flags & 2u) == 0u)
-		return;
+		return u;
 	list = 2u;
 	vector_find_free_slot(list, &shot, &slot_found);
 	if (slot_found == 0u)
-	{
-		burns_robot_start_walking(robot);
-		return;
-	}
+		return burns_robot_start_walking(robot);
 	OBJECT(shot)->flags = 0x88u;
 	OBJECT(shot)->action_step = 0x10u;
 	shot_speed = 0x500;
@@ -2750,28 +2514,30 @@ void burns_robot_fire_shot(uint16_t robot)
 	part_code = 2u | ((turned_part | 5u) << 8);
 	burns_robot_place_part(robot, shot, part_code);
 	command = 0x1D00u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &slot_found);
 	shot_x_speed = shot_speed;
 	OBJECT(shot)->x_speed = shot_x_speed;
 	saved_robot = robot;
 	self = shot;
 	box_number = 0xF00u;
-	burns_robot_set_box(self, box_number);
+	u = burns_robot_set_box(self, box_number);
 	object = saved_robot;
 	action = OBJECT(object)->action;
 	OBJECT(object)->action = action + 1u;
+	return u;
 }
 
 /* When the animation ends: another shot until burns_robot_volleys_by_players are fired, then the
    volley's end. */
-void burns_robot_volley_next(uint16_t robot)
+uint16_t burns_robot_volley_next(uint16_t robot, uint16_t u)
 {
 	uint8_t players_index = 0;
 	uint8_t animation_flags = 0, shots_fired = 0, shots_fired_2 = 0, step = 0, step_2 = 0;
 
 	animation_flags = OBJECT(robot)->animation_flags;
 	if ((animation_flags & 1u) == 0u)
-		return;
+		return u;
+	u = burns_robot_volleys_by_players_ADDRESS;
 	players_index = player_count - 1u;
 	shots_fired = OBJECT(robot)->burns_robot.shots_fired;
 	OBJECT(robot)->burns_robot.shots_fired = shots_fired + 1u;
@@ -2781,93 +2547,114 @@ void burns_robot_volley_next(uint16_t robot)
 		OBJECT(robot)->animation = 0x8Eu;
 		step = OBJECT(robot)->burns_robot.step;
 		OBJECT(robot)->burns_robot.step = step - 1u;
-		return;
+		return u;
 	}
 	OBJECT(robot)->animation = 0x8Cu;
 	step_2 = OBJECT(robot)->burns_robot.step;
 	OBJECT(robot)->burns_robot.step = step_2 + 1u;
+	return u;
 }
 
 /* When the animation ends, walks at a target again. */
-void burns_robot_volley_end(uint16_t robot)
+uint16_t burns_robot_volley_end(uint16_t robot, uint16_t u)
 {
-	uint16_t u = 0;
+	uint32_t carry = 0;
+	uint16_t u_2 = 0;
 	uint8_t animation_flags = 0;
 
 	animation_flags = OBJECT(robot)->animation_flags;
 	if ((animation_flags & 1u) == 0u)
-		return;
-	u = burns_robot_start_walking(robot);
-	burns_robot_choose_target(robot, u);
+		return u;
+	u_2 = burns_robot_start_walking(robot);
+	burns_robot_choose_target(robot, &u_2, &carry);
+	return u_2;
 }
 
 /* A lunge (form 2's first attack): slows, winds up, hits, walks on. */
-void burns_robot_lunge(uint16_t robot)
+uint16_t burns_robot_lunge(uint16_t robot)
 {
-	uint8_t step = 0;
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
+	uint8_t a = 0;
+	uint16_t d = 0, u = 0;
+	uint8_t step = 0, t1 = 0;
 
+	u = burns_robot_lunge_table_ADDRESS;
 	step = OBJECT(robot)->burns_robot.step;
-	switch ((int8_t)(uint8_t)((uint32_t)step << 1))
+	a = step;
+	t1 = (uint32_t)a << 1;
+	negative = t1 >> 7;
+	zero = t1 == 0u;
+	overflow = (int8_t)a * 2u != (uint32_t)(int8_t)(a * 2u);
+	carry = (int8_t)a < 0;
+	a = t1;
+	switch ((int8_t)a)
 	{
 	case 0:
-		burns_robot_slow_down_step(robot);
-		return;
+		d = (uint32_t)a << 8;
+		burns_robot_slow_down_step(robot, d, zero, negative, overflow, carry);
+		return u;
 	case 2:
 		burns_robot_wind_up(robot);
-		return;
+		return u;
 	case -16:
 	case 4:
-		burns_robot_swing_hit(robot);
-		return;
+		return burns_robot_swing_hit(robot, u);
 	case -14:
 	case 6:
-		burns_robot_walk_on(robot);
-		return;
+		return burns_robot_walk_on(robot);
 	case 8:
 		burns_robot_part_attack_start(robot);
-		return;
+		return u;
 	case 10:
 		burns_robot_part_attack_raise(robot);
-		return;
+		return u;
 	case 12:
-		burns_robot_part_attack_hold(robot);
-		return;
+		return burns_robot_part_attack_hold(robot, u);
 	case 14:
-		burns_robot_part_attack_carry(robot);
-		return;
+		return burns_robot_part_attack_carry(robot);
 	case 16:
 		burns_robot_lob_aim(robot);
-		return;
+		return u;
 	case 18:
-		burns_robot_lob_throw(robot);
-		return;
+		return burns_robot_lob_throw(robot, u);
 	case 20:
 		burns_robot_lob_recover(robot);
-		return;
+		return u;
 	case 22:
-		burns_robot_lob_end(robot);
-		return;
+		return burns_robot_lob_end(robot, u);
 	}
+	unreachable();
 }
 
 /* Slows to a quarter of its speed, then the next step. */
-void burns_robot_slow_down_step(uint16_t robot)
+void burns_robot_slow_down_step(uint16_t robot, uint16_t d, uint32_t zero, uint32_t negative, uint32_t overflow, uint32_t carry)
 {
 	uint8_t step = 0;
 
-	burns_robot_slow_down(robot);
+	sub_03B53D(robot, d, zero, negative, overflow, carry);
 	step = OBJECT(robot)->burns_robot.step;
 	OBJECT(robot)->burns_robot.step = step + 1u;
 }
 
 /* Its held part (forms 2 and 3): raises it, holds it out in front for 64 frames while it walks, then
    walks on. */
-void burns_robot_part_attack(uint16_t robot)
+uint16_t burns_robot_part_attack(uint16_t robot)
 {
-	uint8_t step = 0;
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
+	uint8_t a = 0;
+	uint16_t d = 0, u = 0;
+	uint8_t step = 0, t1 = 0;
 
 	step = OBJECT(robot)->burns_robot.step;
-	switch ((int8_t)(uint8_t)((uint32_t)step << 1))
+	a = step;
+	t1 = (uint32_t)a << 1;
+	negative = t1 >> 7;
+	zero = t1 == 0u;
+	overflow = (int8_t)a * 2u != (uint32_t)(int8_t)(a * 2u);
+	carry = (int8_t)a < 0;
+	a = t1;
+	d = (uint32_t)a << 8;
+	switch ((int8_t)a)
 	{
 	case 0:
 		burns_robot_part_attack_start(robot);
@@ -2876,7 +2663,7 @@ void burns_robot_part_attack(uint16_t robot)
 		burns_robot_part_attack_raise(robot);
 		break;
 	case 4:
-		burns_robot_part_attack_hold(robot);
+		burns_robot_part_attack_hold(robot, 0u);
 		break;
 	case 6:
 		burns_robot_part_attack_carry(robot);
@@ -2885,31 +2672,32 @@ void burns_robot_part_attack(uint16_t robot)
 		burns_robot_lob_aim(robot);
 		break;
 	case 10:
-		burns_robot_lob_throw(robot);
+		burns_robot_lob_throw(robot, 0u);
 		break;
 	case 12:
 		burns_robot_lob_recover(robot);
 		break;
 	case 14:
-		burns_robot_lob_end(robot);
+		burns_robot_lob_end(robot, 0u);
 		break;
 	case -24:
 	case -4:
-		burns_robot_swing_hit(robot);
+		burns_robot_swing_hit(robot, 0u);
 		break;
 	case -22:
 	case -2:
 		burns_robot_walk_on(robot);
 		break;
 	case -8:
-		burns_robot_slow_down_step(robot);
+		burns_robot_slow_down_step(robot, d, zero, negative, overflow, carry);
 		break;
 	case -6:
 		burns_robot_wind_up(robot);
 		break;
 	}
-	burns_robot_aim_at_target(robot);
+	u = burns_robot_aim_at_target(robot);
 	burns_robot_steer(robot);
+	return u;
 }
 
 /* Takes its look for the held part's attack by form. */
@@ -2930,6 +2718,7 @@ void burns_robot_part_attack_start(uint16_t robot)
 /* When its animation ends, sound 11 and its holding look. */
 void burns_robot_part_attack_raise(uint16_t robot)
 {
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0, look = 0;
 	uint8_t animation_flags = 0, form_extra = 0, step = 0;
 
@@ -2937,7 +2726,7 @@ void burns_robot_part_attack_raise(uint16_t robot)
 	if ((animation_flags & 1u) == 0u)
 		return;
 	command = 0x1100u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	form_extra = OBJECT(robot)->burns_robot.form_extra;
 	look = (uint32_t)(uint8_t)(0x30u + form_extra) << 8;
 	burns_robot_set_look(robot, look);
@@ -2946,17 +2735,17 @@ void burns_robot_part_attack_raise(uint16_t robot)
 }
 
 /* At its frame holds out its part (4F80 type EA) in front of it, harmful, for 64 frames. */
-void burns_robot_part_attack_hold(uint16_t robot)
+uint16_t burns_robot_part_attack_hold(uint16_t robot, uint16_t u)
 {
 	uint32_t slot_found = 0;
 	uint8_t list = 0, turned_part = 0;
 	uint16_t box_number = 0, held_object = 0, part_code = 0, robot_back = 0, self = 0;
-	uint16_t saved_robot = 0;
+	uint16_t stack = 0, saved_robot = 0;
 	uint8_t animation_flags = 0, step = 0, attributes = 0;
 
 	animation_flags = OBJECT(robot)->animation_flags;
-	if ((animation_flags & 2u) == 0u)
-		return;
+	if ((animation_flags & 1u) == 0u)
+		return u;
 	OBJECT(robot)->flags &= ~4u;
 	list = 0u;
 	vector_find_free_slot(list, &held_object, &slot_found);
@@ -2965,16 +2754,18 @@ void burns_robot_part_attack_hold(uint16_t robot)
 		OBJECT(held_object)->flags = 0xC0u;
 		OBJECT(held_object)->burns_held_part.robot = robot;
 		OBJECT(robot)->burns_robot.held_part = held_object;
+		stack = held_object;
 		saved_robot = robot;
 		self = held_object;
 		box_number = 0x1000u;
 		burns_robot_set_box(self, box_number);
 		robot_back = saved_robot;
+		u = stack;
 		OBJECT(robot_back)->burns_robot.wait_frames = 0x40u;
 		OBJECT(robot_back)->burns_robot.holding_part = 1u;
 		step = OBJECT(robot_back)->burns_robot.step;
 		OBJECT(robot_back)->burns_robot.step = step + 1u;
-		return;
+		return u;
 	}
 	turned_part = 0xEu;
 	attributes = OBJECT(robot)->attributes;
@@ -2985,21 +2776,25 @@ void burns_robot_part_attack_hold(uint16_t robot)
 	OBJECT(held_object)->flags = 0xC0u;
 	OBJECT(held_object)->burns_held_part.robot = robot;
 	OBJECT(robot)->burns_robot.held_part = held_object;
+	stack = held_object;
 	saved_robot = robot;
 	self = held_object;
 	box_number = 0x1000u;
 	burns_robot_set_box(self, box_number);
 	robot_back = saved_robot;
+	u = stack;
 	OBJECT(robot_back)->burns_robot.wait_frames = 0x40u;
 	OBJECT(robot_back)->burns_robot.holding_part = 1u;
 	step = OBJECT(robot_back)->burns_robot.step;
 	OBJECT(robot_back)->burns_robot.step = step + 1u;
+	return u;
 }
 
 /* Carries the held part along with its speeds; when the 64 frames are up lets go of it and walks at a
    target. */
-void burns_robot_part_attack_carry(uint16_t robot)
+uint16_t burns_robot_part_attack_carry(uint16_t robot)
 {
+	uint32_t carry = 0;
 	uint16_t part = 0, u = 0;
 	uint8_t wait_frames = 0;
 	uint16_t held_part = 0, x_speed = 0, y_speed = 0;
@@ -3013,77 +2808,94 @@ void burns_robot_part_attack_carry(uint16_t robot)
 	wait_frames = OBJECT(robot)->burns_robot.wait_frames;
 	OBJECT(robot)->burns_robot.wait_frames = wait_frames - 1u;
 	if (wait_frames != 1u)
-		return;
+		return part;
 	OBJECT(robot)->burns_robot.holding_part = 0u;
 	u = burns_robot_start_walking(robot);
-	burns_robot_choose_target(robot, u);
+	burns_robot_choose_target(robot, &u, &carry);
+	return u;
 }
 
 /* Lobs bombs (the tables' shots: 4D40 type 26): aims, throws, recovers; form 4 throws three. */
-void burns_robot_lob_bombs(uint16_t robot)
+uint16_t burns_robot_lob_bombs(uint16_t robot)
 {
-	uint8_t step = 0;
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
+	uint8_t a = 0;
+	uint16_t d = 0, u = 0;
+	uint8_t step = 0, t1 = 0;
 
+	u = burns_robot_lob_bombs_table_ADDRESS;
 	step = OBJECT(robot)->burns_robot.step;
-	switch ((int8_t)(uint8_t)((uint32_t)step << 1))
+	a = step;
+	t1 = (uint32_t)a << 1;
+	negative = t1 >> 7;
+	zero = t1 == 0u;
+	overflow = (int8_t)a * 2u != (uint32_t)(int8_t)(a * 2u);
+	carry = (int8_t)a < 0;
+	a = t1;
+	switch ((int8_t)a)
 	{
 	case 0:
 		burns_robot_lob_aim(robot);
-		return;
+		return u;
 	case 2:
-		burns_robot_lob_throw(robot);
-		return;
+		return burns_robot_lob_throw(robot, u);
 	case 4:
 		burns_robot_lob_recover(robot);
-		return;
+		return u;
 	case 6:
-		burns_robot_lob_end(robot);
-		return;
+		return burns_robot_lob_end(robot, u);
 	case -32:
 	case -12:
-		burns_robot_swing_hit(robot);
-		return;
+		return burns_robot_swing_hit(robot, u);
 	case -30:
 	case -10:
-		burns_robot_walk_on(robot);
-		return;
+		return burns_robot_walk_on(robot);
 	case -16:
-		burns_robot_slow_down_step(robot);
-		return;
+		d = (uint32_t)a << 8;
+		burns_robot_slow_down_step(robot, d, zero, negative, overflow, carry);
+		return u;
 	case -14:
 		burns_robot_wind_up(robot);
-		return;
+		return u;
 	case -8:
 		burns_robot_part_attack_start(robot);
-		return;
+		return u;
 	case -6:
 		burns_robot_part_attack_raise(robot);
-		return;
+		return u;
 	case -4:
-		burns_robot_part_attack_hold(robot);
-		return;
+		return burns_robot_part_attack_hold(robot, u);
 	case -2:
-		burns_robot_part_attack_carry(robot);
-		return;
+		return burns_robot_part_attack_carry(robot);
 	}
+	unreachable();
 }
 
 /* Takes its throwing look by form, slowing (forms 2-4) or stopping. */
 void burns_robot_lob_aim(uint16_t robot)
 {
-	uint16_t look = 0;
-	uint8_t form_base = 0, form_extra = 0, step = 0, form_base_2 = 0;
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
+	uint8_t a = 0;
+	uint16_t d = 0;
+	uint8_t form_base = 0, form_extra = 0, step = 0, form_base_2 = 0, t1 = 0;
 
 	form_base = OBJECT(robot)->burns_robot.form_base;
 	form_extra = OBJECT(robot)->burns_robot.form_extra;
-	look = (uint32_t)(uint8_t)(((uint32_t)(form_base + form_extra) << 1) + 0x1Cu) << 8;
-	burns_robot_set_look(robot, look);
+	d = (uint32_t)(uint8_t)(((uint32_t)(form_base + form_extra) << 1) + 0x1Cu) << 8;
+	d = burns_robot_set_look(robot, d);
 	step = OBJECT(robot)->burns_robot.step;
 	OBJECT(robot)->burns_robot.step = step + 1u;
 	form_base_2 = OBJECT(robot)->burns_robot.form_base;
-	if (form_base_2 == 2u)
+	a = form_base_2;
+	t1 = a - 2u;
+	negative = t1 >> 7;
+	zero = t1 == 0u;
+	overflow = (int8_t)a - 2u != (uint32_t)(int8_t)(a - 2u);
+	carry = a < 2u;
+	if (a == 2u)
 	{
-		burns_robot_slow_down(robot);
+		d = (d & 0xFFu) | ((uint32_t)a << 8);
+		sub_03B53D(robot, d, zero, negative, overflow, carry);
 		return;
 	}
 	burns_robot_stop(robot);
@@ -3091,24 +2903,24 @@ void burns_robot_lob_aim(uint16_t robot)
 
 /* At its frame throws a bomb (4D40 type 26) at x speed 0200 the way it faces, its y speed by the count
    of bombs thrown. */
-void burns_robot_lob_throw(uint16_t robot)
+uint16_t burns_robot_lob_throw(uint16_t robot, uint16_t bomb)
 {
 	uint32_t slot_found = 0;
 	uint8_t facing = 0, list = 0, turned_part = 0;
-	uint16_t bomb = 0, part_code = 0;
+	uint16_t part_code = 0;
 	uint8_t animation_flags = 0, step = 0, attributes = 0, form_base = 0, form_extra = 0, bombs_lobbed = 0;
 	uint16_t lob_x_speed = 0, lob_y_speed = 0;
 
 	animation_flags = OBJECT(robot)->animation_flags;
 	if ((animation_flags & 2u) == 0u)
-		return;
+		return bomb;
 	list = 2u;
 	vector_find_free_slot(list, &bomb, &slot_found);
 	if (slot_found == 0u)
 	{
 		step = OBJECT(robot)->burns_robot.step;
 		OBJECT(robot)->burns_robot.step = step + 1u;
-		return;
+		return bomb;
 	}
 	OBJECT(bomb)->flags = 0xC8u;
 	lob_speed = 0x200;
@@ -3133,6 +2945,7 @@ void burns_robot_lob_throw(uint16_t robot)
 	OBJECT(bomb)->y_speed = lob_y_speed;
 	step = OBJECT(robot)->burns_robot.step;
 	OBJECT(robot)->burns_robot.step = step + 1u;
+	return bomb;
 }
 
 /* When its animation ends, its look after the throw. */
@@ -3153,14 +2966,15 @@ void burns_robot_lob_recover(uint16_t robot)
 }
 
 /* When its animation ends, form 4 throws again up to three bombs; then walks at a target. */
-void burns_robot_lob_end(uint16_t robot)
+uint16_t burns_robot_lob_end(uint16_t robot, uint16_t u)
 {
-	uint16_t u = 0;
+	uint32_t carry = 0;
+	uint16_t u_2 = 0;
 	uint8_t animation_flags = 0, form_base = 0, form_extra = 0, bombs_lobbed = 0, bombs_lobbed_2 = 0;
 
 	animation_flags = OBJECT(robot)->animation_flags;
 	if ((animation_flags & 1u) == 0u)
-		return;
+		return u;
 	form_base = OBJECT(robot)->burns_robot.form_base;
 	form_extra = OBJECT(robot)->burns_robot.form_extra;
 	if ((uint8_t)(form_base + form_extra) == 4u)
@@ -3171,42 +2985,44 @@ void burns_robot_lob_end(uint16_t robot)
 		if ((int8_t)bombs_lobbed_2 < 3)
 		{
 			OBJECT(robot)->burns_robot.step = 0u;
-			return;
+			return u;
 		}
 	}
-	u = burns_robot_start_walking(robot);
-	burns_robot_choose_target(robot, u);
+	u_2 = burns_robot_start_walking(robot);
+	burns_robot_choose_target(robot, &u_2, &carry);
+	return u_2;
 }
 
 /* Gloating with no target (a player down or none to go for): waits for a player, then walks on. */
-void burns_robot_gloat(uint16_t robot)
+uint16_t burns_robot_gloat(uint16_t robot)
 {
+	uint16_t u = 0;
 	uint8_t step = 0;
 
+	u = burns_robot_gloat_table_ADDRESS;
 	step = OBJECT(robot)->burns_robot.step;
 	switch ((int8_t)(uint8_t)((uint32_t)step << 1))
 	{
 	case 0:
-		burns_robot_gloat_until_player(robot);
-		return;
+		return burns_robot_gloat_until_player(robot, u);
 	case 2:
-		burns_robot_gloat_end(robot);
-		return;
+		return burns_robot_gloat_end(robot, u);
 	}
+	unreachable();
 }
 
 /* Stands (but in forms 2-4) until there is a player to go for, then can be hit again and waits 32
    frames. */
-void burns_robot_gloat_until_player(uint16_t robot)
+uint16_t burns_robot_gloat_until_player(uint16_t robot, uint16_t nearest)
 {
 	uint32_t player_found = 0;
-	uint16_t ignored16 = 0, ignored16_2 = 0;
+	uint16_t ignored16 = 0;
 	uint8_t form_base = 0, step = 0;
 
 	form_base = OBJECT(robot)->burns_robot.form_base;
 	if (form_base != 2u)
 		burns_robot_stop(robot);
-	find_nearest_player(robot, &ignored16, &ignored16_2, &player_found);
+	find_nearest_player(robot, &nearest, &ignored16, &player_found);
 	if (player_found)
 	{
 		OBJECT(robot)->flags |= 0x40u;
@@ -3214,20 +3030,22 @@ void burns_robot_gloat_until_player(uint16_t robot)
 		step = OBJECT(robot)->burns_robot.step;
 		OBJECT(robot)->burns_robot.step = step + 1u;
 	}
+	return nearest;
 }
 
 /* After 32 frames walks at a target. */
-void burns_robot_gloat_end(uint16_t robot)
+uint16_t burns_robot_gloat_end(uint16_t robot, uint16_t u)
 {
-	uint16_t u = 0;
+	uint32_t carry = 0;
 	uint8_t wait_frames = 0;
 
 	wait_frames = OBJECT(robot)->burns_robot.wait_frames;
 	OBJECT(robot)->burns_robot.wait_frames = wait_frames - 1u;
 	if (wait_frames != 1u)
-		return;
+		return u;
 	u = burns_robot_start_walking(robot);
-	burns_robot_choose_target(robot, u);
+	burns_robot_choose_target(robot, &u, &carry);
+	return u;
 }
 
 /* When a player's blow hits it, lets go of its held part and takes the blow. */
@@ -3535,46 +3353,67 @@ void burns_robot_walk(uint16_t robot)
 	leftover_y = speeds;
 }
 
-/* Keeps its target for 64 frames, taking the player 07D2AB finds when the target is gone or down; with
+/* Keeps its target for 64 frames, taking the player 07CF36 finds when the target is gone or down; with
    none it gloats (carry). */
-uint32_t burns_robot_choose_target(uint16_t robot, uint16_t target_player)
+void burns_robot_choose_target(uint16_t robot, uint16_t *p_target_player, uint32_t *p_carry)
 {
-	uint32_t carry = 0;
+	uint16_t target_player = (uint16_t)*p_target_player;
+	uint32_t carry = *p_carry;
 	uint16_t current_target = 0, ignored16 = 0;
 	uint8_t target_state = 0, target_frames = 0, target_frames_2 = 0;
 	uint16_t target_player_2 = 0;
 
 	find_nearest_player(robot, &target_player, &ignored16, &carry);
 	if (carry == 0u)
-		return burns_robot_start_gloating(robot);
-	target_player_2 = OBJECT(robot)->burns_robot.target_player;
-	current_target = target_player_2;
-	if (OBJECT(current_target)->flags != 0u)
+		carry = burns_robot_start_gloating(robot);
+	else
 	{
-		target_state = OBJECT(current_target)->state;
-		if ((int8_t)target_state >= 0)
+		target_player_2 = OBJECT(robot)->burns_robot.target_player;
+		current_target = target_player_2;
+		if (OBJECT(current_target)->flags == 0u)
 		{
-			target_frames = OBJECT(robot)->burns_robot.target_frames;
-			if (target_frames != 0u)
+			OBJECT(robot)->burns_robot.target_frames = 0x40u;
+			OBJECT(robot)->burns_robot.target_player = target_player;
+			carry = 0u;
+			leftover_y = current_target;
+		}
+		else
+		{
+			target_state = OBJECT(current_target)->state;
+			if ((int8_t)target_state < 0)
 			{
-				target_frames_2 = OBJECT(robot)->burns_robot.target_frames;
-				OBJECT(robot)->burns_robot.target_frames = target_frames_2 - 1u;
+				OBJECT(robot)->burns_robot.target_frames = 0x40u;
+				OBJECT(robot)->burns_robot.target_player = target_player;
 				carry = 0u;
 				leftover_y = current_target;
-				return carry;
+			}
+			else
+			{
+				target_frames = OBJECT(robot)->burns_robot.target_frames;
+				if (target_frames == 0u)
+				{
+					OBJECT(robot)->burns_robot.target_frames = 0x40u;
+					OBJECT(robot)->burns_robot.target_player = target_player;
+					carry = 0u;
+					leftover_y = current_target;
+				}
+				else
+				{
+					target_frames_2 = OBJECT(robot)->burns_robot.target_frames;
+					OBJECT(robot)->burns_robot.target_frames = target_frames_2 - 1u;
+					carry = 0u;
+					leftover_y = current_target;
+				}
 			}
 		}
 	}
-	OBJECT(robot)->burns_robot.target_frames = 0x40u;
-	OBJECT(robot)->burns_robot.target_player = target_player;
-	carry = 0u;
-	leftover_y = current_target;
-	return carry;
+	*p_target_player = target_player;
+	*p_carry = carry;
 }
 
 /* Aims at the place beside its target on its own side (the other side when that is a wall), and notes
    the direction to the target. */
-void burns_robot_aim_at_target(uint16_t robot)
+uint16_t burns_robot_aim_at_target(uint16_t robot)
 {
 	uint32_t negative = 0;
 	uint8_t a = 0, cell = 0, direction = 0, side = 0, target_heading = 0;
@@ -3607,6 +3446,7 @@ void burns_robot_aim_at_target(uint16_t robot)
 	direction_to_target = vector_direction_to(object, target);
 	target_heading = (uint8_t)(direction_to_target >> 8);
 	OBJECT(object)->burns_robot.target_heading = target_heading;
+	return target;
 }
 
 /* Faces left or right by the direction to its target. */
@@ -3667,6 +3507,11 @@ uint16_t burns_robot_set_box(uint16_t self, uint16_t box_number)
 	OBJECT(self)->box_dy = (uint8_t)(box_dy_halfword >> 8u);
 	OBJECT(self)->box_dz = (uint8_t)box_dy_halfword;
 	return box_end;
+}
+
+void sub_03B39B(uint16_t self)
+{
+	burns_robot_stop(self);
 }
 
 /* Carry when its target is within F8 across and up to FA further down the screen. */
@@ -3746,12 +3591,12 @@ uint16_t burns_robot_start_walking(uint16_t robot)
 /* Mr. Burns gloats (voice 3F38): handler 0D with its gloating look; it can not be hit meanwhile. */
 uint32_t burns_robot_start_gloating(uint16_t robot)
 {
-	uint32_t action_started = 0;
+	uint32_t zero = 0, negative = 0, overflow = 0, action_started = 0;
 	uint16_t command = 0, look = 0;
 	uint8_t form_base = 0, form_extra = 0;
 
 	command = 0x3F38u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &action_started);
 	OBJECT(robot)->state = 0xDu;
 	OBJECT(robot)->burns_robot.step = 0u;
 	form_base = OBJECT(robot)->burns_robot.form_base;
@@ -3767,26 +3612,41 @@ uint32_t burns_robot_start_gloating(uint16_t robot)
    players in the game its form breaks, else it is hurt. */
 void burns_robot_take_hit(uint16_t robot)
 {
-	uint16_t box_number = 0, command = 0, object = 0;
-	uint8_t form_base = 0, form_base_2 = 0, form_extra = 0, vitality = 0, shadow_player = 0, form_base_3 = 0, form_extra_2 = 0;
-	uint16_t hit_by = 0, hit_by_2 = 0;
+	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
+	uint8_t a = 0, target_heading = 0;
+	uint16_t box_number = 0, command = 0, d = 0, object = 0, other = 0;
+	uint8_t form_base = 0, form_extra = 0, vitality = 0, shadow_player = 0, form_base_2 = 0, form_extra_2 = 0;
+	uint16_t hit_by = 0, target_player = 0, x_speed = 0, y_speed = 0, hit_by_2 = 0;
 
 	hit_by = OBJECT(robot)->hit_by;
 	object = hit_by;
 	OBJECT(object)->behaviour = (OBJECT(object)->behaviour & 0xFFu) | 0x100u;
 	AT16(OBJECT(object)->hit_box, -1) = robot;
+	target_player = OBJECT(robot)->burns_robot.target_player;
+	other = target_player;
+	d = vector_direction_to(robot, other);
+	target_heading = (uint8_t)(d >> 8);
+	OBJECT(robot)->burns_robot.target_heading = target_heading;
+	OBJECT(robot)->burns_robot.walk_direction = target_heading - 0x80u;
+	burns_robot_walk(robot);
+	vector_floor_ahead(robot, &d, &negative);
+	a = (uint8_t)(d >> 8);
+	if ((int8_t)a < 0)
+	{
+		x_speed = OBJECT(robot)->x_speed;
+		OBJECT(robot)->x_speed = 0u - x_speed;
+		y_speed = OBJECT(robot)->y_speed;
+		OBJECT(robot)->y_speed = 0u - y_speed;
+	}
 	OBJECT(robot)->flags &= 0xBBu;
-	form_base = OBJECT(robot)->burns_robot.form_base;
-	if (form_base != 2u)
-		burns_robot_stop(robot);
 	command = 0x6600u;
-	vector_queue_sound(command);
+	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	box_number = 0u;
 	burns_robot_set_box(robot, box_number);
-	form_base_2 = OBJECT(robot)->burns_robot.form_base;
+	form_base = OBJECT(robot)->burns_robot.form_base;
 	form_extra = OBJECT(robot)->burns_robot.form_extra;
 	vitality = OBJECT(robot)->vitality;
-	if (BEATEN_HEALTH(burns_robot_beaten_healths[(int8_t)((uint8_t)((uint32_t)(form_base_2 + form_extra) << 1)) / 2] + ((int8_t)(player_count - 1u))) < vitality)
+	if (BEATEN_HEALTH(burns_robot_beaten_healths[(int8_t)((uint8_t)((uint32_t)(form_base + form_extra) << 1)) / 2] + ((int8_t)(player_count - 1u))) < vitality)
 	{
 		OBJECT(robot)->state = 0xFFu;
 		OBJECT(robot)->burns_robot.step = 0u;
@@ -3795,10 +3655,12 @@ void burns_robot_take_hit(uint16_t robot)
 	hit_by_2 = OBJECT(robot)->hit_by;
 	shadow_player = OBJECT(hit_by_2)->shadow_player;
 	OBJECT(robot)->points = shadow_player & ~0xFu;
+	OBJECT(robot)->x_speed = 0;
+	OBJECT(robot)->y_speed = 0;
 	OBJECT(robot)->flags &= 0xBFu;
-	form_base_3 = OBJECT(robot)->burns_robot.form_base;
+	form_base_2 = OBJECT(robot)->burns_robot.form_base;
 	form_extra_2 = OBJECT(robot)->burns_robot.form_extra;
-	OBJECT(robot)->state = 0xFEu - form_base_3 - form_extra_2;
+	OBJECT(robot)->state = 0xFEu - form_base_2 - form_extra_2;
 	OBJECT(robot)->burns_robot.step = 0u;
 }
 
@@ -3808,7 +3670,7 @@ void burns_robot_start_attack(uint16_t robot, uint16_t *p_object, uint32_t *p_ac
 {
 	uint32_t action_started = *p_action_started;
 	uint16_t look = 0, target = 0;
-	uint8_t state = 0, form_base = 0, attack_choice = 0, form_base_2 = 0, form_extra = 0, form_extra_2 = 0, form_base_3 = 0, vitality = 0, health_mark = 0, vitality_2 = 0;
+	uint8_t state = 0, form_base = 0, attack_choice = 0, form_base_2 = 0, form_extra = 0, form_extra_2 = 0, form_base_3 = 0;
 	uint16_t target_player = 0;
 
 	OBJECT(robot)->burns_robot.attack_choice = chosen_attack;
@@ -3832,26 +3694,11 @@ void burns_robot_start_attack(uint16_t robot, uint16_t *p_object, uint32_t *p_ac
 		form_base_3 = OBJECT(robot)->burns_robot.form_base;
 		target = burns_robot_quick_attack_chances[(int8_t)((uint8_t)((uint32_t)(form_extra_2 + form_base_3) << 1)) / 2];
 		if (random_number < QUICK_ATTACK_CHANCE(target + ((int8_t)(player_count - 1u))))
-		{
-			vitality = OBJECT(robot)->vitality;
-			OBJECT(robot)->burns_robot.health_mark = vitality;
 			action_started = 1u;
-		}
 		else
 		{
-			health_mark = OBJECT(robot)->burns_robot.health_mark;
-			vitality_2 = OBJECT(robot)->vitality;
-			if ((uint8_t)(health_mark - vitality_2) > 0xCu)
-			{
-				vitality = OBJECT(robot)->vitality;
-				OBJECT(robot)->burns_robot.health_mark = vitality;
-				action_started = 1u;
-			}
-			else
-			{
-				OBJECT(robot)->burns_robot.wait_frames = 0x20u;
-				action_started = 1u;
-			}
+			OBJECT(robot)->burns_robot.wait_frames = 0x20u;
+			action_started = 1u;
 		}
 	}
 	*p_object = target;
@@ -3879,30 +3726,49 @@ void burns_robot_stop(uint16_t self)
 {
 	OBJECT(self)->x_speed = 0;
 	OBJECT(self)->y_speed = 0;
-	OBJECT(self)->z_speed = 0;
 }
 
-/* Slows to a quarter of its x and y speeds. */
-void burns_robot_slow_down(uint16_t robot)
+void sub_03B53D(uint16_t object, uint16_t d, uint32_t zero, uint32_t negative, uint32_t overflow, uint32_t carry)
 {
-	uint32_t carry = 0;
-	uint8_t speed_high = 0, speed_low = 0;
-	uint16_t x_speed = 0, y_speed = 0;
+	uint8_t t1 = 0, t6 = 0, t11 = 0;
+	uint16_t x_speed = 0, t2 = 0, x_speed_2 = 0, t7 = 0, y_speed = 0, t12 = 0, y_speed_2 = 0;
+	uint32_t t3 = 0, t4 = 0, t5 = 0, t8 = 0, t9 = 0, t10 = 0, t13 = 0, t14 = 0, t15 = 0;
 
-	x_speed = OBJECT(robot)->x_speed;
-	speed_high = (uint8_t)(x_speed >> 8);
-	carry = speed_high & 1u;
-	speed_high = (int8_t)speed_high >> 1;
-	speed_low = ((uint8_t)x_speed >> 1) | (carry << 7);
-	carry = speed_high & 1u;
-	OBJECT(robot)->x_speed = ((uint32_t)(uint8_t)((int8_t)speed_high >> 1) << 8) | (uint8_t)((speed_low >> 1) | (carry << 7));
-	y_speed = OBJECT(robot)->y_speed;
-	speed_high = (uint8_t)(y_speed >> 8);
-	carry = speed_high & 1u;
-	speed_high = (int8_t)speed_high >> 1;
-	speed_low = ((uint8_t)y_speed >> 1) | (carry << 7);
-	carry = speed_high & 1u;
-	OBJECT(robot)->y_speed = ((uint32_t)(uint8_t)((int8_t)speed_high >> 1) << 8) | (uint8_t)((speed_low >> 1) | (carry << 7));
+	t1 = d >> 8;
+	x_speed = OBJECT(object)->x_speed;
+	t2 = konami_shift(KONAMI_ASRDI, KONAMI_RESULT, x_speed, t1, negative, zero, overflow, carry);
+	t3 = konami_shift(KONAMI_ASRDI, KONAMI_Z, x_speed, t1, negative, zero, overflow, carry);
+	t4 = konami_shift(KONAMI_ASRDI, KONAMI_V, x_speed, t1, negative, zero, overflow, carry);
+	t5 = konami_shift(KONAMI_ASRDI, KONAMI_C, x_speed, t1, negative, zero, overflow, carry);
+	negative = konami_shift(KONAMI_ASRDI, KONAMI_N, x_speed, t1, negative, zero, overflow, carry);
+	zero = t3;
+	overflow = t4;
+	carry = t5;
+	OBJECT(object)->x_speed = t2;
+	t6 = d >> 8;
+	x_speed_2 = OBJECT(object)->x_speed;
+	t7 = konami_shift(KONAMI_ASRDI, KONAMI_RESULT, x_speed_2, t6, negative, zero, overflow, carry);
+	t8 = konami_shift(KONAMI_ASRDI, KONAMI_Z, x_speed_2, t6, negative, zero, overflow, carry);
+	t9 = konami_shift(KONAMI_ASRDI, KONAMI_V, x_speed_2, t6, negative, zero, overflow, carry);
+	t10 = konami_shift(KONAMI_ASRDI, KONAMI_C, x_speed_2, t6, negative, zero, overflow, carry);
+	negative = konami_shift(KONAMI_ASRDI, KONAMI_N, x_speed_2, t6, negative, zero, overflow, carry);
+	zero = t8;
+	overflow = t9;
+	carry = t10;
+	OBJECT(object)->x_speed = t7;
+	t11 = d >> 8;
+	y_speed = OBJECT(object)->y_speed;
+	t12 = konami_shift(KONAMI_ASRDI, KONAMI_RESULT, y_speed, t11, negative, zero, overflow, carry);
+	t13 = konami_shift(KONAMI_ASRDI, KONAMI_Z, y_speed, t11, negative, zero, overflow, carry);
+	t14 = konami_shift(KONAMI_ASRDI, KONAMI_V, y_speed, t11, negative, zero, overflow, carry);
+	t15 = konami_shift(KONAMI_ASRDI, KONAMI_C, y_speed, t11, negative, zero, overflow, carry);
+	negative = konami_shift(KONAMI_ASRDI, KONAMI_N, y_speed, t11, negative, zero, overflow, carry);
+	zero = t13;
+	overflow = t14;
+	carry = t15;
+	OBJECT(object)->y_speed = t12;
+	y_speed_2 = OBJECT(object)->y_speed;
+	OBJECT(object)->y_speed = konami_shift(KONAMI_ASRDI, KONAMI_RESULT, y_speed_2, d >> 8, negative, zero, overflow, carry);
 }
 
 /* Sets up the new object U as part A of object_1d_parts at the robot's place (turned round when A has
@@ -3977,23 +3843,15 @@ uint32_t burns_robot_in_middle(uint16_t robot)
 uint32_t burns_robot_lob_due(uint16_t robot)
 {
 	uint32_t lob_due = 0;
-	uint16_t shot_times = 0;
-	uint8_t form_base = 0, form_extra = 0;
-	uint16_t lob_time = 0, lob_frames = 0;
+	uint16_t lob_frames = 0;
 
-	shot_times = burns_robot_shot_times_ADDRESS;
-	form_base = OBJECT(robot)->burns_robot.form_base;
-	form_extra = OBJECT(robot)->burns_robot.form_extra;
-	lob_time = burns_robot_shot_times[((rank + form_base + form_extra) & 0x1Eu) / 2u];
 	lob_frames = OBJECT(robot)->burns_robot.lob_frames;
-	if ((int16_t)lob_time < (int16_t)lob_frames)
+	if ((int16_t)lob_frames > 0x480)
 	{
 		lob_due = 1u;
-		leftover_y = shot_times;
 		return lob_due;
 	}
 	lob_due = 0u;
-	leftover_y = shot_times;
 	return lob_due;
 }
 

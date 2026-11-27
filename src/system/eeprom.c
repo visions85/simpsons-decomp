@@ -3,7 +3,7 @@
  *    Description: the EEPROM's test and reset
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    11-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -164,11 +164,12 @@ void eeprom_send_unlock(void)
 	signals = eeprom_unlock_bits_ADDRESS;
 	do
 	{
+		eeprom_delay();
 		signal_place = signals;
 		signals = signal_place + 1u;
 		signal = mem_read8(signal_place);
 		io_write8(board_control_register, signal);
-		eeprom_delay();
+		sub_05EA18();
 	} while (signal != 0xFFu);
 }
 
@@ -182,66 +183,67 @@ void eeprom_send_write(void)
 	signals = eeprom_write_bits_ADDRESS;
 	do
 	{
+		eeprom_delay();
 		signal_place = signals;
 		signals = signal_place + 1u;
 		signal = mem_read8(signal_place);
 		io_write8(board_control_register, signal);
-		eeprom_delay();
+		sub_05EA18();
 	} while (signal != 0xFFu);
 }
 
 /* Clocks out the 7 address bits of 5A00 */
 void eeprom_send_address(void)
 {
-	uint8_t address_bits = 0, signal = 0;
-	uint16_t signals = 0;
-	uint16_t clock_place = 0, signal_place = 0;
+	uint8_t a = 0, b = 0;
+	uint16_t x = 0;
+	uint16_t clock_place = 0, t1 = 0;
 
-	signals = 0x7CA8u;
-	signal = eeprom_address_signals[0];
-	address_bits = eeprom_address;
+	x = 0x7D25u;
+	a = eeprom_address_signals[0];
+	b = eeprom_address;
 	do
 	{
-		if ((address_bits & 0x40u) != 0u)
-			signal |= 0x80u;
-		io_write8(board_control_register, signal);
+		if ((b & 0x40u) != 0u)
+			a |= 0x80u;
+		io_write8(board_control_register, a);
+		sub_05EA18();
+		clock_place = x;
+		x = clock_place + 1u;
+		io_write8(board_control_register, a | mem_read8(clock_place));
 		eeprom_delay();
-		clock_place = signals;
-		signals = clock_place + 1u;
-		io_write8(board_control_register, signal | mem_read8(clock_place));
-		eeprom_delay();
-		address_bits = (uint32_t)address_bits << 1;
-		signal_place = signals;
-		signals = signal_place + 1u;
-		signal = mem_read8(signal_place);
-	} while (signal != 0xFFu);
+		b = (uint32_t)b << 1;
+		t1 = x;
+		x = t1 + 1u;
+		a = mem_read8(t1);
+	} while (a != 0xFFu);
 }
 
 /* Clocks out the 8 data bits of 5A01 */
 void eeprom_send_data(void)
 {
-	uint8_t data_bits = 0, signal = 0;
-	uint16_t signals = 0;
-	uint16_t clock_place = 0, signal_place = 0;
+	uint8_t a = 0, b = 0;
+	uint16_t x = 0;
+	uint16_t clock_place = 0, t1 = 0;
 
-	signals = 0x7CB7u;
-	signal = eeprom_data_signals[0];
-	data_bits = eeprom_data;
+	x = 0x7D34u;
+	a = eeprom_data_signals[0];
+	b = eeprom_data;
 	do
 	{
-		if ((data_bits & 0x80u) != 0u)
-			signal |= 0x80u;
-		io_write8(board_control_register, signal);
+		if ((b & 0x80u) != 0u)
+			a |= 0x80u;
+		io_write8(board_control_register, a);
+		sub_05EA18();
+		clock_place = x;
+		x = clock_place + 1u;
+		io_write8(board_control_register, a | mem_read8(clock_place));
 		eeprom_delay();
-		clock_place = signals;
-		signals = clock_place + 1u;
-		io_write8(board_control_register, signal | mem_read8(clock_place));
-		eeprom_delay();
-		data_bits = (uint32_t)data_bits << 1;
-		signal_place = signals;
-		signals = signal_place + 1u;
-		signal = mem_read8(signal_place);
-	} while (signal != 0xFFu);
+		b = (uint32_t)b << 1;
+		t1 = x;
+		x = t1 + 1u;
+		a = mem_read8(t1);
+	} while (a != 0xFFu);
 }
 
 /* Ends a command (chip select off) */
@@ -254,11 +256,12 @@ void eeprom_deselect(void)
 	signals = eeprom_deselect_bits_ADDRESS;
 	do
 	{
+		eeprom_delay();
 		signal_place = signals;
 		signals = signal_place + 1u;
 		signal = mem_read8(signal_place);
 		io_write8(board_control_register, signal);
-		eeprom_delay();
+		sub_05EA18();
 	} while (signal != 0xFFu);
 }
 
@@ -284,11 +287,12 @@ uint16_t eeprom_send_lock(void)
 	signals = eeprom_lock_bits_ADDRESS;
 	do
 	{
+		eeprom_delay();
 		signal_place = signals;
 		signals = signal_place + 1u;
 		signal = mem_read8(signal_place);
 		io_write8(board_control_register, signal);
-		eeprom_delay();
+		sub_05EA18();
 	} while (signal != 0xFFu);
 	return signals;
 }
@@ -303,11 +307,12 @@ void eeprom_send_read(void)
 	signals = eeprom_read_bits_ADDRESS;
 	do
 	{
+		eeprom_delay();
 		signal_place = signals;
 		signals = signal_place + 1u;
 		signal = mem_read8(signal_place);
 		io_write8(board_control_register, signal);
-		eeprom_delay();
+		sub_05EA18();
 	} while (signal != 0xFFu);
 }
 
@@ -317,7 +322,7 @@ void eeprom_receive_data(void)
 	uint32_t carry = 0;
 	uint8_t bits_left = 0, data_bit = 0;
 	uint16_t signals = 0;
-	uint8_t status_port = 0, data_line = 0, read_bits = 0, bits_left_was = 0;
+	uint8_t t1 = 0, data_line = 0, read_bits = 0, bits_left_was = 0;
 	uint16_t signal_place = 0, clock_place = 0;
 	uint32_t read_bits_shifted = 0;
 
@@ -330,13 +335,13 @@ void eeprom_receive_data(void)
 		signal_place = signals;
 		signals = signal_place + 1u;
 		io_write8(board_control_register, mem_read8(signal_place));
-		eeprom_delay();
+		sub_05EA18();
 		clock_place = signals;
 		signals = clock_place + 1u;
 		io_write8(board_control_register, mem_read8(clock_place));
 		eeprom_delay();
-		status_port = io_read8(test_eeprom_port);
-		data_line = status_port & 0x10u;
+		t1 = io_read8(test_eeprom_port);
+		data_line = t1 & 0x10u;
 		data_bit = data_line;
 		if (data_line != 0u)
 			data_bit = 1u;
@@ -360,20 +365,26 @@ void unused_eeprom_send_ones(void)
 	signals = eeprom_ones_bits_ADDRESS;
 	do
 	{
+		eeprom_delay();
 		signal_place = signals;
 		signals = signal_place + 1u;
 		signal = mem_read8(signal_place);
 		io_write8(board_control_register, signal);
-		eeprom_delay();
+		sub_05EA18();
 	} while (signal != 0xFFu);
+}
+
+void sub_05EA18(void)
+{
+	uint8_t t1 = 0;
+
+	t1 = io_read8(watchdog_port);
+	eeprom_delay();
 }
 
 /* Kicks the watchdog and waits between the EEPROM's signals */
 void eeprom_delay(void)
 {
-	uint8_t watchdog_read = 0;
-
-	watchdog_read = io_read8(watchdog_port);
 }
 
 /* Writes the factory settings from 68 on, then the sum */

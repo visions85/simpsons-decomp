@@ -46,7 +46,7 @@ typedef struct control
 static const control controls[] =
 {
 	{ "coin1", 0, SIMPSONS_COIN1 }, { "coin2", 0, SIMPSONS_COIN2 }, { "coin3", 0, SIMPSONS_COIN3 },
-	{ "coin4", 0, SIMPSONS_COIN4 }, { "service", 5, SIMPSONS_TEST_SERVICE },
+	{ "coin4", 0, SIMPSONS_COIN4 }, { "service", 5, SIMPSONS_TEST_SERVICE }, { "service1", 0, SIMPSONS_SERVICE1 },
 	PLAYER_CONTROLS(1), PLAYER_CONTROLS(2), PLAYER_CONTROLS(3), PLAYER_CONTROLS(4)
 };
 #define CONTROL_COUNT (sizeof(controls) / sizeof(controls[0]))

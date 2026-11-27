@@ -3,7 +3,7 @@
  *    Description: Krustyland's clown on a ball, its attacks, and its ball
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    22-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -126,10 +126,9 @@ uint16_t clown_ball_start(uint16_t object)
 void clown_ball_fall(uint16_t object)
 {
 	uint32_t landed = 0;
-	uint16_t ignored16 = 0;
 	uint8_t state = 0;
 
-	vector_apply_gravity(object, &ignored16, &landed);
+	landed = vector_apply_gravity(object);
 	if (landed)
 	{
 		OBJECT(object)->kind = 4u;
@@ -150,7 +149,7 @@ void clown_ball_vanish(uint16_t object)
 }
 
 /* Sets up the clown on a ball: fighting at once, or posing out of play by its spawn's state. */
-void clown_on_ball_start(uint16_t object)
+uint16_t clown_on_ball_start(uint16_t object)
 {
 	uint8_t pose_number = 0;
 	uint16_t clown_pose = 0, setup = 0;
@@ -161,7 +160,7 @@ void clown_on_ball_start(uint16_t object)
 	OBJECT(object)->clown_on_ball.vanishes = 1u;
 	setup_count = OBJECT(object)->clown_on_ball.setup_count;
 	OBJECT(object)->clown_on_ball.setup_count = setup_count + 1u;
-	OBJECT(object)->behaviour = 0x7D3Eu;
+	OBJECT(object)->behaviour = 0x7CFCu;
 	OBJECT(object)->retarget_time = 0x10u;
 	clown_pose = clown_on_ball_poses_ADDRESS;
 	parameter = OBJECT(object)->parameter;
@@ -170,7 +169,7 @@ void clown_on_ball_start(uint16_t object)
 	{
 		OBJECT(object)->parameter = 0u;
 		OBJECT(object)->state = 2u;
-		return;
+		return clown_pose;
 	}
 	clown_pose += (int8_t)((uint32_t)pose_number << 1);
 	OBJECT(object)->animation = CLOWN_POSE(clown_pose)->animation;
@@ -182,6 +181,7 @@ void clown_on_ball_start(uint16_t object)
 	OBJECT(object)->enemy_class = -1;
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;
+	return clown_pose;
 }
 
 /* Poses until it comes left of x 00E0, then fights. */
@@ -465,11 +465,10 @@ void clown_on_ball_hop_away(uint16_t object)
 void clown_on_ball_hop(uint16_t object)
 {
 	uint32_t landed = 0;
-	uint16_t ignored16 = 0;
 	uint8_t hops_left = 0;
 	uint16_t clown_x = 0;
 
-	vector_apply_gravity(object, &ignored16, &landed);
+	landed = vector_apply_gravity(object);
 	if (landed == 0u)
 	{
 		clown_x = OBJECT(object)->x;

@@ -3,7 +3,7 @@
  *    Description: an enemy's states: thinking, attacking, the hit reactions, climbing
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    11-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -40,9 +40,9 @@ void unused_enemy_run_action_jump(uint16_t u, uint16_t action_offset)
    the fewest go after when the nearest has its share), takes or gives back a side of it, and, on the
    screen with the target in one of its behaviour's ranges, may start an attack by the range's chance;
    otherwise runs a move its behaviour picks by chance, then checks the floor and any step to climb. */
-void enemy_think(uint16_t object, uint16_t *p_object_2, uint32_t *p_left_caller)
+uint16_t enemy_think(uint16_t object)
 {
-	bool L_07D53B = false, L_07D59B = false;
+	bool L_07D1C6 = false, L_07D226 = false;
 	uint32_t carry = 0;
 	uint8_t action_offset = 0, attack_chance = 0, choice = 0, roll = 0, sides = 0, step = 0;
 	uint16_t action_handlers = 0, d = 0, range = 0, state_record = 0, target = 0, target_player = 0;
@@ -87,13 +87,12 @@ void enemy_think(uint16_t object, uint16_t *p_object_2, uint32_t *p_left_caller)
 	if (boss_beaten != 0u)
 	{
 		OBJECT(object)->flags = 0u;
-		*p_object_2 = target_player;
-		return;
+		return target_player;
 	}
 	z = OBJECT(object)->z;
 	floor_z = OBJECT(object)->floor_z;
 	if (z != floor_z)
-		apply_gravity(object, &d, &carry);
+		apply_gravity(object);
 	parameter = OBJECT(object)->parameter;
 	if (parameter != 0u)
 	{
@@ -140,11 +139,11 @@ void enemy_think(uint16_t object, uint16_t *p_object_2, uint32_t *p_left_caller)
 					target_direction = OBJECT(object)->target_direction;
 					do
 					{
-						if (L_07D53B || target_direction <= 0x40u)
+						if (L_07D1C6 || target_direction <= 0x40u)
 						{
 							for (;;)
 							{
-								L_07D53B = false;
+								L_07D1C6 = false;
 								sides_taken_2 = OBJECT(target_player)->player.sides_taken;
 								sides = sides_taken_2;
 								if ((sides & 0x40u) != 0u)
@@ -168,15 +167,15 @@ void enemy_think(uint16_t object, uint16_t *p_object_2, uint32_t *p_left_caller)
 						{
 							sides_taken_3 = OBJECT(target_player)->player.sides_taken;
 							sides = sides_taken_3;
-							L_07D53B = (int8_t)sides_taken_3 < 0;
-							if (!L_07D53B)
+							L_07D1C6 = (int8_t)sides_taken_3 < 0;
+							if (!L_07D1C6)
 							{
 								OBJECT(target_player)->player.sides_taken = sides | 0x80u;
 								side = OBJECT(object)->enemy.side;
 								OBJECT(object)->enemy.side = side & 0x7Fu;
 							}
 						}
-					} while (L_07D53B);
+					} while (L_07D1C6);
 				}
 			}
 		}
@@ -187,12 +186,12 @@ void enemy_think(uint16_t object, uint16_t *p_object_2, uint32_t *p_left_caller)
 		}
 	}
 	target_state = OBJECT(target_player)->state;
-	L_07D59B = (int8_t)target_state >= 0;
-	if (!L_07D59B)
+	L_07D226 = (int8_t)target_state >= 0;
+	if (!L_07D226)
 	{
 		parameter_4 = OBJECT(object)->parameter;
-		L_07D59B = parameter_4 != 1u;
-		if (!L_07D59B)
+		L_07D226 = parameter_4 != 1u;
+		if (!L_07D226)
 		{
 			enemy_leave_side(object, target_player);
 			OBJECT(object)->parameter = 3u;
@@ -207,56 +206,55 @@ void enemy_think(uint16_t object, uint16_t *p_object_2, uint32_t *p_left_caller)
 				switch ((int8_t)action_offset)
 				{
 				case 0:
-					enemy_walk_to_target(object, step, &action_handlers, p_left_caller);
+					action_handlers = enemy_walk_to_target(object, step);
 					break;
 				case 2:
-					enemy_line_up_with_target(object, step, &action_handlers, p_left_caller);
+					action_handlers = enemy_line_up_with_target(object, step);
 					break;
 				case 4:
-					enemy_keep_distance(object, step, &action_handlers, p_left_caller);
+					action_handlers = enemy_keep_distance(object, step);
 					break;
 				case 6:
-					enemy_back_off(object, step, &action_handlers, p_left_caller);
+					action_handlers = enemy_back_off(object, step);
 					break;
 				case 8:
 					enemy_stand_still();
 					break;
 				case 10:
-					enemy_step_toward_target(object, step, &action_handlers, p_left_caller);
+					action_handlers = enemy_step_toward_target(object, step);
 					break;
 				case 12:
-					enemy_circle_target(object, step, &action_handlers, p_left_caller);
+					action_handlers = enemy_circle_target(object, step);
 					break;
 				case 14:
-					enemy_rush_at_target(object, step, &action_handlers, p_left_caller);
+					action_handlers = enemy_rush_at_target(object, step);
 					break;
 				case 16:
-					enemy_line_up_and_pace(object, step, &action_handlers, p_left_caller);
+					action_handlers = enemy_line_up_and_pace(object, step);
 					break;
 				case 18:
-					enemy_wait_while_target_down(object, step, &action_handlers, p_left_caller);
+					action_handlers = enemy_wait_while_target_down(object, step);
 					break;
 				case 20:
-					enemy_line_up_near_target(object, step, &action_handlers, p_left_caller);
+					action_handlers = enemy_line_up_near_target(object, step);
 					break;
 				case 22:
-					enemy_wander(object, step, &action_handlers, p_left_caller);
+					action_handlers = enemy_wander(object, step);
 					break;
 				case 24:
-					enemy_walk_to_target_side(object, step, &action_handlers, p_left_caller);
+					action_handlers = enemy_walk_to_target_side(object, step);
 					break;
 				case 26:
-					enemy_get_around(object, step, &action_handlers, p_left_caller);
+					action_handlers = enemy_get_around(object, step);
 					break;
 				}
 				action_handlers = check_floor(object, action_handlers);
 				enemy_start_climbing(object);
-				*p_object_2 = action_handlers;
-				return;
+				return action_handlers;
 			}
 		}
 	}
-	if (L_07D59B)
+	if (L_07D226)
 	{
 		timer_2 = OBJECT(object)->timer;
 		if (timer_2 != 0u)
@@ -307,8 +305,7 @@ void enemy_think(uint16_t object, uint16_t *p_object_2, uint32_t *p_left_caller)
 											OBJECT(object)->x_speed = 0;
 											OBJECT(object)->y_speed = 0;
 											OBJECT(object)->z_speed = 0;
-											*p_object_2 = range;
-											return;
+											return range;
 										}
 										choices_left = choice;
 										choice = choices_left - 1u;
@@ -329,52 +326,51 @@ void enemy_think(uint16_t object, uint16_t *p_object_2, uint32_t *p_left_caller)
 				switch ((int8_t)action_offset)
 				{
 				case 0:
-					enemy_walk_to_target(object, step, &action_handlers, p_left_caller);
+					action_handlers = enemy_walk_to_target(object, step);
 					break;
 				case 2:
-					enemy_line_up_with_target(object, step, &action_handlers, p_left_caller);
+					action_handlers = enemy_line_up_with_target(object, step);
 					break;
 				case 4:
-					enemy_keep_distance(object, step, &action_handlers, p_left_caller);
+					action_handlers = enemy_keep_distance(object, step);
 					break;
 				case 6:
-					enemy_back_off(object, step, &action_handlers, p_left_caller);
+					action_handlers = enemy_back_off(object, step);
 					break;
 				case 8:
 					enemy_stand_still();
 					break;
 				case 10:
-					enemy_step_toward_target(object, step, &action_handlers, p_left_caller);
+					action_handlers = enemy_step_toward_target(object, step);
 					break;
 				case 12:
-					enemy_circle_target(object, step, &action_handlers, p_left_caller);
+					action_handlers = enemy_circle_target(object, step);
 					break;
 				case 14:
-					enemy_rush_at_target(object, step, &action_handlers, p_left_caller);
+					action_handlers = enemy_rush_at_target(object, step);
 					break;
 				case 16:
-					enemy_line_up_and_pace(object, step, &action_handlers, p_left_caller);
+					action_handlers = enemy_line_up_and_pace(object, step);
 					break;
 				case 18:
-					enemy_wait_while_target_down(object, step, &action_handlers, p_left_caller);
+					action_handlers = enemy_wait_while_target_down(object, step);
 					break;
 				case 20:
-					enemy_line_up_near_target(object, step, &action_handlers, p_left_caller);
+					action_handlers = enemy_line_up_near_target(object, step);
 					break;
 				case 22:
-					enemy_wander(object, step, &action_handlers, p_left_caller);
+					action_handlers = enemy_wander(object, step);
 					break;
 				case 24:
-					enemy_walk_to_target_side(object, step, &action_handlers, p_left_caller);
+					action_handlers = enemy_walk_to_target_side(object, step);
 					break;
 				case 26:
-					enemy_get_around(object, step, &action_handlers, p_left_caller);
+					action_handlers = enemy_get_around(object, step);
 					break;
 				}
 				action_handlers = check_floor(object, action_handlers);
 				enemy_start_climbing(object);
-				*p_object_2 = action_handlers;
-				return;
+				return action_handlers;
 			}
 		}
 	}
@@ -408,56 +404,56 @@ void enemy_think(uint16_t object, uint16_t *p_object_2, uint32_t *p_left_caller)
 	switch ((int8_t)action_offset)
 	{
 	case 0:
-		enemy_walk_to_target(object, step, &action_handlers, p_left_caller);
+		action_handlers = enemy_walk_to_target(object, step);
 		break;
 	case 2:
-		enemy_line_up_with_target(object, step, &action_handlers, p_left_caller);
+		action_handlers = enemy_line_up_with_target(object, step);
 		break;
 	case 4:
-		enemy_keep_distance(object, step, &action_handlers, p_left_caller);
+		action_handlers = enemy_keep_distance(object, step);
 		break;
 	case 6:
-		enemy_back_off(object, step, &action_handlers, p_left_caller);
+		action_handlers = enemy_back_off(object, step);
 		break;
 	case 8:
 		enemy_stand_still();
 		break;
 	case 10:
-		enemy_step_toward_target(object, step, &action_handlers, p_left_caller);
+		action_handlers = enemy_step_toward_target(object, step);
 		break;
 	case 12:
-		enemy_circle_target(object, step, &action_handlers, p_left_caller);
+		action_handlers = enemy_circle_target(object, step);
 		break;
 	case 14:
-		enemy_rush_at_target(object, step, &action_handlers, p_left_caller);
+		action_handlers = enemy_rush_at_target(object, step);
 		break;
 	case 16:
-		enemy_line_up_and_pace(object, step, &action_handlers, p_left_caller);
+		action_handlers = enemy_line_up_and_pace(object, step);
 		break;
 	case 18:
-		enemy_wait_while_target_down(object, step, &action_handlers, p_left_caller);
+		action_handlers = enemy_wait_while_target_down(object, step);
 		break;
 	case 20:
-		enemy_line_up_near_target(object, step, &action_handlers, p_left_caller);
+		action_handlers = enemy_line_up_near_target(object, step);
 		break;
 	case 22:
-		enemy_wander(object, step, &action_handlers, p_left_caller);
+		action_handlers = enemy_wander(object, step);
 		break;
 	case 24:
-		enemy_walk_to_target_side(object, step, &action_handlers, p_left_caller);
+		action_handlers = enemy_walk_to_target_side(object, step);
 		break;
 	case 26:
-		enemy_get_around(object, step, &action_handlers, p_left_caller);
+		action_handlers = enemy_get_around(object, step);
 		break;
 	}
 	action_handlers = check_floor(object, action_handlers);
 	enemy_start_climbing(object);
-	*p_object_2 = action_handlers;
+	return action_handlers;
 }
 
 /* An enemy's attacking state: lands it if it falls, looks at its target, runs the attack in its bank
    (action_banks and the handlers after them) and checks the floor. */
-void enemy_attack(uint16_t object, uint16_t *p_attack_handlers, uint32_t *p_left_caller)
+uint16_t enemy_attack(uint16_t object)
 {
 	uint8_t attack = 0, step = 0;
 	uint16_t attack_handlers = 0, target = 0;
@@ -497,7 +493,7 @@ void enemy_attack(uint16_t object, uint16_t *p_attack_handlers, uint32_t *p_left
 		attack_handlers = goon_jump_attack(object, step);
 		break;
 	case 10:
-		goon_jump_up_or_grab(object, step, &attack_handlers, p_left_caller);
+		attack_handlers = goon_jump_up_or_grab(object, step);
 		break;
 	case 12:
 		attack_handlers = hat_goon_throw_hat(object, step);
@@ -527,7 +523,7 @@ void enemy_attack(uint16_t object, uint16_t *p_attack_handlers, uint32_t *p_left
 		attack_handlers = fat_goon_heavy_strike_update(object, step);
 		break;
 	case 30:
-		goon_grab(object, step, &attack_handlers, p_left_caller);
+		attack_handlers = goon_grab(object, step);
 		break;
 	case 32:
 		attack_handlers = one_eared_rabbit_strike_update(object, step);
@@ -671,58 +667,58 @@ void enemy_attack(uint16_t object, uint16_t *p_attack_handlers, uint32_t *p_left
 		attack_handlers = fat_goon_back_off_update(object, step);
 		break;
 	case -28:
-		enemy_walk_to_target(object, step, &attack_handlers, p_left_caller);
+		attack_handlers = enemy_walk_to_target(object, step);
 		break;
 	case -26:
-		enemy_line_up_with_target(object, step, &attack_handlers, p_left_caller);
+		attack_handlers = enemy_line_up_with_target(object, step);
 		break;
 	case -24:
-		enemy_keep_distance(object, step, &attack_handlers, p_left_caller);
+		attack_handlers = enemy_keep_distance(object, step);
 		break;
 	case -22:
-		enemy_back_off(object, step, &attack_handlers, p_left_caller);
+		attack_handlers = enemy_back_off(object, step);
 		break;
 	case -20:
 		enemy_stand_still();
 		break;
 	case -18:
-		enemy_step_toward_target(object, step, &attack_handlers, p_left_caller);
+		attack_handlers = enemy_step_toward_target(object, step);
 		break;
 	case -16:
-		enemy_circle_target(object, step, &attack_handlers, p_left_caller);
+		attack_handlers = enemy_circle_target(object, step);
 		break;
 	case -14:
-		enemy_rush_at_target(object, step, &attack_handlers, p_left_caller);
+		attack_handlers = enemy_rush_at_target(object, step);
 		break;
 	case -12:
-		enemy_line_up_and_pace(object, step, &attack_handlers, p_left_caller);
+		attack_handlers = enemy_line_up_and_pace(object, step);
 		break;
 	case -10:
-		enemy_wait_while_target_down(object, step, &attack_handlers, p_left_caller);
+		attack_handlers = enemy_wait_while_target_down(object, step);
 		break;
 	case -8:
-		enemy_line_up_near_target(object, step, &attack_handlers, p_left_caller);
+		attack_handlers = enemy_line_up_near_target(object, step);
 		break;
 	case -6:
-		enemy_wander(object, step, &attack_handlers, p_left_caller);
+		attack_handlers = enemy_wander(object, step);
 		break;
 	case -4:
-		enemy_walk_to_target_side(object, step, &attack_handlers, p_left_caller);
+		attack_handlers = enemy_walk_to_target_side(object, step);
 		break;
 	case -2:
-		enemy_get_around(object, step, &attack_handlers, p_left_caller);
+		attack_handlers = enemy_get_around(object, step);
 		break;
 	}
-	attack_handlers = check_floor(object, attack_handlers);
-	*p_attack_handlers = attack_handlers;
+	return check_floor(object, attack_handlers);
 }
 
 /* An enemy's hit reaction state: runs the reaction it is in (flinching, knocked down, getting up,
    dying...) and, unless it is gone, checks the floor. */
-void enemy_hit_reaction(uint16_t object, uint16_t *p_step_handlers, uint32_t *p_left_caller)
+uint16_t enemy_hit_reaction(uint16_t object)
 {
 	uint8_t step = 0;
 	uint16_t step_handlers = 0;
+	uint32_t left_caller = 0;
 	uint16_t action = 0;
 
 	action = (((uint32_t)OBJECT(object)->action << 8u) | OBJECT(object)->action_step);
@@ -730,55 +726,61 @@ void enemy_hit_reaction(uint16_t object, uint16_t *p_step_handlers, uint32_t *p_
 	switch ((int8_t)(uint8_t)((uint32_t)(action >> 8) << 1))
 	{
 	case 0:
-		enemy_flinch_from_behind(object, step, &step_handlers, p_left_caller);
+		enemy_flinch_from_behind(object, step, &step_handlers, &left_caller);
 		break;
 	case 2:
-		enemy_flinch_kind_12(object, step, &step_handlers, p_left_caller);
+		enemy_flinch_kind_12(object, step, &step_handlers, &left_caller);
 		break;
 	case 4:
-		enemy_knocked_forward(object, step, &step_handlers, p_left_caller);
+		enemy_knocked_far_forward(object, step, &step_handlers, &left_caller);
 		break;
 	case 6:
-		enemy_knocked_back(object, step, &step_handlers, p_left_caller);
+		enemy_knocked_far_back(object, step, &step_handlers, &left_caller);
 		break;
 	case 8:
-		enemy_get_up(object, step, &step_handlers, p_left_caller);
+		enemy_get_up(object, step, &step_handlers, &left_caller);
 		break;
 	case 10:
-		enemy_die(object, step, &step_handlers, p_left_caller);
+		enemy_die(object, step, &step_handlers, &left_caller);
 		break;
 	case 12:
-		enemy_drop(object, step, &step_handlers, p_left_caller);
+		enemy_drop(object, step, &step_handlers, &left_caller);
 		break;
 	case 14:
-		enemy_sent_flying(object, step, &step_handlers, p_left_caller);
+		enemy_sent_flying(object, step, &step_handlers, &left_caller);
 		break;
 	case 16:
-		enemy_spin_backward(object, step, &step_handlers, p_left_caller);
+		enemy_spin_backward(object, step, &step_handlers, &left_caller);
 		break;
 	case 18:
-		enemy_flinch_kind_11(object, step, &step_handlers, p_left_caller);
+		enemy_flinch_kind_11(object, step, &step_handlers, &left_caller);
 		break;
 	case 20:
-		enemy_defeated_forward(object, step, &step_handlers, p_left_caller);
+		enemy_defeated_forward(object, step, &step_handlers, &left_caller);
 		break;
 	case 22:
-		enemy_defeated_backward(object, step, &step_handlers, p_left_caller);
+		enemy_defeated_backward(object, step, &step_handlers, &left_caller);
 		break;
 	case 24:
-		enemy_pit(object, step, &step_handlers, p_left_caller);
+		enemy_pit(object, step, &step_handlers, &left_caller);
+		break;
+	case 26:
+		enemy_knocked_forward(object, step, &step_handlers, &left_caller);
+		break;
+	case 28:
+		enemy_knocked_back(object, step, &step_handlers, &left_caller);
 		break;
 	}
-	if (*p_left_caller != 0u)
-		*p_left_caller = 0u;
-	else if (OBJECT(object)->flags != 0u)
-		step_handlers = check_floor(object, step_handlers);
-	*p_step_handlers = step_handlers;
+	if (left_caller != 0u)
+		return step_handlers;
+	if (OBJECT(object)->flags == 0u)
+		return step_handlers;
+	return check_floor(object, step_handlers);
 }
 
 /* An enemy's climbing state: runs the climb up or the hop down a step the floor check started, the way
    it met the step, and checks the floor. */
-void enemy_climb(uint16_t object, uint16_t *p_step_handlers, uint32_t *p_left_caller)
+uint16_t enemy_climb(uint16_t object)
 {
 	uint8_t step = 0;
 	uint16_t step_handlers = 0;
@@ -790,28 +792,28 @@ void enemy_climb(uint16_t object, uint16_t *p_step_handlers, uint32_t *p_left_ca
 	switch ((int8_t)(uint8_t)((uint32_t)(action >> 8) << 1))
 	{
 	case 0:
-		enemy_climb_up_front(object, step, &step_handlers, p_left_caller);
+		step_handlers = enemy_climb_up_front(object, step);
 		break;
 	case 2:
-		enemy_climb_up_back(object, step, &step_handlers, p_left_caller);
+		step_handlers = enemy_climb_up_back(object, step);
 		break;
 	case 4:
-		enemy_climb_up_left(object, step, &step_handlers, p_left_caller);
+		step_handlers = enemy_climb_up_left(object, step);
 		break;
 	case 6:
-		enemy_climb_up_right(object, step, &step_handlers, p_left_caller);
+		step_handlers = enemy_climb_up_right(object, step);
 		break;
 	case 8:
-		enemy_hop_down_front(object, step, &step_handlers, p_left_caller);
+		step_handlers = enemy_hop_down_front(object, step);
 		break;
 	case 10:
-		enemy_hop_down_back(object, step, &step_handlers, p_left_caller);
+		step_handlers = enemy_hop_down_back(object, step);
 		break;
 	case 12:
-		enemy_hop_down_left(object, step, &step_handlers, p_left_caller);
+		step_handlers = enemy_hop_down_left(object, step);
 		break;
 	case 14:
-		enemy_hop_down_right(object, step, &step_handlers, p_left_caller);
+		step_handlers = enemy_hop_down_right(object, step);
 		break;
 	case 16:
 		step_handlers = enemy_climb_up_front_start(object);
@@ -952,6 +954,5 @@ void enemy_climb(uint16_t object, uint16_t *p_step_handlers, uint32_t *p_left_ca
 		enemy_rush_slow_down(object);
 		break;
 	}
-	step_handlers = check_floor(object, step_handlers);
-	*p_step_handlers = step_handlers;
+	return check_floor(object, step_handlers);
 }

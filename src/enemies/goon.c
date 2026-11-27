@@ -3,7 +3,7 @@
  *    Description: the plain goon (enemy type 0, kind 80) of the fixed program
  *    Version:     0.1.0
  *    Created:     06-11-2026
- *    Modified:    11-11-2026
+ *    Modified:    27-11-2026
  *    Author:      Sebastian Toyos
  *
  *    The Simpsons (arcade, Konami 1991): the game's 053248 program decompiled into C by
@@ -13,32 +13,30 @@
 
 /* The plain goon's handler (enemy type 0): runs its state (starting, thinking, attacking, its hit
    reactions, climbing), then takes any hit and leaves when it walks off the screen. */
-uint32_t enemy_goon_run(uint16_t object, uint8_t state)
+uint16_t enemy_goon_run(uint16_t object, uint8_t state)
 {
-	uint16_t ignored16 = 0;
-	uint32_t ignored = 0, left_caller = 0;
+	uint16_t u = 0;
 
 	switch ((int8_t)(uint8_t)((uint32_t)state << 1))
 	{
 	case 0:
-		enemy_goon_enter(object);
+		u = enemy_goon_enter(object);
 		break;
 	case 4:
-		enemy_think(object, &ignored16, &ignored);
+		u = enemy_think(object);
 		break;
 	case 6:
-		enemy_attack(object, &ignored16, &ignored);
+		u = enemy_attack(object);
 		break;
 	case 8:
-		enemy_hit_reaction(object, &ignored16, &ignored);
+		u = enemy_hit_reaction(object);
 		break;
 	case 10:
-		enemy_climb(object, &ignored16, &ignored);
+		u = enemy_climb(object);
 		break;
 	}
-	enemy_check_hit(object, &ignored16, &left_caller);
-	enemy_remove_off_screen(object, ignored16);
-	return left_caller;
+	u = enemy_check_hit(object, u);
+	return enemy_remove_off_screen(object, u);
 }
 
 /* Sets the object up as a goon: its setup, facing left, with walk animations by direction, the nearest
@@ -55,8 +53,8 @@ uint16_t enemy_goon_set_up(uint16_t object)
 	OBJECT(object)->enemy_class = 1;
 	nearest_player = enemy_target_nearest_player(object);
 	enemy_look_at_target(object, nearest_player);
-	behaviour_address = 0xF144u;
-	OBJECT(object)->behaviour = 0xF144u;
+	behaviour_address = 0xF102u;
+	OBJECT(object)->behaviour = 0xF102u;
 	OBJECT(object)->retarget_time = 0x10u;
 	return behaviour_address;
 }
@@ -95,8 +93,8 @@ uint16_t enemy_become_goon(uint16_t object)
 		enemy_leave_side_if_holding(object, target);
 	}
 	OBJECT(object)->enemy_class = 1;
-	behaviour = 0xF144u;
-	OBJECT(object)->behaviour = 0xF144u;
+	behaviour = 0xF102u;
+	OBJECT(object)->behaviour = 0xF102u;
 	OBJECT(object)->retarget_time = 0x10u;
 	OBJECT(object)->parameter = 0u;
 	OBJECT(object)->timer = 0u;
