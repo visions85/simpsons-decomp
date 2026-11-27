@@ -177,7 +177,7 @@ void high_scores_print_entries(uint16_t entry, uint16_t first_place)
 	uint8_t icon_frame = 0, place = 0, tens = 0;
 	uint16_t entry_icon = 0, icons = 0, letter_and_colour = 0, sprite = 0;
 	uint8_t saved_entry_low = 0, saved_entry_high = 0, digits_low_then_icon = 0, digits_high_then_sprite_low = 0, sprite_high = 0;
-	uint8_t place_tens = 0, initials_to_print = 0, digits_left = 0, t3 = 0, entries_left = 0;
+	uint8_t place_tens = 0, initials_to_print = 0, digits_left = 0, left_before = 0, entries_left = 0;
 	uint16_t place_tens_x = 0, x_after_tens = 0, initial_at = 0, initial_x = 0, x_after_initial = 0, score_at = 0, bcd_score = 0, digits = 0, digits_shifted = 0, stored_digits = 0, digit_x = 0, x_after_digit = 0, t1 = 0, t2 = 0, entry_y = 0, next_entry_y = 0;
 
 	sprite = 0x2000u;
@@ -250,9 +250,9 @@ void high_scores_print_entries(uint16_t entry, uint16_t first_place)
 			t1 = sprite_text_x;
 			t2 = t1 + 0x10u;
 			sprite_text_x = t2;
-			t3 = digits_low_then_icon;
-			digits_low_then_icon = t3 - 1u;
-		} while (t3 != 1u);
+			left_before = digits_low_then_icon;
+			digits_low_then_icon = left_before - 1u;
+		} while (left_before != 1u);
 		sprite_text_x = 0xA8u;
 		digits_low_then_icon = mem_read8(entry_icon);
 		icons = high_score_icons_ADDRESS;

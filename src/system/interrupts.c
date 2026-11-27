@@ -19,10 +19,10 @@ void irq_handler(void)
 {
 	uint32_t zero = 0, negative = 0, overflow = 0, coin_dropped = 0;
 	uint8_t control = 0, output = 0, scroll_x_high = 0, sprite_control = 0;
-	uint16_t coin_bit = 0, command = 0, controls = 0, d = 0, port = 0, pressed_pair = 0, queue_place = 0, request = 0, slot = 0, u = 0;
+	uint16_t coin_bit = 0, command = 0, controls = 0, d = 0, port = 0, pressed_pair = 0, queue_place = 0, request = 0, second_seat_port_place = 0, slot = 0;
 	uint8_t saved_board_control = 0;
-	uint8_t coin_port = 0, t1 = 0, t2 = 0, mode_before_firq = 0, test_inputs = 0, sound_irq_read = 0, watchdog_read = 0;
-	uint16_t t3 = 0, t4 = 0, sound_slot_place = 0, sound_command = 0, t5 = 0, t6 = 0, layer_a_x = 0, layer_a_chip_x = 0, layer_a_x_swapped = 0, layer_b_x = 0, layer_b_chip_x = 0, layer_b_x_swapped = 0, kept_layer_a_x = 0, kept_layer_a_y = 0, kept_layer_b_x = 0, kept_layer_b_y = 0, camera_x_low = 0, camera_y_low = 0, cemetery_scroll_low = 0;
+	uint8_t coin_port = 0, first_seat_port = 0, second_seat_port = 0, mode_before_firq = 0, test_inputs = 0, sound_irq_read = 0, watchdog_read = 0;
+	uint16_t credits_before = 0, credits_with_service = 0, sound_slot_place = 0, sound_command = 0, frame_count_before = 0, next_frame_count = 0, layer_a_x = 0, layer_a_chip_x = 0, layer_a_x_swapped = 0, layer_b_x = 0, layer_b_chip_x = 0, layer_b_x_swapped = 0, kept_layer_a_x = 0, kept_layer_a_y = 0, kept_layer_b_x = 0, kept_layer_b_y = 0, camera_x_low = 0, camera_y_low = 0, cemetery_scroll_low = 0;
 
 	disable_irq();
 	io_write8(tile_chip_irq_control, 0xFBu);
@@ -37,10 +37,10 @@ void irq_handler(void)
 	coin_port = io_read8(coin_switch_port);
 	coin_inputs = ~coin_port;
 	players_joined = 0u;
-	t1 = io_read8(player_1_input_port);
-	players_joined = (~t1 & 0x80u) >> 1;
-	t2 = io_read8(player_2_input_port);
-	players_joined |= ~t2 & 0x80u;
+	first_seat_port = io_read8(player_1_input_port);
+	players_joined = (~first_seat_port & 0x80u) >> 1;
+	second_seat_port = io_read8(player_2_input_port);
+	players_joined |= ~second_seat_port & 0x80u;
 	mode_before_firq = game_mode;
 	firq_point();
 	take_interrupts();
@@ -113,9 +113,9 @@ void irq_handler(void)
 			}
 			else
 			{
-				t3 = credits;
-				t4 = t3 + 1u;
-				credits = t4;
+				credits_before = credits;
+				credits_with_service = credits_before + 1u;
+				credits = credits_with_service;
 			}
 			command = 0x4002u;
 			queue_sound_always(command, &zero, &negative, &overflow, &coin_dropped);
@@ -153,9 +153,9 @@ void irq_handler(void)
 		io_write8(board_control_register, control);
 		return;
 	}
-	t5 = frame_count;
-	t6 = t5 + 1u;
-	frame_count = t6;
+	frame_count_before = frame_count;
+	next_frame_count = frame_count_before + 1u;
+	frame_count = next_frame_count;
 	irq_busy = 1u;
 	watchdog_read = io_read8(watchdog_port);
 	layer_a_x = layer_a_scroll_x;
@@ -195,10 +195,10 @@ void irq_handler(void)
 	controls = 0x4A30u;
 	pressed_pair = 0u;
 	read_controls(controls, &port, &pressed_pair);
-	u = player_2_input_port;
+	second_seat_port_place = player_2_input_port;
 	controls = 0x4A33u;
 	d = 0x100u;
-	read_controls(controls, &u, &d);
+	read_controls(controls, &second_seat_port_place, &d);
 	do
 	{
 	} while (dma_pending != 0u);
@@ -206,10 +206,10 @@ void irq_handler(void)
 	switch ((int8_t)(uint8_t)((uint32_t)game_mode << 1))
 	{
 	case 0:
-		test_mode(u, (uint8_t)d);
+		test_mode(second_seat_port_place, (uint8_t)d);
 		break;
 	case 2:
-		attract(u);
+		attract(second_seat_port_place);
 		break;
 	case 4:
 		game_mode_frame();
@@ -240,7 +240,7 @@ void irq_handler(void)
 }
 
 /* The test mode's routine at each frame, by game_scene: its start, then bank 2F's test mode. */
-void test_mode(uint16_t u, uint8_t d)
+void test_mode(uint16_t second_seat_port_place, uint8_t d)
 {
 	for (;;)
 	{
@@ -254,7 +254,7 @@ void test_mode(uint16_t u, uint8_t d)
 		case -6:
 			continue;
 		case -4:
-			attract(u);
+			attract(second_seat_port_place);
 			return;
 		case -2:
 			game_mode_frame();

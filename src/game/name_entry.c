@@ -369,7 +369,7 @@ uint32_t name_entry_maggie_turn(uint16_t object, uint32_t carry)
 {
 	uint32_t zero = 0, negative = 0, overflow = 0;
 	uint16_t command = 0;
-	uint8_t animation_flags = 0, t1 = 0, t2 = 0, type = 0;
+	uint8_t animation_flags = 0, t1 = 0, count_before = 0, type = 0;
 
 	animation_flags = OBJECT(object)->animation_flags;
 	if ((animation_flags & 1u) == 0u)
@@ -377,8 +377,8 @@ uint32_t name_entry_maggie_turn(uint16_t object, uint32_t carry)
 	t1 = io_read8(0x386Du);
 	if (t1 == 0u)
 	{
-		t2 = io_read8(0x386Du);
-		io_write8(0x386Du, t2 + 1u);
+		count_before = io_read8(0x386Du);
+		io_write8(0x386Du, count_before + 1u);
 		command = 0x4800u;
 		vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	}
@@ -515,8 +515,8 @@ uint16_t name_entry_edit_initials(uint16_t entry, uint16_t name_entry_player)
 	uint8_t control = 0, initial = 0, letter = 0;
 	uint16_t command = 0, initials = 0, letter_and_colour = 0, sprite = 0;
 	uint8_t kept_pointer_low = 0, kept_pointer_high = 0;
-	uint8_t up_initial = 0, down_initial = 0, t1 = 0, next_initial = 0, last_initial = 0, letters_left = 0;
-	uint16_t repeat_wait = 0, repeat_wait_2 = 0, controls_pressed = 0, repeat_wait_3 = 0, controls_held = 0, controls_pressed_2 = 0, repeat_wait_4 = 0, initials_2 = 0, letter_up_at = 0, controls_pressed_3 = 0, repeat_wait_5 = 0, controls_held_2 = 0, controls_pressed_4 = 0, repeat_wait_6 = 0, initials_3 = 0, letter_down_at = 0, controls_pressed_5 = 0, initials_4 = 0, initials_5 = 0, letter_at = 0, t2 = 0, letter_x = 0, next_letter_x = 0;
+	uint8_t up_initial = 0, down_initial = 0, count_before = 0, next_initial = 0, last_initial = 0, letters_left = 0;
+	uint16_t repeat_wait = 0, repeat_wait_2 = 0, controls_pressed = 0, repeat_wait_3 = 0, controls_held = 0, controls_pressed_2 = 0, repeat_wait_4 = 0, initials_2 = 0, letter_up_at = 0, controls_pressed_3 = 0, repeat_wait_5 = 0, controls_held_2 = 0, controls_pressed_4 = 0, repeat_wait_6 = 0, initials_3 = 0, letter_down_at = 0, controls_pressed_5 = 0, initials_4 = 0, initials_5 = 0, letter_at = 0, t1 = 0, letter_x = 0, next_letter_x = 0;
 
 	repeat_wait = NAME_ENTRY_PLAYER(name_entry_player)->repeat_wait;
 	if (mem_read8(repeat_wait) != 0u)
@@ -587,8 +587,8 @@ uint16_t name_entry_edit_initials(uint16_t entry, uint16_t name_entry_player)
 	controls_pressed_5 = NAME_ENTRY_PLAYER(name_entry_player)->controls_pressed;
 	if ((mem_read8(controls_pressed_5) & 0x30u) != 0u)
 	{
-		t1 = io_read8(0x386Cu);
-		io_write8(0x386Cu, t1 + 1u);
+		count_before = io_read8(0x386Cu);
+		io_write8(0x386Cu, count_before + 1u);
 		command = 0x4400u;
 		vector_queue_sound_always(command);
 		next_initial = mem_read8(entry + 3u);
@@ -615,9 +615,9 @@ uint16_t name_entry_edit_initials(uint16_t entry, uint16_t name_entry_player)
 		kept_pointer_low = (uint8_t)sprite;
 		letter_at = initials;
 		initials = letter_at + 1u;
-		t2 = io_read16(entry_player_record + 0x19u);
+		t1 = io_read16(entry_player_record + 0x19u);
 		sprite = ((uint32_t)kept_pointer_high << 8) | kept_pointer_low;
-		letter_and_colour = ((uint32_t)mem_read8(letter_at) << 8) | (uint8_t)(mem_read8(t2) + 0xAu);
+		letter_and_colour = ((uint32_t)mem_read8(letter_at) << 8) | (uint8_t)(mem_read8(t1) + 0xAu);
 		sprite = print_sprite_letter(sprite, letter_and_colour);
 		if (mem_read8(entry) != 0xFFu && initials_left == 1u)
 		{

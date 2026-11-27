@@ -474,16 +474,16 @@ uint16_t check_sample_rom_1f(void)
 {
 	uint8_t a = 0;
 	uint16_t d = 0;
-	uint8_t stack = 0;
+	uint8_t kept_a = 0;
 
 	d = 0xF585u;
 	d = send_sound_command_and_wait(d);
 	a = (uint8_t)(d >> 8);
-	stack = a;
+	kept_a = a;
 	d = 0xF484u;
 	d = send_sound_command_and_wait(d);
 	a = (uint8_t)(d >> 8);
-	d = ((uint32_t)stack << 8) | a;
+	d = ((uint32_t)kept_a << 8) | a;
 	return d;
 }
 
@@ -492,16 +492,16 @@ uint16_t check_sample_rom_1d(void)
 {
 	uint8_t a = 0;
 	uint16_t d = 0;
-	uint8_t stack = 0;
+	uint8_t kept_a = 0;
 
 	d = 0xF787u;
 	d = send_sound_command_and_wait(d);
 	a = (uint8_t)(d >> 8);
-	stack = a;
+	kept_a = a;
 	d = 0xF686u;
 	d = send_sound_command_and_wait(d);
 	a = (uint8_t)(d >> 8);
-	d = ((uint32_t)stack << 8) | a;
+	d = ((uint32_t)kept_a << 8) | a;
 	return d;
 }
 

@@ -750,15 +750,15 @@ void stage_8_end_show_kind_13(uint16_t *p_default_object, uint16_t *p_u)
 
 /* The scene after stage 8's last boss: back where the fight ended, Maggie, Mr. Burns and the family: one
    player who played picked at random to get Maggie, the others walking in. */
-void stage_8_end_reunion(uint16_t *p_object, uint16_t *p_u)
+void stage_8_end_reunion(uint16_t *p_object, uint16_t *p_extra_record)
 {
 	uint16_t object = (uint16_t)*p_object;
-	uint16_t u = (uint16_t)*p_u;
+	uint16_t extra_record = (uint16_t)*p_extra_record;
 	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint8_t bit = 0, blink_flags = 0, count = 0, present = 0, scroll_x_high = 0, scroll_x_low = 0, scroll_y_high = 0, scroll_y_low = 0, shifts = 0, stop_offset_high = 0, stop_offset_low = 0;
-	uint16_t command = 0, ignored16 = 0, ignored16_2 = 0, layer_and_columns = 0, request = 0, u_2 = 0;
-	uint8_t picked = 0, picked_number = 0, players_left = 0, picked_bit = 0, discarded_read = 0, old_picked_bits = 0, extras_left = 0, t12 = 0, old_scene_state = 0;
-	uint16_t reunion_wait = 0, saved_scroll_x = 0, saved_scroll_y = 0, walker_spot_x = 0, walker_x = 0, walker_spot_y = 0, walker_y = 0, old_walker_x = 0, next_walker_x = 0, old_stop_offset = 0, walker_stop_offset = 0, taker_spot_x = 0, taker_x = 0, taker_spot_y = 0, taker_y = 0, stander_spot_x = 0, stander_x = 0, stander_spot_y = 0, stander_y = 0, old_stander_x = 0, next_stander_x = 0, extra_spot_x = 0, extra_x = 0, extra_spot_y = 0, extra_y = 0, old_extra_x = 0, next_extra_x = 0, old_extra_offset = 0, extra_stop_offset = 0, slow_spot_x = 0, slow_extra_x = 0, slow_spot_y = 0, slow_extra_y = 0, old_slow_offset = 0, slow_stop_offset = 0, maggie_spot_x = 0, maggie_x = 0, maggie_spot_y = 0, maggie_y = 0, spot_x = 0, spot_y = 0, t1 = 0, t2 = 0, t3 = 0, t4 = 0, t5 = 0, t6 = 0, t7 = 0, t8 = 0, t9 = 0, t10 = 0, t11 = 0;
+	uint16_t command = 0, ignored16 = 0, ignored16_2 = 0, layer_and_columns = 0, request = 0;
+	uint8_t picked = 0, picked_number = 0, players_left = 0, picked_bit = 0, discarded_read = 0, old_picked_bits = 0, extras_left = 0, extras_left_before = 0, old_scene_state = 0;
+	uint16_t reunion_wait = 0, saved_scroll_x = 0, saved_scroll_y = 0, walker_spot_x = 0, walker_x = 0, walker_spot_y = 0, walker_y = 0, old_walker_x = 0, next_walker_x = 0, old_stop_offset = 0, walker_stop_offset = 0, taker_spot_x = 0, taker_x = 0, taker_spot_y = 0, taker_y = 0, stander_spot_x = 0, stander_x = 0, stander_spot_y = 0, stander_y = 0, old_stander_x = 0, next_stander_x = 0, extra_spot_x = 0, extra_x = 0, extra_spot_y = 0, extra_y = 0, old_extra_x = 0, next_extra_x = 0, old_extra_offset = 0, extra_stop_offset = 0, slow_spot_x = 0, slow_extra_x = 0, slow_spot_y = 0, slow_extra_y = 0, old_slow_offset = 0, slow_stop_offset = 0, maggie_spot_x = 0, maggie_x = 0, maggie_spot_y = 0, maggie_y = 0, spot_x = 0, spot_y = 0, record_place = 0, kind_and_animation = 0, after_look = 0, t1 = 0, x_place = 0, t2 = 0, t3 = 0, y_place = 0, t4 = 0, wait_place = 0, stop_place = 0;
 	uint32_t kind_halfword = 0, kind_halfword_2 = 0, kind_halfword_3 = 0, kind_halfword_4 = 0, kind_halfword_5 = 0;
 
 	io_write8(colour_bases_back_sprites_fixed, 0x13u);
@@ -791,10 +791,10 @@ void stage_8_end_reunion(uint16_t *p_object, uint16_t *p_u)
 	layer_b_scroll_y = ((uint32_t)scroll_y_high << 8) | scroll_y_low;
 	palette_request_kind = 1u;
 	request = 0x880u;
-	u = vector_palette_request(u, request);
+	extra_record = vector_palette_request(extra_record, request);
 	palette_request_kind = 1u;
 	request = 0xF8Eu;
-	vector_palette_request(u, request);
+	vector_palette_request(extra_record, request);
 	io_write8(colour_bases_back_sprites_fixed, 0x3Fu);
 	io_write8(colour_bases_layers_a_b, 0x36u);
 	map_scene = 0x8Du;
@@ -984,41 +984,41 @@ void stage_8_end_reunion(uint16_t *p_object, uint16_t *p_u)
 	OBJECT(OBJECT_ADDRESS(30))->y = spot_y;
 	OBJECT(OBJECT_ADDRESS(30))->type = -0xC;
 	object = OBJECT_ADDRESS(8);
-	u_2 = stage_8_end_reunion_table_ADDRESS;
+	extra_record = stage_8_end_reunion_table_ADDRESS;
 	reunion_player = 7u;
 	do
 	{
 		OBJECT(object)->flags = 0x80u;
-		t1 = u_2;
-		t2 = mem_read16(t1);
-		kind_halfword_5 = ((uint32_t)(t2 >> 8) << 8) | (uint8_t)(t2 | 0x80u);
+		record_place = extra_record;
+		kind_and_animation = mem_read16(record_place);
+		kind_halfword_5 = ((uint32_t)(kind_and_animation >> 8) << 8) | (uint8_t)(kind_and_animation | 0x80u);
 		OBJECT(object)->kind = (uint8_t)(kind_halfword_5 >> 8u);
 		OBJECT(object)->animation = (uint8_t)kind_halfword_5;
-		t3 = t1 + 2u;
-		OBJECT(object)->target_dx = (OBJECT(object)->target_dx & 0xFFu) | ((mem_read8(t3) & 0xFFu) << 8u);
-		t4 = io_read16(reunion_spot_x);
-		t5 = t3 + 1u;
-		t6 = t4 + mem_read16(t5);
-		OBJECT(object)->x = t6;
-		t7 = io_read16(reunion_spot_y);
-		t8 = t5 + 2u;
-		t9 = t7 + mem_read16(t8);
-		OBJECT(object)->y = t9;
-		t10 = t8 + 2u;
-		OBJECT(object)->behaviour = (OBJECT(object)->behaviour & 0xFFu) | ((mem_read8(t10) & 0xFFu) << 8u);
-		t11 = t10 + 1u;
-		u_2 = t11 + 1u;
-		OBJECT(object)->behaviour = (OBJECT(object)->behaviour & 0xFF00u) | (mem_read8(t11) & 0xFFu);
+		after_look = record_place + 2u;
+		OBJECT(object)->target_dx = (OBJECT(object)->target_dx & 0xFFu) | ((mem_read8(after_look) & 0xFFu) << 8u);
+		t1 = io_read16(reunion_spot_x);
+		x_place = after_look + 1u;
+		t2 = t1 + mem_read16(x_place);
+		OBJECT(object)->x = t2;
+		t3 = io_read16(reunion_spot_y);
+		y_place = x_place + 2u;
+		t4 = t3 + mem_read16(y_place);
+		OBJECT(object)->y = t4;
+		wait_place = y_place + 2u;
+		OBJECT(object)->behaviour = (OBJECT(object)->behaviour & 0xFFu) | ((mem_read8(wait_place) & 0xFFu) << 8u);
+		stop_place = wait_place + 1u;
+		extra_record = stop_place + 1u;
+		OBJECT(object)->behaviour = (OBJECT(object)->behaviour & 0xFF00u) | (mem_read8(stop_place) & 0xFFu);
 		OBJECT(object)->state = 5u;
 		object += 0x60u;
-		t12 = reunion_player;
-		reunion_player = t12 - 1u;
-	} while (t12 != 1u);
+		extras_left_before = reunion_player;
+		reunion_player = extras_left_before - 1u;
+	} while (extras_left_before != 1u);
 	io_write16(scene_wait, 0x1C0u);
 	old_scene_state = io_read8(scene_state);
 	io_write8(scene_state, old_scene_state + 1u);
 	*p_object = object;
-	*p_u = u_2;
+	*p_extra_record = extra_record;
 }
 
 /* The scene after stage 8's last boss: an actor that does nothing. */
@@ -1602,14 +1602,14 @@ void stage_8_end_late_run_wait(uint16_t object)
 /* Waits the frames in field 2B, then stops with the animation in field 2C. */
 void stage_8_end_late_run_stop(uint16_t object)
 {
-	uint8_t t1 = 0, t2 = 0, action = 0;
+	uint8_t left_before = 0, t1 = 0, action = 0;
 
-	t1 = (uint8_t)(OBJECT(object)->stage_8_end.stop_offset >> 8u);
-	OBJECT(object)->stage_8_end.stop_offset = (OBJECT(object)->stage_8_end.stop_offset & 0xFFu) | ((t1 - 1u & 0xFFu) << 8u);
-	if (t1 == 1u)
+	left_before = (uint8_t)(OBJECT(object)->stage_8_end.stop_offset >> 8u);
+	OBJECT(object)->stage_8_end.stop_offset = (OBJECT(object)->stage_8_end.stop_offset & 0xFFu) | ((left_before - 1u & 0xFFu) << 8u);
+	if (left_before == 1u)
 	{
-		t2 = (uint8_t)OBJECT(object)->stage_8_end.stop_offset;
-		OBJECT(object)->animation = t2 | 0x80u;
+		t1 = (uint8_t)OBJECT(object)->stage_8_end.stop_offset;
+		OBJECT(object)->animation = t1 | 0x80u;
 		OBJECT(object)->x_speed = 0;
 		action = OBJECT(object)->action;
 		OBJECT(object)->action = action + 1u;

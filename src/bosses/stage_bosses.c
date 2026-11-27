@@ -682,12 +682,12 @@ uint32_t stage_boss_blink_out(uint16_t object, uint16_t d)
 	uint32_t gone = 0;
 	uint8_t a = 0;
 	uint16_t d_2 = 0;
-	uint8_t stack = 0;
+	uint8_t kept_a = 0;
 	uint8_t blinks_left = 0;
 
-	stack = d >> 8;
+	kept_a = d >> 8;
 	OBJECT(object)->flags = (OBJECT(object)->flags ^ 0x80u) | 4u;
-	a = stack;
+	a = kept_a;
 	blinks_left = OBJECT(object)->stage_boss.wait;
 	OBJECT(object)->stage_boss.wait = blinks_left - 1u;
 	if (blinks_left != 1u)

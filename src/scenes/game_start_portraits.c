@@ -243,11 +243,11 @@ uint16_t portrait_animate(uint16_t object, uint16_t u)
 void portrait_first_frames(uint16_t object)
 {
 	uint8_t frame = 0;
-	uint8_t t1 = 0, portrait_frame = 0, portrait_frame_2 = 0, state = 0;
+	uint8_t left_before = 0, portrait_frame = 0, portrait_frame_2 = 0, state = 0;
 
-	t1 = OBJECT(object)->portrait.frame_wait;
-	OBJECT(object)->portrait.frame_wait = t1 - 1u;
-	if (t1 != 1u)
+	left_before = OBJECT(object)->portrait.frame_wait;
+	OBJECT(object)->portrait.frame_wait = left_before - 1u;
+	if (left_before != 1u)
 		return;
 	OBJECT(object)->portrait.frame_wait = 2u;
 	portrait_frame = OBJECT(object)->portrait.portrait_frame;

@@ -124,24 +124,24 @@ void goon_hat_done(void)
    towards its thrower. */
 void goon_hat_turn_back(uint16_t x)
 {
-	uint8_t t1 = 0, t2 = 0, t4 = 0;
-	uint16_t t3 = 0;
+	uint8_t left_before = 0, t1 = 0, count_before = 0;
+	uint16_t t2 = 0;
 
-	t1 = mem_read8(x + 0x3Bu);
-	mem_write8(x + 0x3Bu, t1 - 1u);
-	if (t1 != 1u)
+	left_before = mem_read8(x + 0x3Bu);
+	mem_write8(x + 0x3Bu, left_before - 1u);
+	if (left_before != 1u)
 		return;
 	mem_write8(x + 0x3Bu, 0x20u);
-	t2 = mem_read8(x + 0x31u);
-	if (t2 == 0u)
+	t1 = mem_read8(x + 0x31u);
+	if (t1 == 0u)
 	{
 		mem_write8(x + 2u, 3u);
 		return;
 	}
-	t3 = mem_read16(x + 0xFu);
-	mem_write16(x + 0xFu, 0u - t3);
-	t4 = mem_read8(x + 2u);
-	mem_write8(x + 2u, t4 + 1u);
+	t2 = mem_read16(x + 0xFu);
+	mem_write16(x + 0xFu, 0u - t2);
+	count_before = mem_read8(x + 2u);
+	mem_write8(x + 2u, count_before + 1u);
 	face_movement(x);
 }
 
@@ -150,8 +150,8 @@ void goon_hat_turn_back(uint16_t x)
 void goon_hat_return(uint16_t x)
 {
 	uint16_t thrower = 0;
-	uint8_t t1 = 0, t2 = 0, state = 0, t4 = 0;
-	uint16_t t3 = 0;
+	uint8_t t1 = 0, left_before = 0, state = 0, count_before = 0;
+	uint16_t t2 = 0;
 
 	t1 = mem_read8(x + 0x31u);
 	if (t1 == 0u)
@@ -159,20 +159,20 @@ void goon_hat_return(uint16_t x)
 		mem_write8(x + 2u, 3u);
 		return;
 	}
-	t2 = mem_read8(x + 0x3Bu);
-	mem_write8(x + 0x3Bu, t2 - 1u);
-	if (t2 != 1u)
+	left_before = mem_read8(x + 0x3Bu);
+	mem_write8(x + 0x3Bu, left_before - 1u);
+	if (left_before != 1u)
 		return;
-	t3 = mem_read16(x + 0x40u);
-	thrower = t3;
+	t2 = mem_read16(x + 0x40u);
+	thrower = t2;
 	state = OBJECT(thrower)->state;
 	if (state != 4u)
 	{
 		mem_write8(x, 0u);
 		return;
 	}
-	t4 = mem_read8(x + 2u);
-	mem_write8(x + 2u, t4 + 1u);
+	count_before = mem_read8(x + 2u);
+	mem_write8(x + 2u, count_before + 1u);
 }
 
 /* Ends the hat's flight once its thrower is back at its throwing step. */

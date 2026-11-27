@@ -619,12 +619,12 @@ uint32_t stage_8_boss_blink_out(uint16_t boss, uint16_t countdown_value)
 	uint32_t gone = 0;
 	uint8_t a = 0;
 	uint16_t d = 0;
-	uint8_t stack = 0;
+	uint8_t kept_a = 0;
 	uint8_t state_timer = 0;
 
-	stack = countdown_value >> 8;
+	kept_a = countdown_value >> 8;
 	OBJECT(boss)->flags = (OBJECT(boss)->flags ^ 0x80u) | 4u;
-	a = stack;
+	a = kept_a;
 	state_timer = OBJECT(boss)->stage_8_boss.state_timer;
 	OBJECT(boss)->stage_8_boss.state_timer = state_timer - 1u;
 	if (state_timer != 1u)

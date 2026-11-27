@@ -56,12 +56,12 @@ void wandering_zombie_hit(void)
 void wandering_zombie_start_sinking(void)
 {
 	uint16_t x = 0;
-	uint8_t t1 = 0, t2 = 0;
+	uint8_t t1 = 0, count_before = 0;
 
 	t1 = mem_read8(x + 0x30u);
 	mem_write8(x + 5u, (t1 + 2u) | 0x80u);
-	t2 = mem_read8(x + 0x28u);
-	mem_write8(x + 0x28u, t2 + 1u);
+	count_before = mem_read8(x + 0x28u);
+	mem_write8(x + 0x28u, count_before + 1u);
 }
 
 /* Frees the wandering zombie's slot when its sinking animation ends. */
@@ -81,7 +81,7 @@ void wandering_zombie_setup(void)
 {
 	uint8_t start_animation = 0;
 	uint16_t move = 0, setup = 0, x = 0;
-	uint8_t t1 = 0, t2 = 0;
+	uint8_t t1 = 0, count_before = 0;
 	uint16_t delay = 0, direction = 0;
 
 	setup = wandering_zombie_object_setup_ADDRESS;
@@ -97,27 +97,27 @@ void wandering_zombie_setup(void)
 	mem_write8(x + 0x3Eu, direction >> 8);
 	mem_write8(x + 0x30u, start_animation);
 	mem_write8(x + 5u, start_animation);
-	t2 = mem_read8(x + 2u);
-	mem_write8(x + 2u, t2 + 1u);
+	count_before = mem_read8(x + 2u);
+	mem_write8(x + 2u, count_before + 1u);
 }
 
 /* Counts the wandering zombie's wait down, then shows it rising, turned to the nearest player. */
 void wandering_zombie_wait(void)
 {
 	uint16_t nearest_player = 0, x = 0;
-	uint8_t t1 = 0, t2 = 0, t3 = 0;
+	uint8_t left_before = 0, t1 = 0, count_before = 0;
 
-	t1 = mem_read8(x + 0x3Cu);
-	mem_write8(x + 0x3Cu, t1 - 1u);
-	if (t1 != 1u)
+	left_before = mem_read8(x + 0x3Cu);
+	mem_write8(x + 0x3Cu, left_before - 1u);
+	if (left_before != 1u)
 		return;
 	nearest_player = vector_choose_nearest_player(0u);
 	vector_measure_target(0u, nearest_player);
 	mem_write8(x, 0x80u);
-	t2 = mem_read8(x + 5u);
-	mem_write8(x + 5u, t2 | 0x80u);
-	t3 = mem_read8(x + 2u);
-	mem_write8(x + 2u, t3 + 1u);
+	t1 = mem_read8(x + 5u);
+	mem_write8(x + 5u, t1 | 0x80u);
+	count_before = mem_read8(x + 2u);
+	mem_write8(x + 2u, count_before + 1u);
 	vector_face_direction(0u);
 }
 
@@ -126,7 +126,7 @@ void wandering_zombie_wait(void)
 void wandering_zombie_set_off(void)
 {
 	uint16_t direction = 0, x = 0;
-	uint8_t t1 = 0, t2 = 0, t3 = 0, t4 = 0;
+	uint8_t t1 = 0, t2 = 0, t3 = 0, count_before = 0;
 
 	t1 = mem_read8(x + 6u);
 	if ((t1 & 1u) == 0u)
@@ -137,8 +137,8 @@ void wandering_zombie_set_off(void)
 	vector_set_walk_speed_by_direction(0u, 0u, direction);
 	t3 = mem_read8(x + 0x30u);
 	mem_write8(x + 5u, (t3 + 1u) | 0x80u);
-	t4 = mem_read8(x + 2u);
-	mem_write8(x + 2u, t4 + 1u);
+	count_before = mem_read8(x + 2u);
+	mem_write8(x + 2u, count_before + 1u);
 	face_movement(0u);
 }
 
@@ -147,20 +147,20 @@ void wandering_zombie_walk(void)
 {
 	uint8_t walk_animation = 0;
 	uint16_t x = 0;
-	uint8_t t1 = 0, t2 = 0, t3 = 0;
+	uint8_t left_before = 0, t1 = 0, count_before = 0;
 
-	t1 = mem_read8(x + 0x3Bu);
-	mem_write8(x + 0x3Bu, t1 - 1u);
-	if (t1 == 1u)
+	left_before = mem_read8(x + 0x3Bu);
+	mem_write8(x + 0x3Bu, left_before - 1u);
+	if (left_before == 1u)
 	{
 		mem_write16(x + 0xFu, 0u);
 		mem_write16(x + 0x14u, 0u);
-		t2 = mem_read8(x + 0x30u);
-		walk_animation = (t2 + 2u) | 0x80u;
+		t1 = mem_read8(x + 0x30u);
+		walk_animation = (t1 + 2u) | 0x80u;
 		mem_write8(x + 5u, walk_animation);
 		mem_write8(x, walk_animation);
-		t3 = mem_read8(x + 2u);
-		mem_write8(x + 2u, t3 + 1u);
+		count_before = mem_read8(x + 2u);
+		mem_write8(x + 2u, count_before + 1u);
 	}
 }
 

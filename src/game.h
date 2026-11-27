@@ -108,7 +108,7 @@ uint16_t attract_draw_layer_b(void);
 void attract_reset_layers(void);
 
 /* attract/sequence.c: the attract mode: its scenes until a credit starts the game */
-void attract(uint16_t u);
+void attract(uint16_t second_seat_port_place);
 void attract_opening_scene(uint16_t u, uint8_t d);
 void attract_clear_screen(void);
 void attract_wait_clear(void);
@@ -218,7 +218,7 @@ uint32_t bonus_results_count_points(void);
 void bonus_results_read_places(void);
 void bonus_results_place_next(uint16_t sign_kind);
 void bonus_show_player_portraits(void);
-void bonus_show_portrait(uint16_t kind, uint16_t object, uint16_t d);
+void bonus_show_portrait(uint16_t kind, uint16_t object, uint16_t look_and_place);
 void bonus_arrange_players(void);
 uint16_t bonus_place_x(uint16_t d);
 uint16_t bonus_place_times(uint16_t character_and_factor);
@@ -3203,7 +3203,7 @@ void stage_8_end_show(uint16_t *p_default_object, uint16_t *p_u);
 void stage_8_end_hold(void);
 void stage_8_end_switch_view(uint16_t *p_x, uint16_t *p_u);
 void stage_8_end_show_kind_13(uint16_t *p_default_object, uint16_t *p_u);
-void stage_8_end_reunion(uint16_t *p_object, uint16_t *p_u);
+void stage_8_end_reunion(uint16_t *p_object, uint16_t *p_extra_record);
 void stage_8_end_actor_rest(void);
 uint16_t stage_8_end_walker(uint16_t object);
 void stage_8_end_actor_start(uint16_t object);
@@ -3736,7 +3736,7 @@ void update_controls(uint16_t controls, uint16_t *p_port, uint16_t *p_seat);
 
 /* system/interrupts.c: the IRQ's handler (the K052109's, at VBLANK: the inputs, the coin counters, the jobs) and the FIRQ's (the sprite DMA's) */
 void irq_handler(void);
-void test_mode(uint16_t u, uint8_t d);
+void test_mode(uint16_t second_seat_port_place, uint8_t d);
 void test_mode_start(void);
 void seats_reset_cursors(uint8_t d);
 void test_mode_run(uint8_t d);

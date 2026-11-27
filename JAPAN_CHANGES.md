@@ -118,6 +118,11 @@ The Japanese program is a later build of the same source, tidied:
 - `stage_4_begin`: ends by taking `players_playing` into `players_present` and the next step.
 - `ending_run`: when the scene is over, sound command 92 and the step's part 3 (the name entry), where the World
   one clears the gauges and goes to the next step (`ending_end`, which the Japanese program does not have).
+- `story_actor_run` has the ending's count, new here (two steps of an actor's field 2C): a panel of 7 by 5 tiles
+  drawn for each seat that plays (from 21CF, 9 columns a seat), then every fourth frame each character with life
+  left loses two of it (its object's and its record's), its panel's count goes up by one (`story_print_count`)
+  and its seat's score by a point (`story_add_points`), with sound 3B every eighth frame, until the four
+  characters have none or are not there.
 - `stage_8_end_reunion`: other distances (20 to 18, 10 to 8, twice) and, at its end, seven objects from 4D40 set
   up from the table at 7790 with state 5 (`stage_8_end_late_run_steps`); `stage_8_end_run_family` runs the 18
   objects from 4D40 that are on (World: 7 from 5280).

@@ -14,7 +14,7 @@
 /* The game's state 1, at each frame: runs the attract's scene (a coin skips to its scene 8); a seat's
    start button with a credit takes the credit, puts the seat on PLAYER SELECT with its cursor on its
    first character (the first seat's on character 0, the second's on 3) and starts the game (state 2). */
-void attract(uint16_t u)
+void attract(uint16_t second_seat_port_place)
 {
 	bool L_07995F = false, L_07999D = false, L_0799C5 = false;
 	uint8_t b = 0, low_byte = 0;
@@ -156,30 +156,30 @@ void attract(uint16_t u)
 	{
 	case 0:
 		low_byte = b;
-		attract_opening_scene(u, low_byte);
+		attract_opening_scene(second_seat_port_place, low_byte);
 		return;
 	case 2:
 	case 4:
 	case 6:
 	case 8:
 		low_byte = b;
-		attract_demo(u, low_byte);
+		attract_demo(second_seat_port_place, low_byte);
 		return;
 	case 10:
 		low_byte = b;
-		attract_title(u, low_byte);
+		attract_title(second_seat_port_place, low_byte);
 		return;
 	case 12:
 		low_byte = b;
-		attract_high_scores(u, low_byte);
+		attract_high_scores(second_seat_port_place, low_byte);
 		return;
 	case 14:
 		low_byte = b;
-		attract_warning(u, low_byte);
+		attract_warning(second_seat_port_place, low_byte);
 		return;
 	case 16:
 		low_byte = b;
-		attract_coin_title(u, low_byte);
+		attract_coin_title(second_seat_port_place, low_byte);
 		return;
 	}
 }

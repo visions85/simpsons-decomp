@@ -17,11 +17,11 @@ void story_actor_run(uint16_t *p_object, uint16_t *p_object_2)
 	uint16_t object = (uint16_t)*p_object;
 	uint16_t object_2 = (uint16_t)*p_object_2;
 	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0, half_carry = 0;
-	uint8_t a = 0, actor_flags = 0, attributes = 0, b = 0, camera_wait_high = 0, camera_wait_low = 0, cell_value = 0, direction = 0, fill_high = 0, fill_low = 0, height_high = 0, kind = 0, margin = 0, press_bonus = 0, screen_x_high = 0, screen_x_low = 0, script_number = 0, target_dx = 0, x_wait_high = 0, x_wait_low = 0;
-	uint16_t awaited = 0, cell = 0, command = 0, count_and_colour = 0, d = 0, heading = 0, parent = 0, player_fields = 0, points = 0, pressed_at = 0, script = 0, u = 0, x = 0, y = 0;
+	uint8_t a = 0, actor_flags = 0, attributes = 0, b = 0, camera_wait_high = 0, camera_wait_low = 0, cell_value = 0, count_step = 0, count_stride = 0, counted_seat = 0, direction = 0, fill_high = 0, fill_low = 0, height_high = 0, kind = 0, margin = 0, panel_colour = 0, panel_rows_left = 0, panel_stride = 0, press_bonus = 0, screen_x_high = 0, screen_x_low = 0, script_number = 0, seat_of_character = 0, target_dx = 0, x_wait_high = 0, x_wait_low = 0;
+	uint16_t awaited = 0, cell = 0, command = 0, count_and_colour = 0, count_place = 0, d = 0, heading = 0, life_record = 0, panel_place = 0, panel_tiles = 0, parent = 0, player_fields = 0, points = 0, pressed_at = 0, script = 0, u = 0, x = 0;
 	uint8_t kept_low = 0, kept_high = 0, saved_script_number = 0, stack = 0, stack_5 = 0, stack_6 = 0;
-	uint8_t flags = 0, script_number_2 = 0, reach_width = 0, reach_margin = 0, reach_depth = 0, old_animation_flags = 0, walk_margin = 0, actor_kind = 0, margin_again = 0, margin_to_halve = 0, actor_walk_speed = 0, turn_flags = 0, old_attributes = 0, sound_flags = 0, target_dx_2 = 0, t1 = 0, t2 = 0, t3 = 0, t4 = 0, t5 = 0, t6 = 0, vitality = 0, t7 = 0, t8 = 0, vitality_2 = 0, vitality_3 = 0, vitality_4 = 0, target_dx_3 = 0, t10 = 0, t11 = 0, t13 = 0, halt_flags = 0, awaited_wait = 0, players_awaited = 0, players_signal = 0, press_flags = 0, player_number = 0, press_step = 0, press_frames = 0, press_wait_left = 0, old_press_flags = 0, awaited_height = 0, wait_left = 0, awaited_floor = 0;
-	uint16_t parent_2 = 0, walk_target = 0, negative_margin = 0, actor_x = 0, reach_centre = 0, centre_x = 0, reach_left = 0, target_x = 0, centre_x_again = 0, reach_right = 0, target_x_again = 0, actor_y = 0, reach_top = 0, target_y = 0, actor_y_again = 0, reach_bottom = 0, target_y_again = 0, script_at = 0, x_speed_now = 0, old_x_speed = 0, x_acceleration = 0, new_x_speed = 0, old_y_speed = 0, y_acceleration = 0, new_y_speed = 0, old_z_speed = 0, z_acceleration = 0, new_z_speed = 0, push_x = 0, push_y = 0, t9 = 0, t12 = 0, awaited_actor = 0, awaited_camera_x = 0, controls_offset = 0, pressed_controls = 0, actor_z = 0, awaited_x = 0, awaited_screen_x = 0, actor_x_now = 0, stop_x = 0, floor_wait_word = 0;
+	uint8_t flags = 0, script_number_2 = 0, reach_width = 0, reach_margin = 0, reach_depth = 0, old_animation_flags = 0, walk_margin = 0, actor_kind = 0, margin_again = 0, margin_to_halve = 0, actor_walk_speed = 0, turn_flags = 0, old_attributes = 0, sound_flags = 0, target_dx_2 = 0, count_step_before = 0, present_bits = 0, t1 = 0, panel_rows_before = 0, count_step_now = 0, count_step_past_1f = 0, vitality = 0, present_bits_again = 0, t2 = 0, vitality_2 = 0, vitality_3 = 0, vitality_4 = 0, target_dx_3 = 0, life_before = 0, life_before_again = 0, panel_offset = 0, halt_flags = 0, awaited_wait = 0, players_awaited = 0, players_signal = 0, press_flags = 0, player_number = 0, press_step = 0, press_frames = 0, press_wait_left = 0, old_press_flags = 0, awaited_height = 0, wait_left = 0, awaited_floor = 0;
+	uint16_t parent_2 = 0, walk_target = 0, negative_margin = 0, actor_x = 0, reach_centre = 0, centre_x = 0, reach_left = 0, target_x = 0, centre_x_again = 0, reach_right = 0, target_x_again = 0, actor_y = 0, reach_top = 0, target_y = 0, actor_y_again = 0, reach_bottom = 0, target_y_again = 0, script_at = 0, x_speed_now = 0, old_x_speed = 0, x_acceleration = 0, new_x_speed = 0, old_y_speed = 0, y_acceleration = 0, new_y_speed = 0, old_z_speed = 0, z_acceleration = 0, new_z_speed = 0, push_x = 0, push_y = 0, count_offset = 0, seat_offset = 0, awaited_actor = 0, awaited_camera_x = 0, controls_offset = 0, pressed_controls = 0, actor_z = 0, awaited_x = 0, awaited_screen_x = 0, actor_x_now = 0, stop_x = 0, floor_wait_word = 0;
 
 	flags = OBJECT(object)->flags;
 	actor_flags = flags;
@@ -207,12 +207,12 @@ void story_actor_run(uint16_t *p_object, uint16_t *p_object_2)
 	if (object == OBJECT_ADDRESS(32))
 	{
 		target_dx_2 = (uint8_t)(OBJECT(object)->target_dx >> 8u);
-		a = target_dx_2;
+		count_step = target_dx_2;
 		if (target_dx_2 != 0u)
 		{
-			t1 = a;
-			a = t1 - 1u;
-			if (t1 == 1u)
+			count_step_before = count_step;
+			count_step = count_step_before - 1u;
+			if (count_step_before == 1u)
 			{
 				kept_high = object >> 8;
 				kept_low = (uint8_t)object;
@@ -221,51 +221,51 @@ void story_actor_run(uint16_t *p_object, uint16_t *p_object_2)
 				x = story_first_player();
 				do
 				{
-					t2 = scratch_f0(1);
-					scratch_f0(1) = t2 >> 1;
-					if (t2 & 1u)
+					present_bits = scratch_f0(1);
+					scratch_f0(1) = present_bits >> 1;
+					if (present_bits & 1u)
 					{
-						t3 = mem_read8(object_2);
-						a = t3;
-						if ((int8_t)t3 >= 0)
+						t1 = mem_read8(object_2);
+						seat_of_character = t1;
+						if ((int8_t)t1 >= 0)
 						{
 							stack = object_2 >> 8;
 							saved_script_number = (uint8_t)object_2;
 							stack_6 = x >> 8;
 							stack_5 = (uint8_t)x;
-							b = 9u;
+							panel_rows_left = 9u;
 							x = 0x21CFu;
 							if (never_set_3c == 0u)
 							{
-								b = 0x17u;
+								panel_rows_left = 0x17u;
 								x += 2u;
 							}
-							x += (int8_t)((uint32_t)a * b);
-							b = 5u;
-							y = story_actor_run_table_ADDRESS;
+							x += (int8_t)((uint32_t)seat_of_character * panel_rows_left);
+							panel_rows_left = 5u;
+							panel_tiles = story_actor_run_table_ADDRESS;
 							do
 							{
 								u = 7u;
 								while (u != 0u)
 								{
-									mem_write8(x, mem_read8(y));
-									y++;
+									mem_write8(x, mem_read8(panel_tiles));
+									panel_tiles++;
 									x++;
 									u--;
 								}
 								x -= 0x2007u;
-								a = 0xF2u;
+								panel_colour = 0xF2u;
 								u = 7u;
 								while (u != 0u)
 								{
-									mem_write8(x, a);
+									mem_write8(x, panel_colour);
 									x++;
 									u--;
 								}
 								x += 0x2039u;
-								t4 = b;
-								b = t4 - 1u;
-							} while (t4 != 1u);
+								panel_rows_before = panel_rows_left;
+								panel_rows_left = panel_rows_before - 1u;
+							} while (panel_rows_before != 1u);
 							x = ((uint32_t)stack_6 << 8) | stack_5;
 							object_2 = ((uint32_t)stack << 8) | saved_script_number;
 						}
@@ -275,18 +275,18 @@ void story_actor_run(uint16_t *p_object, uint16_t *p_object_2)
 					story_next_player(&x, &zero);
 				} while (zero == 0u);
 				object = ((uint32_t)kept_high << 8) | kept_low;
-				t5 = mem_read8(object + 0x2Cu);
-				mem_write8(object + 0x2Cu, t5 + 1u);
+				count_step_now = mem_read8(object + 0x2Cu);
+				mem_write8(object + 0x2Cu, count_step_now + 1u);
 			}
 			else
 			{
-				t6 = a - 0x1Fu;
-				zero = t6 == 0u;
-				a = t6;
-				if ((int8_t)t6 < 0)
+				count_step_past_1f = count_step - 0x1Fu;
+				zero = count_step_past_1f == 0u;
+				count_step = count_step_past_1f;
+				if ((int8_t)count_step_past_1f < 0)
 				{
-					t5 = mem_read8(object + 0x2Cu);
-					mem_write8(object + 0x2Cu, t5 + 1u);
+					count_step_now = mem_read8(object + 0x2Cu);
+					mem_write8(object + 0x2Cu, count_step_now + 1u);
 				}
 				else if (zero)
 				{
@@ -309,13 +309,13 @@ void story_actor_run(uint16_t *p_object, uint16_t *p_object_2)
 								if (vitality == 0u)
 									scratch_f0(2)++;
 							}
-							t7 = scratch_f0(1);
-							scratch_f0(1) = t7 >> 1;
-							if (t7 & 1u)
+							present_bits_again = scratch_f0(1);
+							scratch_f0(1) = present_bits_again >> 1;
+							if (present_bits_again & 1u)
 							{
-								t8 = mem_read8(object_2);
-								a = t8;
-								if ((int8_t)t8 >= 0)
+								t2 = mem_read8(object_2);
+								counted_seat = t2;
+								if ((int8_t)t2 >= 0)
 								{
 									vitality_2 = OBJECT(object)->vitality;
 									if (vitality_2 != 0u)
@@ -331,16 +331,16 @@ void story_actor_run(uint16_t *p_object, uint16_t *p_object_2)
 										saved_script_number = (uint8_t)object_2;
 										stack_6 = object >> 8;
 										stack_5 = (uint8_t)object;
-										u = 0x2292u;
-										b = 9u;
+										count_place = 0x2292u;
+										count_stride = 9u;
 										if (never_set_3c == 0u)
 										{
-											u += 2u;
-											b = 0x17u;
+											count_place += 2u;
+											count_stride = 0x17u;
 										}
-										t9 = (uint32_t)a * b;
-										u += (int8_t)t9;
-										mem_write8(u + 1u, t9 >> 8);
+										count_offset = (uint32_t)counted_seat * count_stride;
+										count_place += (int8_t)count_offset;
+										mem_write8(count_place + 1u, count_offset >> 8);
 										target_dx_3 = (uint8_t)(OBJECT(object)->target_dx >> 8u);
 										target_dx = target_dx_3;
 										half_carry = ((uint8_t)(target_dx ^ 1u ^ (target_dx + 1u)) >> 4) & 1u;
@@ -348,21 +348,21 @@ void story_actor_run(uint16_t *p_object, uint16_t *p_object_2)
 										target_dx = konami_daa((uint8_t)(target_dx + 1u), half_carry, carry);
 										OBJECT(object)->target_dx = (OBJECT(object)->target_dx & 0xFFu) | ((target_dx & 0xFFu) << 8u);
 										count_and_colour = ((uint32_t)target_dx << 8) | 0xF2u;
-										story_print_count(u, count_and_colour);
-										x = actor_reach;
-										t10 = io_read8(x + 2u);
-										io_write8(x + 2u, t10 - 1u);
-										if (t10 != 1u)
+										story_print_count(count_place, count_and_colour);
+										life_record = actor_reach;
+										life_before = io_read8(life_record + 2u);
+										io_write8(life_record + 2u, life_before - 1u);
+										if (life_before != 1u)
 										{
-											t11 = io_read8(x + 2u);
-											io_write8(x + 2u, t11 - 1u);
+											life_before_again = io_read8(life_record + 2u);
+											io_write8(life_record + 2u, life_before_again - 1u);
 											if (never_set_3c == 0u)
 											{
-												t12 = mem_read8(((uint32_t)stack << 8) | saved_script_number) * 8u;
-												x = player_variables_ADDRESS + t12;
+												seat_offset = mem_read8(((uint32_t)stack << 8) | saved_script_number) * 8u;
+												life_record = player_variables_ADDRESS + seat_offset;
 											}
 											points = 1u;
-											story_add_points(x, points);
+											story_add_points(life_record, points);
 										}
 										object = ((uint32_t)stack_6 << 8) | stack_5;
 										object_2 = ((uint32_t)stack << 8) | saved_script_number;
@@ -384,37 +384,37 @@ void story_actor_run(uint16_t *p_object, uint16_t *p_object_2)
 						}
 						if (scratch_f0(2) == 4u)
 						{
-							t5 = mem_read8(object + 0x2Cu);
-							mem_write8(object + 0x2Cu, t5 + 1u);
+							count_step_now = mem_read8(object + 0x2Cu);
+							mem_write8(object + 0x2Cu, count_step_now + 1u);
 						}
 					}
 				}
-				else if (a != 0x60u)
+				else if (count_step != 0x60u)
 				{
-					t5 = mem_read8(object + 0x2Cu);
-					mem_write8(object + 0x2Cu, t5 + 1u);
+					count_step_now = mem_read8(object + 0x2Cu);
+					mem_write8(object + 0x2Cu, count_step_now + 1u);
 				}
 				else
 				{
 					OBJECT(object)->target_dx &= 0xFFu;
 					kept_high = object >> 8;
 					kept_low = (uint8_t)object;
-					b = 5u;
-					x = 0x21CFu;
+					panel_stride = 5u;
+					panel_place = 0x21CFu;
 					a = 0x10u;
 					do
 					{
 						object_2 = 0x22u;
 						while (object_2 != 0u)
 						{
-							mem_write8(x, a);
-							x++;
+							mem_write8(panel_place, a);
+							panel_place++;
 							object_2--;
 						}
-						x += 0x1Eu;
-						t13 = b;
-						b = t13 - 1u;
-					} while (t13 != 1u);
+						panel_place += 0x1Eu;
+						panel_offset = panel_stride;
+						panel_stride = panel_offset - 1u;
+					} while (panel_offset != 1u);
 					object = ((uint32_t)kept_high << 8) | kept_low;
 				}
 			}

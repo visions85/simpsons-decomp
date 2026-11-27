@@ -18,7 +18,7 @@ void burns_robot_run(uint16_t robot)
 	uint32_t negative = 0, carry = 0;
 	uint8_t b = 0, cell = 0, look_ahead_high = 0;
 	uint16_t floor_cell = 0, handlers = 0;
-	uint8_t stack = 0;
+	uint8_t kept_a = 0;
 	uint8_t state = 0, state_2 = 0, state_3 = 0, walk_direction = 0, walk_direction_2 = 0, walk_direction_3 = 0, y_speed_3 = 0, t3 = 0;
 	uint16_t lob_frames = 0, new_lob_frames = 0, volley_frames = 0, new_volley_frames = 0, part_frames = 0, new_part_frames = 0, x_speed = 0, look_ahead_left = 0, look_ahead_right = 0, saved_look_ahead = 0, y_speed = 0, t1 = 0, y_speed_2 = 0, t2 = 0, t4 = 0, y_speed_4 = 0;
 
@@ -253,10 +253,10 @@ void burns_robot_run(uint16_t robot)
 	y_speed_2 = OBJECT(robot)->y_speed;
 	t2 = t1;
 	carry = (uint16_t)(t2 + y_speed_2) < t2;
-	stack = (uint16_t)(t2 + y_speed_2) >> 8;
+	kept_a = (uint16_t)(t2 + y_speed_2) >> 8;
 	y_speed_3 = (uint8_t)(OBJECT(robot)->y_speed >> 8u);
 	t3 = (uint8_t)(OBJECT(robot)->y >> 8u);
-	t4 = (((uint32_t)(uint8_t)(((uint16_t)(int8_t)y_speed_3 >> 8) + t3 + carry) << 8) | stack) - camera_y;
+	t4 = (((uint32_t)(uint8_t)(((uint16_t)(int8_t)y_speed_3 >> 8) + t3 + carry) << 8) | kept_a) - camera_y;
 	if ((int16_t)t4 >= 0x79)
 		return;
 	y_speed_4 = OBJECT(robot)->y_speed;

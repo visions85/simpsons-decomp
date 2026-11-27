@@ -1969,7 +1969,7 @@ uint16_t stage_7_boss_order_throw(uint16_t object, uint16_t helper_number)
 	uint32_t slot_found = 0;
 	uint16_t helper = 0, ignored16 = 0, ignored16_2 = 0, ignored16_3 = 0;
 	uint16_t stack = 0;
-	uint8_t state = 0, t1 = 0;
+	uint8_t state = 0, count_before = 0;
 
 	stack = object;
 	helper = mem_read16(object + (uint8_t)(((uint32_t)(helper_number >> 8) << 1) + 0x33u));
@@ -1985,8 +1985,8 @@ uint16_t stage_7_boss_order_throw(uint16_t object, uint16_t helper_number)
 	{
 		OBJECT(helper)->state = 7u;
 		object = stack;
-		t1 = (uint8_t)OBJECT(object)->parent;
-		OBJECT(object)->parent = (OBJECT(object)->parent & 0xFF00u) | (t1 + 1u & 0xFFu);
+		count_before = (uint8_t)OBJECT(object)->parent;
+		OBJECT(object)->parent = (OBJECT(object)->parent & 0xFF00u) | (count_before + 1u & 0xFFu);
 	}
 	object = stack;
 	return object;

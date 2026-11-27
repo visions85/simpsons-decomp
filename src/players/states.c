@@ -1534,9 +1534,9 @@ void player_start_swing(uint16_t player, uint8_t use_index_2)
 {
 	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0, d = 0, move_hit = 0;
-	uint8_t stack = 0;
+	uint8_t kept_b = 0;
 
-	stack = use_index_2;
+	kept_b = use_index_2;
 	command = 0x1E00u;
 	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	OBJECT(player)->player.jump_attack = 1u;
@@ -1544,7 +1544,7 @@ void player_start_swing(uint16_t player, uint8_t use_index_2)
 	OBJECT(player)->player.state_timer = 0x3Cu;
 	move_hit = 0xC15u;
 	OBJECT(player)->player.move_hit = 0xC15u;
-	d = ((uint32_t)(uint8_t)(stack + 4u) << 8) | (uint8_t)(stack - 0x50u);
+	d = ((uint32_t)(uint8_t)(kept_b + 4u) << 8) | (uint8_t)(kept_b - 0x50u);
 	player_start_move(move_hit, player, d);
 }
 
@@ -3402,7 +3402,7 @@ void player_work_heavy_object(uint16_t kind, uint16_t player)
 {
 	uint8_t a = 0, first_animation = 0;
 	uint16_t held_object = 0, left_of_held = 0;
-	uint8_t controls = 0, heavy_object_presses = 0, controls_pressed = 0, heavy_object_presses_2 = 0, controls_pressed_2 = 0, heavy_object_presses_3 = 0, heavy_workers = 0, t1 = 0, t2 = 0;
+	uint8_t controls = 0, heavy_object_presses = 0, controls_pressed = 0, heavy_object_presses_2 = 0, controls_pressed_2 = 0, heavy_object_presses_3 = 0, heavy_workers = 0, t1 = 0, count_before = 0;
 	uint16_t held = 0, held_2 = 0;
 
 	controls = OBJECT(player)->player.controls;
@@ -3454,8 +3454,8 @@ void player_work_heavy_object(uint16_t kind, uint16_t player)
 		player_take_touches(kind, player);
 		return;
 	}
-	t2 = io_read8(heavy_object_workers);
-	io_write8(heavy_object_workers, t2 + 1u);
+	count_before = io_read8(heavy_object_workers);
+	io_write8(heavy_object_workers, count_before + 1u);
 	player_take_touches(kind, player);
 }
 

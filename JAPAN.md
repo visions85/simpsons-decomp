@@ -195,16 +195,17 @@ As of 27-11-2026:
       named after a register than the World decompilation's; 32 lines of `sound_symbols.txt` are held back, those
       of the World driver's unused group of effects, which the Japanese one does not have
 - [ ] The C as readable as the World decompilation's. Upstream's meter (`tools/noise_report.py`, the World figures
-      in brackets): 277 parameters and locals named after a register (187), 157 values named by a number (0), 49
+      in brackets): 270 parameters and locals named after a register (187), 106 values named by a number (0), 39
       stack slots named after their offset (0), 3 addresses of memory with no name (0), one function with no
       comment (1); 85.0% of the functions with none of it (85.6%). 480 of 3,609 prototypes are other than the
       World ones: the Japanese C passes fewer values in 278 of them, more in 161. Done: the gauges' and the seats'
       records as the Japanese program lays them out (`struct gauge_player`, `gauge_character`, `seat`: the World
       structures put their field names on the wrong bytes), the seats' score, state, seconds and controls under
-      their own names, the locals of some 60 of its own and of its most changed routines, the states' tables and
-      setups named by rule, a description for every routine, and one `unread` line that took U out of 360
-      prototypes. Left: some 450 locals, most in a few routines (`story_actor_run` and the ending's count in it,
-      `bonus_show_player_portraits`, stage 8's reunion, `irq_handler`, `burns_robot_slow_down`'s shifts)
+      their own names, the locals of some 65 of its own and of its most changed routines (the ending's count
+      among them), the states' tables and setups, the counters and the bytes kept on the stack named by rule, a
+      description for every routine, and one `unread` line that took U out of 360 prototypes. Left: some 380
+      locals spread over 210 routines, one or two in most (a register passed on, a value read once), and
+      `burns_robot_slow_down`'s shifts
 - [ ] The comments of `symbols.txt` are the World program's: the places they quote are moved where matched, the CPU
       addresses in their quotes are not
 - [x] The changed functions read one by one against the World's ([JAPAN_CHANGES.md](JAPAN_CHANGES.md)): the 304

@@ -191,7 +191,7 @@ void demo_play(uint16_t palette_job)
 {
 	uint8_t controls_2 = 0, kind = 0;
 	uint16_t controls = 0, input_step = 0, object = 0, playback = 0, port = 0, request = 0, seat = 0;
-	uint8_t t1 = 0, step_frames_left = 0, frames = 0, t2 = 0;
+	uint8_t t1 = 0, step_frames_left = 0, frames = 0, left_before = 0;
 	uint16_t demo_frames_left = 0;
 
 	if (step_phase == 2u)
@@ -247,9 +247,9 @@ void demo_play(uint16_t palette_job)
 			DEMO_PLAYBACK(playback)->input = input_step;
 		}
 		playback += 0x10u;
-		t2 = demo_player;
-		demo_player = t2 - 1u;
-	} while (t2 != 1u);
+		left_before = demo_player;
+		demo_player = left_before - 1u;
+	} while (left_before != 1u);
 	marge_demo_controls = ~marge_demo_controls;
 	port = marge_demo_controls_ADDRESS;
 	controls = 0x4A30u;

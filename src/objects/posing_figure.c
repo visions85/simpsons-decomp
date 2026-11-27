@@ -1245,7 +1245,7 @@ void knight_update(uint16_t object, uint8_t state)
 	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint8_t state_2 = 0;
 	uint16_t command = 0, ignored16 = 0;
-	uint8_t stack = 0;
+	uint8_t kept_a = 0;
 	uint8_t first_form = 0, vitality = 0, state_3 = 0, shadow_player = 0, points = 0;
 	uint16_t hit_by = 0;
 
@@ -1299,9 +1299,9 @@ void knight_update(uint16_t object, uint8_t state)
 	{
 		hit_by = OBJECT(object)->hit_by;
 		shadow_player = OBJECT(hit_by)->shadow_player;
-		stack = shadow_player & 0x70u;
+		kept_a = shadow_player & 0x70u;
 		points = OBJECT(object)->points;
-		OBJECT(object)->points = (points & 0x8Fu) | stack;
+		OBJECT(object)->points = (points & 0x8Fu) | kept_a;
 		leftover_y = knight_body_box_ADDRESS;
 		vector_set_hit_box(object);
 		command = 0x6300u;
