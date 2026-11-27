@@ -346,6 +346,7 @@ uint16_t name_entry_maggie_steps(uint16_t object)
 	unreachable();
 }
 
+/* Walks until a letter is taken (386C): then animation 88 of kind 11, stopped, and the next step. */
 uint32_t name_entry_maggie_walk(uint16_t object, uint32_t carry)
 {
 	uint8_t t1 = 0, type = 0;
@@ -363,6 +364,7 @@ uint32_t name_entry_maggie_walk(uint16_t object, uint32_t carry)
 	return carry;
 }
 
+/* When that animation ends: sound 48 once for all the Maggies (386D), animation 89 and the next step. */
 uint32_t name_entry_maggie_turn(uint16_t object, uint32_t carry)
 {
 	uint32_t zero = 0, negative = 0, overflow = 0;
@@ -386,6 +388,7 @@ uint32_t name_entry_maggie_turn(uint16_t object, uint32_t carry)
 	return carry;
 }
 
+/* When animation 89 ends: animation 87 for 40 frames, the sound's flag cleared. */
 uint32_t name_entry_maggie_look(uint16_t object, uint32_t carry)
 {
 	uint8_t animation_flags = 0, t1 = 0, type = 0;
@@ -404,6 +407,7 @@ uint32_t name_entry_maggie_look(uint16_t object, uint32_t carry)
 	return carry;
 }
 
+/* Counts its 40 frames, then walks again (animation 81, x speed 0100, step 0). */
 uint32_t name_entry_maggie_rest(uint16_t object, uint32_t carry)
 {
 	uint8_t action = 0;

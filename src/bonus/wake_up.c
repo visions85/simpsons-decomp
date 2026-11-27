@@ -735,7 +735,7 @@ void bonus_2_not_full(uint16_t *p_d, uint32_t *p_level_full)
 uint16_t bonus_2_portrait_x(void)
 {
 	uint8_t a = 0, b = 0;
-	uint16_t d = 0, portrait_x = 0, x = 0;
+	uint16_t place_offset = 0, portrait_place_x = 0, portrait_x = 0;
 	uint8_t bonus_state = 0;
 
 	bonus_state = io_read8(bonus_2_state);
@@ -744,12 +744,12 @@ uint16_t bonus_2_portrait_x(void)
 		portrait_x = 0xA8u;
 		return portrait_x;
 	}
-	d = (uint32_t)bonus_2_player_number << 8;
-	d = bonus_place_x(d);
-	a = (uint8_t)(d >> 8);
-	b = (uint8_t)d;
-	x = 0x78u + (((uint32_t)a << 8) | b);
-	return x;
+	place_offset = (uint32_t)bonus_2_player_number << 8;
+	place_offset = bonus_place_x(place_offset);
+	a = (uint8_t)(place_offset >> 8);
+	b = (uint8_t)place_offset;
+	portrait_place_x = 0x78u + (((uint32_t)a << 8) | b);
+	return portrait_place_x;
 }
 
 /* Bonus 2: places a player's level meter beside its portrait. */

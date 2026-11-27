@@ -328,21 +328,21 @@ uint16_t portrait_live(uint16_t object, uint16_t u)
    and field 31 set to FF. No voice here. */
 uint16_t portrait_come_alive(uint16_t object, uint16_t u)
 {
-	uint16_t request = 0, test_player_again = 0, u_2 = 0;
+	uint16_t record_again = 0, request = 0, test_player_again = 0;
 	uint16_t saved_test_player = 0;
-	uint8_t t1 = 0;
-	uint16_t t2 = 0;
+	uint8_t first_palette = 0;
+	uint16_t second_palette = 0;
 
 	saved_test_player = u;
 	palette_request_kind = 1u;
-	t1 = mem_read8(u + 0xCu);
-	request = 0x600u | t1;
+	first_palette = mem_read8(u + 0xCu);
+	request = 0x600u | first_palette;
 	vector_palette_request(u, request);
-	u_2 = saved_test_player;
+	record_again = saved_test_player;
 	palette_request_kind = 2u;
-	t2 = mem_read16(u_2 + 0xDu);
-	request = t2;
-	vector_palette_request(u_2, request);
+	second_palette = mem_read16(record_again + 0xDu);
+	request = second_palette;
+	vector_palette_request(record_again, request);
 	test_player_again = saved_test_player;
 	test_player_again = portrait_animate(object, test_player_again);
 	OBJECT(object)->blocked = 0xFFu;

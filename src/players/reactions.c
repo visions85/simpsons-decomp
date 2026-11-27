@@ -265,7 +265,7 @@ void player_pick_up_item(uint16_t player)
 {
 	uint16_t held_object = 0, picked_up = 0;
 	uint16_t saved_player = 0;
-	uint8_t controls_pressed = 0, teamed = 0, state = 0, status = 0, teamed_2 = 0, held_high = 0;
+	uint8_t controls_pressed = 0, teamed = 0, state = 0, flags_before = 0, teamed_again = 0, held_high = 0;
 	uint16_t held = 0, hit_by = 0, held_2 = 0;
 
 	controls_pressed = OBJECT(player)->player.controls_pressed;
@@ -286,10 +286,10 @@ void player_pick_up_item(uint16_t player)
 					return;
 				}
 				saved_player = player;
-				status = OBJECT(player)->player.status;
-				OBJECT(player)->player.status = status & ~1u;
-				teamed_2 = OBJECT(player)->player.teamed;
-				if ((int8_t)teamed_2 >= 0)
+				flags_before = OBJECT(player)->player.status;
+				OBJECT(player)->player.status = flags_before & ~1u;
+				teamed_again = OBJECT(player)->player.teamed;
+				if ((int8_t)teamed_again >= 0)
 				{
 					OBJECT(player)->flags = 0x80u;
 					OBJECT(player)->player.player_state = 0x1Du;
@@ -325,7 +325,7 @@ void player_pick_up_weapon(uint16_t player)
 {
 	uint16_t held_object = 0, picked_up = 0;
 	uint16_t saved_player = 0;
-	uint8_t controls_pressed = 0, teamed = 0, state = 0, hit = 0, status = 0, teamed_2 = 0, held_high = 0;
+	uint8_t controls_pressed = 0, teamed = 0, state = 0, hit = 0, flags_before = 0, teamed_again = 0, held_high = 0;
 	uint16_t held = 0, hit_by = 0, held_2 = 0;
 
 	controls_pressed = OBJECT(player)->player.controls_pressed;
@@ -349,10 +349,10 @@ void player_pick_up_weapon(uint16_t player)
 				hit = OBJECT(player)->hit;
 				OBJECT(player)->player.held = (uint8_t)(hit + 0x10u);
 				saved_player = player;
-				status = OBJECT(player)->player.status;
-				OBJECT(player)->player.status = status & ~1u;
-				teamed_2 = OBJECT(player)->player.teamed;
-				if ((int8_t)teamed_2 >= 0)
+				flags_before = OBJECT(player)->player.status;
+				OBJECT(player)->player.status = flags_before & ~1u;
+				teamed_again = OBJECT(player)->player.teamed;
+				if ((int8_t)teamed_again >= 0)
 				{
 					OBJECT(player)->flags = 0x80u;
 					OBJECT(player)->player.player_state = 0x1Du;
@@ -410,14 +410,14 @@ void player_eat_food_on_button(uint16_t partner_object, uint16_t object)
 
 /* Food (strength F9-FC): its life goes up by pickup_vitality (at most 78, three bars of the gauge), to
    the partner with less life when teamed, with its voice and a balloon; it picks it up (state 1D). */
-void player_eat_food(uint16_t partner_object, uint16_t player)
+void player_eat_food(uint16_t partner, uint16_t player)
 {
 	uint32_t same_vitality = 0, less_vitality = 0;
-	uint8_t a = 0, b = 0;
+	uint8_t new_vitality = 0, own_vitality = 0;
 	uint16_t balloon_value = 0, command = 0, held_object = 0, picked_up = 0;
 	uint8_t food_kind = 0;
 	uint16_t saved_player = 0;
-	uint8_t state = 0, hit = 0, teamed = 0, vitality = 0, t1 = 0, t2 = 0, t3 = 0, t4 = 0, held_high = 0;
+	uint8_t state = 0, hit = 0, teamed = 0, vitality = 0, partner_vitality = 0, vitality_before = 0, flags_before = 0, teamed_again = 0, held_high = 0;
 	uint16_t hit_by = 0, held = 0;
 
 	hit_by = OBJECT(player)->hit_by;
@@ -434,34 +434,34 @@ void player_eat_food(uint16_t partner_object, uint16_t player)
 	teamed = OBJECT(player)->player.teamed;
 	if ((int8_t)teamed < 0)
 	{
-		mem_write16(partner_object + 0xFu, 0u);
-		mem_write16(partner_object + 0x14u, 0u);
-		mem_write16(partner_object + 0x19u, 0u);
+		OBJECT(partner)->x_speed = 0;
+		OBJECT(partner)->y_speed = 0;
+		OBJECT(partner)->z_speed = 0;
 		vitality = OBJECT(player)->vitality;
-		a = vitality;
-		t1 = mem_read8(partner_object + 0x1Bu);
-		same_vitality = (uint8_t)(a - t1) == 0u;
-		less_vitality = a < t1;
-		if (t1 <= a && ((less_vitality | same_vitality) == 0u || (int8_t)random_number < 0))
-			player = partner_object;
+		own_vitality = vitality;
+		partner_vitality = OBJECT(partner)->vitality;
+		same_vitality = (uint8_t)(own_vitality - partner_vitality) == 0u;
+		less_vitality = own_vitality < partner_vitality;
+		if (partner_vitality <= own_vitality && ((less_vitality | same_vitality) == 0u || (int8_t)random_number < 0))
+			player = partner;
 	}
 	command = 0x3F0Cu;
 	player_play_voice(player, command);
 	balloon_value = 0x10Cu;
 	player_show_balloon(picked_up, player, balloon_value);
-	t2 = mem_read8(player + 0x1Bu);
-	b = t2 + pickup_vitality[(int8_t)((uint8_t)(food_kind + 7u))];
-	if (b > 0x78u)
-		b = 0x78u;
-	mem_write8(player + 0x1Bu, b);
-	t3 = mem_read8(player + 0x34u);
-	mem_write8(player + 0x34u, t3 & ~1u);
-	t4 = mem_read8(player + 0x39u);
-	if ((int8_t)t4 >= 0)
+	vitality_before = OBJECT(player)->vitality;
+	new_vitality = vitality_before + pickup_vitality[(int8_t)((uint8_t)(food_kind + 7u))];
+	if (new_vitality > 0x78u)
+		new_vitality = 0x78u;
+	OBJECT(player)->vitality = new_vitality;
+	flags_before = OBJECT(player)->player.status;
+	OBJECT(player)->player.status = flags_before & ~1u;
+	teamed_again = OBJECT(player)->player.teamed;
+	if ((int8_t)teamed_again >= 0)
 	{
-		mem_write8(player, 0x80u);
-		mem_write8(player + 0x30u, 0x1Du);
-		mem_write8(player + 5u, 0xBEu);
+		OBJECT(player)->flags = 0x80u;
+		OBJECT(player)->player.player_state = 0x1Du;
+		OBJECT(player)->animation = 0xBEu;
 	}
 	OBJECT(picked_up)->state = 2u;
 	OBJECT(picked_up)->carried = 1u;

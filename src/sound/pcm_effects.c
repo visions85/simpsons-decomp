@@ -5133,6 +5133,8 @@ void pcm_effect_7d_wait_sample(uint16_t channel)
 	stop_channel(channel);
 }
 
+/* Command 7E: sample 89 (pcm_effect_7e_patch, level 50) at its own pitch, pan 4 (centred), keyed on,
+   passes 1536 (the word over the attenuation and the timer); then pcm_effect_7e_delay. */
 void pcm_effect_7e(uint16_t channel)
 {
 	uint8_t pan = 0;

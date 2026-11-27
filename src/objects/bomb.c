@@ -11,6 +11,7 @@
  */
 #include "game.h"
 
+/* Sets the bomb up from its record, with the hit box of something to pick up and 20 frames in its timer. */
 uint16_t bomb_start(uint16_t object)
 {
 	uint16_t setup = 0;
@@ -26,6 +27,7 @@ uint16_t bomb_start(uint16_t object)
 	return setup;
 }
 
+/* Runs the landed bomb by its step (field 29). */
 uint16_t bomb_steps(uint16_t object)
 {
 	uint16_t steps = 0;
@@ -135,6 +137,7 @@ uint16_t bomb_explode(uint16_t object, uint16_t palette_job)
 	return palette_job;
 }
 
+/* The explosion's second hit box (7A80), hurting the enemies it touches. */
 void bomb_blast(uint16_t object)
 {
 	uint8_t action_step = 0;
@@ -148,6 +151,7 @@ void bomb_blast(uint16_t object)
 	bomb_blast_end(object);
 }
 
+/* Takes the bomb away when the explosion's animation ends. */
 void bomb_blast_end(uint16_t object)
 {
 	uint8_t animation_flags = 0;
@@ -157,10 +161,12 @@ void bomb_blast_end(uint16_t object)
 		OBJECT(object)->flags = 0u;
 }
 
+/* Does nothing while the bomb lies or is carried. */
 void bomb_lie(void)
 {
 }
 
+/* Picked up: shown again, and back to its state before. */
 void bomb_pick_up(uint16_t object)
 {
 	uint8_t state = 0;

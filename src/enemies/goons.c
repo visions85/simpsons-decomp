@@ -6368,10 +6368,9 @@ uint32_t cemetery_umbrella_goon_float_down(uint16_t object)
 		OBJECT(object)->z_speed = (OBJECT(object)->z_speed & 0xFFu) | 0xFC00u;
 	floor_z = OBJECT(object)->floor_z;
 	t2 = floor_z + 7u;
-	unk_48E8 = (uint8_t)(t2 >> 8u);
-	unk_48E9 = (uint8_t)t2;
+	landing_z = t2;
 	z = OBJECT(object)->z;
-	if ((((uint32_t)unk_48E8 << 8u) | unk_48E9) < z)
+	if (landing_z < z)
 	{
 		carry = 0u;
 		return carry;

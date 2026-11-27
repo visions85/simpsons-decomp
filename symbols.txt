@@ -6374,7 +6374,7 @@ scoped object bonus_1 33 flyer u16 object
 scoped object bonus_1 35 middle_part u16 object
 scoped object bonus_1 37 blower u16 object
 # 0208F0 "CLR #$3E,X; BITA <$50; BEQ; INC #$3E,X"
-scoped object bonus_1 3E in_game u8
+# (tools/port/japan_symbols.txt's line instead) scoped object bonus_1 3E in_game u8
 # 020233-02023B "LDD #$30,X; CMPD #$0160; BHI; INC #$3F,X" (a balloon not big enough), 020282 blows those on until
 # past 160 ("CLR #$3F,X")
 scoped object bonus_1 3F too_small u8
@@ -9705,10 +9705,10 @@ comment goon_hat_throw_start Sets the hat flying fast the way its thrower faces,
 comment goon_hat_done Does nothing once the hat's flight has ended.
 # "if (t1 != 1u) return; @unk_3B = 0x20u; if (t2 == 0u) { @unk_02 = 3u; ... } @unk_0F = 0u - t3"
 02B3CA  func  goon_hat_turn_back
-comment goon_hat_turn_back After 32 frames turns the hat back towards its thrower.
+# (tools/port/japan_symbols.txt's comment instead) comment goon_hat_turn_back After 32 frames turns the hat back towards its thrower.
 # "if (t1 == 0u) { @unk_02 = 3u; ...}", "if (t4 != 4u) @flags = 0u" (the thrower's step)
 02B3E9  func  goon_hat_return
-comment goon_hat_return Flies back; when its time runs out it goes away unless its thrower still throws.
+# (tools/port/japan_symbols.txt's comment instead) comment goon_hat_return Flies back; when its time runs out it goes away unless its thrower still throws.
 # "if (t3 == 4u) @unk_31 = 0u"
 02B405  func  goon_hat_check_thrower
 comment goon_hat_check_thrower Ends the hat's flight once its thrower is back at its throwing step.
@@ -11635,7 +11635,7 @@ comment lightning_bolt_update Runs the devil's lightning bolt by its step: it st
 030058  file  enemies/zombies    # the zombies of stage 3 and their actions: kinds 91 and 97 (types 10, 14, 23, 5280 18)
 # step FE/FF (7974 entries -2, -1: 6060): by field 28, 7974's entries again: 0 6069, 1 6077
 030058  func  wandering_zombie_hit
-comment wandering_zombie_hit When a wandering zombie is hit: by field 28 it starts sinking, then goes when that ends.
+# (tools/port/japan_symbols.txt's comment instead) comment wandering_zombie_hit When a wandering zombie is hit: by field 28 it starts sinking, then goes when that ends.
 # 030061 "LDA #$30,X; ADDA #$02; ORA #$80; STA #$05,X; INC #$28,X"
 030061  func  wandering_zombie_start_sinking
 comment wandering_zombie_start_sinking Starts the wandering zombie's sinking animation (its base animation in field 30, plus 2).
@@ -36662,7 +36662,7 @@ comment portraits_start Starts the portraits: the sprites and the tile layers cl
 comment portraits_run A frame of the portraits, PLAYER SELECT's screen: the seats join and choose. The World program's limit, and its forced join when it runs out, are gone.
 comment portrait_come_alive Coming alive, once its character is taken: its colours (two palette requests), its animation's step, and field 31 set to FF. No voice here.
 comment test_io_check_open Opens the I/O page (the World program's start buttons' row is gone).
-comment bonus_mark_players_in_game The bonuses: marks each character's bonus object with the seat that plays it (seat_characters), FF for a character no one plays.
+comment bonus_mark_players_in_game The bonuses: the four players' objects marked with no one (FF), then the second and the third with the characters the two seats play (seat_characters), for the seats that play.
 comment bonus_pan_start The bonuses' introduction: arranges the characters by seat (bonus_arrange_players) and starts the camera's pan.
 comment bonus_1_take_presses Bonus 1: copies each seat's newly pressed controls into the bonus record of the character it plays.
 comment name_entry_rank_players The name entry: orders the two seats by their scores (49D4, 49DC), best first.
@@ -36747,7 +36747,7 @@ field gauge_player 0B score_tiles u16
 field gauge_player 0D status u16
 field gauge_player 0F character u16
 field gauge_player 11 other_character u16
-field gauge_player 13 colours u16
+field gauge_player 13 idle_characters u16
 field gauge_player 15 count_tiles u16
 field gauge_player 17 score u16
 041294  table  gauge_player_records[2]  u16 gauge_player
@@ -37092,6 +37092,153 @@ local player_eat_food_on_button 039402 a partner_pressed
 local player_eat_food_on_button 03940B a partner_pressed
 local player_eat_food_on_button 03940B t3 partner_controls
 local player_eat_food_on_button 039408 x partner_object object.player
+
+# ======== the fifth pass: work RAM, descriptions and locals still without a name ========
+# ---- work RAM ----
+4826  var  slot_2_credit_given  u8
+# direct page 3C: the IRQ clears it each frame and nothing sets it; the ending's panels and a player's blinking
+# read it (always clear)
+483C  var  never_set_3c  u8
+4A00  var  seat_1_seconds  u8
+4A07  var  seat_2_seconds  u8
+4A32  var  seat_1_pressed  u8
+4A35  var  seat_2_pressed  u8
+scoped global strongbox_raise_floor 48F4 floor_columns_left u8
+scoped global strongbox_raise_floor 48F5 floor_raise_steps u8
+scoped global strongbox_restore_floor 48F4 floor_columns_left u8
+scoped global clear_objects_from 48E8 cleared_objects_left u8
+scoped global clear_objects_from 48E9 cleared_object_words_left u8
+scoped global cemetery_umbrella_goon_float_down 48E8 landing_z u16
+scoped global bonus_mark_players_in_game 48F6 seats_left u8
+scoped global bonus_show_portrait 48F8 bonus_draw_x u16
+scoped global bonus_show_portrait 48FA bonus_draw_y u16
+scoped global bonus_results_place_next 48FA box_tiles_place u16
+scoped global bonus_results_count_points 48FA box_tiles_place u16
+scoped global bonus_results_draw_box 48FA box_tiles_place u16
+scoped global player_playing 48F8 kept_seat u16
+# the character at a bonus player's place, FF for no one (the World program's 1 or 0 for a player in the game)
+scoped object bonus_1 3E in_game s8
+# ---- parameters ----
+param gauge_draw_player u character gauge_character
+param gauge_draw_health u character gauge_character
+param gauge_draw_player_picture u character gauge_character
+local gauge_draw_player_picture 040BE9 t3 character_number
+param player_eat_food x partner object.player
+# ---- routines nothing runs in the Japanese program ----
+comment wandering_zombie_hit (Nothing runs the wandering zombie here: wandering_zombie_update is a return.) When a wandering zombie is hit: by field 28 it starts sinking, then goes when that ends.
+comment goon_hat_turn_back (No table of the bank has it here: the hat does not come back.) After 32 frames turns the hat back towards its thrower.
+comment goon_hat_return (No table of the bank has it here.) Flies back; when its time runs out it goes away unless its thrower still throws.
+# ---- descriptions of the Japanese program's own routines that had none ----
+comment enemy_knocked_far_forward_launch The far knock's first step: animation 8E, sound 63, no y speed, its x speed turned the way it faces.
+comment enemy_knocked_far_back_launch The far knock's first step the other way: animation 8C, sound 63, no y speed, its x speed turned the way it faces.
+comment name_entry_maggie_walk Walks until a letter is taken (386C): then animation 88 of kind 11, stopped, and the next step.
+comment name_entry_maggie_turn When that animation ends: sound 48 once for all the Maggies (386D), animation 89 and the next step.
+comment name_entry_maggie_look When animation 89 ends: animation 87 for 40 frames, the sound's flag cleared.
+comment name_entry_maggie_rest Counts its 40 frames, then walks again (animation 81, x speed 0100, step 0).
+comment bomb_start Sets the bomb up from its record, with the hit box of something to pick up and 20 frames in its timer.
+comment bomb_steps Runs the landed bomb by its step (field 29).
+comment bomb_blast The explosion's second hit box (7A80), hurting the enemies it touches.
+comment bomb_blast_end Takes the bomb away when the explosion's animation ends.
+comment bomb_lie Does nothing while the bomb lies or is carried.
+comment bomb_pick_up Picked up: shown again, and back to its state before.
+comment item_box_start Sets the box up from its record.
+comment item_box_wait Does nothing while the box stands.
+comment item_box_hit_steps Runs the hit box's steps by field 29: it breaks, then vanishes.
+comment item_box_vanish Takes the box away when its breaking animation ends.
+comment item_stack_start Sets the stack up from its record.
+comment item_stack_wait Does nothing while the stack stands.
+comment item_stack_break Hit: breaks by its field 30 (two packages, two more, or a pickup), then sound 1C and the stack is gone.
+comment item_stack_break_in_two Puts two food packages in, to its sides.
+comment item_stack_break_in_two_more Puts the other two food packages in.
+comment item_stack_throw_pickup Throws one pickup out (a type D8 object).
+comment food_package_hit_steps Runs the hit package's steps by field 29: its sound, then it falls as a thrown-out pickup does.
+comment food_package_hit_sound Sound 1C and the next step.
+comment food_package_start Sets the package up from its record.
+comment food_package_open When its animation ends it is a food (kind 09) with the animation its field 30 picks, to become type 27, on the floor's height under it.
+comment food_package_done Does nothing more.
+comment food_scatter_start Sets the food up as food_jump_out_start does, its speeds from its record by field 30 and at random: left or right, and one of eight y speeds; three bounces.
+comment food_scatter_bounce Falls and bounces three times, each lower, stopping at a wall; then lies for 80 frames.
+comment food_scatter_puff The puff of kind 04 (animation 80), and the next state.
+comment carried_obstacle_open Stops with animation 80 and puts a food in (type 27) as its child.
+comment strongbox_remove Takes the strongbox away (its states 0 and 1).
+comment strongbox_raise_floor obstacle_raise_floor's copy: raises the 5 floor cells under the strongbox by A steps; if they differ or would overflow, state FE instead.
+comment strongbox_restore_floor obstacle_restore_floor's copy: gives the floor cells under the strongbox their old value back.
+comment strongbox_shake_steps Runs the hit strongbox's shake by field 28.
+comment strongbox_shake_back Back to its own height (field 5C), shown, and the shake's next step.
+comment strongbox_stand Does nothing while the strongbox stands.
+comment strongbox_shake_up Two higher, shown, and the shake's next step.
+comment strongbox_fall Falls; landed, it stops with sound 6C and animation 80, hurting the enemies it touches on the way.
+comment strongbox_end Takes the strongbox away when its animation ends.
+comment food_thrower_start Sets it up with the unused obstacle's record.
+comment food_thrower_throw Every 16 frames, while a place is free, puts a type DC food in with field 30 at random 0 or 1, and sound 1C.
+comment stage_8_end_late_run_wait Waits the frames in field 2A, then runs right at 0140.
+comment stage_8_end_late_run_stop Waits the frames in field 2B, then stops with the animation in field 2C.
+comment stage_8_end_late_run_done Does nothing more.
+comment vector_gauges_byte_to_bcd gauges_byte_to_bcd from the other banks (the coin title's count of credits).
+# ---- locals ----
+local player_eat_food 039436 a own_vitality
+local player_eat_food 039439 t3 partner_vitality
+local player_eat_food 039459 t3 vitality_before
+local player_eat_food 03945C,039462 b new_vitality
+local player_eat_food 039467 t3 flags_before
+local player_eat_food 03946F t3 teamed_again
+local bonus_results_place_next 021111 s1 box_number
+local bonus_results_place_next 02110D b box_number
+local bonus_results_place_next 0211AA b box_number
+local bonus_results_place_next 02112B t2 box_x_sum
+local gauge_draw_player 0409A0,0409AE,0409C4,0409CB,0409D2,0409D9,0409E9,040A17 d seat_and_picture
+local gauge_draw_player 0409EE s2 kept_character
+local gauge_draw_player 0409EC t7 lives_now
+local gauge_draw_health 040A76 t5 health_address
+local gauge_draw_health 040A76 t6 health_now
+local gauge_draw_health 040AC8,040AD0,040AD8,040AEA,040B08,040B22 b bar_colour
+local gauge_draw_health 040AE4,040B04,040B1E s5 kept_steps
+local gauge_print_count 040B4F,040B5C a character_number
+local gauge_print_count 040B54 s12 kept_tiles
+local gauge_print_count 040B4F t6 own_character
+local gauge_print_count 040B4C y columns
+local gauge_draw_picture 040CF9 s13 character_colour
+local gauge_draw_picture 040D4F t1 tile_place_2
+param gauge_draw_picture_mapped d seat_and_picture
+local gauge_draw_picture_mapped 040CA9 a seat_byte
+local gauge_draw_picture_mapped 040CC5 a character_number
+local gauge_draw_picture_mapped 040CF9 s13 character_colour
+local gauge_draw_picture_mapped 040CAE s16 seat_and_blank
+local gauge_draw_picture_mapped 040D4F t1 tile_place_2
+local gauges_draw 04091A,040925 a character_number
+local gauges_draw 04091A t6 own_character
+local gauges_draw 04093F d credits_picture
+local bonus_results_count_points 020FF0,021083 s1 box_number
+local bonus_results_count_points 02107C t3 box_look
+local bonus_results_count_points 0210A8 t1 time_place
+local bonus_results_count_points 0210AE s2 seconds_shifted
+local bonus_1_put_players 0206F2 t3 seat_character
+local bonus_1_put_players 0206FB t3 character_look
+local bonus_1_put_players 0206F7 a part_look
+local bonus_1_put_players 0206FB a part_look
+local bonus_1_put_players 02070C,020713,02071D,020724 b part_zoom
+local bonus_1_put_players 02070E t3 seat_character_2
+local bonus_1_put_players 02071F t3 seat_character_3
+local portrait_come_alive 05F04D t3 first_palette
+local portrait_come_alive 05F05A t5 second_palette
+local portrait_come_alive 05F053,05F05D u record_again
+local player_playing 07B493 x kept_seat_record
+local player_playing 07B496 t3 seat_bit
+local player_playing 07B4A0 t3 seat_number
+local player_playing 07B4A8 t5 counters_address
+local player_playing 07B4AD t5 counters_again
+local player_playing 07B4BA t5 cursor_address
+local player_playing 07B4BD t5 play_status_address
+local player_playing 07B4C2 t5 state_address
+local award_enemy_points 07B6BE u seats
+local award_enemy_points 07B6DF t2 hitter_seat
+local award_enemy_points 07B6DF a hitter_seat
+local award_enemy_points 07B6D4 b points_number
+local bonus_2_portrait_x 020E4C,020E4C d place_offset
+local bonus_2_portrait_x 020E52 x portrait_place_x
+local bonus_mark_players_in_game 020909,02091A a seats_left_bits
+local bonus_mark_players_in_game 020906,02091B u seat_character_place
+local bonus_mark_players_in_game 020922 t2 seats_left_before
 
 # ======== lengths of tables of code, worked out by tools/port_world.py ========
 023602  data  code_table_023602  record=2 count=8 code=0    # (World 023683: 8 entries, none before it)

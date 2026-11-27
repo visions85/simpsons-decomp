@@ -513,11 +513,11 @@ void player_update_class(uint16_t player)
 void gauges_draw(void)
 {
 	uint32_t past_99 = 0;
-	uint8_t a = 0, credits_bcd = 0, credits_shown = 0, player_index = 0;
-	uint16_t bcd_value = 0, count_and_blank = 0, d = 0, gauge_player = 0, ignored16 = 0, lives = 0, tiles = 0;
+	uint8_t character_number = 0, credits_bcd = 0, credits_shown = 0, player_index = 0;
+	uint16_t bcd_value = 0, count_and_blank = 0, credits_picture = 0, gauge_player = 0, ignored16 = 0, lives = 0, tiles = 0;
 	uint8_t player_counter = 0;
-	uint8_t t1 = 0;
-	uint16_t character = 0, other_character = 0, colours = 0, credits_count = 0;
+	uint8_t own_character = 0;
+	uint16_t character = 0, other_character = 0, idle_characters = 0, credits_count = 0;
 
 	if (gauges_shown == 0u)
 		return;
@@ -527,22 +527,22 @@ void gauges_draw(void)
 		player_counter = player_index;
 		gauge_player = gauge_player_records[(int8_t)((uint8_t)((uint32_t)player_index << 1)) / 2];
 		character = GAUGE_PLAYER(gauge_player)->character;
-		t1 = mem_read8(character);
-		a = t1;
-		if ((int8_t)t1 < 0)
+		own_character = mem_read8(character);
+		character_number = own_character;
+		if ((int8_t)own_character < 0)
 		{
 			other_character = GAUGE_PLAYER(gauge_player)->other_character;
-			colours = GAUGE_PLAYER(gauge_player)->colours;
-			a = mem_read8(colours + (int8_t)mem_read8(other_character));
+			idle_characters = GAUGE_PLAYER(gauge_player)->idle_characters;
+			character_number = mem_read8(idle_characters + (int8_t)mem_read8(other_character));
 		}
-		lives = GAUGE_CHARACTER(gauge_characters_ADDRESS + (int8_t)((uint32_t)a << 1) - 0x8u)->lives;
+		lives = GAUGE_CHARACTER(gauge_characters_ADDRESS + (int8_t)((uint32_t)character_number << 1) - 0x8u)->lives;
 		gauge_player = gauge_draw_player(gauge_player, lives);
 		player_index = player_counter + 1u;
 	} while (player_index != 2u);
 	if (separate_coin_slots != 0u)
 		return;
-	d = 0x10u;
-	gauge_draw_picture_mapped(gauge_player, d);
+	credits_picture = 0x10u;
+	gauge_draw_picture_mapped(gauge_player, credits_picture);
 	credits_count = credits;
 	credits_shown = (uint8_t)credits_count;
 	if ((uint16_t)(((uint32_t)(credits_count >> 8) << 8) | credits_shown) > 0xFFu)

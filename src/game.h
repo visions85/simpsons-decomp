@@ -2929,17 +2929,17 @@ void unused_player_play_character_sound(uint16_t object, uint16_t command);
 
 /* players/gauges.c: (the gauges' drawing) */
 void gauge_print_score(uint16_t gauge_player);
-uint16_t gauge_draw_player(uint16_t gauge_player, uint16_t lives);
+uint16_t gauge_draw_player(uint16_t gauge_player, uint16_t character);
 void gauge_draw_seat_choosing(uint16_t gauge, uint16_t status);
 void gauges_byte_to_bcd(uint16_t *p_bcd_powers, uint16_t *p_value, uint32_t *p_past_99);
-uint16_t gauge_draw_health(uint16_t gauge_player, uint16_t u);
+uint16_t gauge_draw_health(uint16_t gauge_player, uint16_t character);
 void gauge_print_count(uint16_t gauge_player, uint16_t tiles, uint16_t count);
 void gauge_print_seat_count(uint16_t tiles, uint16_t count_and_blank);
-void gauge_draw_player_picture(uint16_t gauge_player, uint16_t u);
+void gauge_draw_player_picture(uint16_t gauge_player, uint16_t character);
 void continue_draw_count(void);
 void continue_erase_count(void);
 void gauges_put_picture(uint16_t tiles, uint16_t picture, uint16_t blank);
-void gauge_draw_picture_mapped(uint16_t gauge_player, uint16_t d);
+void gauge_draw_picture_mapped(uint16_t gauge_player, uint16_t seat_and_picture);
 void gauge_draw_picture_plain(uint16_t plain_picture);
 void gauge_draw_picture(uint16_t gauge_player, uint16_t quarter_and_picture);
 
@@ -2980,7 +2980,7 @@ void player_take_pose_blow(uint16_t player);
 void player_pick_up_item(uint16_t player);
 void player_pick_up_weapon(uint16_t player);
 void player_eat_food_on_button(uint16_t partner_object, uint16_t object);
-void player_eat_food(uint16_t partner_object, uint16_t player);
+void player_eat_food(uint16_t partner, uint16_t player);
 void player_take_fling_blow(uint16_t player);
 void player_take_blow(uint16_t player);
 void player_squash(uint16_t player);

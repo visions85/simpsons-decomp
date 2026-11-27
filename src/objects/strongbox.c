@@ -11,6 +11,7 @@
  */
 #include "game.h"
 
+/* Takes the strongbox away (its states 0 and 1). */
 void strongbox_remove(uint16_t object)
 {
 	OBJECT(object)->flags = 0u;
@@ -51,6 +52,8 @@ uint16_t strongbox_start(uint16_t object, uint16_t setup)
 	return setup;
 }
 
+/* obstacle_raise_floor's copy: raises the 5 floor cells under the strongbox by A steps; if they differ
+   or would overflow, state FE instead. */
 void strongbox_raise_floor(uint16_t object, uint16_t raise_steps, uint16_t *p_floor_place, uint32_t *p_left_caller)
 {
 	uint8_t column = 0, control = 0, old_cell = 0, per_kind = 0, raised_cell = 0;
@@ -73,10 +76,10 @@ void strongbox_raise_floor(uint16_t object, uint16_t raise_steps, uint16_t *p_fl
 	per_kind = cell_or_column;
 	OBJECT(object)->per_kind_34 = per_kind;
 	OBJECT(object)->target = ((uint32_t)floor_row_high << 8) | (per_kind & 0xC0u);
-	unk_48F4 = 5u;
+	floor_columns_left = 5u;
 	per_kind_34 = OBJECT(object)->per_kind_34;
 	column = per_kind_34 - 2u;
-	unk_48F5 = column;
+	floor_raise_steps = column;
 	for (;;)
 	{
 		target = OBJECT(object)->target;
@@ -104,12 +107,12 @@ void strongbox_raise_floor(uint16_t object, uint16_t raise_steps, uint16_t *p_fl
 			break;
 		}
 		column++;
-		columns_to_check = unk_48F4;
-		unk_48F4 = columns_to_check - 1u;
+		columns_to_check = floor_columns_left;
+		floor_columns_left = columns_to_check - 1u;
 		if (columns_to_check != 1u)
 			continue;
-		unk_48F4 = 5u;
-		column = unk_48F5;
+		floor_columns_left = 5u;
+		column = floor_raise_steps;
 		hit_from_behind_3 = OBJECT(object)->hit_from_behind;
 		raise_height = io_read8(floor_raise_height);
 		raised_cell = (hit_from_behind_3 & 0xFu) + raise_height;
@@ -129,8 +132,8 @@ void strongbox_raise_floor(uint16_t object, uint16_t raise_steps, uint16_t *p_fl
 			floor_place = target_2 + column;
 			mem_write8(floor_place, raised_cell);
 			column++;
-			columns_to_raise = unk_48F4;
-			unk_48F4 = columns_to_raise - 1u;
+			columns_to_raise = floor_columns_left;
+			floor_columns_left = columns_to_raise - 1u;
 		} while (columns_to_raise != 1u);
 		control = board_control & ~3u;
 		board_control = control;
@@ -144,6 +147,7 @@ void strongbox_raise_floor(uint16_t object, uint16_t raise_steps, uint16_t *p_fl
 	*p_left_caller = left_caller;
 }
 
+/* obstacle_restore_floor's copy: gives the floor cells under the strongbox their old value back. */
 uint16_t strongbox_restore_floor(uint16_t object)
 {
 	uint8_t column = 0, control = 0, old_cell = 0;
@@ -156,7 +160,7 @@ uint16_t strongbox_restore_floor(uint16_t object)
 	io_write8(board_control_register, control);
 	per_kind = OBJECT(object)->per_kind_34;
 	column = per_kind - 2u;
-	unk_48F4 = 5u;
+	floor_columns_left = 5u;
 	hit_from_behind = OBJECT(object)->hit_from_behind;
 	old_cell = hit_from_behind;
 	do
@@ -166,8 +170,8 @@ uint16_t strongbox_restore_floor(uint16_t object)
 		floor_place = target + column;
 		mem_write8(floor_place, old_cell);
 		column++;
-		columns_to_restore = unk_48F4;
-		unk_48F4 = columns_to_restore - 1u;
+		columns_to_restore = floor_columns_left;
+		floor_columns_left = columns_to_restore - 1u;
 	} while (columns_to_restore != 1u);
 	OBJECT(object)->blocked = 0u;
 	control = board_control & ~3u;
@@ -199,6 +203,7 @@ uint16_t strongbox_hit(uint16_t object, uint16_t states)
 	return u;
 }
 
+/* Runs the hit strongbox's shake by field 28. */
 uint16_t strongbox_shake_steps(uint16_t object)
 {
 	uint16_t steps = 0;
@@ -222,6 +227,7 @@ uint16_t strongbox_shake_steps(uint16_t object)
 	unreachable();
 }
 
+/* Back to its own height (field 5C), shown, and the shake's next step. */
 void strongbox_shake_back(uint16_t object)
 {
 	uint8_t action = 0;
@@ -235,10 +241,12 @@ void strongbox_shake_back(uint16_t object)
 	strongbox_stand();
 }
 
+/* Does nothing while the strongbox stands. */
 void strongbox_stand(void)
 {
 }
 
+/* Two higher, shown, and the shake's next step. */
 void strongbox_shake_up(uint16_t object)
 {
 	uint8_t action = 0;
@@ -271,6 +279,7 @@ uint16_t strongbox_burst(uint16_t object)
 	return u;
 }
 
+/* Falls; landed, it stops with sound 6C and animation 80, hurting the enemies it touches on the way. */
 void strongbox_fall(uint16_t object)
 {
 	uint32_t zero = 0, negative = 0, overflow = 0, landed = 0;
@@ -292,6 +301,7 @@ void strongbox_fall(uint16_t object)
 	check_hits_with_enemies(object);
 }
 
+/* Takes the strongbox away when its animation ends. */
 void strongbox_end(uint16_t object)
 {
 	uint8_t animation_flags = 0;

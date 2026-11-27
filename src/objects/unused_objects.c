@@ -82,6 +82,7 @@ void unused_kind_b7_speed_up(uint16_t object)
 	OBJECT(object)->x_speed = x_speed - 0x10u;
 }
 
+/* Sets it up with the unused obstacle's record. */
 uint16_t food_thrower_start(uint16_t object)
 {
 	uint16_t setup = 0;
@@ -95,6 +96,8 @@ uint16_t food_thrower_start(uint16_t object)
 	return setup;
 }
 
+/* Every 16 frames, while a place is free, puts a type DC food in with field 30 at random 0 or 1, and
+   sound 1C. */
 uint16_t food_thrower_throw(uint16_t object, uint16_t object_2)
 {
 	uint32_t zero = 0, negative = 0, overflow = 0, slot_found = 0;

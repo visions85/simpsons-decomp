@@ -657,7 +657,7 @@ void ending_setup(void)
 	clear_tile_layers();
 	reset_for_stage();
 	slot_1_credit_given = 0u;
-	unk_4826 = 0u;
+	slot_2_credit_given = 0u;
 	seat_1_state = 0u;
 	seat_2_state = 0u;
 	slot_credits = 0u;

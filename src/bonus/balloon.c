@@ -1425,10 +1425,10 @@ void bonus_draw_timer(void)
    the one that flies with it), the absent players' in their own look. */
 void bonus_1_put_players(uint16_t x)
 {
-	uint8_t a = 0, b = 0;
+	uint8_t part_look = 0, part_zoom = 0;
 	uint16_t part = 0, part_number = 0, player_object = 0, y = 0;
 	uint8_t player_or_object_low = 0;
-	uint8_t t1 = 0, t2 = 0, t3 = 0, t4 = 0, player_in_game = 0, in_game = 0;
+	uint8_t seat_character = 0, character_look = 0, seat_character_2 = 0, seat_character_3 = 0, player_in_game = 0, in_game = 0;
 	uint16_t flyer = 0;
 
 	player_or_object_low = 0u;
@@ -1436,29 +1436,29 @@ void bonus_1_put_players(uint16_t x)
 	{
 		part = (uint32_t)(uint8_t)(((uint32_t)player_or_object_low << 1) << 1) << 8;
 		y = bonus_1_place_part(part);
-		t1 = mem_read8(y + 0x3Eu);
-		if ((int8_t)t1 >= 0)
+		seat_character = mem_read8(y + 0x3Eu);
+		if ((int8_t)seat_character >= 0)
 		{
-			t2 = mem_read8(x + 0x3Eu);
-			a = t2;
+			character_look = mem_read8(x + 0x3Eu);
+			part_look = character_look;
 		}
 		else
-			a = 0x10u;
-		part_number = (uint32_t)a << 8;
+			part_look = 0x10u;
+		part_number = (uint32_t)part_look << 8;
 		bonus_1_show_part(y, part_number);
 		mem_write8(y, mem_read8(y));
 		mem_write8(y + 0x3Bu, 1u);
-		b = 0x40u;
-		t3 = mem_read8(y + 0x3Eu);
-		if ((int8_t)t3 < 0)
-			b = 0xB0u;
-		mem_write8(y + 0xAu, b);
+		part_zoom = 0x40u;
+		seat_character_2 = mem_read8(y + 0x3Eu);
+		if ((int8_t)seat_character_2 < 0)
+			part_zoom = 0xB0u;
+		mem_write8(y + 0xAu, part_zoom);
 		mem_write8(y + 0x29u, 0xB0u);
-		b = 0x40u;
-		t4 = mem_read8(y + 0x3Eu);
-		if ((int8_t)t4 < 0)
-			b = 0xB0u;
-		mem_write8(y + 0xBu, b);
+		part_zoom = 0x40u;
+		seat_character_3 = mem_read8(y + 0x3Eu);
+		if ((int8_t)seat_character_3 < 0)
+			part_zoom = 0xB0u;
+		mem_write8(y + 0xBu, part_zoom);
 		mem_write8(y + 0x2Bu, 0xB0u);
 		x = y + 0xC0u;
 		player_or_object_low = player_or_object_low + 1u;
@@ -1700,32 +1700,32 @@ void bonus_1_press_sound(void)
 	}
 }
 
-/* The bonuses: marks each character's bonus object with the seat that plays it (seat_characters), FF for
-   a character no one plays. */
+/* The bonuses: the four players' objects marked with no one (FF), then the second and the third with the
+   characters the two seats play (seat_characters), for the seats that play. */
 uint16_t bonus_mark_players_in_game(void)
 {
-	uint8_t a = 0;
-	uint16_t balloon = 0, u = 0;
-	uint8_t t1 = 0;
+	uint8_t seats_left_bits = 0;
+	uint16_t balloon = 0, seat_character_place = 0;
+	uint8_t seats_left_before = 0;
 
 	OBJECT(OBJECT_ADDRESS(0))->per_kind_3E = 0xFFu;
 	OBJECT(OBJECT_ADDRESS(2))->per_kind_3E = 0xFFu;
 	OBJECT(OBJECT_ADDRESS(4))->per_kind_3E = 0xFFu;
 	OBJECT(OBJECT_ADDRESS(6))->per_kind_3E = 0xFFu;
 	balloon = OBJECT_ADDRESS(2);
-	u = seat_characters_ADDRESS;
-	a = seats_playing;
-	unk_48F6 = (unk_48F6 & 0xFF00u) | 0x2u;
+	seat_character_place = seat_characters_ADDRESS;
+	seats_left_bits = seats_playing;
+	AS8(unk_48F6) = 2u;
 	do
 	{
-		if ((a & 1u) != 0u)
-			OBJECT(balloon)->per_kind_3E = mem_read8(u);
-		a = a >> 1;
-		u++;
+		if ((seats_left_bits & 1u) != 0u)
+			OBJECT(balloon)->per_kind_3E = mem_read8(seat_character_place);
+		seats_left_bits = seats_left_bits >> 1;
+		seat_character_place++;
 		balloon += 0xC0u;
-		t1 = (uint8_t)unk_48F6;
-		unk_48F6 = (unk_48F6 & 0xFF00u) | (t1 - 1u & 0xFFu);
-	} while (t1 != 1u);
+		seats_left_before = (uint8_t)unk_48F6;
+		AS8(unk_48F6) = seats_left_before - 1u;
+	} while (seats_left_before != 1u);
 	return balloon;
 }
 

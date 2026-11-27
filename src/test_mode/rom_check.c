@@ -541,15 +541,15 @@ void player_select_count(void)
 		scene_timer = (scene_timer & 0xFFu) | ((a & 0xFFu) << 8u);
 		if ((int8_t)a < 0)
 		{
-			unk_4A32 = 0x10u;
-			unk_4A35 = 0x10u;
+			seat_1_pressed = 0x10u;
+			seat_2_pressed = 0x10u;
 			step_subphase++;
 			scene_running = 1u;
 			return;
 		}
 	}
 	a = (uint8_t)(scene_timer >> 8u);
-	unk_4A00 = a;
-	unk_4A07 = a;
+	seat_1_seconds = a;
+	seat_2_seconds = a;
 	game_start_join_players();
 }

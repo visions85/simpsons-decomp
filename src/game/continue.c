@@ -163,7 +163,7 @@ uint16_t continue_screen(uint16_t countdown_address)
 		continue_seconds = seconds;
 		continue_frames = 0u;
 	}
-	if (((unk_4A32 | unk_4A35) & 0x10u) == 0u)
+	if (((seat_1_pressed | seat_2_pressed) & 0x10u) == 0u)
 	{
 		if (continue_seconds != continue_seconds_heard)
 		{

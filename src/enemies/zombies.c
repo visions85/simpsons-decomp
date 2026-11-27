@@ -11,7 +11,8 @@
  */
 #include "game.h"
 
-/* When a wandering zombie is hit: by field 28 it starts sinking, then goes when that ends. */
+/* (Nothing runs the wandering zombie here: wandering_zombie_update is a return.) When a wandering zombie
+   is hit: by field 28 it starts sinking, then goes when that ends. */
 void wandering_zombie_hit(void)
 {
 	uint16_t x = 0;

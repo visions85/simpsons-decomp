@@ -79,8 +79,8 @@
 #define slot_2_coins_per_credit RAM8(slot_2_coins_per_credit_ADDRESS)
 #define slot_2_credits_per_coins_ADDRESS 0x4825u
 #define slot_2_credits_per_coins RAM8(slot_2_credits_per_coins_ADDRESS)
-#define unk_4826_ADDRESS 0x4826u
-#define unk_4826 RAM8(unk_4826_ADDRESS)
+#define slot_2_credit_given_ADDRESS 0x4826u
+#define slot_2_credit_given RAM8(slot_2_credit_given_ADDRESS)
 #define slot_3_credits_ADDRESS 0x4827u
 #define slot_3_credits RAM16(slot_3_credits_ADDRESS)
 #define slot_4_credits_ADDRESS 0x482Fu
@@ -93,8 +93,8 @@
 #define first_credit_extra_coins RAM8(first_credit_extra_coins_ADDRESS)
 #define separate_coin_slots_ADDRESS 0x483Bu
 #define separate_coin_slots RAM8(separate_coin_slots_ADDRESS)
-#define unk_483C_ADDRESS 0x483Cu
-#define unk_483C RAM8(unk_483C_ADDRESS)
+#define never_set_3c_ADDRESS 0x483Cu
+#define never_set_3c RAM8(never_set_3c_ADDRESS)
 #define coin_inputs_ADDRESS 0x483Du
 #define coin_inputs RAM8(coin_inputs_ADDRESS)
 #define coin_inputs_last_ADDRESS 0x483Eu
@@ -307,22 +307,10 @@
 #define players_push_x RAM16S(players_push_x_ADDRESS)
 #define players_push_y_ADDRESS 0x48E6u
 #define players_push_y RAM16S(players_push_y_ADDRESS)
-#define unk_48E8_ADDRESS 0x48E8u
-#define unk_48E8 RAM8(unk_48E8_ADDRESS)
-#define unk_48E9_ADDRESS 0x48E9u
-#define unk_48E9 RAM8(unk_48E9_ADDRESS)
 #define scratch_f0_ADDRESS 0x48F0u
 #define scratch_f0(index) RAM8(scratch_f0_ADDRESS + (index))
-#define unk_48F4_ADDRESS 0x48F4u
-#define unk_48F4 RAM8(unk_48F4_ADDRESS)
-#define unk_48F5_ADDRESS 0x48F5u
-#define unk_48F5 RAM8(unk_48F5_ADDRESS)
 #define unk_48F6_ADDRESS 0x48F6u
 #define unk_48F6 RAM16(unk_48F6_ADDRESS)
-#define unk_48F8_ADDRESS 0x48F8u
-#define unk_48F8 RAM16(unk_48F8_ADDRESS)
-#define unk_48FA_ADDRESS 0x48FAu
-#define unk_48FA RAM16(unk_48FA_ADDRESS)
 #define sound_queue_write_ADDRESS 0x4900u
 #define sound_queue_write RAM16(sound_queue_write_ADDRESS)
 #define sound_queue_read_ADDRESS 0x4902u
@@ -385,8 +373,8 @@
 #define bart_play_status RAM8(bart_play_status_ADDRESS)
 #define lisa_play_status_ADDRESS 0x49F3u
 #define lisa_play_status RAM8(lisa_play_status_ADDRESS)
-#define unk_4A00_ADDRESS 0x4A00u
-#define unk_4A00 RAM8(unk_4A00_ADDRESS)
+#define seat_1_seconds_ADDRESS 0x4A00u
+#define seat_1_seconds RAM8(seat_1_seconds_ADDRESS)
 #define marge_gauge_step_ADDRESS 0x4A02u
 #define marge_gauge_step RAM8(marge_gauge_step_ADDRESS)
 #define marge_gauge_delay_ADDRESS 0x4A03u
@@ -395,8 +383,8 @@
 #define unused_marge_word_2 RAM16(unused_marge_word_2_ADDRESS)
 #define unused_marge_byte_ADDRESS 0x4A06u
 #define unused_marge_byte RAM8(unused_marge_byte_ADDRESS)
-#define unk_4A07_ADDRESS 0x4A07u
-#define unk_4A07 RAM8(unk_4A07_ADDRESS)
+#define seat_2_seconds_ADDRESS 0x4A07u
+#define seat_2_seconds RAM8(seat_2_seconds_ADDRESS)
 #define homer_gauge_step_ADDRESS 0x4A09u
 #define homer_gauge_step RAM8(homer_gauge_step_ADDRESS)
 #define homer_gauge_delay_ADDRESS 0x4A0Au
@@ -429,10 +417,10 @@
 #define continue_seconds_heard RAM8(continue_seconds_heard_ADDRESS)
 #define continue_frames_ADDRESS 0x4A22u
 #define continue_frames RAM8(continue_frames_ADDRESS)
-#define unk_4A32_ADDRESS 0x4A32u
-#define unk_4A32 RAM8(unk_4A32_ADDRESS)
-#define unk_4A35_ADDRESS 0x4A35u
-#define unk_4A35 RAM8(unk_4A35_ADDRESS)
+#define seat_1_pressed_ADDRESS 0x4A32u
+#define seat_1_pressed RAM8(seat_1_pressed_ADDRESS)
+#define seat_2_pressed_ADDRESS 0x4A35u
+#define seat_2_pressed RAM8(seat_2_pressed_ADDRESS)
 #define seat_characters_ADDRESS 0x4A38u
 #define seat_characters(index) RAM8(seat_characters_ADDRESS + (index))
 #define character_seats_ADDRESS 0x4A3Au
@@ -629,6 +617,8 @@
 #define bonus_draw_y RAM16(bonus_draw_y_ADDRESS)
 #define first_player_slots_left_ADDRESS 0x48F0u
 #define first_player_slots_left RAM8(first_player_slots_left_ADDRESS)
+#define seats_left_ADDRESS 0x48F6u
+#define seats_left RAM8(seats_left_ADDRESS)
 #define results_number_ADDRESS 0x48F0u
 #define results_number RAM8(results_number_ADDRESS)
 #define results_typed_boxes_left_ADDRESS 0x48F1u
@@ -639,12 +629,18 @@
 #define results_counts_done RAM8(results_counts_done_ADDRESS)
 #define results_print_place_ADDRESS 0x48F8u
 #define results_print_place RAM16(results_print_place_ADDRESS)
+#define box_tiles_place_ADDRESS 0x48FAu
+#define box_tiles_place RAM16(box_tiles_place_ADDRESS)
+#define box_tiles_place_ADDRESS 0x48FAu
+#define box_tiles_place RAM16(box_tiles_place_ADDRESS)
 #define placed_count_ADDRESS 0x48F0u
 #define placed_count RAM8(placed_count_ADDRESS)
 #define placed_result_ADDRESS 0x48F1u
 #define placed_result RAM8(placed_result_ADDRESS)
 #define placed_sign_ADDRESS 0x48F8u
 #define placed_sign RAM16(placed_sign_ADDRESS)
+#define box_tiles_place_ADDRESS 0x48FAu
+#define box_tiles_place RAM16(box_tiles_place_ADDRESS)
 #define results_print_place_ADDRESS 0x48F8u
 #define results_print_place RAM16(results_print_place_ADDRESS)
 #define results_marge_place_ADDRESS 0x48F0u
@@ -667,6 +663,10 @@
 #define portrait_animation RAM8(portrait_animation_ADDRESS)
 #define bonus_portrait_player_ADDRESS 0x48F1u
 #define bonus_portrait_player RAM8(bonus_portrait_player_ADDRESS)
+#define bonus_draw_x_ADDRESS 0x48F8u
+#define bonus_draw_x RAM16(bonus_draw_x_ADDRESS)
+#define bonus_draw_y_ADDRESS 0x48FAu
+#define bonus_draw_y RAM16(bonus_draw_y_ADDRESS)
 #define bonus_draw_x_ADDRESS 0x48F8u
 #define bonus_draw_x RAM16(bonus_draw_x_ADDRESS)
 #define bonus_draw_y_ADDRESS 0x48FAu
@@ -757,6 +757,8 @@
 #define cemetery_floor_rows_left RAM8(cemetery_floor_rows_left_ADDRESS)
 #define cemetery_floor_cells_left_ADDRESS 0x48F1u
 #define cemetery_floor_cells_left RAM8(cemetery_floor_cells_left_ADDRESS)
+#define landing_z_ADDRESS 0x48E8u
+#define landing_z RAM16(landing_z_ADDRESS)
 #define chain_link_dx_ADDRESS 0x48E8u
 #define chain_link_dx RAM16S(chain_link_dx_ADDRESS)
 #define chain_link_dx_high_ADDRESS 0x48E8u
@@ -805,6 +807,10 @@
 #define clear_slots_left RAM8(clear_slots_left_ADDRESS)
 #define cleared_words_left_ADDRESS 0x48E8u
 #define cleared_words_left RAM8(cleared_words_left_ADDRESS)
+#define cleared_objects_left_ADDRESS 0x48E8u
+#define cleared_objects_left RAM8(cleared_objects_left_ADDRESS)
+#define cleared_object_words_left_ADDRESS 0x48E9u
+#define cleared_object_words_left RAM8(cleared_object_words_left_ADDRESS)
 #define steer_dy_high_ADDRESS 0x48F0u
 #define steer_dy_high RAM8S(steer_dy_high_ADDRESS)
 #define hit_check_players_left_ADDRESS 0x48F0u
@@ -1287,6 +1293,8 @@
 #define new_high_score_player RAM8(new_high_score_player_ADDRESS)
 #define z_speed_sign_ADDRESS 0x48F2u
 #define z_speed_sign RAM8S(z_speed_sign_ADDRESS)
+#define kept_seat_ADDRESS 0x48F8u
+#define kept_seat RAM16(kept_seat_ADDRESS)
 #define entry_tries_left_ADDRESS 0x48F1u
 #define entry_tries_left RAM8(entry_tries_left_ADDRESS)
 #define entry_floor_height_ADDRESS 0x48F3u
@@ -1507,6 +1515,12 @@
 #define actor_reach RAM16(actor_reach_ADDRESS)
 #define actor_reach_centre_x_ADDRESS 0x48FAu
 #define actor_reach_centre_x RAM16(actor_reach_centre_x_ADDRESS)
+#define floor_columns_left_ADDRESS 0x48F4u
+#define floor_columns_left RAM8(floor_columns_left_ADDRESS)
+#define floor_raise_steps_ADDRESS 0x48F5u
+#define floor_raise_steps RAM8(floor_raise_steps_ADDRESS)
+#define floor_columns_left_ADDRESS 0x48F4u
+#define floor_columns_left RAM8(floor_columns_left_ADDRESS)
 #define free_slot_sprites_ADDRESS 0x48E8u
 #define free_slot_sprites RAM16(free_slot_sprites_ADDRESS)
 #define orbit_x_offset_ADDRESS 0x48E8u
@@ -13763,7 +13777,7 @@ struct object
 			uint8_t press_wait;
 			uint8_t lie_time;
 			uint8_t too_small;
-			uint8_t in_game;
+			int8_t in_game;
 			uint8_t lift_time;
 			uint8_t pad_23[0x4];
 			uint16_t blower;
@@ -15355,7 +15369,7 @@ struct gauge_player
 {
 	uint16_t score;
 	uint16_t count_tiles;
-	uint16_t colours;
+	uint16_t idle_characters;
 	uint16_t other_character;
 	uint16_t character;
 	uint16_t status;

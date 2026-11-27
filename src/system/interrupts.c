@@ -30,7 +30,7 @@ void irq_handler(void)
 	take_interrupts();
 	io_write8(tile_chip_irq_control, 0xFFu);
 	saved_board_control = board_control;
-	unk_483C = 0u;
+	never_set_3c = 0u;
 	coins_inserted = 0u;
 	coin_inputs_before = coin_inputs_last;
 	coin_inputs_last = coin_inputs;
@@ -107,7 +107,7 @@ void irq_handler(void)
 			if (separate_coin_slots != 0u)
 			{
 				slot_1_credit_given = 1u;
-				unk_4826 = 1u;
+				slot_2_credit_given = 1u;
 				slot_credits = (slot_credits & 0xFF00u) | ((uint8_t)slot_credits + 1u & 0xFFu);
 				slot_2_credits = (slot_2_credits & 0xFF00u) | ((uint8_t)slot_2_credits + 1u & 0xFFu);
 			}

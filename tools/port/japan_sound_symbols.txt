@@ -63,3 +63,8 @@ comment fm_effect_3b_step Every 32 passes the pitch 180 higher; after the four s
 comment fm_effect_3c Command 3C's handler: effect 3B's with fm_effect_3c_patch and from pitch EC0 (fm_effect_3c_retrigger).
 comment fm_effect_3c_retrigger Sets pitch EC0 and keys on: four steps of 32 passes (fm_effect_3c_step).
 comment fm_effect_3c_step Every 32 passes the pitch 180 higher; after the four steps 10 quieter and the notes again, stop_channel once the attenuation reaches 80.
+
+# (three World descriptions the port holds back for the numbers they quote, which read as addresses)
+comment fm_effect_07 Loads fm_effect_07_patch and keys on pitch 1800, for 1024 passes of fm_effect_07_slide.
+comment fm_effect_07_slide The pitch a 64th of a semitone lower each pass (16 semitones in the 1024 passes); then stop_channel.
+comment pcm_effect_7e Command 7E: sample 89 (pcm_effect_7e_patch, level 50) at its own pitch, pan 4 (centred), keyed on, passes 1536 (the word over the attenuation and the timer); then pcm_effect_7e_delay.

@@ -76,7 +76,7 @@ uint16_t clear_objects_from(uint16_t object_place)
 	{
 		if (mem_read8(object_place) != 1u)
 		{
-			unk_48E9 = 0x30u;
+			cleared_object_words_left = 0x30u;
 			kept_sprites = mem_read16(object_place + 0x59u);
 			saved_sprites_high = kept_sprites >> 8;
 			saved_sprites_low = kept_sprites;
@@ -87,15 +87,15 @@ uint16_t clear_objects_from(uint16_t object_place)
 				cleared_word = object_place;
 				object_place = cleared_word + 2u;
 				mem_write16(cleared_word, (uint32_t)blank_high << 8);
-				words_left = unk_48E9;
-				unk_48E9 = words_left - 1u;
+				words_left = cleared_object_words_left;
+				cleared_object_words_left = words_left - 1u;
 			} while (words_left != 1u);
 			mem_write16(object_place - 7u, ((uint32_t)saved_sprites_high << 8) | saved_sprites_low);
 		}
 		else
 			object_place += 0x60u;
-		objects_left = cleared_words_left;
-		cleared_words_left = objects_left - 1u;
+		objects_left = cleared_objects_left;
+		cleared_objects_left = objects_left - 1u;
 	} while (objects_left != 1u);
 	return object_place;
 }

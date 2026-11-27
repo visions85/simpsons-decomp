@@ -913,13 +913,13 @@ uint16_t character_bit(uint16_t character)
 void player_playing(uint16_t seat, uint16_t slot)
 {
 	uint8_t new_lives = 0;
-	uint16_t coins = 0, player = 0, x = 0;
-	uint8_t bit = 0, bit_2 = 0, t1 = 0, t2 = 0, lives_added = 0, lives_before = 0;
-	uint16_t play_status = 0, cursor = 0, lives = 0, t3 = 0, t4 = 0, t5 = 0, t6 = 0, t7 = 0, lives_2 = 0, coins_left = 0, lives_3 = 0;
+	uint16_t coins = 0, kept_seat_record = 0, player = 0;
+	uint8_t bit = 0, bit_2 = 0, seat_bit = 0, seat_number = 0, lives_added = 0, lives_before = 0;
+	uint16_t play_status = 0, cursor = 0, lives = 0, counters_address = 0, counters_again = 0, cursor_address = 0, play_status_address = 0, state_address = 0, lives_2 = 0, coins_left = 0, lives_3 = 0;
 
 	play_status = SEAT(seat)->play_status;
 	mem_write8(play_status, 2u);
-	unk_48F8 = seat;
+	kept_seat = seat;
 	cursor = SEAT(seat)->cursor;
 	player = player_records[(int8_t)((uint8_t)((uint32_t)mem_read8(cursor) << 1)) / 2];
 	lives = PLAYER(player)->lives;
@@ -929,23 +929,23 @@ void player_playing(uint16_t seat, uint16_t slot)
 		players_playing &= ~bit;
 		bit_2 = PLAYER(player)->bit;
 		characters_taken &= ~bit_2;
-		x = unk_48F8;
-		t1 = io_read8(x + 6u);
-		seats_playing &= ~t1;
-		t2 = io_read8(x + 0xEu);
-		continue_player = t2;
-		t3 = io_read16(x + 7u);
-		mem_write16(t3, 0u);
-		t4 = io_read16(x + 7u);
-		mem_write8(t4, 0x20u);
+		kept_seat_record = kept_seat;
+		seat_bit = io_read8(kept_seat_record + 6u);
+		seats_playing &= ~seat_bit;
+		seat_number = io_read8(kept_seat_record + 0xEu);
+		continue_player = seat_number;
+		counters_address = io_read16(kept_seat_record + 7u);
+		mem_write16(counters_address, 0u);
+		counters_again = io_read16(kept_seat_record + 7u);
+		mem_write8(counters_again, 0x20u);
 		continue_seconds = 0x20u;
 		continue_frames = 0u;
-		t5 = io_read16(x + 0x1Du);
-		mem_write8(t5, 0xFFu);
-		t6 = io_read16(x + 0x19u);
-		mem_write8(t6, 0u);
-		t7 = io_read16(x + 0x17u);
-		mem_write8(t7, 4u);
+		cursor_address = io_read16(kept_seat_record + 0x1Du);
+		mem_write8(cursor_address, 0xFFu);
+		play_status_address = io_read16(kept_seat_record + 0x19u);
+		mem_write8(play_status_address, 0u);
+		state_address = io_read16(kept_seat_record + 0x17u);
+		mem_write8(state_address, 4u);
 		return;
 	}
 	if (separate_coin_slots == 0u || COIN_SLOT(slot)->own_credits == 0u)
@@ -1077,14 +1077,14 @@ void count_players_in_game(void)
    score jobs */
 void award_enemy_points(void)
 {
-	uint8_t a = 0, b = 0, points_code = 0;
-	uint16_t job = 0, object = 0, u = 0;
+	uint8_t hitter_seat = 0, points_code = 0, points_number = 0;
+	uint16_t job = 0, object = 0, seats = 0;
 	uint8_t points = 0, t1 = 0, objects_before = 0;
 
 	if (in_attract != 0u)
 		return;
 	object = OBJECT_ADDRESS(14);
-	u = character_seats_ADDRESS;
+	seats = character_seats_ADDRESS;
 	points_objects_left = 8u;
 	do
 	{
@@ -1093,12 +1093,12 @@ void award_enemy_points(void)
 		if ((int8_t)points < 0 && (points_code & 0x40u) == 0u)
 		{
 			enemy_points = points_code;
-			b = points_code & 0xFu;
+			points_number = points_code & 0xFu;
 			t1 = character_seats(((((enemy_points & 0x30u) >> 1) >> 1) >> 1) >> 1);
-			a = t1;
+			hitter_seat = t1;
 			if ((int8_t)t1 >= 0)
 			{
-				job = ((uint32_t)(uint8_t)(a + 3u) << 8) | b;
+				job = ((uint32_t)(uint8_t)(hitter_seat + 3u) << 8) | points_number;
 				queue_job(job);
 				OBJECT(object)->points = 0u;
 			}

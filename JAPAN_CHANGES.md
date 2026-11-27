@@ -91,8 +91,9 @@ The Japanese program is a later build of the same source, tidied:
   for no score), `gauge_draw_health` draws a life of up to 5F (World: 1F), its cap 78 (World: 28), the bar in
   three colours by steps of 20: a second and a third bar over the first, `gauge_print_count`, `gauge_draw_picture`, `gauge_draw_player_picture` take the character's colour
   through the seat's record; `attract_reset_layers` goes through two gauges.
-- The bonus games (bank 10): a character's bonus object holds the seat that plays it, FF for no one, where the
-  World one holds 1 or 0 (`bonus_mark_players_in_game`), so the tests of it are `BPL`/`BMI` for `BNE`/`BEQ` in
+- The bonus games (bank 10): a bonus player's object holds the character that plays at its place, FF for no one
+  (the two seats' are the second and the third of the four), where the World one holds 1 or 0
+  (`bonus_mark_players_in_game`), so the tests of it are `BPL`/`BMI` for `BNE`/`BEQ` in
   `bonus_1_top_up_balloons`, `bonus_1_take_off`, `bonus_1_rise`, `bonus_1_set_absent_rates`,
   `bonus_1_absent_presses`, `bonus_1_press_sound`, `bonus_1_blow`, `bonus_1_intro_set_up`. The characters stand
   by seat (`bonus_arrange_players`, called by `bonus_pan_start` and `bonus_2_set_up`): `bonus_1_put_players`,

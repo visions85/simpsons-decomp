@@ -120,7 +120,8 @@ void goon_hat_done(void)
 {
 }
 
-/* After 32 frames turns the hat back towards its thrower. */
+/* (No table of the bank has it here: the hat does not come back.) After 32 frames turns the hat back
+   towards its thrower. */
 void goon_hat_turn_back(uint16_t x)
 {
 	uint8_t t1 = 0, t2 = 0, t4 = 0;
@@ -144,7 +145,8 @@ void goon_hat_turn_back(uint16_t x)
 	face_movement(x);
 }
 
-/* Flies back; when its time runs out it goes away unless its thrower still throws. */
+/* (No table of the bank has it here.) Flies back; when its time runs out it goes away unless its thrower
+   still throws. */
 void goon_hat_return(uint16_t x)
 {
 	uint16_t thrower = 0;

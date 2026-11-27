@@ -361,6 +361,7 @@ void fm_effect_05_slide(uint16_t channel)
 	stop_channel(channel);
 }
 
+/* Loads fm_effect_07_patch and keys on pitch 1800, for 1024 passes of fm_effect_07_slide. */
 void fm_effect_07(uint16_t channel)
 {
 	uint16_t handler = 0, patch = 0, pitch = 0;
@@ -380,6 +381,7 @@ void fm_effect_07(uint16_t channel)
 	set_channel_handler(handler, channel);
 }
 
+/* The pitch a 64th of a semitone lower each pass (16 semitones in the 1024 passes); then stop_channel. */
 void fm_effect_07_slide(uint16_t channel)
 {
 	uint16_t passes = 0, pitch = 0;

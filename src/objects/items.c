@@ -37,6 +37,8 @@ void item_taken(uint16_t object)
 	OBJECT(object)->flags = 0u;
 }
 
+/* Sets the food up as food_jump_out_start does, its speeds from its record by field 30 and at random:
+   left or right, and one of eight y speeds; three bounces. */
 uint16_t food_scatter_start(uint16_t object)
 {
 	uint8_t half_random = 0;
@@ -82,6 +84,7 @@ uint16_t food_scatter_start(uint16_t object)
 	return animation;
 }
 
+/* Falls and bounces three times, each lower, stopping at a wall; then lies for 80 frames. */
 void food_scatter_bounce(uint16_t object)
 {
 	uint32_t negative = 0, landed = 0;
@@ -227,6 +230,7 @@ void food_jump_out_expire(uint16_t object)
 	}
 }
 
+/* The puff of kind 04 (animation 80), and the next state. */
 void food_scatter_puff(uint16_t object)
 {
 	uint8_t state = 0;

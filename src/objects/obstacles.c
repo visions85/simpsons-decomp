@@ -706,6 +706,7 @@ uint16_t carried_obstacle_open_steps(uint16_t object)
 	unreachable();
 }
 
+/* Stops with animation 80 and puts a food in (type 27) as its child. */
 uint16_t carried_obstacle_open(uint16_t object)
 {
 	uint32_t carry = 0;

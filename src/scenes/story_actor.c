@@ -235,7 +235,7 @@ void story_actor_run(uint16_t *p_object, uint16_t *p_object_2)
 							stack_5 = (uint8_t)x;
 							b = 9u;
 							x = 0x21CFu;
-							if (unk_483C == 0u)
+							if (never_set_3c == 0u)
 							{
 								b = 0x17u;
 								x += 2u;
@@ -333,7 +333,7 @@ void story_actor_run(uint16_t *p_object, uint16_t *p_object_2)
 										stack_5 = (uint8_t)object;
 										u = 0x2292u;
 										b = 9u;
-										if (unk_483C == 0u)
+										if (never_set_3c == 0u)
 										{
 											u += 2u;
 											b = 0x17u;
@@ -356,7 +356,7 @@ void story_actor_run(uint16_t *p_object, uint16_t *p_object_2)
 										{
 											t11 = io_read8(x + 2u);
 											io_write8(x + 2u, t11 - 1u);
-											if (unk_483C == 0u)
+											if (never_set_3c == 0u)
 											{
 												t12 = mem_read8(((uint32_t)stack << 8) | saved_script_number) * 8u;
 												x = player_variables_ADDRESS + t12;

@@ -1584,6 +1584,7 @@ uint16_t stage_8_end_late_run_steps(uint16_t object)
 	return steps;
 }
 
+/* Waits the frames in field 2A, then runs right at 0140. */
 void stage_8_end_late_run_wait(uint16_t object)
 {
 	uint8_t actor_wait = 0, action = 0;
@@ -1598,6 +1599,7 @@ void stage_8_end_late_run_wait(uint16_t object)
 	}
 }
 
+/* Waits the frames in field 2B, then stops with the animation in field 2C. */
 void stage_8_end_late_run_stop(uint16_t object)
 {
 	uint8_t t1 = 0, t2 = 0, action = 0;
@@ -1614,6 +1616,7 @@ void stage_8_end_late_run_stop(uint16_t object)
 	}
 }
 
+/* Does nothing more. */
 void stage_8_end_late_run_done(void)
 {
 }

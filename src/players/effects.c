@@ -27,7 +27,7 @@ uint16_t player_start_blinking(uint16_t x, uint16_t player)
 	kind = OBJECT(player)->kind;
 	a = kind;
 	b = 0x87u;
-	if (unk_483C == 0u)
+	if (never_set_3c == 0u)
 	{
 		x = character_seats_ADDRESS;
 		a = mem_read8(character_seats_ADDRESS + (int8_t)a);

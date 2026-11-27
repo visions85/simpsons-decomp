@@ -19,7 +19,7 @@ uint16_t scripted_object(uint16_t object, uint16_t rise_speed)
 	uint8_t floor_height = 0, floor_value = 0, landing_height = 0, landing_z_high = 0, landing_z_low = 0, wait_x_high = 0, wait_x_low = 0, x_high = 0, x_low = 0, zoom = 0, zoom_bits = 0;
 	uint16_t command_handlers = 0, floor_cell = 0, script_cursor = 0;
 	uint8_t kind = 0, parameter = 0, zoom_flags = 0, zoom_step = 0, zoom_x = 0, landing_floor = 0, wait = 0;
-	uint16_t screen_x = 0, acceleration_x = 0, x_speed = 0, new_x_speed = 0, acceleration_y = 0, y_speed = 0, new_y_speed = 0, acceleration_z = 0, z_speed = 0, new_z_speed = 0, new_floor_z = 0, wait_x = 0, current_x = 0, z_speed_2 = 0, landing_z = 0, z = 0, script = 0, command_place = 0;
+	uint16_t screen_x = 0, acceleration_x = 0, x_speed = 0, new_x_speed = 0, acceleration_y = 0, y_speed = 0, new_y_speed = 0, acceleration_z = 0, z_speed = 0, new_z_speed = 0, new_floor_z = 0, wait_x = 0, current_x = 0, z_speed_2 = 0, t1 = 0, z = 0, script = 0, command_place = 0;
 
 	screen_x = OBJECT(object)->x;
 	x_high = (uint8_t)(screen_x >> 8);
@@ -91,9 +91,9 @@ uint16_t scripted_object(uint16_t object, uint16_t rise_speed)
 				rise_speed = z_speed_2;
 				if ((int16_t)rise_speed > 0)
 					return rise_speed;
-				landing_z = (int8_t)landing_height;
-				landing_z_high = (uint8_t)(landing_z >> 8);
-				landing_z_low = (uint8_t)landing_z;
+				t1 = (int8_t)landing_height;
+				landing_z_high = (uint8_t)(t1 >> 8);
+				landing_z_low = (uint8_t)t1;
 				z = OBJECT(object)->z;
 				if ((int16_t)(((uint32_t)landing_z_high << 8) | landing_z_low) < (int16_t)z)
 					return rise_speed;

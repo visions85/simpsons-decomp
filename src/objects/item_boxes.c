@@ -77,6 +77,7 @@ void dropped_pickup_land(uint16_t object)
 	OBJECT(object)->action_step = 0u;
 }
 
+/* Sets the box up from its record. */
 uint16_t item_box_start(uint16_t object)
 {
 	uint8_t carried = 0;
@@ -98,6 +99,7 @@ uint16_t item_box_start(uint16_t object)
 	return u;
 }
 
+/* Does nothing while the box stands. */
 void item_box_wait(uint16_t object)
 {
 	uint8_t parameter = 0;
@@ -105,6 +107,7 @@ void item_box_wait(uint16_t object)
 	parameter = OBJECT(object)->parameter;
 }
 
+/* Runs the hit box's steps by field 29: it breaks, then vanishes. */
 uint16_t item_box_hit_steps(uint16_t object)
 {
 	uint16_t steps = 0;
@@ -165,6 +168,7 @@ uint16_t item_box_break(uint16_t object)
 	return object_2;
 }
 
+/* Takes the box away when its breaking animation ends. */
 void item_box_vanish(uint16_t object)
 {
 	uint8_t animation_flags = 0;
@@ -174,6 +178,7 @@ void item_box_vanish(uint16_t object)
 		OBJECT(object)->flags = 0u;
 }
 
+/* Sets the stack up from its record. */
 uint16_t item_stack_start(uint16_t object)
 {
 	uint16_t setup = 0;
@@ -189,10 +194,13 @@ uint16_t item_stack_start(uint16_t object)
 	return setup;
 }
 
+/* Does nothing while the stack stands. */
 void item_stack_wait(void)
 {
 }
 
+/* Hit: breaks by its field 30 (two packages, two more, or a pickup), then sound 1C and the stack is
+   gone. */
 uint16_t item_stack_break(uint16_t object)
 {
 	uint16_t steps = 0;
@@ -228,6 +236,7 @@ uint16_t item_stack_break(uint16_t object)
 	unreachable();
 }
 
+/* Puts two food packages in, to its sides. */
 uint16_t item_stack_break_in_two(uint16_t object)
 {
 	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
@@ -243,6 +252,7 @@ uint16_t item_stack_break_in_two(uint16_t object)
 	return u;
 }
 
+/* Puts the other two food packages in. */
 uint16_t item_stack_break_in_two_more(uint16_t object)
 {
 	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
@@ -258,6 +268,7 @@ uint16_t item_stack_break_in_two_more(uint16_t object)
 	return u;
 }
 
+/* Throws one pickup out (a type D8 object). */
 uint16_t item_stack_throw_pickup(uint16_t object)
 {
 	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
@@ -271,6 +282,7 @@ uint16_t item_stack_throw_pickup(uint16_t object)
 	return u;
 }
 
+/* Runs the hit package's steps by field 29: its sound, then it falls as a thrown-out pickup does. */
 uint16_t food_package_hit_steps(uint16_t object)
 {
 	uint16_t steps = 0;
@@ -310,6 +322,7 @@ uint16_t food_package_hit_steps(uint16_t object)
 	return steps;
 }
 
+/* Sound 1C and the next step. */
 void food_package_hit_sound(uint16_t object)
 {
 	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
@@ -322,6 +335,7 @@ void food_package_hit_sound(uint16_t object)
 	OBJECT(object)->action_step = action_step + 1u;
 }
 
+/* Sets the package up from its record. */
 uint16_t food_package_start(uint16_t object)
 {
 	uint16_t setup = 0;
@@ -336,6 +350,8 @@ uint16_t food_package_start(uint16_t object)
 	return setup;
 }
 
+/* When its animation ends it is a food (kind 09) with the animation its field 30 picks, to become type
+   27, on the floor's height under it. */
 uint16_t food_package_open(uint16_t object, uint16_t u)
 {
 	uint32_t negative = 0;
@@ -367,6 +383,7 @@ uint16_t food_package_open(uint16_t object, uint16_t u)
 	return animations;
 }
 
+/* Does nothing more. */
 void food_package_done(void)
 {
 }

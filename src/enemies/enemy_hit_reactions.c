@@ -700,6 +700,7 @@ void enemy_knocked_forward_start(uint16_t object)
 	enemy_knocked_far_forward_launch(object);
 }
 
+/* The far knock's first step: animation 8E, sound 63, no y speed, its x speed turned the way it faces. */
 void enemy_knocked_far_forward_launch(uint16_t object)
 {
 	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
@@ -1017,6 +1018,8 @@ void enemy_knocked_back_start(uint16_t object)
 	enemy_knocked_far_back_launch(object);
 }
 
+/* The far knock's first step the other way: animation 8C, sound 63, no y speed, its x speed turned the
+   way it faces. */
 void enemy_knocked_far_back_launch(uint16_t object)
 {
 	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
