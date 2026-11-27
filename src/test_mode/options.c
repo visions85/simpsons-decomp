@@ -122,16 +122,17 @@ uint16_t test_print_plural(uint16_t tiles, uint16_t count)
 	return test_put_tile(tiles, tile_and_colour);
 }
 
-void sub_05E2B8(uint16_t tiles)
+/* Prints the coin setting as n COIN(S) n CREDIT(S), the continue's with the extra coins */
+void test_print_coinage(uint16_t tiles)
 {
 	uint16_t setting = 0;
 
 	setting = 0x5A59u;
-	test_print_coinage(tiles, setting);
+	test_print_coinage_at(tiles, setting);
 }
 
-/* Prints the coin setting as n COIN(S) n CREDIT(S), the continue's with the extra coins */
-void test_print_coinage(uint16_t tiles, uint16_t setting)
+/* test_print_coinage for the setting at Y (the second coin mechanism's). */
+void test_print_coinage_at(uint16_t tiles, uint16_t setting)
 {
 	uint32_t zero = 0;
 	uint8_t coinage = 0, coins = 0, colour = 0, colour_2 = 0, credits_digit = 0, extra_coins = 0;
@@ -186,10 +187,10 @@ void sub_05E2FD(uint16_t *p_d, uint32_t *p_line_chosen)
 	{
 		tiles = 0x219Fu;
 		scratch_f0(0) = 0u;
-		sub_05E2B8(tiles);
+		test_print_coinage(tiles);
 		tiles = 0x21DFu;
 		scratch_f0(0)++;
-		sub_05E2B8(tiles);
+		test_print_coinage(tiles);
 		sub_05E32B(&d, &line_chosen);
 	}
 	*p_d = d;
@@ -204,10 +205,10 @@ void test_options_open(uint16_t *p_d, uint32_t *p_line_chosen)
 
 	tiles = 0x219Fu;
 	test_coinage_line = 0u;
-	sub_05E2B8(tiles);
+	test_print_coinage(tiles);
 	tiles = 0x21DFu;
 	setting = 0x5A5Au;
-	test_print_coinage(tiles, setting);
+	test_print_coinage_at(tiles, setting);
 	*p_d = d;
 	sub_05E32B(p_d, &line_chosen);
 	*p_line_chosen = line_chosen;
@@ -304,7 +305,8 @@ void test_exit(void)
 	boot();
 }
 
-void sub_05E3BC(void)
+/* The COIN SETTING page of the second coin mechanism: a 2 after its title and the setting at 5A5A. */
+void test_coin_2_setting_page(void)
 {
 	uint32_t setting_chosen = 0;
 	uint16_t d = 0, setting = 0;

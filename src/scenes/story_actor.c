@@ -17,11 +17,11 @@ void story_actor_run(uint16_t *p_object, uint16_t *p_object_2)
 	uint16_t object = (uint16_t)*p_object;
 	uint16_t object_2 = (uint16_t)*p_object_2;
 	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0, half_carry = 0;
-	uint8_t a = 0, actor_flags = 0, attributes = 0, b = 0, camera_wait_high = 0, camera_wait_low = 0, cell_value = 0, direction = 0, fill_high = 0, fill_low = 0, height_high = 0, kind = 0, margin = 0, press_bonus = 0, screen_x_high = 0, screen_x_low = 0, script_number = 0, x_wait_high = 0, x_wait_low = 0;
+	uint8_t a = 0, actor_flags = 0, attributes = 0, b = 0, camera_wait_high = 0, camera_wait_low = 0, cell_value = 0, direction = 0, fill_high = 0, fill_low = 0, height_high = 0, kind = 0, margin = 0, press_bonus = 0, screen_x_high = 0, screen_x_low = 0, script_number = 0, target_dx = 0, x_wait_high = 0, x_wait_low = 0;
 	uint16_t awaited = 0, cell = 0, command = 0, d = 0, heading = 0, parent = 0, player_fields = 0, pressed_at = 0, script = 0, u = 0, x = 0, y = 0;
 	uint8_t kept_low = 0, kept_high = 0, saved_script_number = 0, stack = 0, stack_5 = 0, stack_6 = 0;
-	uint8_t flags = 0, script_number_2 = 0, reach_width = 0, reach_margin = 0, reach_depth = 0, old_animation_flags = 0, walk_margin = 0, actor_kind = 0, margin_again = 0, margin_to_halve = 0, actor_walk_speed = 0, turn_flags = 0, old_attributes = 0, sound_flags = 0, target_dx = 0, t1 = 0, t2 = 0, t3 = 0, t4 = 0, t5 = 0, t6 = 0, t7 = 0, t8 = 0, t9 = 0, t10 = 0, t11 = 0, t12 = 0, t14 = 0, t15 = 0, t16 = 0, t18 = 0, halt_flags = 0, awaited_wait = 0, players_awaited = 0, players_signal = 0, press_flags = 0, player_number = 0, press_step = 0, press_frames = 0, press_wait_left = 0, old_press_flags = 0, awaited_height = 0, wait_left = 0, awaited_floor = 0;
-	uint16_t parent_2 = 0, walk_target = 0, negative_margin = 0, actor_x = 0, reach_centre = 0, centre_x = 0, reach_left = 0, target_x = 0, centre_x_again = 0, reach_right = 0, target_x_again = 0, actor_y = 0, reach_top = 0, target_y = 0, actor_y_again = 0, reach_bottom = 0, target_y_again = 0, script_at = 0, x_speed_now = 0, old_x_speed = 0, x_acceleration = 0, new_x_speed = 0, old_y_speed = 0, y_acceleration = 0, new_y_speed = 0, old_z_speed = 0, z_acceleration = 0, new_z_speed = 0, push_x = 0, push_y = 0, t13 = 0, t17 = 0, awaited_actor = 0, awaited_camera_x = 0, controls_offset = 0, pressed_controls = 0, actor_z = 0, awaited_x = 0, awaited_screen_x = 0, actor_x_now = 0, stop_x = 0, floor_wait_word = 0;
+	uint8_t flags = 0, script_number_2 = 0, reach_width = 0, reach_margin = 0, reach_depth = 0, old_animation_flags = 0, walk_margin = 0, actor_kind = 0, margin_again = 0, margin_to_halve = 0, actor_walk_speed = 0, turn_flags = 0, old_attributes = 0, sound_flags = 0, target_dx_2 = 0, t1 = 0, t2 = 0, t3 = 0, t4 = 0, t5 = 0, t6 = 0, vitality = 0, t7 = 0, t8 = 0, vitality_2 = 0, vitality_3 = 0, vitality_4 = 0, target_dx_3 = 0, t10 = 0, t11 = 0, t13 = 0, halt_flags = 0, awaited_wait = 0, players_awaited = 0, players_signal = 0, press_flags = 0, player_number = 0, press_step = 0, press_frames = 0, press_wait_left = 0, old_press_flags = 0, awaited_height = 0, wait_left = 0, awaited_floor = 0;
+	uint16_t parent_2 = 0, walk_target = 0, negative_margin = 0, actor_x = 0, reach_centre = 0, centre_x = 0, reach_left = 0, target_x = 0, centre_x_again = 0, reach_right = 0, target_x_again = 0, actor_y = 0, reach_top = 0, target_y = 0, actor_y_again = 0, reach_bottom = 0, target_y_again = 0, script_at = 0, x_speed_now = 0, old_x_speed = 0, x_acceleration = 0, new_x_speed = 0, old_y_speed = 0, y_acceleration = 0, new_y_speed = 0, old_z_speed = 0, z_acceleration = 0, new_z_speed = 0, push_x = 0, push_y = 0, t9 = 0, t12 = 0, awaited_actor = 0, awaited_camera_x = 0, controls_offset = 0, pressed_controls = 0, actor_z = 0, awaited_x = 0, awaited_screen_x = 0, actor_x_now = 0, stop_x = 0, floor_wait_word = 0;
 
 	flags = OBJECT(object)->flags;
 	actor_flags = flags;
@@ -206,9 +206,9 @@ void story_actor_run(uint16_t *p_object, uint16_t *p_object_2)
 	}
 	if (object == OBJECT_ADDRESS(32))
 	{
-		target_dx = (uint8_t)(OBJECT(object)->target_dx >> 8u);
-		a = target_dx;
-		if (target_dx != 0u)
+		target_dx_2 = (uint8_t)(OBJECT(object)->target_dx >> 8u);
+		a = target_dx_2;
+		if (target_dx_2 != 0u)
 		{
 			t1 = a;
 			a = t1 - 1u;
@@ -272,7 +272,7 @@ void story_actor_run(uint16_t *p_object, uint16_t *p_object_2)
 					}
 					object_2++;
 					mem_write8(x + 0x2Cu, 0u);
-					sub_03E969(&x, &zero);
+					story_next_player(&x, &zero);
 				} while (zero == 0u);
 				object = ((uint32_t)kept_high << 8) | kept_low;
 				t5 = mem_read8(object + 0x2Cu);
@@ -298,39 +298,39 @@ void story_actor_run(uint16_t *p_object, uint16_t *p_object_2)
 						kept_high = object >> 8;
 						kept_low = (uint8_t)object;
 						actor_reach = player_variables_ADDRESS;
-						x = story_first_player();
+						object = story_first_player();
 						do
 						{
 							if ((scratch_f0(1) & 1u) == 0u)
 								scratch_f0(2)++;
 							else
 							{
-								t7 = mem_read8(x + 0x1Bu);
-								if (t7 == 0u)
+								vitality = OBJECT(object)->vitality;
+								if (vitality == 0u)
 									scratch_f0(2)++;
 							}
-							t8 = scratch_f0(1);
-							scratch_f0(1) = t8 >> 1;
-							if (t8 & 1u)
+							t7 = scratch_f0(1);
+							scratch_f0(1) = t7 >> 1;
+							if (t7 & 1u)
 							{
-								t9 = mem_read8(object_2);
-								a = t9;
-								if ((int8_t)t9 >= 0)
+								t8 = mem_read8(object_2);
+								a = t8;
+								if ((int8_t)t8 >= 0)
 								{
-									t10 = mem_read8(x + 0x1Bu);
-									if (t10 != 0u)
+									vitality_2 = OBJECT(object)->vitality;
+									if (vitality_2 != 0u)
 									{
-										t11 = mem_read8(x + 0x1Bu);
-										mem_write8(x + 0x1Bu, t11 - 1u);
-										if (t11 != 1u)
+										vitality_3 = OBJECT(object)->vitality;
+										OBJECT(object)->vitality = vitality_3 - 1u;
+										if (vitality_3 != 1u)
 										{
-											t12 = mem_read8(x + 0x1Bu);
-											mem_write8(x + 0x1Bu, t12 - 1u);
+											vitality_4 = OBJECT(object)->vitality;
+											OBJECT(object)->vitality = vitality_4 - 1u;
 										}
 										stack = object_2 >> 8;
 										saved_script_number = (uint8_t)object_2;
-										stack_6 = x >> 8;
-										stack_5 = (uint8_t)x;
+										stack_6 = object >> 8;
+										stack_5 = (uint8_t)object;
 										u = 0x2292u;
 										b = 9u;
 										if (unk_483C == 0u)
@@ -338,43 +338,43 @@ void story_actor_run(uint16_t *p_object, uint16_t *p_object_2)
 											u += 2u;
 											b = 0x17u;
 										}
-										t13 = (uint32_t)a * b;
-										u += (int8_t)t13;
-										mem_write8(u + 1u, t13 >> 8);
-										t14 = mem_read8(x + 0x2Cu);
-										a = t14;
-										half_carry = ((uint8_t)(a ^ 1u ^ (a + 1u)) >> 4) & 1u;
-										carry = (uint8_t)(a + 1u) < a;
-										a = konami_daa((uint8_t)(a + 1u), half_carry, carry);
-										mem_write8(x + 0x2Cu, a);
-										d = ((uint32_t)a << 8) | 0xF2u;
-										sub_03E971(u, d);
+										t9 = (uint32_t)a * b;
+										u += (int8_t)t9;
+										mem_write8(u + 1u, t9 >> 8);
+										target_dx_3 = (uint8_t)(OBJECT(object)->target_dx >> 8u);
+										target_dx = target_dx_3;
+										half_carry = ((uint8_t)(target_dx ^ 1u ^ (target_dx + 1u)) >> 4) & 1u;
+										carry = (uint8_t)(target_dx + 1u) < target_dx;
+										target_dx = konami_daa((uint8_t)(target_dx + 1u), half_carry, carry);
+										OBJECT(object)->target_dx = (OBJECT(object)->target_dx & 0xFFu) | ((target_dx & 0xFFu) << 8u);
+										d = ((uint32_t)target_dx << 8) | 0xF2u;
+										story_print_count(u, d);
 										x = actor_reach;
-										t15 = io_read8(x + 2u);
-										io_write8(x + 2u, t15 - 1u);
-										if (t15 != 1u)
+										t10 = io_read8(x + 2u);
+										io_write8(x + 2u, t10 - 1u);
+										if (t10 != 1u)
 										{
-											t16 = io_read8(x + 2u);
-											io_write8(x + 2u, t16 - 1u);
+											t11 = io_read8(x + 2u);
+											io_write8(x + 2u, t11 - 1u);
 											if (unk_483C == 0u)
 											{
-												t17 = mem_read8(((uint32_t)stack << 8) | saved_script_number) * 8u;
-												x = player_variables_ADDRESS + t17;
+												t12 = mem_read8(((uint32_t)stack << 8) | saved_script_number) * 8u;
+												x = player_variables_ADDRESS + t12;
 											}
 											d = 1u;
-											story_next_player(x, d);
+											story_add_points(x, d);
 										}
-										x = ((uint32_t)stack_6 << 8) | stack_5;
+										object = ((uint32_t)stack_6 << 8) | stack_5;
 										object_2 = ((uint32_t)stack << 8) | saved_script_number;
 									}
 								}
 							}
-							stack = x >> 8;
-							saved_script_number = (uint8_t)x;
+							stack = object >> 8;
+							saved_script_number = (uint8_t)object;
 							actor_reach += 8u;
-							x = ((uint32_t)stack << 8) | saved_script_number;
+							object = ((uint32_t)stack << 8) | saved_script_number;
 							object_2++;
-							sub_03E969(&x, &zero);
+							story_next_player(&object, &zero);
 						} while (zero == 0u);
 						object = ((uint32_t)kept_high << 8) | kept_low;
 						if ((frame_count & 7u) == 0u)
@@ -412,9 +412,9 @@ void story_actor_run(uint16_t *p_object, uint16_t *p_object_2)
 							object_2--;
 						}
 						x += 0x1Eu;
-						t18 = b;
-						b = t18 - 1u;
-					} while (t18 != 1u);
+						t13 = b;
+						b = t13 - 1u;
+					} while (t13 != 1u);
 					object = ((uint32_t)kept_high << 8) | kept_low;
 				}
 			}
@@ -808,7 +808,7 @@ void story_actor_set_kind(uint16_t script, uint16_t *p_object, uint16_t *p_opera
 	OBJECT(object)->animation = (uint8_t)kind_halfword;
 	*p_object = object;
 	*p_operations = operations;
-	story_actor_next_operation(script, p_object, p_operations);
+	story_actor_continue(script, p_object, p_operations);
 }
 
 /* Operation 01: its animation */
@@ -823,7 +823,7 @@ void story_actor_set_animation(uint16_t script, uint16_t *p_object, uint16_t *p_
 	OBJECT(object)->animation = mem_read8(animation_at);
 	*p_object = object;
 	*p_operations = operations;
-	story_actor_next_operation(script, p_object, p_operations);
+	story_actor_continue(script, p_object, p_operations);
 }
 
 /* Operation 02: its place */
@@ -842,7 +842,7 @@ void story_actor_set_place(uint16_t script, uint16_t *p_object, uint16_t *p_oper
 	OBJECT(object)->z = mem_read16(z_at);
 	*p_object = object;
 	*p_operations = operations;
-	story_actor_next_operation(script, p_object, p_operations);
+	story_actor_continue(script, p_object, p_operations);
 }
 
 /* Operation 03: its speeds */
@@ -861,7 +861,7 @@ void story_actor_set_speeds(uint16_t script, uint16_t *p_object, uint16_t *p_ope
 	OBJECT(object)->z_speed = mem_read16(z_speed_at);
 	*p_object = object;
 	*p_operations = operations;
-	story_actor_next_operation(script, p_object, p_operations);
+	story_actor_continue(script, p_object, p_operations);
 }
 
 /* Operation 04: what it adds to its speeds each frame */
@@ -880,7 +880,7 @@ void story_actor_set_accelerations(uint16_t script, uint16_t *p_object, uint16_t
 	OBJECT(object)->story_actor.acceleration_z = mem_read16(acceleration_z_at);
 	*p_object = object;
 	*p_operations = operations;
-	story_actor_next_operation(script, p_object, p_operations);
+	story_actor_continue(script, p_object, p_operations);
 }
 
 /* Operation 1A: walks to an object without turning to face its way */
@@ -958,7 +958,7 @@ void story_actor_set_target(uint16_t script, uint16_t target, uint16_t *p_object
 	OBJECT(object)->story_actor.walk_speed = (uint8_t)margin_and_speed;
 	*p_object = object;
 	*p_operations = operations;
-	story_actor_next_operation(script, p_object, p_operations);
+	story_actor_continue(script, p_object, p_operations);
 }
 
 /* Operation 06: puts in the players, their partners, or a child actor it keeps */
@@ -966,7 +966,7 @@ void story_actor_put_in(uint16_t *p_actor, uint16_t *p_object)
 {
 	uint16_t actor = (uint16_t)*p_actor;
 	uint16_t object = (uint16_t)*p_object;
-	uint32_t zero = 0, slot_found = 0;
+	uint32_t none_left = 0, slot_found = 0;
 	uint8_t put_kind = 0;
 	uint16_t ignored16 = 0, ignored16_2 = 0, player = 0, script = 0;
 	uint16_t saved_actor_or_script = 0;
@@ -982,11 +982,18 @@ void story_actor_put_in(uint16_t *p_actor, uint16_t *p_object)
 			saved_actor_or_script = leftover_y;
 			vector_spawn_child(actor, &ignored16, &object, &ignored16_2, &slot_found);
 			script = saved_actor_or_script + 8u;
-			if (slot_found == 0u || mem_read8(script - 3u) == 2u)
+			if (slot_found == 0u)
 			{
 				*p_actor = actor;
 				*p_object = object;
-				story_actor_next_operation(script, p_actor, p_object);
+				story_actor_continue(script, p_actor, p_object);
+				return;
+			}
+			if (mem_read8(script - 3u) == 2u)
+			{
+				*p_actor = actor;
+				*p_object = object;
+				story_actor_continue(script, p_actor, p_object);
 				return;
 			}
 			story_players_left = 0xBu;
@@ -1032,7 +1039,7 @@ void story_actor_put_in(uint16_t *p_actor, uint16_t *p_object)
 					OBJECT(object)->parameter = mem_read8(state_at);
 					*p_actor = actor;
 					*p_object = object;
-					story_actor_next_operation(script, p_actor, p_object);
+					story_actor_continue(script, p_actor, p_object);
 					return;
 				}
 				object += 0xC0u;
@@ -1058,14 +1065,14 @@ void story_actor_put_in(uint16_t *p_actor, uint16_t *p_object)
 			OBJECT(player)->parameter = players_state;
 			kind_base = mem_read8(leftover_y + 7u);
 			OBJECT(player)->kind = 4u - story_players_left + kind_base;
-			sub_03E969(&player, &zero);
-		} while (zero == 0u);
+			story_next_player(&player, &none_left);
+		} while (none_left == 0u);
 		actor = saved_actor_or_script;
 		script = leftover_y + 8u;
 	}
 	*p_actor = actor;
 	*p_object = object;
-	story_actor_next_operation(script, p_actor, p_object);
+	story_actor_continue(script, p_actor, p_object);
 }
 
 /* Operation 07: waits that many frames */
@@ -1093,14 +1100,14 @@ void story_actor_set_accelerations_xy(uint16_t script, uint16_t *p_object, uint1
 	OBJECT(object)->story_actor.acceleration_y = mem_read16(acceleration_y_at);
 	*p_object = object;
 	*p_operations = operations;
-	story_actor_next_operation(script, p_object, p_operations);
+	story_actor_continue(script, p_object, p_operations);
 }
 
 /* Operation 09: lines the four players up in a random order */
 void story_actor_line_up_players(uint16_t script, uint16_t *p_object, uint16_t *p_line_offsets)
 {
 	uint16_t object = (uint16_t)*p_object;
-	uint32_t zero = 0;
+	uint32_t none_left = 0;
 	uint8_t offset_high = 0, offset_low = 0;
 	uint16_t line_offsets = 0, player = 0;
 	uint16_t saved_actor = 0;
@@ -1139,13 +1146,13 @@ void story_actor_line_up_players(uint16_t script, uint16_t *p_object, uint16_t *
 		line_z = mem_read16(script + 4u);
 		player_z = z_offset + line_z;
 		OBJECT(player)->z = player_z;
-		sub_03E969(&player, &zero);
-	} while (zero == 0u);
+		story_next_player(&player, &none_left);
+	} while (none_left == 0u);
 	object = saved_actor;
 	script += 8u;
 	*p_object = object;
 	*p_line_offsets = line_offsets;
-	story_actor_next_operation(script, p_object, p_line_offsets);
+	story_actor_continue(script, p_object, p_line_offsets);
 }
 
 /* Operation 0A: a hit box */
@@ -1165,7 +1172,7 @@ void story_actor_set_hit_box(uint16_t script, uint16_t *p_object, uint16_t *p_op
 	OBJECT(object)->box_height = mem_read8(height_at);
 	*p_object = object;
 	*p_operations = operations;
-	story_actor_next_operation(script, p_object, p_operations);
+	story_actor_continue(script, p_object, p_operations);
 }
 
 /* Operation 20: a sound, if that player's object is in use */
@@ -1190,15 +1197,17 @@ void story_actor_play_sound_if_player(uint16_t script, uint16_t *p_object, uint1
 	player_object_low = player_object;
 	player_flags = mem_read8(((uint32_t)player_object_high << 8) | player_object_low);
 	object = kept_word;
-	if (player_flags != 0u)
+	if (player_flags == 0u)
+		story_actor_continue(script, &object, &sound);
+	else
 	{
 		kept_word = sound;
 		command = kept_word;
 		vector_queue_sound(command, &zero, &negative, &overflow, &carry);
+		story_actor_continue(script, &object, &sound);
 	}
 	*p_object = object;
 	*p_sound = sound;
-	story_actor_next_operation(script, p_object, p_sound);
 }
 
 /* Operation 1E: a sound command plus its kind (a character's voice) */
@@ -1219,7 +1228,7 @@ void story_actor_play_kind_sound(uint16_t script, uint16_t *p_object, uint16_t *
 	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	*p_object = object;
 	*p_operations = operations;
-	story_actor_next_operation(script, p_object, p_operations);
+	story_actor_continue(script, p_object, p_operations);
 }
 
 /* Operation 0B: a sound command */
@@ -1237,7 +1246,7 @@ void story_actor_play_sound(uint16_t script, uint16_t *p_object, uint16_t *p_ope
 	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	*p_object = object;
 	*p_operations = operations;
-	story_actor_next_operation(script, p_object, p_operations);
+	story_actor_continue(script, p_object, p_operations);
 }
 
 /* Operation 0C: stops its script for good */
@@ -1266,7 +1275,7 @@ void story_actor_set_attributes(uint16_t script, uint16_t *p_object, uint16_t *p
 	OBJECT(object)->animation_flags = animation_flags | 0x80u;
 	*p_object = object;
 	*p_operations = operations;
-	story_actor_next_operation(script, p_object, p_operations);
+	story_actor_continue(script, p_object, p_operations);
 }
 
 /* Operation 0E: flips the in-the-air bit of its flags */
@@ -1278,7 +1287,7 @@ void story_actor_toggle_airborne(uint16_t script, uint16_t *p_object, uint16_t *
 	OBJECT(object)->flags ^= 8u;
 	*p_object = object;
 	*p_operations = operations;
-	story_actor_next_operation(script, p_object, p_operations);
+	story_actor_continue(script, p_object, p_operations);
 }
 
 /* Operation 10: waits until the object a variable holds has its own wait (field 2D) down to 1 */
@@ -1303,7 +1312,7 @@ void story_actor_wait_for_players(uint16_t script, uint16_t *p_object, uint16_t 
 
 	players_signal = io_read8(players_all_idle);
 	if (players_signal != 0u)
-		story_actor_next_operation(script, &object, &u);
+		story_actor_continue(script, &object, &u);
 	else
 	{
 		OBJECT(object)->action_step = 1u;
@@ -1342,7 +1351,7 @@ void story_actor_random_player_faces(uint16_t script, uint16_t *p_object, uint16
 	object = saved_actor;
 	*p_object = object;
 	*p_target_x = target_x;
-	story_actor_next_operation(script, p_object, p_target_x);
+	story_actor_continue(script, p_object, p_target_x);
 }
 
 /* Operation 13: the players not in one animation take another */
@@ -1350,7 +1359,7 @@ void story_actor_set_players_animation(uint16_t script, uint16_t *p_object, uint
 {
 	uint16_t object = (uint16_t)*p_object;
 	uint16_t operations = (uint16_t)*p_operations;
-	uint32_t zero = 0;
+	uint32_t none_left = 0;
 	uint16_t player = 0;
 	uint16_t saved_actor = 0;
 	uint8_t animation = 0, new_animation = 0;
@@ -1368,13 +1377,13 @@ void story_actor_set_players_animation(uint16_t script, uint16_t *p_object, uint
 				OBJECT(player)->animation = new_animation;
 			}
 		}
-		sub_03E969(&player, &zero);
-	} while (zero == 0u);
+		story_next_player(&player, &none_left);
+	} while (none_left == 0u);
 	object = saved_actor;
 	script += 2u;
 	*p_object = object;
 	*p_operations = operations;
-	story_actor_next_operation(script, p_object, p_operations);
+	story_actor_continue(script, p_object, p_operations);
 }
 
 /* Operation 14: faces the object a variable holds */
@@ -1400,7 +1409,7 @@ void story_actor_face_object(uint16_t script, uint16_t *p_object, uint16_t *p_ta
 	OBJECT(object)->animation_flags = animation_flags | 0x80u;
 	*p_object = object;
 	*p_target_x = target_x;
-	story_actor_next_operation(script, p_object, p_target_x);
+	story_actor_continue(script, p_object, p_target_x);
 }
 
 /* Operation 15: waits until it is down to a height */
@@ -1430,7 +1439,7 @@ void story_actor_put_in_child(uint16_t *p_object, uint16_t *p_u)
 	script = saved_leftover_y + 8u;
 	*p_object = object;
 	*p_u = u;
-	story_actor_next_operation(script, p_object, p_u);
+	story_actor_continue(script, p_object, p_u);
 }
 
 /* Operation 17: waits for the camera to reach an x */
@@ -1458,7 +1467,7 @@ void story_actor_set_variable(uint16_t script, uint16_t *p_object, uint16_t *p_v
 	mem_write8(variable, mem_read8(value_at));
 	*p_object = object;
 	*p_variable = variable;
-	story_actor_next_operation(script, p_object, p_variable);
+	story_actor_continue(script, p_object, p_variable);
 }
 
 /* Operation 19: the four players hold nothing any more, then the next operation. */
@@ -1473,7 +1482,7 @@ void story_actor_drop_players_held(uint16_t script, uint16_t *p_object, uint16_t
 	OBJECT(OBJECT_ADDRESS(6))->player.held = 0u;
 	*p_object = object;
 	*p_operations = operations;
-	story_actor_next_operation(script, p_object, p_operations);
+	story_actor_continue(script, p_object, p_operations);
 }
 
 /* Operation 1B: waits until it reaches an x on the screen */
@@ -1491,7 +1500,7 @@ uint16_t story_actor_wait_for_x(uint16_t object, uint16_t script, uint16_t opera
 void story_actor_place_players(uint16_t script, uint16_t *p_object, uint16_t *p_places)
 {
 	uint16_t object = (uint16_t)*p_object;
-	uint32_t zero = 0;
+	uint32_t none_left = 0;
 	uint16_t places = 0, player = 0;
 	uint16_t saved_actor = 0;
 	uint16_t place_x_at = 0, place_y_at = 0, offset_x_at = 0, offset_y_at = 0, run_in_at = 0;
@@ -1511,28 +1520,30 @@ void story_actor_place_players(uint16_t script, uint16_t *p_object, uint16_t *p_
 		offset_y_at = offset_x_at + 2u;
 		places = offset_y_at + 2u;
 		OBJECT(player)->y = mem_read16(offset_y_at) + place_players_y;
-		sub_03E969(&player, &zero);
-	} while (zero == 0u);
+		story_next_player(&player, &none_left);
+	} while (none_left == 0u);
 	object = saved_actor;
 	run_in_at = script;
 	script = run_in_at + 1u;
-	if (mem_read8(run_in_at) != 0u)
+	if (mem_read8(run_in_at) == 0u)
+		story_actor_continue(script, &object, &places);
+	else
 	{
 		OBJECT(OBJECT_ADDRESS(0))->flags = 4u;
 		OBJECT(OBJECT_ADDRESS(2))->flags = 4u;
 		OBJECT(OBJECT_ADDRESS(4))->flags = 4u;
 		OBJECT(OBJECT_ADDRESS(6))->flags = 4u;
+		story_actor_continue(script, &object, &places);
 	}
 	*p_object = object;
 	*p_places = places;
-	story_actor_next_operation(script, p_object, p_places);
 }
 
 /* Operation 1D: the players not playing take one of four scripts at random */
 void story_actor_start_absent_players(uint16_t script, uint16_t *p_object, uint16_t *p_absent_script)
 {
 	uint16_t object = (uint16_t)*p_object;
-	uint32_t zero = 0;
+	uint32_t none_left = 0;
 	uint8_t playing = 0;
 	uint16_t absent_script = 0, player = 0;
 	uint16_t saved_actor = 0;
@@ -1551,12 +1562,12 @@ void story_actor_start_absent_players(uint16_t script, uint16_t *p_object, uint1
 			OBJECT(player)->target_dx = (OBJECT(player)->target_dx & 0xFF00u) | 0x1u;
 			OBJECT(player)->target_dy = absent_script;
 		}
-		sub_03E969(&player, &zero);
-	} while (zero == 0u);
+		story_next_player(&player, &none_left);
+	} while (none_left == 0u);
 	object = saved_actor;
 	*p_object = object;
 	*p_absent_script = absent_script;
-	story_actor_next_operation(script, p_object, p_absent_script);
+	story_actor_continue(script, p_object, p_absent_script);
 }
 
 /* Operation 1F: waits until the floor under it is a given one */
@@ -1601,7 +1612,7 @@ void story_actor_player_speaks(uint16_t script, uint16_t *p_object, uint16_t *p_
 			object = saved_actor;
 			*p_object = object;
 			*p_operations = operations;
-			story_actor_next_operation(script, p_object, p_operations);
+			story_actor_continue(script, p_object, p_operations);
 			return;
 		}
 		saved_voice_high = voice_high;
@@ -1636,7 +1647,7 @@ void story_actor_player_speaks(uint16_t script, uint16_t *p_object, uint16_t *p_
 	object = saved_actor;
 	*p_object = object;
 	*p_operations = operations;
-	story_actor_next_operation(script, p_object, p_operations);
+	story_actor_continue(script, p_object, p_operations);
 }
 
 /* Operation 22: starts or stops sound 4A00 every 16 frames */
@@ -1650,7 +1661,7 @@ void story_actor_toggle_repeat_sound(uint16_t script, uint16_t *p_object, uint16
 	OBJECT(object)->story_actor.script_flags = script_flags ^ 2u;
 	*p_object = object;
 	*p_operations = operations;
-	story_actor_next_operation(script, p_object, p_operations);
+	story_actor_continue(script, p_object, p_operations);
 }
 
 /* Operation 23: flips bit 3 of the actor's field 42, then the next operation. */
@@ -1664,7 +1675,7 @@ void story_actor_toggle_flag_08(uint16_t script, uint16_t *p_object, uint16_t *p
 	OBJECT(object)->story_actor.script_flags = script_flags ^ 8u;
 	*p_object = object;
 	*p_operations = operations;
-	story_actor_next_operation(script, p_object, p_operations);
+	story_actor_continue(script, p_object, p_operations);
 }
 
 /* Operation 24: waits, its player's presses shortening the wait */
@@ -1697,7 +1708,7 @@ void story_actor_stop(uint16_t script, uint16_t *p_object, uint16_t *p_operation
 	OBJECT(object)->story_actor.acceleration_z = 0;
 	*p_object = object;
 	*p_operations = operations;
-	story_actor_next_operation(script, p_object, p_operations);
+	story_actor_continue(script, p_object, p_operations);
 }
 
 void sub_03E7C8(uint16_t script, uint16_t *p_object, uint16_t *p_operations)
@@ -1706,6 +1717,17 @@ void sub_03E7C8(uint16_t script, uint16_t *p_object, uint16_t *p_operations)
 	uint16_t operations = (uint16_t)*p_operations;
 
 	OBJECT(object)->target_dx = (OBJECT(object)->target_dx & 0xFFu) | 0x100u;
+	*p_object = object;
+	*p_operations = operations;
+	story_actor_continue(script, p_object, p_operations);
+}
+
+/* Goes on to the next operation */
+void story_actor_continue(uint16_t script, uint16_t *p_object, uint16_t *p_operations)
+{
+	uint16_t object = (uint16_t)*p_object;
+	uint16_t operations = (uint16_t)*p_operations;
+
 	*p_object = object;
 	*p_operations = operations;
 	story_actor_next_operation(script, p_object, p_operations);
@@ -1790,7 +1812,7 @@ uint16_t story_actor_finish_frame(uint16_t object, uint16_t u)
 /* Removes the actor; the one at 5640 ends the story and hands the players back */
 uint16_t story_actor_remove(uint16_t object, uint16_t u)
 {
-	uint32_t zero = 0;
+	uint32_t none_left = 0;
 	uint8_t a = 0, b = 0, fill = 0;
 	uint16_t child_slot = 0, count = 0, ignored16 = 0, parent = 0, player = 0, u_2 = 0, x = 0;
 	uint16_t saved_actor = 0, saved_player = 0;
@@ -1862,8 +1884,8 @@ uint16_t story_actor_remove(uint16_t object, uint16_t u)
 			OBJECT(player + 0x60u)->flags = 0u;
 			OBJECT(player + 0x60u)->player.player_state = 0u;
 			OBJECT(player)->kind = 4u - story_players_left;
-			sub_03E969(&player, &zero);
-		} while (zero == 0u);
+			story_next_player(&player, &none_left);
+		} while (none_left == 0u);
 		parent = saved_actor;
 		story_actor_remove_children(&parent, &ignored16);
 		return parent;
@@ -1925,7 +1947,7 @@ void story_actor_remove_children(uint16_t *p_parent, uint16_t *p_d)
 /* A random player present (in X), or the first present after it */
 uint16_t story_random_player(void)
 {
-	uint32_t zero = 0;
+	uint32_t none_left = 0;
 	uint8_t kind = 0;
 	uint16_t player = 0;
 	uint8_t random_player_high = 0, random_player_low = 0;
@@ -1961,8 +1983,8 @@ uint16_t story_random_player(void)
 		story_player_bits = first_bits >> 1;
 		if (first_bits & 1u)
 			break;
-		sub_03E969(&player, &zero);
-	} while (zero == 0u);
+		story_next_player(&player, &none_left);
+	} while (none_left == 0u);
 	return player;
 }
 
@@ -1976,21 +1998,24 @@ uint16_t story_first_player(void)
 	return player;
 }
 
-void sub_03E969(uint16_t *p_x, uint32_t *p_zero)
+/* The next player's object, counting down */
+void story_next_player(uint16_t *p_player, uint32_t *p_none_left)
 {
-	uint16_t x = (uint16_t)*p_x;
-	uint32_t zero = *p_zero;
+	uint16_t player = (uint16_t)*p_player;
+	uint32_t none_left = *p_none_left;
 	uint8_t players_left = 0;
 
-	x += 0xC0u;
-	players_left = scratch_f0(0) - 1u;
-	zero = players_left == 0u;
-	scratch_f0(0) = players_left;
-	*p_x = x;
-	*p_zero = zero;
+	player += 0xC0u;
+	players_left = story_players_left - 1u;
+	none_left = players_left == 0u;
+	story_players_left = players_left;
+	*p_player = player;
+	*p_none_left = none_left;
 }
 
-void sub_03E971(uint16_t u, uint16_t d)
+/* Prints the BCD byte in A as two digits ending at the tile RAM's U in colour B, no digit for a leading
+   0: the ending's count of the life left. */
+void story_print_count(uint16_t u, uint16_t d)
 {
 	uint8_t a = 0;
 	uint8_t stack = 0;
@@ -2009,36 +2034,34 @@ void sub_03E971(uint16_t u, uint16_t d)
 	mem_write8(u - 0x2000u, (uint8_t)d);
 }
 
-/* The next player's object, counting down */
-void story_next_player(uint16_t player, uint16_t d)
+/* Adds the BCD points in D to the score of the record at X (its field 04): the ending gives a point for
+   each two of a character's life left, every fourth frame. */
+void story_add_points(uint16_t x, uint16_t d)
 {
 	uint32_t carry = 0, half_carry = 0;
 	uint8_t a = 0, b = 0;
 	uint8_t stack = 0, stack_4 = 0;
-	uint8_t t2 = 0, t3 = 0, t5 = 0;
-	uint16_t kind = 0, t1 = 0, t4 = 0;
-	uint32_t kind_halfword = 0;
+	uint8_t t3 = 0, t4 = 0, t6 = 0;
+	uint16_t t1 = 0, t2 = 0, t5 = 0;
 
 	stack = (uint8_t)d;
 	stack_4 = d >> 8;
-	kind = (((uint32_t)OBJECT(player)->kind << 8u) | OBJECT(player)->animation);
-	a = (uint8_t)(kind >> 8);
-	t1 = ((uint32_t)a << 8) | (uint8_t)kind;
+	t1 = mem_read16(x + 4u);
+	a = (uint8_t)(t1 >> 8);
+	t2 = ((uint32_t)a << 8) | (uint8_t)t1;
 	b = a;
-	a = (uint8_t)t1;
-	t2 = a + stack;
-	half_carry = ((a ^ stack ^ t2) >> 4) & 1u;
+	a = (uint8_t)t2;
+	t3 = a + stack;
+	half_carry = ((a ^ stack ^ t3) >> 4) & 1u;
 	carry = (uint8_t)(a + stack) < a;
-	a = t2;
-	t3 = konami_daa(a, half_carry, carry);
-	carry = konami_daa_carry(a, half_carry, carry);
 	a = t3;
-	t4 = a | 0x1000u;
+	t4 = konami_daa(a, half_carry, carry);
+	carry = konami_daa_carry(a, half_carry, carry);
+	a = t4;
+	t5 = a | 0x1000u;
 	a = b;
-	t5 = a + stack_4 + carry;
-	half_carry = ((a ^ stack_4 ^ t5) >> 4) & 1u;
+	t6 = a + stack_4 + carry;
+	half_carry = ((a ^ stack_4 ^ t6) >> 4) & 1u;
 	carry = konami_carry_add8(a, stack_4, carry);
-	kind_halfword = (konami_daa(t5, half_carry, carry) << 8) | (uint8_t)t4;
-	OBJECT(player)->kind = (uint8_t)(kind_halfword >> 8u);
-	OBJECT(player)->animation = (uint8_t)kind_halfword;
+	mem_write16(x + 4u, (konami_daa(t6, half_carry, carry) << 8) | (uint8_t)t5);
 }

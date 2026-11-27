@@ -25,7 +25,7 @@ void attract_demo(uint16_t u, uint8_t d)
 			demo_play(u);
 			return;
 		case 4:
-			sub_079D52(u);
+			high_scores_start(u);
 			return;
 		case 6:
 			high_scores_draw_background();
@@ -37,7 +37,7 @@ void attract_demo(uint16_t u, uint8_t d)
 			high_scores_close(u);
 			return;
 		case 12:
-			sub_079E10(u);
+			warning_start(u);
 			return;
 		case 14:
 			warning_first_page();
@@ -68,10 +68,10 @@ void attract_demo(uint16_t u, uint8_t d)
 			attract_title(u, d);
 			return;
 		case -22:
-			high_scores_start(u, d);
+			attract_high_scores(u, d);
 			return;
 		case -20:
-			warning_start(u, d);
+			attract_warning(u, d);
 			return;
 		case -18:
 			attract_coin_title(u, d);

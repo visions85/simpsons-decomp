@@ -89,7 +89,7 @@ void test_run_page(uint8_t d)
 		test_back_to_menu();
 		break;
 	case 48:
-		sub_05E3BC();
+		test_coin_2_setting_page();
 		break;
 	}
 	enable_irq();

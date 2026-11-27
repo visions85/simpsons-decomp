@@ -194,11 +194,11 @@ void irq_handler(void)
 	port = player_1_input_port;
 	controls = 0x4A30u;
 	d = 0u;
-	sub_078D6A(controls, &port, &d);
+	read_controls(controls, &port, &d);
 	u = player_2_input_port;
 	controls = 0x4A33u;
 	d = 0x100u;
-	sub_078D6A(controls, &u, &d);
+	read_controls(controls, &u, &d);
 	do
 	{
 	} while (dma_pending != 0u);

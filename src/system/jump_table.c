@@ -254,7 +254,7 @@ void unused_vector_enemy_become_goon(uint16_t object)
 /* Prints the BCD byte in A as two digits at the tile RAM's X in colour B, a blank for a leading 0. */
 void print_bcd_byte(uint16_t place, uint16_t value)
 {
-	sub_078F46(place, value);
+	print_bcd_digits(place, value);
 }
 
 /* Unused: jumps to fireman_goon_effect. */

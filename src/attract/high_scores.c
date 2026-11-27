@@ -332,16 +332,15 @@ uint16_t put_sprite(uint16_t sprite, uint16_t colour)
 	return sprite;
 }
 
-/* Starts the high score screen: queues the tile layers' clear, sets the background colour, the scroll
-   and the palettes */
-void high_scores_start(uint16_t u, uint8_t d)
+/* The attract's high score step, by mode_phase */
+void attract_high_scores(uint16_t u, uint8_t d)
 {
 	for (;;)
 	{
 		switch ((int8_t)(uint8_t)((uint32_t)mode_phase << 1))
 		{
 		case 0:
-			sub_079D52(u);
+			high_scores_start(u);
 			return;
 		case 2:
 			high_scores_draw_background();
@@ -353,7 +352,7 @@ void high_scores_start(uint16_t u, uint8_t d)
 			high_scores_close(u);
 			return;
 		case 8:
-			sub_079E10(u);
+			warning_start(u);
 			return;
 		case 10:
 			warning_first_page();
@@ -387,7 +386,7 @@ void high_scores_start(uint16_t u, uint8_t d)
 		case -26:
 			continue;
 		case -24:
-			warning_start(u, d);
+			attract_warning(u, d);
 			return;
 		case -22:
 			attract_coin_title(u, d);
@@ -428,7 +427,9 @@ void high_scores_start(uint16_t u, uint8_t d)
 	coin_title_blink();
 }
 
-void sub_079D52(uint16_t palette_job)
+/* Starts the high score screen: queues the tile layers' clear, sets the background colour, the scroll
+   and the palettes */
+void high_scores_start(uint16_t palette_job)
 {
 	uint16_t job = 0, request = 0;
 

@@ -105,10 +105,10 @@ void attract_coin_title(uint16_t u, uint8_t d)
 			attract_title(u, d);
 			return;
 		case -42:
-			high_scores_start(u, d);
+			attract_high_scores(u, d);
 			return;
 		case -40:
-			warning_start(u, d);
+			attract_warning(u, d);
 			return;
 		case -38:
 			continue;
@@ -143,7 +143,7 @@ void attract_coin_title(uint16_t u, uint8_t d)
 			demo_play(u);
 			return;
 		case -16:
-			sub_079D52(u);
+			high_scores_start(u);
 			return;
 		case -14:
 			high_scores_draw_background();
@@ -155,7 +155,7 @@ void attract_coin_title(uint16_t u, uint8_t d)
 			high_scores_close(u);
 			return;
 		case -8:
-			sub_079E10(u);
+			warning_start(u);
 			return;
 		case -6:
 			warning_first_page();
@@ -228,13 +228,13 @@ void coin_title_draw(void)
 	window_bank = 0x20u;
 	set_lines(window_bank);
 	d = stack;
-	sub_040015(&d, &past_99);
+	vector_gauges_byte_to_bcd(&d, &past_99);
 	a = (uint8_t)(d >> 8);
 	if (past_99)
 		a = 0x99u;
 	place = 0x2756u;
 	d = (uint32_t)a << 8;
-	sub_078F46(place, d);
+	print_bcd_digits(place, d);
 	layer_a_scroll_x = 0xFF80u;
 	layer_b_scroll_x = 0x80u;
 }

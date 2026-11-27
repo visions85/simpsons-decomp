@@ -132,7 +132,8 @@ void print_big_digit(uint16_t x, uint16_t d)
 	mem_write8(x + 0x41u, tile);
 }
 
-void sub_078F46(uint16_t place, uint16_t d)
+/* print_bcd_byte's routine, which the Japanese program also calls directly. */
+void print_bcd_digits(uint16_t place, uint16_t d)
 {
 	uint8_t a = 0, high_digit = 0;
 	uint8_t saved_bcd_byte = 0;

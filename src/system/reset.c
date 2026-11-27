@@ -109,7 +109,7 @@ uint16_t reset_sprites_and_objects(void)
 /* Clears the four players' scores, then the game's variables. */
 uint16_t reset_for_game(void)
 {
-	sub_07BB23();
+	palette_clear_and_flash();
 	marge_score = 0u;
 	homer_score = 0u;
 	bart_score = 0u;

@@ -83,7 +83,7 @@ void unused_kind_b7_speed_up(uint16_t object)
 	OBJECT(object)->x_speed = x_speed - 0x10u;
 }
 
-uint16_t sub_02E1BD(uint16_t object)
+uint16_t food_thrower_start(uint16_t object)
 {
 	uint16_t u = 0;
 	uint8_t state = 0;
@@ -96,14 +96,14 @@ uint16_t sub_02E1BD(uint16_t object)
 	return u;
 }
 
-uint16_t sub_02E1CC(uint16_t object, uint16_t object_2)
+uint16_t food_thrower_throw(uint16_t object, uint16_t object_2)
 {
 	uint32_t zero = 0, negative = 0, overflow = 0, slot_found = 0;
 	uint16_t command = 0, ignored16 = 0, ignored16_2 = 0;
 
 	if ((frame_count & 0xFu) != 0u)
 		return object_2;
-	leftover_y = unused_kind_b7_speed_up_table_2_ADDRESS;
+	leftover_y = food_thrower_throw_table_ADDRESS;
 	vector_spawn_child(object, &ignored16, &object_2, &ignored16_2, &slot_found);
 	if (slot_found)
 	{

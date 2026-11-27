@@ -76,11 +76,11 @@ uint16_t stage_3_boss(uint16_t object, uint16_t enemy_handlers)
 		return stage_3_boss_knocked(object, enemy_handlers);
 	case 38:
 		leftover_y = states;
-		stage_3_boss_defeated(object);
+		stage_3_boss_down(object);
 		return enemy_handlers;
 	case 40:
 		leftover_y = states;
-		sub_03D4F6(object);
+		stage_3_boss_defeated(object);
 		return enemy_handlers;
 	case 42:
 		return stage_3_boss_push(object, enemy_handlers);
@@ -650,8 +650,8 @@ uint16_t stage_3_boss_knocked(uint16_t object, uint16_t u)
 	return u;
 }
 
-/* Blinks out; the last of the two marks the bosses beaten and moves the stage on */
-void stage_3_boss_defeated(uint16_t object)
+/* Lies beaten, then blinks out */
+void stage_3_boss_down(uint16_t object)
 {
 	uint8_t wait = 0;
 
@@ -666,19 +666,20 @@ void stage_3_boss_defeated(uint16_t object)
 	}
 }
 
-void sub_03D4F6(uint16_t object)
+/* Blinks out; the last of the two marks the bosses beaten and moves the stage on */
+void stage_3_boss_defeated(uint16_t object)
 {
 	uint32_t zero = 0, negative = 0, overflow = 0, gone = 0;
 	uint16_t command = 0, d = 0, other_object = 0;
-	uint16_t t1 = 0, stored_marker = 0;
+	uint16_t partner = 0, stored_marker = 0;
 
 	d = 0x500u;
 	gone = stage_boss_blink_out(object, d);
 	if (gone == 0u)
 		return;
 	OBJECT(object)->flags = 0u;
-	t1 = (((uint32_t)(OBJECT(object)->parent & 0xFFu) << 8u) | (uint8_t)OBJECT(object)->enemy_class);
-	other_object = t1;
+	partner = OBJECT(object)->stage_3_boss.partner;
+	other_object = partner;
 	if (OBJECT(other_object)->flags != 0u)
 	{
 		leftover_y = other_object;

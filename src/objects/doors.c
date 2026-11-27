@@ -215,7 +215,7 @@ uint16_t woman_in_apron_device_update(uint16_t object, uint8_t state)
 		woman_in_apron_device_reset_end(object);
 		break;
 	case 14:
-		sub_036354(object);
+		woman_in_apron_device_rest(object);
 		break;
 	}
 	remove_off_screen(object, carry);

@@ -11,15 +11,15 @@
  */
 #include "game.h"
 
-/* Unused: would start the export warning, with its palettes and the tile layers' clear */
-void warning_start(uint16_t u, uint8_t d)
+/* The attract's export warning step, by mode_phase */
+void attract_warning(uint16_t u, uint8_t d)
 {
 	for (;;)
 	{
 		switch ((int8_t)(uint8_t)((uint32_t)mode_phase << 1))
 		{
 		case 0:
-			sub_079E10(u);
+			warning_start(u);
 			return;
 		case 2:
 			warning_first_page();
@@ -51,7 +51,7 @@ void warning_start(uint16_t u, uint8_t d)
 			attract_title(u, d);
 			return;
 		case -34:
-			high_scores_start(u, d);
+			attract_high_scores(u, d);
 			return;
 		case -32:
 			continue;
@@ -89,7 +89,7 @@ void warning_start(uint16_t u, uint8_t d)
 			demo_play(u);
 			return;
 		case -8:
-			sub_079D52(u);
+			high_scores_start(u);
 			return;
 		case -6:
 			high_scores_draw_background();
@@ -106,7 +106,8 @@ void warning_start(uint16_t u, uint8_t d)
 	coin_title_blink();
 }
 
-void sub_079E10(uint16_t palette_job)
+/* Unused: would start the export warning, with its palettes and the tile layers' clear */
+void warning_start(uint16_t palette_job)
 {
 	uint16_t job = 0, request = 0;
 

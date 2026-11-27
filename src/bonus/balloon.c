@@ -21,7 +21,7 @@ uint16_t bonus_1_contest(void)
 	bonus_draw_x = 0x7Cu;
 	bonus_draw_y = 0x98u;
 	portrait_animation = 0x10u;
-	u = sub_0211CA();
+	u = bonus_show_player_portraits();
 	d = bonus_1_zoom_players();
 	state_number = io_read8(scene_state);
 	switch ((int8_t)(uint8_t)((uint32_t)state_number << 1))
@@ -481,7 +481,7 @@ uint16_t bonus_1_contest_ready(void)
 	bonus_1_blow_all();
 	bonus_draw_x = 0xB8u;
 	bonus_draw_y = 0xB8u;
-	u = sub_020E7E();
+	u = bonus_draw_sign();
 	bonus_draw_x += 0x28u;
 	bonus_draw_timer();
 	ready_frames = io_read8(scene_wait);
@@ -550,7 +550,7 @@ uint16_t bonus_1_blow_until_done(void)
 		{
 			bonus_draw_x = 0xB8u;
 			bonus_draw_y = 0xB8u;
-			u = sub_020E7E();
+			u = bonus_draw_sign();
 			sign_x = bonus_draw_x;
 			t1 = sign_x + 0x28u;
 			bonus_draw_x = t1;
@@ -782,7 +782,7 @@ uint16_t bonus_1_fly_away(void)
 /* Bonus 1's last state: gives the winner its health and goes on to the step's next part. */
 void bonus_1_end(uint16_t d)
 {
-	sub_020A0F();
+	bonus_no_reward();
 	step_phase++;
 	step_subphase = (uint8_t)(d >> 8u);
 	step_countdown = (uint8_t)d;
@@ -1430,7 +1430,7 @@ void bonus_1_put_players(uint16_t x)
 	do
 	{
 		d = (uint32_t)(uint8_t)(((uint32_t)stack << 1) << 1) << 8;
-		y = sub_0207E3(d);
+		y = bonus_1_place_part(d);
 		t1 = mem_read8(y + 0x3Eu);
 		if ((int8_t)t1 >= 0)
 		{
@@ -1440,7 +1440,7 @@ void bonus_1_put_players(uint16_t x)
 		else
 			a = 0x10u;
 		d = (uint32_t)a << 8;
-		sub_0207CA(y, d);
+		bonus_1_show_part(y, d);
 		mem_write8(y, mem_read8(y));
 		mem_write8(y + 0x3Bu, 1u);
 		b = 0x40u;
@@ -1466,18 +1466,18 @@ void bonus_1_put_players(uint16_t x)
 		do
 		{
 			d = (uint32_t)(uint8_t)((((uint32_t)balloon_player_number << 1) << 1) + balloon_part + 1u) << 8;
-			y = sub_0207E3(d);
+			y = bonus_1_place_part(d);
 			per_kind_3E = OBJECT(object)->per_kind_3E;
 			if ((int8_t)per_kind_3E >= 0)
 			{
 				per_kind_3E_2 = OBJECT(object)->per_kind_3E;
 				d = (uint32_t)(uint8_t)((((balloon_part + 1u) << 1) << 1) + per_kind_3E_2) << 8;
-				sub_0207CA(y, d);
+				bonus_1_show_part(y, d);
 			}
 			else
 			{
 				d = (uint32_t)(uint8_t)(0x11u + balloon_part) << 8;
-				sub_0207CA(y, d);
+				bonus_1_show_part(y, d);
 			}
 			mem_write16(object + (int8_t)(((uint32_t)balloon_part << 1) + 0x33u), y);
 			balloon_part++;
@@ -1525,7 +1525,8 @@ uint16_t bonus_put_placement(uint16_t default_object, uint16_t record_number)
 	return placed;
 }
 
-void sub_0207CA(uint16_t y, uint16_t d)
+/* Shows the object Y with the kind and animation that bonus 1's table at 7C00 gives for A. */
+void bonus_1_show_part(uint16_t y, uint16_t d)
 {
 	uint16_t placement = 0;
 	uint16_t object = 0;
@@ -1536,7 +1537,8 @@ void sub_0207CA(uint16_t y, uint16_t d)
 	mem_write16(y + 4u, ((uint32_t)(object >> 8) << 8) | (uint8_t)(object | 0x80u));
 }
 
-uint16_t sub_0207E3(uint16_t d)
+/* Places the object that bonus 1's table at 7CA0 names for A, at the x and z of its record and y B0. */
+uint16_t bonus_1_place_part(uint16_t d)
 {
 	uint8_t a = 0;
 	uint16_t object = 0;
@@ -1761,7 +1763,7 @@ uint32_t bonus_pan_start(void)
 {
 	uint32_t pan_done = 0;
 
-	sub_021275();
+	bonus_arrange_players();
 	step_subphase++;
 	pan_done = 0u;
 	return pan_done;
@@ -1923,6 +1925,8 @@ void bonus_title_done(void)
 {
 }
 
-void sub_020A0F(void)
+/* Where the bonuses' ends call the World program's bonus_reward_winners (20 health to each player in
+   first place): nothing here. */
+void bonus_no_reward(void)
 {
 }

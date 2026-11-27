@@ -771,14 +771,14 @@ void palette_job_fade(uint16_t palette_job)
    and the job freed */
 void palette_job_white_flash(uint16_t palette_job)
 {
-	uint8_t frames_left = 0, flash_k053251 = 0, flash_k053251_10 = 0;
+	uint8_t flash_frames_was = 0, flash_k053251 = 0, flash_k053251_10 = 0;
 
-	frames_left = PALETTE_JOB(palette_job)->flash.frames_left;
-	PALETTE_JOB(palette_job)->flash.frames_left = frames_left - 1u;
-	if (frames_left == 1u)
+	flash_frames_was = PALETTE_JOB(palette_job)->flash.frames_left;
+	PALETTE_JOB(palette_job)->flash.frames_left = flash_frames_was - 1u;
+	if (flash_frames_was == 1u)
 	{
 		PALETTE_JOB(palette_job)->kind = 0u;
-		sub_07BB23();
+		palette_clear_and_flash();
 		return;
 	}
 	if ((frame_count & 1u) == 0u)
@@ -795,7 +795,9 @@ void palette_job_white_flash(uint16_t palette_job)
 	}
 }
 
-void sub_07BB23(void)
+/* The white flash's end, which reset_for_game calls too: the palette RAM's first 100 colours cleared and
+   the flash's registers set (1FB9, 1FBA). */
+void palette_clear_and_flash(void)
 {
 	uint8_t black_high = 0, control = 0, d = 0;
 	uint16_t colour_place = 0, words_left = 0;

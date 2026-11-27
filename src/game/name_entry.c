@@ -33,10 +33,10 @@ uint32_t name_entry(void)
 		name_entry_set_up(&ignored16, &done);
 		return done;
 	case 2:
-		sub_022199(&ignored16, &done);
+		name_entry_type_initials(&ignored16, &done);
 		return done;
 	case 4:
-		sub_0222A5(&ignored16, &done);
+		name_entry_linger(&ignored16, &done);
 		return done;
 	case 6:
 		return sub_022244(object, done);
@@ -214,23 +214,25 @@ void name_entry_set_up(uint16_t *p_object, uint32_t *p_carry)
 	*p_carry = carry;
 }
 
-void sub_022199(uint16_t *p_x, uint32_t *p_carry)
+/* The name entry: the players type their initials until all are done or the time (1792 frames) runs out,
+   the sound stopped near the end. */
+void name_entry_type_initials(uint16_t *p_entry, uint32_t *p_done)
 {
-	uint32_t carry = *p_carry;
-	uint8_t a = 0, b = 0;
-	uint16_t command = 0, name_entry_player = 0, x = 0;
+	uint32_t done = *p_done;
+	uint8_t a = 0, all_done = 0, b = 0;
+	uint16_t command = 0, entry = 0, name_entry_player = 0;
 	uint8_t stack = 0, stack_10002 = 0;
-	uint8_t t3 = 0, t4 = 0;
-	uint16_t t1 = 0, t2 = 0, t5 = 0, t6 = 0;
+	uint8_t entries_left = 0, old_entry_phase = 0;
+	uint16_t t1 = 0, t2 = 0, player_text_x = 0, next_player_text_x = 0;
 
-	sub_022216();
+	name_entry_run_maggies();
 	t1 = io_read16(name_entry_time);
 	t2 = t1 + 1u;
 	a = (uint8_t)(t2 >> 8);
 	b = (uint8_t)t2;
 	io_write16(name_entry_time, ((uint32_t)a << 8) | b);
 	if ((uint16_t)(((uint32_t)a << 8) | b) == 0x700u)
-		name_entry_save(&x, &carry);
+		name_entry_save(&entry, &done);
 	else
 	{
 		if ((uint16_t)(((uint32_t)a << 8) | b) == 0x6C0u)
@@ -238,73 +240,79 @@ void sub_022199(uint16_t *p_x, uint32_t *p_carry)
 			command = 0xFD00u;
 			vector_queue_sound_always(command);
 		}
-		x = name_entry_records;
-		a = 0x80u;
+		entry = name_entry_records;
+		all_done = 0x80u;
 		b = 2u;
 		do
 		{
-			a &= mem_read8(x);
-			x += 4u;
-			t3 = b;
-			b = t3 - 1u;
-		} while (t3 != 1u);
-		if ((int8_t)a < 0)
+			all_done &= mem_read8(entry);
+			entry += 4u;
+			entries_left = b;
+			b = entries_left - 1u;
+		} while (entries_left != 1u);
+		if ((int8_t)all_done < 0)
 		{
 			io_write16(name_entry_time, 0u);
-			t4 = io_read8(name_entry_state);
-			io_write8(name_entry_state, t4 + 1u);
-			carry = 0u;
+			old_entry_phase = io_read8(name_entry_state);
+			io_write8(name_entry_state, old_entry_phase + 1u);
+			done = 0u;
 		}
 		else
 		{
-			x = name_entry_records;
-			scratch_f0(0) = 0u;
-			unk_48F8 = 0x98u;
-			unk_48FA = 0xD8u;
+			entry = name_entry_records;
+			entry_player = 0u;
+			sprite_text_x = 0x98u;
+			sprite_text_y = 0xD8u;
 			do
 			{
-				name_entry_player = name_entry_player_records[(int8_t)((uint8_t)((uint32_t)scratch_f0(0) << 1)) / 2];
-				t5 = unk_48F8;
-				stack = t5 >> 8;
-				stack_10002 = t5;
-				if ((int8_t)mem_read8(x) >= 0)
-					x = name_entry_edit_initials(x, name_entry_player);
-				t6 = (((uint32_t)stack << 8) | stack_10002) + 0x70u;
-				unk_48F8 = t6;
-				x += 4u;
-				scratch_f0(0)++;
-			} while (scratch_f0(0) != 2u);
-			carry = 0u;
+				name_entry_player = name_entry_player_records[(int8_t)((uint8_t)((uint32_t)entry_player << 1)) / 2];
+				player_text_x = sprite_text_x;
+				stack = player_text_x >> 8;
+				stack_10002 = player_text_x;
+				if ((int8_t)mem_read8(entry) >= 0)
+					entry = name_entry_edit_initials(entry, name_entry_player);
+				next_player_text_x = (((uint32_t)stack << 8) | stack_10002) + 0x70u;
+				sprite_text_x = next_player_text_x;
+				entry += 4u;
+				entry_player++;
+			} while (entry_player != 2u);
+			done = 0u;
 		}
 	}
-	*p_x = x;
-	*p_carry = carry;
+	*p_entry = entry;
+	*p_done = done;
 }
 
-uint16_t sub_022216(void)
+/* The name entry's seven Maggies (the objects from 4D40, 60 apart), which the typing and the last wait
+   run each frame: one past x 0180 goes back to 0030, then its step; the flag of a letter taken (386C)
+   cleared after them. The World program only brings them back to the left. */
+uint16_t name_entry_run_maggies(void)
 {
 	uint16_t object = 0;
-	uint8_t t2 = 0, t3 = 0;
-	uint16_t t1 = 0;
+	uint8_t maggies_left = 0, t1 = 0;
+	uint16_t maggie_x = 0;
 
 	object = OBJECT_ADDRESS(8);
 	scratch_f0(0) = 7u;
 	do
 	{
-		t1 = OBJECT(object)->x;
-		if ((int16_t)t1 >= 0x180)
+		maggie_x = OBJECT(object)->x;
+		if ((int16_t)maggie_x >= 0x180)
 			OBJECT(object)->x = 0x30u;
-		object = sub_02223B(object);
+		object = name_entry_maggie_steps(object);
 		object += 0x60u;
-		t2 = scratch_f0(0);
-		scratch_f0(0) = t2 - 1u;
-	} while (t2 != 1u);
-	t3 = io_read8(0x386Cu);
+		maggies_left = scratch_f0(0);
+		scratch_f0(0) = maggies_left - 1u;
+	} while (maggies_left != 1u);
+	t1 = io_read8(0x386Cu);
 	io_write8(0x386Cu, 0u);
 	return object;
 }
 
-uint16_t sub_02223B(uint16_t object)
+/* A Maggie's step by its field 01: walking until a letter is taken (then animation 88 of kind 11,
+   stopped), that animation to its end (sound 48 once for all, animation 89), that one to its end
+   (animation 87 for 40 frames), then walking again. */
+uint16_t name_entry_maggie_steps(uint16_t object)
 {
 	uint32_t carry = 0;
 	uint16_t x = 0;
@@ -329,10 +337,10 @@ uint16_t sub_02223B(uint16_t object)
 		name_entry_set_up(&x, &carry);
 		return x;
 	case -4:
-		sub_022199(&x, &carry);
+		name_entry_type_initials(&x, &carry);
 		return x;
 	case -2:
-		sub_0222A5(&x, &carry);
+		name_entry_linger(&x, &carry);
 		return x;
 	}
 	unreachable();
@@ -412,27 +420,16 @@ uint32_t sub_022291(uint16_t object, uint32_t carry)
 	return carry;
 }
 
-void sub_0222A5(uint16_t *p_x, uint32_t *p_done)
-{
-	uint32_t done = *p_done;
-	uint16_t x = 0;
-
-	x = sub_022216();
-	*p_x = x;
-	name_entry_linger(p_x, &done);
-	*p_done = done;
-}
-
 /* The name entry: everyone done, waits 256 frames before saving. */
 void name_entry_linger(uint16_t *p_x, uint32_t *p_done)
 {
-	uint16_t x = (uint16_t)*p_x;
 	uint32_t done = *p_done;
-	uint16_t command = 0, timer = 0;
-	uint16_t entry_time = 0;
+	uint16_t command = 0, timer = 0, x = 0;
+	uint16_t t1 = 0;
 
-	entry_time = io_read16(name_entry_time);
-	timer = entry_time + 1u;
+	x = name_entry_run_maggies();
+	t1 = io_read16(name_entry_time);
+	timer = t1 + 1u;
 	io_write16(name_entry_time, timer);
 	if (timer == 0x100u)
 		name_entry_save(&x, &done);

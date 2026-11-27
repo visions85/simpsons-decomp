@@ -559,28 +559,28 @@ uint16_t run_list_1_objects(uint16_t list_1_handlers)
 				list_1_handlers = krustyland_bear_update(object, state);
 				break;
 			case -86:
-				list_1_handlers = sub_034021(object, state);
+				list_1_handlers = item_stack_update(object, state);
 				break;
 			case -84:
-				list_1_handlers = sub_034024(object, state);
+				list_1_handlers = food_package_update(object, state);
 				break;
 			case -82:
-				list_1_handlers = sub_030054(object, state);
+				list_1_handlers = strongbox_update(object, state);
 				break;
 			case -80:
-				list_1_handlers = sub_034000(object, state);
+				list_1_handlers = dropped_pickup_update(object, state);
 				break;
 			case -78:
-				list_1_handlers = sub_034003(object, state);
+				list_1_handlers = item_box_update(object, state);
 				break;
 			case -76:
-				list_1_handlers = sub_02C030(object, list_1_handlers, carry);
+				list_1_handlers = bomb_update(object, list_1_handlers, carry);
 				break;
 			case -74:
-				list_1_handlers = sub_02E078(object, state);
+				list_1_handlers = food_thrower_update(object, state);
 				break;
 			case -72:
-				list_1_handlers = sub_02E075(object, state);
+				list_1_handlers = food_scatter_update(object, state);
 				break;
 			case -70:
 				list_1_handlers = moe_spawner_update(object, state);

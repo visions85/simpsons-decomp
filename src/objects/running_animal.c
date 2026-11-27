@@ -35,7 +35,7 @@ uint16_t running_animal_hit_steps(uint16_t object)
 		case 6:
 			break;
 		case -22:
-			sub_02D51E(object);
+			running_animal_vanish(object);
 			return step_handlers;
 		case -20:
 		case -18:
@@ -52,7 +52,7 @@ uint16_t running_animal_hit_steps(uint16_t object)
 			running_animal_picked_up(object);
 			return step_handlers;
 		case -8:
-			sub_02D6A6(object);
+			running_animal_throw(object);
 			return step_handlers;
 		case -6:
 			running_animal_hurt_enemies(object);
@@ -294,7 +294,9 @@ void running_animal_picked_up(uint16_t object)
 	OBJECT(object)->state = state - 1u;
 }
 
-void sub_02D6A6(uint16_t object)
+/* Thrown: over a floor too high for it, it becomes the puff (kind 04's animation 80, state FD); else
+   running_animal_thrown, the World program's. */
+void running_animal_throw(uint16_t object)
 {
 	uint32_t negative = 0;
 	uint8_t a = 0;

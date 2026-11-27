@@ -102,7 +102,7 @@ uint16_t bonus_2_intro_try(void)
 
 uint16_t sub_020AC1(void)
 {
-	sub_021275();
+	bonus_arrange_players();
 	return bonus_2_set_up();
 }
 
@@ -129,7 +129,7 @@ uint16_t bonus_2_set_up(void)
 	io_write16(bonus_2_state, 0x464u);
 	bonus_show_ready();
 	bonus_seconds = 0x10u;
-	sub_020E7E();
+	bonus_draw_sign();
 	bonus_draw_timer();
 	return bonus_2_show_portraits();
 }
@@ -256,7 +256,7 @@ uint16_t bonus_2_end(void)
 	io_write8(bonus_2_timer, bonus_2_frames_left - 1u);
 	if (bonus_2_frames_left != 1u)
 		return bonus_2_show_portraits();
-	sub_020A0F();
+	bonus_no_reward();
 	step_phase++;
 	step_subphase = (uint8_t)(d >> 8u);
 	step_countdown = (uint8_t)d;
@@ -271,7 +271,7 @@ uint16_t bonus_2_show_portraits(void)
 	bonus_draw_x = 0x78u;
 	bonus_draw_y = 0xA8u;
 	portrait_animation = 0x90u;
-	u = sub_0211CA();
+	u = bonus_show_player_portraits();
 	return u;
 }
 
@@ -747,7 +747,7 @@ uint16_t bonus_2_portrait_x(void)
 		return x;
 	}
 	d = (uint32_t)bonus_2_player_number << 8;
-	d = sub_0212D0(d);
+	d = bonus_place_x(d);
 	a = (uint8_t)(d >> 8);
 	b = (uint8_t)d;
 	x = 0x78u + (((uint32_t)a << 8) | b);
@@ -773,7 +773,9 @@ uint16_t bonus_2_place_meter(uint16_t player)
 	return meter_x;
 }
 
-uint16_t sub_020E7E(void)
+/* Prints the bonus games' sign, the big text at 7D6D of bank 10. The World program's two routines for it
+   do nothing. */
+uint16_t bonus_draw_sign(void)
 {
 	uint16_t colour = 0, text = 0;
 

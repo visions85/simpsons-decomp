@@ -3341,8 +3341,8 @@ comment coin_inserted Whether a coin went through the coin slot whose bit is in 
 078D1C  func  add_coin
 comment add_coin Counts a coin in the coin slot's record at U and gives the credits it is worth when enough coins are in: into the shared credits, or into the slot's own when each slot has its credits (the first credit of a slot may take more coins).
 # 079248 "LDA <$11; BNE" (the attract plays the demo's inputs instead)
-#? (World 079248: no match) 079248  func  read_controls
-#? (read_controls held back) comment read_controls Reads a player's controls from the port at U into its block at X, unless the attract runs.
+# (tools/port/japan_symbols.txt's line instead) 079248  func  read_controls
+comment read_controls Reads a player's controls from the port at U into its block at X, unless the attract runs.
 # 07924D "LDA ,X; STA #$01,X" (last frame's), 079252 "LDA ,U; COMA; STA ,X" (this frame's), "LDA #$01,X; ANDA ,X;
 # STA #$03,X" (held), "LDA #$01,X; COMA; ANDA ,X; STA #$02,X" (newly pressed)
 # (tools/port/japan_symbols.txt's line instead) 07924D  func  update_controls
@@ -3880,7 +3880,7 @@ param add_score d addition
 param high_score_rank d score
 param insert_high_score d place
 param check_skip d wait
-#? (read_controls held back) param read_controls u port
+param read_controls u port
 param update_controls u port
 param floor_at_offset d offsets
 # the hitter, read through field hit_by (07CC13 "LDU #$25,X"; 07DEEB "LDU #$25,X")
@@ -3991,7 +3991,7 @@ comment demo_play A frame of the attract's demo: the recorded inputs become the 
 comment attract_high_scores The attract's high score step, by mode_phase
 # 079D49 "LDD #$0000; LBSR $97B7" (the layers' clear queued), 079D56 background colour 0, 079D5F "LDD #$FFF0; STD <$BE;
 # STD <$CE", 079D68 "LDD #$0F01" (palette sets), 079D73 "LDA #$40; STA <$09"
-079D49  func  high_scores_start
+# (tools/port/japan_symbols.txt's line instead) 079D49  func  high_scores_start
 comment high_scores_start Starts the high score screen: queues the tile layers' clear, sets the background colour, the scroll and the palettes
 # 079D7C "LDA <$5D; BNE" (the clear not done yet), 079D81 "LDA #$02; STA <$75; CLR <$76; LBSR $C931" (map scene 02's
 # tile banks), 079D8E-079DB7 the K053251's colour bases (1FB9/1FBA, its registers 9 and 10: 3F 36, then 13 2C) around 079D9F/079DA6 "LBSR $C4A3"
@@ -4012,11 +4012,11 @@ comment high_scores_close Ends the high score screen: the background colour, the
 comment attract_warning The attract's export warning step, by mode_phase
 # 07A2D6 "BRA $A32E": the step's first phase goes straight to its end, over the phase that starts the warning
 # (079E07, which nothing reaches)
-#? (World 07A2D6: no match) 07A2D6  func  warning_skip
+#? (World 07A2D6: no place in the Japanese program, tools/port/japan_symbols.txt) 07A2D6  func  warning_skip
 #? (warning_skip held back) comment warning_skip Skips the export warning: the step ends at once and the attract starts over
 # 079E07 "LDD #$0F07" (palette sets), 079E1B "CLRD; LBSR $97B7" (the layers' clear queued), "INC <$02": the warning's
 # first phase, which warning_skip took the place of
-079E07  func  warning_start
+# (tools/port/japan_symbols.txt's line instead) 079E07  func  warning_start
 comment warning_start Unused: would start the export warning, with its palettes and the tile layers' clear
 # 079E23 "LDA <$5D; BNE", 079E28 "CLRA; CLRB; LBSR $9311" (game text 00, the logo's tiles), 079E2D "LDA #$80; LDB
 # #$0D" (text 0D "WARNING"), 079E34 "LDB #$0E" (text 0E "THIS GAME IS FOR USE ONLY IN ASIA..."), 079E3F "LDD #$6D6B"
@@ -4373,12 +4373,12 @@ comment stage_5_end_phase Stage 5's end, the players walking off (bank 12), whic
 07A8A4  func  step_stage_6
 comment step_stage_6 Step 11, stage 6 (Dreamland), by step_phase
 # 07ADF9 "LDX $6027"
-# (tools/port/japan_symbols.txt's line instead) 07ADDB  func  stage_6_setup
+# (tools/port/japan_symbols.txt's line instead) 07A8AD  func  stage_6_setup
 comment stage_6_setup Stage 6's setup: the gauges hidden, the screen and the scene's variables cleared, the sound stopped, its stage entry and the step's scene
-# (tools/port/japan_symbols.txt's line instead) 07AE0B  func  stage_6_title
+# (tools/port/japan_symbols.txt's line instead) 07A8CE  func  stage_6_title
 comment stage_6_title Stage 6's title card, run by bank 13
 # 07AE2B "LDD #$0F8B", 07AE44 "LDA #$8A; STA <$75", 07AE6E "LDA #$03; STA $1C80", bank 12's 6015
-# (tools/port/japan_symbols.txt's line instead) 07AE1A  func  stage_6_begin
+# (tools/port/japan_symbols.txt's line instead) 07A8DD  func  stage_6_begin
 comment stage_6_begin Stage 6's start: its palettes, scroll and music, map scene 8A on both layers, the K052109's 1C80 set to 3, bank 12's start, its spawns and objects, stage_players
 # 07A957 "LBSR $B5A9; BRA $AEDE" (bank 13's 6009)
 07A957  func  stage_6_opening
@@ -4429,11 +4429,11 @@ comment step_stage_7 Step 13, stage 7 (Channel 6), by step_phase
 comment stage_7_setup Stage 7's setup: the gauges hidden, the screen and the scene's variables cleared, the sound stopped, its stage entry and the step's scene
 07AB60  func  stage_7_title
 comment stage_7_title Stage 7's title card, run by bank 13
-# 07B0AC "LDD #$0000; LBSR $B632; LDD #$0000; LBSR $B64C", then into 07B0B8
-# (tools/port/japan_symbols.txt's line instead) 07B0AC  func  stage_7_begin
+# 07AB6F "LDD #$0000; LBSR $B632; LDD #$0000; LBSR $B64C", then into 07AB72
+# (tools/port/japan_symbols.txt's line instead) 07AB6F  func  stage_7_begin
 comment stage_7_begin Stage 7's start: the scroll, then the rest of it in stage_7_begin_scene
 # 07B0BD "LDD #$0F8D", 07B0C8 palette effect 29, 07B0E1 "LDA #$8C; STA <$75"
-# (tools/port/japan_symbols.txt's line instead) 07B0B8  func  stage_7_begin_scene
+# (tools/port/japan_symbols.txt's line instead) 07AB72  func  stage_7_begin_scene
 comment stage_7_begin_scene The rest of stage 7's start: its palettes and palette effect, music, map scene 8C on both layers, its spawns and objects, stage_players
 07ABDF  func  stage_7_opening
 comment stage_7_opening Stage 7's opening, its scene's routine
@@ -4696,10 +4696,10 @@ comment palette_job_brighten Palette job 5: a step of a fade to bright
 # #$E97F" (fade_ranges), 07BACB "LDY #$E97B; LDA <$F0; ASLA; JSR [A,Y]" each colour, 07BADE "LSRW #$05,U; INC #$07,U"
 07BA8E  func  palette_job_fade
 comment palette_job_fade A step of a fade: each colour of the step's palette range darkened or brightened by one when the job's mask names it; the job ends when its frames run out
-# job 6: 07BB23 "DEC #$02,U; BEQ", 07BAFD "LDA <$16; ANDA #$01" (every other frame the K053251's normal priorities,
+# job 6: 07BAF8 "DEC #$02,U; BEQ", 07BAFD "LDA <$16; ANDA #$01" (every other frame the K053251's normal priorities,
 # 07BB04 "LDA #$13; STA $1FB9; LDA #$2C; STA $1FBA", else the job's: 07BB12 "LDA #$03,U ... LDA #$04,U"); at the end
 # 07BB33-07BB3F 0C00-0DFF cleared, "CLR ,U"
-# (tools/port/japan_symbols.txt's line instead) 07BB23  func  palette_job_white_flash
+# (tools/port/japan_symbols.txt's line instead) 07BAF8  func  palette_job_white_flash
 comment palette_job_white_flash Palette job 6: the white flash every other frame for its frames, then the white palette bank cleared and the job freed
 # job 7: 07BB53 "CLR ,U", 07BB68 "LDA #$01,U; STA <$F1", 07BB75 "LDX #$E9BB" (palette_clears), 07BB83 "LEAY ,X; CLR
 # ,X+; BMOVE Y,X,U", 4 ranges
@@ -5787,7 +5787,7 @@ scoped object enemy 3D way_round u8
 # - The scene each scripted scene shows: the background scene (direct page 75) it sets: 82 stage 1 Downtown, 83 bonus 1,
 #   84 stage 2 Krustyland, 89 stage 5 the gorge, 8A stage 6 Dreamland, 8B bonus 2, 8C stage 7 Channel 6, 8D stage 8
 #   the power plant, 8E the ending (tools/extract_assets.py SCENE_NAMES), and the step code that calls each entry of
-#   bank 12 (07A14B stage 1's step, 07A3A5 stage 2's, 07A861 stage 5's, 07AE1A / 07A998 / 07A9C7 stage 6's, 07AB0B the
+#   bank 12 (07A14B stage 1's step, 07A3A5 stage 2's, 07A861 stage 5's, 07A8DD / 07A998 / 07A9C7 stage 6's, 07AB0B the
 #   bonus 2 step's, 07AC06 / 07AC54 stage 7's, 07ACD0 / 07AE7A stage 8's).
 # - The fixed program's routines these banks call, by what they do: 078180 (0792D1) and 078189 (0792E1) queue a sound
 #   command for the Z80 (4900 ring; 078189 not during the demo, direct page 11), 07819E (0792EB) queues it always;
@@ -6159,7 +6159,7 @@ comment bonus_results_read_places The bonuses' results: keeps the four players' 
 comment bonus_results_place_next The bonuses' results: finds the best result not placed yet and puts every player who has it in that place: its sign hops in and its box and text appear.
 # 021204: the 4F80 objects by field 2F: 0 set up (kind 0A + player animation F0, or kind 0E animation AE / C2 for
 # absent players) at F8 + 48n, FA; 3 counts 02 down
-021204  func  bonus_show_player_portraits
+# (tools/port/japan_symbols.txt's line instead) 021204  func  bonus_show_player_portraits
 comment bonus_show_player_portraits The bonuses: keeps the row of the players' portraits (an absent player's sign instead) at the given place.
 # 0212DC: field 42's wait, then the text at 43: 00 the end, '$' (24) moves the tile cursor (40) by the next word, '%' (25)
 # prints the number in A (021320), else a letter (- 30) at the cursor
@@ -6468,12 +6468,12 @@ comment stage_7_boss_helper_update Runs one of stage 7's boss' four helpers by i
 022029  file  game/name_entry    # (the name entry)
 022029  func  name_entry_set_up
 comment name_entry_set_up The name entry: ranks the players by score, draws each one who made the table a column with its face, place and score, starts its initials at the letter A, and sets Maggies walking along the bottom.
-# 022212 (state 1): "LDD $385E; ADDD #$0001" up to 0700 (at 06C0 "LDD #$FD00; LBSR $869E"), the Maggies wrapped back
+# 022199 (state 1): "LDD $385E; ADDD #$0001" up to 0700 (at 06C0 "LDD #$FD00; LBSR $869E"), the Maggies wrapped back
 # below 0580; each player still typing (bit 7 of 3842 + 4n clear) 022326
-#? (World 022212: no match) 022212  func  name_entry_type_initials
-#? (name_entry_type_initials held back) comment name_entry_type_initials The name entry: the players type their initials until all are done or the time (1792 frames) runs out, the sound stopped near the end.
-# 0222A8 (state 2): 0100 frames ("LDD #$FD00" at C0)
-0222A8  func  name_entry_linger
+# (tools/port/japan_symbols.txt's line instead) 022199  func  name_entry_type_initials
+comment name_entry_type_initials The name entry: the players type their initials until all are done or the time (1792 frames) runs out, the sound stopped near the end.
+# 0222A5 (state 2): 0100 frames ("LDD #$FD00" at C0)
+# (tools/port/japan_symbols.txt's line instead) 0222A5  func  name_entry_linger
 comment name_entry_linger The name entry: everyone done, waits 256 frames before saving.
 # 0222C5: for each place made (3860 + 2n), its initials and score into the table (0781A1)
 0222C5  func  name_entry_save
@@ -6765,7 +6765,7 @@ scoped object stage_7_boss_helper 29 distance u16
 # (each by 18E0 through its own stretch of the table at 7700, and the step waits while direct page 72 is set: 07B077
 # "LDA #$01; STA <$72" ... "LDA <$72; BNE"): stage 1's end (024000, 07A14B), stage 2's (024003, 07A3A5), stage 5's
 # (024006, 07A861), after bonus 2 (024009, 07AB0B), stage 7's two (02400C, 07AC06; 02400F, 07AC54), stage 8's end
-# (024012, 07AE7A), stage 6's dream wave (024015, 07AE1A), stage 8's start (024018, 07ACD0), stage 6's end (02401B,
+# (024012, 07AE7A), stage 6's dream wave (024015, 07A8DD), stage 8's start (024018, 07ACD0), stage 6's end (02401B,
 # 07A998; 02401E, 07A9C7)
 024000  file  scenes/stage_ends    # the bank's jump table, then the scripted scenes at the ends of stages 1, 2, 5 and 6 and after bonus 2
 # 024000 -> 024024 "LDX #$7700; LDA $18E0; JMP [A,X]" (stage1 only)
@@ -7089,7 +7089,7 @@ comment stage_8_end_take_maggie The scene after stage 8's last boss: the picked 
 # 0252D2: the animation done: all four played ("LDA <$85; CMPA #$0F"): "LDD #$3F09", "LDD #$3F0A"; Maggie (5520) off
 0252D2  func  stage_8_end_holding_maggie
 comment stage_8_end_holding_maggie The scene after stage 8's last boss: Maggie is in the player's arms (with two voices when all four played).
-025322  func  stage_8_end_taker_done
+# (tools/port/japan_symbols.txt's line instead) 025322  func  stage_8_end_taker_done
 comment stage_8_end_taker_done The scene after stage 8's last boss: the picked player has finished.
 # 025390: 140 frames (0253BA: "LDD #$4500" every 32 frames); then 07818C, <$72> clear
 025390  func  stage_8_end_finish
@@ -7524,17 +7524,17 @@ comment stage_2_title_picture_sound Stage 2's card, step 2: queues sound 0F00 at
 # #$28,X; ... ORA #$40; STA #$06,X", 026F1D "INC #$28,X; LDD #$0700; LBRA $8680"
 026EED  func  title_card_count_frames
 comment title_card_count_frames The cards' last step: sets the layers' priorities and counts the frames in the 4DA0 object's field 28 in its field 28: past 40 sets its field 06 bit 6, at A0 queues sound 0700.
-# 026F1E ... 026F31 "LDX #$7D60" (7D60 6E76 6F3A 6ED4)
-# (tools/port/japan_symbols.txt's line instead) 026F1E  func  stage_2_title_card
+# 026F27 ... 026F31 "LDX #$7D60" (7D60 6E76 6F3A 6ED4)
+# (tools/port/japan_symbols.txt's line instead) 026F27  func  stage_2_title_card
 comment stage_2_title_card Stage 2's title card for C0 frames, or until a player presses a button after 40: runs its step.
 # 026F4E "LDU #$7DAD; CLRA; LBSR $85A5", 026F55 "LDA #$01; LBSR $719A"
 026F43  func  stage_2_title_show
 comment stage_2_title_show Stage 2's card, step 1: sets up the card's screen, prints "STAGE 2 / KRUSTYLAND" and puts in its picture and the card's object of kind 0F (4DA0).
 # 026F70 "LDX #$7D66" (7D66 6F79 6F83 6EB4)
-# (tools/port/japan_symbols.txt's line instead) 026F5D  func  stage_3_title_card
+# (tools/port/japan_symbols.txt's line instead) 026F66  func  stage_3_title_card
 comment stage_3_title_card Stage 3's title card for C0 frames, or until a player presses a button after 40: runs its step.
-# 026F79 "LBSR $6E76; LDD #$0020; STD <$C5"
-# (tools/port/japan_symbols.txt's line instead) 026F79  func  stage_3_title_ready_screen
+# 026F82 "LBSR $6E76; LDD #$0020; STD <$C5"
+# (tools/port/japan_symbols.txt's line instead) 026F82  func  stage_3_title_ready_screen
 comment stage_3_title_ready_screen Stage 3's card, step 0: readies the screen with layer A's y scroll at 20.
 # 026F97 "LDA #$86; STA <$75; LDA #$01; STA <$76; LBSR $86B0", 026FA4 "CLRA; LDB #$2C; LBSR $86AD", 026FAA "LDU #$7DC4",
 # 026FB1 "LDA #$02; LBSR $719A"
@@ -9032,7 +9032,7 @@ comment goon_bomb_explosion_end Gone at the explosion's end.
 # ======== bank 15 ========
 
 # the jump vectors at the bank's start, each a type's handler: one file for the bank's dispatch entries
-02A000  file  objects/bank_entries    # each object bank's jump table: the handlers the object lists' dispatchers and the enemies' actions reach
+# (tools/port/japan_symbols.txt's line instead) 02A000  file  objects/bank_entries
 
 # ---- the fat goons' handlers (list 0, kind 81 fat_goon; behaviours by their enemy_behaviour's actions) ----
 # list 0 type FB (s5, s6): step 0 sub_02A110 (behaviour 02B65A: close range actions 38 38 0C 38, the grab), 2-5 the
@@ -9752,7 +9752,7 @@ comment police_car_driving_off Drives away, taking hits.
 
 # ======== bank 16 ========
 
-02C000  file  objects/bank_entries    # (bank 16's entries)
+# (tools/port/japan_symbols.txt's line instead) 02C000  file  objects/bank_entries
 # list 1 type 11 (s0 at x 00E8, 01C8, 0538, 0670): steps sub_02CE41, sub_02CE65; "if (t1 >= 0x1F0u) @flags = 0u"
 02C000  func  solid_scenery_update
 comment solid_scenery_update Runs a piece of stage 1's scenery that no one can walk into, gone once off screen.
@@ -10143,7 +10143,7 @@ comment pick_random_player Picks a player object in play, starting from a random
 02CAD4  func  charging_scenery_wait_target
 comment charging_scenery_wait_target Once on screen with a player at the right angle, charges up and left, letting out one or two goons with hats.
 # "if (t1 < 0x40u) { @flags = 0u; ... }", "flags ^ 0x40u", hit power 02 / 14 in turn, sub_078674
-02CC34  func  charging_scenery_charge
+02CB13  func  charging_scenery_charge
 comment charging_scenery_charge Charges, hurting the players and the enemies in turn, until it leaves at the top.
 
 # ---- the obstacles that raise the floor (list 1 type 00) ----
@@ -10454,7 +10454,7 @@ comment woman_in_apron_device_reset After 32 frames, starts its reset animation.
 036345  func  woman_in_apron_device_reset_end
 comment woman_in_apron_device_reset_end When the reset ends, waits 64 frames.
 # "if (t1 == 1u) @unk_02 = 1u"
-02D8C1  func  woman_in_apron_device_rest
+036354  func  woman_in_apron_device_rest
 comment woman_in_apron_device_rest After its rest, waits for the next hit.
 # list 1 type 08's step 0: "u = object_setup_02DFD9_ADDRESS" (kind 87), "@unk_3E ... = x + camera - 0x30",
 # "y = child_object_02DFD1_ADDRESS" (list 1 type 26, its device), "@unk_40 = u", "@unk_0C = 0x18Eu", "@unk_0F = 0xFF00u"
@@ -10483,7 +10483,7 @@ comment woman_in_apron_come_back Steps back out from behind the device.
 comment woman_in_apron_back Back in front of the device: wanders again.
 
 # ---- the kind 95 character (list 1 type 09) ----
-#? (World 02D9C6: no match) 02D9C6  file  objects/rabbit    # the kind 95 character of stage 2
+# (tools/port/japan_symbols.txt's line instead) 02D9C6  file  objects/rabbit    # the kind 95 character of stage 2
 # step -3: "d = 0x6300u; @unk_0F = 0xFE00u; @unk_05 = 0x81u; @unk_02 = 0xFDu"
 # (tools/port/japan_symbols.txt's line instead) 02D9C6  func  rabbit_beaten
 comment rabbit_beaten Beaten: cries out (sound 6300) and runs off to the left.
@@ -10508,7 +10508,7 @@ comment rabbit_stand Does nothing while it stands.
 
 # ======== bank 17 ========
 
-02E000  file  objects/bank_entries    # (bank 17's entries)
+# (tools/port/japan_symbols.txt's line instead) 02E000  file  objects/bank_entries
 # list 1 type 25 (s0): steps sub_02E07B, sub_02E0AA (looping_scenery_moves)
 02E000  func  looping_scenery_update
 comment looping_scenery_update Runs stage 1's scenery that moves across the screen and comes round again.
@@ -10688,8 +10688,8 @@ comment item_start Sets up the item its spawn's state picks.
 02E24A  func  item_lie
 comment item_lie Does nothing while the item lies.
 # step 3: "@flags = 0u"
-#? (World 02E20A: no place in the Japanese program, tools/port/japan_symbols.txt) 02E20A  func  item_taken
-#? (item_taken held back) comment item_taken Taken: the item goes away.
+# (tools/port/japan_symbols.txt's line instead) 02E2C6  func  item_taken
+comment item_taken Taken: the item goes away.
 # list 2 type 0E's step 0: "u = object_setup_02FA96_ADDRESS" (kind 09 food), "FOOD_MOVE(food_moves_ADDRESS + ...)",
 # a random x speed's low byte, "@unk_3C = 3u", away from field 2A's object
 02E314  func  food_jump_out_start
@@ -11532,7 +11532,7 @@ local unused_homer_object_wait_near 02F8F6 u target object
 
 # the bank's jump table (030000-030053, "LBRA" each): the handlers by type and by action; each type's handler is the
 # step switch itself (the LBRA's target runs into it)
-030000  file  objects/bank_entries    # (bank 18's entries)
+# (tools/port/japan_symbols.txt's line instead) 030000  file  objects/bank_entries
 
 # 4F80 type 22 (F387/F2EC: bank 18, 6000 -> 7541): setup 7F74 = 8C00 (kind 8C), spawned only in scene 5 (stage 4,
 # 4F80:22 state 00); table 7F64: 759C setup, 75B3 pose; FD/FE/FF by field 28
@@ -12293,7 +12293,7 @@ comment woman_in_green_carrier_done When that animation ends, sends the carrier 
 
 # ======== bank 19 ========
 
-032000  file  objects/bank_entries    # (bank 19's entries)
+# (tools/port/japan_symbols.txt's line instead) 032000  file  objects/bank_entries
 # 4F80 type 30 (F387/F2EC: bank 19, 6000 -> 6B1A "LDU #$7BD6"): setup 7BE2 = 8F00 (robot), scene 9 (stage 7,
 # 4F80:30); its behaviour 033ACC (actions 25, 23, 28, 24, 39); after the step, 032B29-032B4B: in step 2, state 3,
 # animations 87 and 80 "LDD #$2700; LBRA $8680"
@@ -13062,7 +13062,7 @@ comment flying_saxophone_shot_remove Frees the shot's slot when its burst ends.
 # 6242 6C83); its death ends the stage (034DBE "LDA #$01; STA <$7D; INC <$04"). Its other objects: a chain of kind D1
 # balls (types FE/FF) it puts out (034BAA "LDY #$78BC; LBSR $862C": 4F80 type FF), the balls it spits (4D40 type 20:
 # 034945 "LDY #$788C; LBRA $862F"), their trail (5280 EA), its shadow (5280 E3: 034439 "LDY #$7812")
-#? (World 034000: no match) 034000  file  objects/bank_entries    # (bank 1A's entries)
+# (tools/port/japan_symbols.txt's line instead) 034000  file  objects/bank_entries    # (bank 1A's entries)
 # 5640 type 02 (F581/F577: bank 1A, 6006 -> 6021 "RTS")
 034006  func  empty_stage_event_02
 comment empty_stage_event_02 The handler of the stage events' type 02: does nothing.
@@ -14102,7 +14102,7 @@ comment player_team_start_fall Starts the team's fall (state 34) with its fallin
 param player_team_start_fall u player object.player
 # state 34: 038558 like 038510, "LBSR $7B38; BLE" (landed), "SUBD #$0040 ... #$0080" (falls faster, to FD00), 038584
 # both on the floor, "TST #$04,U; BEQ $65BF" (Marge leading: 0385A7 "ASRDI #$01; NEGD", a bounce while it is big)
-038558  func  player_team_fall
+# (tools/port/japan_symbols.txt's line instead) 038558  func  player_team_fall
 comment player_team_fall A team falling: lands both on the floor, back to moving together; a team Marge leads bounces first.
 param player_team_fall u player object.player
 # state 2B (set at 0385E9 after 0385E2 "LDA #$0A; LBSR $7C2F": the weapon thrown as the second sprite, kind 40,
@@ -14160,9 +14160,9 @@ param player_start_throw u player object.player
 comment player_start_swing_6 Starts swinging weapon 6, with its sound (6A).
 param player_start_swing_6 u player object.player
 # kind 7: 038807 "LDA #$3C; STA #$31,U", "TFR B,A; ADDA #$04; ADDB #$B0", "LDY #$0813" (its hit), "LBRA $6985"
-038807  func  player_start_swing
-comment player_start_swing Starts swinging its weapon (6 or 7): the state and animation by its kind, hit 0813.
-param player_start_swing u player object.player
+#? (World 038822: no place in the Japanese program, tools/port/japan_symbols.txt) 038822  func  player_start_swing
+#? (player_start_swing held back) comment player_start_swing Starts swinging its weapon (6 or 7): the state and animation by its kind, hit 0813.
+#? (player_start_swing held back) param player_start_swing u player object.player
 # kind 8: 038834 "TST #$60,U; LBNE" (the second sprite free), "LDB #$3C; STB #$31,U", "LDD #$08B4" (state 08,
 # animation B4)
 038834  func  player_start_throw_weapon_8
@@ -14293,7 +14293,7 @@ comment player_attack_move Runs an attack move, on the floor or as a jump attack
 param player_attack_move u player object.player
 # 038B71 "TST #$4E,U", "TST #$2A,U" (spark), "LEAX #$1E,X; CMPX #$16,U" (30 above the floor), "LDA <$16; ANDA #$07"
 # (every 8 frames) "LDX #$42,U; STX #$1C,U", 038BAD "SUBD #$53,U" (its gravity), landed: "STA #$06,U; CLR #$4E,U"
-038B71  func  player_jump_attack
+# (tools/port/japan_symbols.txt's line instead) 038B71  func  player_jump_attack
 comment player_jump_attack A jump attack: falls with its gravity, hitting every 8 frames while 30 above the floor, until it lands.
 param player_jump_attack u player object.player
 # 038BC7 "TST #$2A,U" (spark), "LDA #$06,U; ANDA #$02" (the hit frame) "LDX #$42,U; STX #$1C,U", 038BE3
@@ -15134,7 +15134,7 @@ param stage_8_boss_defeat_blast x boss
 comment stage_8_boss_defeat_wait Lies beaten until its timer runs out, then sends sound FD and goes on.
 param stage_8_boss_defeat_wait x boss
 # state 1C: 03A77A "LBSR $61DE; BCC" (blinked out), "CLR <$A7; CLR <$A8", "LDA #$01; STA <$7D", "INC <$04"
-03A77A  func  stage_8_boss_vanish
+# (tools/port/japan_symbols.txt's line instead) 03A77A  func  stage_8_boss_vanish
 comment stage_8_boss_vanish Blinks out; then frees the scroll, says a boss is beaten (direct page 7D) and moves the step on (07ADD2 then plays the story before the robot).
 param stage_8_boss_vanish x boss
 
@@ -15572,9 +15572,9 @@ param burns_robot_start_lob x robot
 comment burns_robot_stop Stops: no x, y or height speed.
 param burns_robot_stop x self
 # 03B509 "ASRA; RORB" twice on 0F and 14
-#? (World 03B509: no match) 03B509  func  burns_robot_slow_down
-#? (burns_robot_slow_down held back) comment burns_robot_slow_down Slows to a quarter of its x and y speeds.
-#? (burns_robot_slow_down held back) param burns_robot_slow_down x robot
+# (tools/port/japan_symbols.txt's line instead) 03B509  func  burns_robot_slow_down
+comment burns_robot_slow_down Slows to a quarter of its x and y speeds.
+param burns_robot_slow_down x robot
 # 03B54A (symbols.txt: struct part, object_1d_parts) "LDY #$7D21; LEAY A,Y", bit 7 of A turned (09 = 40, x offset
 # negated)
 03B54A  func  burns_robot_place_part
@@ -15892,10 +15892,10 @@ local burns_robot_place_part 03B55F y setup part
 03E042  file  scenes/story_scenes    # (the story scenes)
 03E05A  file  scenes/story_actor    # the story actor and its script's operations
 03EC50  file  players/second_sprite    # the second sprite's states
-040003  file  players/gauges    # the top line: scores, lives, health gauges, credits, CONTINUE?, GAME OVER
+# (tools/port/japan_symbols.txt's line instead) 040003  file  players/gauges
 040012  file  stages/rank    # the game's rank (direct page 61) and the HURRY UP's timer
 040021  file  attract/intro    # the attract's opening and the family's profiles
-#? (World 040946: no match) 040946  file  players/gauges    # (the gauges' drawing)
+# (tools/port/japan_symbols.txt's line instead) 040946  file  players/gauges    # (the gauges' drawing)
 040D98  file  stages/rank    # (the rank's terms)
 05E000  file  system/eeprom    # the EEPROM's test and reset
 05E009  file  test_mode/menu    # the test mode's page runner
@@ -16426,7 +16426,7 @@ comment stage_3_boss_knocked Knocked away; walks on landing, or lies beaten
 03D4E9  func  stage_3_boss_down
 comment stage_3_boss_down Lies beaten, then blinks out
 # state 20 (03D4E9 "LBSR $62B5"): with its partner gone, sound 6000, 1852's 2A, "STA <$7D", "INC <$04"
-03D4E9  func  stage_3_boss_defeated
+# (tools/port/japan_symbols.txt's line instead) 03D4E9  func  stage_3_boss_defeated
 comment stage_3_boss_defeated Blinks out; the last of the two marks the bosses beaten and moves the stage on
 # 03D52C "LBSR $6021": animation 80 (alone) or 8B (carrying) state 10 (hex) wait 28
 03D52C  func  stage_3_boss_taunt
@@ -16755,8 +16755,8 @@ comment story_actor_wait_or_presses Operation 24: waits, its player's presses sh
 03E7B3  func  story_actor_stop
 comment story_actor_stop Operation 25: stops it (speeds and accelerations cleared)
 # 03E67C "LBRA $6273"
-#? (World 03E67C: no match) 03E67C  func  story_actor_continue
-#? (story_actor_continue held back) comment story_actor_continue Goes on to the next operation
+# (tools/port/japan_symbols.txt's line instead) 03E67C  func  story_actor_continue
+comment story_actor_continue Goes on to the next operation
 # 03E7D2: its children (43-58) run (605A), the players too while 184E is set (5640's), then the screen's limits
 03E7D2  func  story_actor_finish_frame
 comment story_actor_finish_frame Runs its children (and the players during a story), and removes it off the screen
@@ -16773,8 +16773,8 @@ comment story_random_player A random player present (in X), or the first present
 # 03E960 "LDA #$04; STA <$F0; LDX #$4A40"
 03E960  func  story_first_player
 comment story_first_player Marge's object in X and a count of four
-# 03E98B "LEAX #$00C0,X; DEC <$F0"
-03E98B  func  story_next_player
+# 03E969 "LEAX #$00C0,X; DEC <$F0"
+03E969  func  story_next_player
 comment story_next_player The next player's object, counting down
 
 # ---- a player's second sprite (its partner object at +60; its state field 90 = the partner's 30; 03EC50 "LDX #$7E5B")
@@ -16854,8 +16854,8 @@ comment game_over_draw Draws GAME OVER
 04000F  func  gauges_count_delays
 comment gauges_count_delays Counts down each player's health gauge's step delay
 # 040946 "LDD [#$12,X]; LDX #$14,X; LBSR $86A7"
-#? (World 040946: no match) 040946  func  gauge_print_score
-#? (gauge_print_score held back) comment gauge_print_score Prints a player's score in its quarter
+# (tools/port/japan_symbols.txt's line instead) 040946  func  gauge_print_score
+comment gauge_print_score Prints a player's score in its quarter
 # 04098B by "LDA [#$16,X]" (status): 2 lives, health gauge and picture 0; 3 the continue's count; 4 picture 4; 1 and 5
 # picture 5; else 3
 04098B  func  gauge_draw_player
@@ -17207,7 +17207,7 @@ comment test_options_page The 8 COIN/GAME OPTIONS page, by its step
 05E2AF  func  test_print_plural
 comment test_print_plural Prints an S unless the count was 1
 # 05E2BB "LDY #$5A59", "LDY #$7A5D" (coin_setting_coin_digits), "LDY #$7A6F" (coin_setting_credit_digits), COIN, CREDIT
-05E2BB  func  test_print_coinage
+# (tools/port/japan_symbols.txt's line instead) 05E2BB  func  test_print_coinage
 comment test_print_coinage Prints the coin setting as n COIN(S) n CREDIT(S), the continue's with the extra coins
 # 05E319: coinage at 219F and 21DF, players (5A5D), difficulty (5A5C, words from 7935), attract sound (5A5E), flip
 # (5A5F), output (5A61), page 8
@@ -17424,9 +17424,9 @@ comment portrait_run Runs a portrait by its step
 05EFA1  func  portrait_start
 comment portrait_start Sets the portrait and its shadow up from its record
 # 05EF1B "LDA #$11,U; ANDA <$5B"
-#? (World 05EF1B: no match) 05EF1B  func  portrait_wait_join
+#? (World 05EF1B: no place in the Japanese program, tools/port/japan_symbols.txt) 05EF1B  func  portrait_wait_join
 #? (portrait_wait_join held back) comment portrait_wait_join Waits for its player to join
-#? (World 05EF2C: no match) 05EF2C  func  portrait_wait
+#? (World 05EF2C: no place in the Japanese program, tools/port/japan_symbols.txt) 05EF2C  func  portrait_wait
 #? (portrait_wait held back) comment portrait_wait Waits 20 frames after its player joins
 # 05F042 frames 11-16 every 3 frames; at 16 the shadow on, palette set (0C), palette effect (0D), sound (0F)
 05F042  func  portrait_come_alive
@@ -17754,11 +17754,11 @@ local draw_tile_picture 07C182 u places tile_picture_entry
 # 026E45 "LDX #$7D5A", 026E4C "JMP [A,X]" (index LDA <$77): stage_1_title_sound stage_1_title_show title_card_count_frames; the scenarios jump to 3 of its 3; without its length the analysis reads 11 before it (its neighbours' entries) (was loaded_table_027D5A)
 027D5E  data  stage_1_title_card_steps
 # 026F31 "LDX #$7D60", 026F38 "JMP [A,X]" (index LDA <$77): title_card_ready_screen stage_2_title_show stage_2_title_picture_sound; the scenarios jump to 3 of its 3; without its length the analysis reads 2 before it (its neighbours' entries) (was loaded_table_027D60)
-#? (World 027D60: no match) 027D60  data  stage_2_title_card_steps
+# (tools/port/japan_symbols.txt's line instead) 027D60  data  stage_2_title_card_steps
 # 026F70 "LDX #$7D66", 026F77 "JMP [A,X]" (index LDA <$77): stage_3_title_ready_screen stage_3_title_show stage_3_title_picture_sound; the scenarios jump to 3 of its 3; without its length the analysis reads 2 before it (its neighbours' entries) (was loaded_table_027D66)
-#? (World 027D66: no match) 027D66  data  stage_3_title_card_steps
+# (tools/port/japan_symbols.txt's line instead) 027D66  data  stage_3_title_card_steps
 # 026FCC "LDX #$7D6C", 026FD3 "JMP [A,X]" (index LDA <$77): title_card_ready_screen stage_4_title_show stage_4_title_picture_sound; the scenarios jump to 3 of its 3; without its length the analysis reads 2 before it (its neighbours' entries) (was loaded_table_027D6C)
-#? (World 027D6C: no match) 027D6C  data  stage_4_title_card_steps
+# (tools/port/japan_symbols.txt's line instead) 027D6C  data  stage_4_title_card_steps
 # 02700B "LDX #$7D72", 027012 "JMP [A,X]" (index LDA <$77): stage_5_title_ready_screen stage_5_title_show title_card_count_frames; the scenarios jump to 3 of its 3; without its length the analysis reads 2 before it (its neighbours' entries) (was loaded_table_027D72)
 027D76  data  stage_5_title_card_steps
 # 02706C "LDX #$7D78", 027073 "JMP [A,X]" (index LDA <$77): stage_6_title_sound stage_6_title_show title_card_count_frames; the scenarios jump to 3 of its 3; without its length the analysis reads 2 before it (its neighbours' entries) (was loaded_table_027D78)
@@ -17910,7 +17910,7 @@ local draw_tile_picture 07C182 u places tile_picture_entry
 # 02C168 "LDU #$7BB2", 02C16F "JSR [B,U]" (index LDB #$02,X): heavy_obstacle_start heavy_obstacle_idle heavy_obstacle_hit_steps heavy_obstacle_hit_steps; the scenarios jump to 0 of its 4; no length: the bytes right before it (described_02DBAE) are its entries for negative states, which the analysis reads (was loaded_table_02DBB2)
 02DBA2  data  heavy_obstacle_states
 # 02C191 "LDU #$7BBA", 02C1DA "JSR [B,U]" (index B: its state, as the object lists' dispatchers pass it: 07C7D5 "LDD #$01,X"): throwable_start timed_throwable_wait timed_throwable_idle throwable_pick_up timed_throwable_throw throwable_hurt_enemies throwable_rebound timed_throwable_fall timed_throwable_smash_end; the scenarios jump to 4 of its 9; without its length the analysis reads 3 before it (its neighbours' entries) (was loaded_table_02DBBA)
-#? (World 02DBBA: no match) 02DBBA  data  timed_throwable_states
+# (tools/port/japan_symbols.txt's line instead) 02DBBA  data  timed_throwable_states
 # 02C1F1 "LDU #$7BCC", 02C1F8 "JMP [A,U]" (index LDA #$28,X): obstacle_smash obstacle_smash_end; the scenarios jump to 0 of its 2; without its length the analysis reads 8 before it (its neighbours' entries) (was loaded_table_02DBCC)
 02DBBC  data  heavy_obstacle_hit_actions
 # 02C28E "LDU #$7BD0", 02C292 "JMP [B,U]" (index B: its state, as the object lists' dispatchers pass it: 07C7D5 "LDD #$01,X"): moes_street_scenery_riser_start moes_street_scenery_riser_wait_boss moes_street_scenery_riser_rise_slowly moes_street_scenery_riser_rise_faster moes_street_scenery_riser_stop moes_street_scenery_riser_idle; the scenarios jump to 6 of its 6; without its length the analysis reads 1 before it (its neighbours' entries) (was loaded_table_02DBD0)
@@ -18265,7 +18265,7 @@ local draw_tile_picture 07C182 u places tile_picture_entry
 # 0212D6 "LDY #$7DF1; ... LDU #$0008; BMOVE Y,X,U; LEAX #$38,X" in bonus_results_draw_box: the box's tiles, 8 a row, 4
 # rows for a player in the game (30 31..34 / 40 41..44 / 40..44 / 50 62..54), then 3 narrower rows; its last 6 bytes
 # (7315 737C 73CA) are wrestler_states' entries -3 to -1 (was indexed_table_021DF1)
-#? (World 021DF1: no match) 021DF1  data  bonus_result_box_tiles
+# (tools/port/japan_symbols.txt's line instead) 021DF1  data  bonus_result_box_tiles
 
 # ---- stage 5's scroll (bank 13) ----
 # 026164 "LDU #$7948; LDA <$AB; ASLA; ..." in stage_5_scroll: 8 records of 4 bytes by stage_scroll_step, the camera x
@@ -18745,7 +18745,7 @@ local draw_tile_picture 07C182 u places tile_picture_entry
 # 02C250 "LDY #$7AD0" in timed_throwable_throw: a hit box (4 words into fields 1C, 1F, 21, 23) that 07CE34 takes in Y; record hit_box 0811 0808 0800 0008 (was hit_box_02DAD0)
 02DAC0  data  timed_throwable_throw_box
 # 02C1C3 "LDY #$7AD8", 02C21A "LDY #$7AD8" in obstacle_smash, timed_throwable_fall: a hit box (4 words into fields 1C, 1F, 21, 23) that 07CE34 takes in Y; record hit_box 0805 0808 0800 0008 (was hit_box_02DAD8)
-#? (World 02DAD8: no match) 02DAD8  data  obstacle_smash_box
+# (tools/port/japan_symbols.txt's line instead) 02DAD8  data  obstacle_smash_box
 # 02C965 "LDY #$7B10" in platform_scenery_launch: a hit box (4 words into fields 1C, 1F, 21, 23) that 07CE34 takes in Y; record hit_box 1413 2010 1020 0010 (was hit_box_02DB10)
 02DB00  data  platform_scenery_launch_box
 # 02D6E9 "LDY #$7B20" in running_animal_thrown: a hit box (4 words into fields 1C, 1F, 21, 23) that 07CE34 takes in Y; record hit_box 0813 0410 1000 0008 (was hit_box_02DB20)
@@ -19291,10 +19291,10 @@ comment unused_dreamland_boss_chain_no_op Unused: does nothing.
 # ---- bank 1C: the players ----
 # player_state_handlers' entries 64 and 65 (039DD1 = 629A, 039DD3 = 62AF: player states 40 and 41), which the analysis
 # missed (it reads at most 64 entries of a table without a length) (was unreached_03829A)
-#? (World 03829A: no match) 03829A  func  player_next_state_at_animation_end
+#? (World 03829A: no place in the Japanese program, tools/port/japan_symbols.txt) 03829A  func  player_next_state_at_animation_end
 #? (player_next_state_at_animation_end held back) comment player_next_state_at_animation_end Player state 40: when its animation ends, the next state with bit 2 of its flags off; then takes its touches.
 # (was unreached_0382AF)
-#? (World 0382AF: no match) 0382AF  func  player_land_at_animation_end
+#? (World 0382AF: no place in the Japanese program, tools/port/japan_symbols.txt) 0382AF  func  player_land_at_animation_end
 #? (player_land_at_animation_end held back) comment player_land_at_animation_end Player state 41: lands the player when its animation ends; until then takes its touches.
 # 039CC7: queues the sound in D with the player's kind (field 04) added to its high byte (was unused_039C56)
 039CC7  func  unused_player_play_character_sound
@@ -19935,9 +19935,9 @@ scoped global name_entry_set_up 48F8 sprite_text_x u16
 scoped global name_entry_set_up 48FA sprite_text_y u16
 scoped global name_entry_set_up 48FC entry_player_record u16
 scoped global name_entry_set_up 48FE entry_score u16
-#? (name_entry_type_initials held back) scoped global name_entry_type_initials 48F0 entry_player u8
-#? (name_entry_type_initials held back) scoped global name_entry_type_initials 48F8 sprite_text_x u16
-#? (name_entry_type_initials held back) scoped global name_entry_type_initials 48FA sprite_text_y u16
+scoped global name_entry_type_initials 48F0 entry_player u8
+scoped global name_entry_type_initials 48F8 sprite_text_x u16
+scoped global name_entry_type_initials 48FA sprite_text_y u16
 # a player's initials: its record (0223BD "STU <$FC", 0223D4 "LDU <$FC; LDB #$18,U"), the letters left to draw, the one
 # being typed pulsing when it is the last (0223CD "STA <$F1", 0223E7 "LDA <$F1; CMPA #$01", 02242A "DEC <$F1"), their
 # place (022421 "LDD <$F8; ADDD #$0010; STD <$F8")
@@ -24636,14 +24636,14 @@ local name_entry_set_up 022134,022143 x initials
 #? (World 02210B 02213A 02215E 022184 02219C: no match) local name_entry_set_up 022085,0220C5,0220DD,0220F8,02210B,02213A,02215E,022184,02219C u sprite
 # 022111 "LDY <$FC" (name_entry_player, saved at 02207C "STY <$FC"), 022114 "LDD #$14,Y" (its place_x)
 #? (World 022111: no match) local name_entry_set_up 022111 y name_entry_player name_entry_player
-# 022212 "LDD $385E; ADDD #$0001; STD $385E; CMPD #$0700": the name entry's timer
+# 022199 "LDD $385E; ADDD #$0001; STD $385E; CMPD #$0700": the name entry's timer
 #? (World 022216 022230: no match) local name_entry_type_initials 022216,022230 a timer_high
 #? (World 022216 022230: no match) local name_entry_type_initials 022216,022230 b timer_low
 local name_entry_linger 0222AC d timer
 # 0221BB "LDX #$3842; LDA #$80; LDB #$04; ANDA ,X; LEAX #$04,X; DECB": whether every entry is done (bit 7)
-#? (name_entry_type_initials held back) local name_entry_type_initials 0221BE,0221C2 a all_done
+local name_entry_type_initials 0221BE,0221C2 a all_done
 #? (World 02225A: no match) local name_entry_type_initials 02225A,022261 b count
-#? (name_entry_type_initials held back) local name_entry_type_initials 0221BB,0221C4,0221CD,0221F1,0221FC x entry
+local name_entry_type_initials 0221BB,0221C4,0221CD,0221F1,0221FC x entry
 # 0222C5 "LDX #$3860", 0222DC "LDA ,X" (a player of the ranking), 0222F7 "LEAX #$02,X"
 local name_entry_save 0222C5,0222F7 x ranked
 #? (World 0222DC: no match) local name_entry_save 0222DC a player
@@ -24834,8 +24834,8 @@ param story_actor_wait_or_presses y script
 local story_actor_wait_or_presses 03E7A8 y script
 param story_actor_stop x object object
 param story_actor_stop y script
-#? (story_actor_continue held back) param story_actor_continue x object object
-#? (story_actor_continue held back) param story_actor_continue y script
+param story_actor_continue x object object
+param story_actor_continue y script
 param story_actor_finish_frame x object object
 param story_actor_finish_frame y script
 param story_actor_remove x object object
@@ -24853,10 +24853,10 @@ local story_actor_face_object 03E639,03E647 a attributes
 local story_actor_face_object 03E63F u target_x
 local story_actor_random_player_faces 03E5FA,03E608 a attributes
 local story_actor_random_player_faces 03E600 u target_x
-# 03E960 "LDA #$04; STA <$F0; LDX #$4A40" (the first player's object), 03E98B "LEAX #$00C0,X; DEC <$F0" (the next)
+# 03E960 "LDA #$04; STA <$F0; LDX #$4A40" (the first player's object), 03E969 "LEAX #$00C0,X; DEC <$F0" (the next)
 local story_first_player 03E965 x player object
 param story_next_player x player object
-local story_next_player 03E98B x player object
+local story_next_player 03E969 x player object
 # the players' objects these walk (03E520 "LBSR $67F3", 03E54A "LBSR $67FC"), and the actor back (03E54F "PULLS X")
 local story_actor_line_up_players 03E520,03E54A x player object
 local story_actor_line_up_players 03E54F x object object
@@ -26455,7 +26455,7 @@ scoped palette_job fade 05 ranges_left u16
 # 07BA91 "CMPA #$10" then 07BA9E "CLR #$07,U")
 scoped palette_job fade 07 range u8
 # kind 6, a white flash (request_white_flash 07B8D8 "LDD <$E8; STD #$01,U": the request's A, the layers that flash,
-# and B, its frames; palette_job_white_flash 07BB23 "DEC #$02,U; BEQ")
+# and B, its frames; palette_job_white_flash 07BAF8 "DEC #$02,U; BEQ")
 scoped palette_job flash 01 flash_layers u8
 scoped palette_job flash 02 frames_left u8
 # the K053251's registers 9 and 10 while the flash shows, every other frame (07B8DE "LDD <$EA; STD #$03,U" from the
@@ -27571,7 +27571,7 @@ local add_coin 078D43 t3 given_already
 local add_coin 078D5E t7 new_slot_credits
 # update_controls / read_controls: X the player's controls (the IRQ's 078C39 "LDX #$4840" ...)
 param update_controls x controls player_input
-#? (read_controls held back) param read_controls x controls player_input
+param read_controls x controls player_input
 # last frame's controls, taken with this frame's for the held ones (079257 "LDA #$01,X; ANDA ,X; STA #$03,X") and
 # against them for the newly pressed ones (07925F "LDA #$01,X; COMA; ANDA ,X; STA #$02,X")
 #? (World 079257: no match) local update_controls 079257 t3 last_controls
@@ -27828,11 +27828,11 @@ local palette_job_fade 07BABD t3 range_index
 local palette_job_fade 07BAC4 t1 range_record
 local palette_job_fade 07BAD1 a fade_direction
 local palette_job_fade 07BAD7 t2 colours_left_was
-# palette_job_white_flash: the job (U); its frames (07BB23 "DEC #$02,U; BEQ"); every other frame the K053251's values
+# palette_job_white_flash: the job (U); its frames (07BAF8 "DEC #$02,U; BEQ"); every other frame the K053251's values
 # for the flash (07BB12 "LDA #$03,U; STA $1FB9", 07BB19 "LDA #$04,U; STA $1FBA"); at the end the white bank cleared
 # to black (07BB33 "LDX #$0C00; LDY #$0100; CLRD", 07BB3A "STD ,X++", 07BB3C "LEAY #$-01,Y")
 param palette_job_white_flash u palette_job palette_job.flash
-local palette_job_white_flash 07BB23 t3 flash_frames_was
+local palette_job_white_flash 07BAF8 t3 flash_frames_was
 local palette_job_white_flash 07BB12 t3 flash_k053251_9
 local palette_job_white_flash 07BB19 t3 flash_k053251_10
 local palette_job_white_flash 07BB39 a black_high
@@ -28990,10 +28990,10 @@ local platform_scenery_press 02C93D t1 players_counted
 local platform_scenery_press 02C942 t7 pressed_z
 # pick_random_player: the tries before the count (02CAD1 "DBJNZ")
 local pick_random_player 02CAD1 t1 tries_before
-# charging_scenery_wait_target: its x (02CAD4 "LDD #$0C,X; CMPD #$0128"); charging_scenery_charge: its y (02CC34 "LDD
+# charging_scenery_wait_target: its x (02CAD4 "LDD #$0C,X; CMPD #$0128"); charging_scenery_charge: its y (02CB13 "LDD
 # #$11,X; CMPD #$0040")
 local charging_scenery_wait_target 02CAD4 t5 scenery_x
-local charging_scenery_charge 02CC34 t5 scenery_y
+local charging_scenery_charge 02CB13 t5 scenery_y
 # solid_scenery_start: raised 4C (02CFEF "LDD #$16,X; ADDD #$004C; STD #$16,X")
 local solid_scenery_start 02CFF2 t2 raised_z
 # rising_scenery_start: what clearing 187F reads, the second's cue to rise (0336D8 "CLR $187F"; rising_scenery_rise
@@ -31986,19 +31986,19 @@ local name_entry_set_up 022181 t2 next_maggie_offset
 local name_entry_set_up 02218A t2 maggies_left
 # 022194 "INC $3840": the name entry's phase before it moves on
 local name_entry_set_up 022194 t1 old_entry_phase
-#? (name_entry_type_initials held back) local name_entry_type_initials 022210 t1 old_entry_phase
-# 022212 "LDD $385E; ADDD #$0001; STD $385E" (the name entry's frames: 0700 its end), 0222A8 likewise
-#? (World 022212: no match) local name_entry_type_initials 022212 t3 entry_time
+local name_entry_type_initials 022210 t1 old_entry_phase
+# 022199 "LDD $385E; ADDD #$0001; STD $385E" (the name entry's frames: 0700 its end), 0222A5 likewise
+local name_entry_type_initials 022199 t3 entry_time
 #? (World 022216: no match) local name_entry_type_initials 022216 t2 new_entry_time
-local name_entry_linger 0222A8 t3 entry_time
+local name_entry_linger 0222A5 t3 entry_time
 # 02221E "LDD #$0C,X; CMPD #$0180" (each Maggie's x: back to 30 past 180), 022231 "DEC <$F0"
-#? (name_entry_type_initials held back) local name_entry_type_initials 02221E t5 maggie_x
-#? (name_entry_type_initials held back) local name_entry_type_initials 022231 t2 maggies_left
+local name_entry_type_initials 02221E t5 maggie_x
+local name_entry_type_initials 022231 t2 maggies_left
 # 02225A "LDB #$04", 0221C7 "DECB" (the 4 entries)
-#? (name_entry_type_initials held back) local name_entry_type_initials 0221C7 t1 entries_left
+local name_entry_type_initials 0221C7 t1 entries_left
 # 0221E8 "LDD <$F8; PUSHS D", 0221F6 "ADDD #$0048; STD <$F8": the x of the player's initials, and the next player's
-#? (name_entry_type_initials held back) local name_entry_type_initials 0221E8 t4 player_text_x
-#? (name_entry_type_initials held back) local name_entry_type_initials 0221F6 t2 next_player_text_x
+local name_entry_type_initials 0221E8 t4 player_text_x
+local name_entry_type_initials 0221F6 t2 next_player_text_x
 # 0222D4 "LDA #$01,X; BMI" (the player's place in name_entry_rank_players' list, FF none), 0222F1 "LDA #$01,X; LBSR
 # $86A1" (vector_insert_high_score's place)
 #? (World 0222D4: no match) local name_entry_save 0222D4 t3 ranked_place
@@ -33534,8 +33534,8 @@ local title_card_put_picture 0271C1 t4 placement_x
 # each player's entry, 4 bytes from here (its place, bit 7 when done; its sprites): 02203A "LDU #$3842", 022073/
 # 0221BB/0221CD "LDX #$3842; ... LEAX #$04,X" (high_scores.c's "entry = 0x3842u")
 3842  io  name_entry_records  u8
-# the name entry's frames: 022190 "STD $385E" (0000, name_entry_set_up), 022212 "LDD $385E; ADDD #$0001; STD $385E;
-# CMPD #$0700" (time up; 06C0 the sound stopped), 02220C (0000 again), 0222A8/0222AF (name_entry_linger, up to 0100)
+# the name entry's frames: 022190 "STD $385E" (0000, name_entry_set_up), 022199 "LDD $385E; ADDD #$0001; STD $385E;
+# CMPD #$0700" (time up; 06C0 the sound stopped), 02220C (0000 again), 0222A5/0222AF (name_entry_linger, up to 0100)
 385E  io  name_entry_time  u16
 # the players ranked best first, 2 bytes each (the player, its place): 02231D-022336 name_entry_rank_players "CLR $3860;
 # LDA #$01; STA $3862 ..." then sorted (022307 "LDU #$3860"), 022037/0222C5 "LDX #$3860" (each in turn). 3862, 3864 and
@@ -34648,10 +34648,10 @@ flag stage_7_boss_update cy state_top_bit
 # 0222C5 (name_entry_save) "... LBSR $86A1 (vector_insert_high_score) ... DEC ,S; BNE; COMA; PULLS A,PC": carry 1, the
 # players who made the table put into it: the name entry is done
 flag name_entry_save cy done
-# 022212 "LDD $385E; ADDD #$0001; STD $385E; CMPD #$0700; LBEQ $62CD" (time up: name_entry_save, carry 1), else
+# 022199 "LDD $385E; ADDD #$0001; STD $385E; CMPD #$0700; LBEQ $62CD" (time up: name_entry_save, carry 1), else
 # 022209/022214 "CLRA; RTS" (carry 0: still typing, or all done and on to name_entry_linger)
-#? (name_entry_type_initials held back) flag name_entry_type_initials cy done
-# 0222A8 "LDD $385E; ADDD #$0001; STD $385E; CMPD #$0100; BEQ $62CD" (after 256 frames name_entry_save, carry 1),
+flag name_entry_type_initials cy done
+# 0222A5 "LDD $385E; ADDD #$0001; STD $385E; CMPD #$0100; BEQ $62CD" (after 256 frames name_entry_save, carry 1),
 # else 0222C3 "CLRA; RTS" (carry 0)
 flag name_entry_linger cy done
 # name_entry's carry only comes from its states (tail calls by name_entry_state): name_entry_type_initials,
@@ -34672,7 +34672,7 @@ flag scene_put_placement cy shifted_bit
 # done: scenes/scene_objects.c
 
 # ---- scenes/story_actor.c ----
-# 03E98B "LEAX #$00C0,X; DEC <$F0; RTS": the next player's object and the count of players left (story_players_left)
+# 03E969 "LEAX #$00C0,X; DEC <$F0; RTS": the next player's object and the count of players left (story_players_left)
 # down by one; the zero flag of the DEC is 1 when none is left. Its callers loop "do { ... story_next_player(&player,
 # &zero); } while (zero == 0u);" (story_random_player, story_actor_line_up_players...)
 flag story_next_player z none_left
@@ -34810,7 +34810,7 @@ local game_start_draw_portraits 05EDF9,05EE01,05EE0D,05EE15 s2 tile_high
 local game_start_draw_portraits 05EDF9,05EE01,05EE0D,05EE15 s1 tile_low
 
 # ---- src/scenes/high_scores.c ----
-# name_entry_type_initials 022228 "PUSHS D" (the name entry's timer, 022212 "LDD $385E", over the sound at 02222D,
+# name_entry_type_initials 022228 "PUSHS D" (the name entry's timer, 022199 "LDD $385E", over the sound at 02222D,
 # 022230 "PULLS D") and 0221EB "PUSHS D" (the text's x, 0221E8 "LDD <$F8", over name_entry_edit_initials, 0221F4
 # "PULLS D; ADDD #$0048"): a word kept over a call; s10001 (the C's `stack`) its high byte, s10002 its low byte
 #? (World 022228: no match) local name_entry_type_initials 022228,022285 s10001 kept_word_high
@@ -36336,7 +36336,6 @@ comment bonus_draw_timer Draws the bonuses' timer: its two bytes (seconds and hu
 026F82  func  stage_3_title_ready_screen
 # objects
 033749  func  rabbit_beaten
-# drop item_taken
 038525  func  player_team_jump
 # the test mode's I/O page is always the same one (no row of start buttons to leave out)
 05E180  func  test_io_check_open
@@ -36388,6 +36387,231 @@ comment enemy_knocked_far_back_start Starts it: thrown back at speed 4, then as 
 # cursor's character (4A38, 4A39), 1F of its controls block (4A30, 4A33), 21 and 22 two bytes (01 00, 08 03), 23 the
 # address of the other seat's cursor, 25 of the character it took (49F4, 49F5). They are no fields of struct player
 # here: the structure is the ROM's record, 1B bytes for all four, and the C reads them as PLAYER(player + 0x1B)
+
+# ---- the bonus games, the Japanese program's own ----
+# (the World routine is this one from its start; the match put its name on the part a BSR makes a routine of, 021204)
+0211CA  func  bonus_show_player_portraits
+021204  func  bonus_show_portrait
+comment bonus_show_portrait Keeps one portrait of the bonuses' row: the object Y at the place and with the look it is given.
+021275  func  bonus_arrange_players
+comment bonus_arrange_players Sets where each of the four characters stands in the bonus games, at 1847-184A: the first seat's character first, the second seat's next, the characters no one plays after them; and at 184B-184E the character at each place.
+0212D2  func  bonus_place_times
+comment bonus_place_times The place of character A (1847) times B.
+0212D0  func  bonus_place_x
+comment bonus_place_x The place of character A times 48: how far along the row it stands.
+0213BE  func  bonus_add_score
+comment bonus_add_score Adds the BCD points in D to the score of the seat whose character the bonus object is (character_seats; in step 3 by the object's own number).
+020E7E  func  bonus_draw_sign
+comment bonus_draw_sign Prints the bonus games' sign, the big text at 7D6D of bank 10. The World program's two routines for it do nothing.
+0207CA  func  bonus_1_show_part
+comment bonus_1_show_part Shows the object Y with the kind and animation that bonus 1's table at 7C00 gives for A.
+0207E3  func  bonus_1_place_part
+comment bonus_1_place_part Places the object that bonus 1's table at 7CA0 names for A, at the x and z of its record and y B0.
+# ---- the stages' title cards ----
+026E5B  func  refill_players_life
+comment refill_players_life Gives each character in the game its whole life again (28), at a stage's title card.
+# ---- PLAYER SELECT's page (bank 2F) ----
+05EF6D  func  player_select_show_cursor
+comment player_select_show_cursor Shows a seat's cursor object under the portrait of the character it is on (the x by character from 7E6F), unless the seat has none.
+# ---- the gauges (bank 20) ----
+04095C  func  gauge_print_score
+040BB4  func  gauge_print_seat_count
+comment gauge_print_seat_count Prints the BCD byte in A as two digits at the tile RAM's U, a blank for a leading 0, or two blanks when B is FF: a seat's count on PLAYER SELECT.
+# ---- the controls ----
+078D6A  func  read_controls
+
+# ======== the Japanese program's own objects: list 1's types D5 to DC, which the World program does not have ========
+# (07F3EA's entries before the World program's last negative type, DD: bank and handler by type as for the others.
+# What they are is read from their code and tables; what they look like, from their kinds: 05 obstacles, 09 food)
+# ---- type D8 (bank 1A): a pickup thrown out, which becomes the pickup itself when it lands ----
+034000  func  dropped_pickup_update
+comment dropped_pickup_update Type D8, a pickup thrown out of something broken: by its field 30 (the table at 7F34: kind and animation, the type it becomes, attributes) a food (kind 09, type 27 once down), the broom, the hammer or the slingshot (type FC), a bomb (type DA) or a throwable (type 2D); it goes up and lands.
+0354BD  func  dropped_pickup_start
+comment dropped_pickup_start Sets it up from its record: the look, the type to become, a z speed of 6 and a random time.
+035520  func  dropped_pickup_land
+comment dropped_pickup_land Falls; once down, sound 20 and it is the object of the type its record gave, from that type's first state.
+# ---- type D9 (bank 1A): a thing that breaks when hit and throws a pickup out ----
+034003  func  item_box_update
+comment item_box_update Type D9, a container: stands until a hit breaks it, then throws out the pickup its field 30 names (a type D8 object).
+035547  func  item_box_start
+035567  func  item_box_wait
+035572  func  item_box_hit_steps
+03557B  func  item_box_break
+comment item_box_break Broken: its broken look (kind 12's animation 98, or the puff of kind 04), sound 1C, and the pickup put in as its child with its own field 30.
+0355AB  func  item_box_vanish
+# ---- type D5 (bank 1A): a container of containers ----
+034021  func  item_stack_update
+comment item_stack_update Type D5: when hit, breaks into what its field 30 says, two food packages (type D6) to its sides, two more, or one pickup thrown out (type D8), with sound 1C.
+0355C1  func  item_stack_start
+0355D4  func  item_stack_wait
+0355D5  func  item_stack_break
+0355DE  func  item_stack_break_in_two
+0355EC  func  item_stack_break_in_two_more
+0355FA  func  item_stack_throw_pickup
+# ---- type D6 (bank 1A): a package that opens into a food ----
+034024  func  food_package_update
+comment food_package_update Type D6: shown, and when its animation ends it is a food (kind 09, the animation its field 30 picks at 7FFC) that falls as a thrown-out pickup does and becomes type 27.
+035629  func  food_package_start
+03563D  func  food_package_open
+035671  func  food_package_done
+035616  func  food_package_hit_steps
+03561F  func  food_package_hit_sound
+# ---- type DA (bank 16): the bomb ----
+02C030  func  bomb_update
+comment bomb_update Type DA (kind 05; a stage's list puts it in, or a thrown-out pickup becomes it): a thing to pick up and throw that goes off where it lands, by the looks of its code a bomb. Its states are the obstacle's by number (lie, picked up, thrown, fly).
+02CB50  func  bomb_start
+02CB69  func  bomb_steps
+02CB72  func  bomb_bounce
+comment bomb_bounce Once landed (state FE): falls and slides for 20 frames more, turning back where the floor ahead is too high; then stops.
+02CB98  func  bomb_explode
+comment bomb_explode Goes off: the white flash requested, sound 4C, the explosion's look and its first hit box.
+02CBD4  func  bomb_blast
+02CBE5  func  bomb_blast_end
+# ---- type DC (bank 17): a food thrown out with no one to throw it ----
+02E075  func  food_scatter_update
+comment food_scatter_update Type DC: a food that jumps out as food_jump_out's does, but to a side and at a speed picked at random, not away from a target; it bounces, lies a while and vanishes.
+02E255  func  food_scatter_start
+02E2C6  func  food_scatter_bounce
+02E3D1  func  food_scatter_puff
+02CBEF  func  bomb_lie
+02CBF0  func  bomb_pick_up
+02CBF9  func  bomb_throw
+comment bomb_throw Thrown: over a floor too high for it, it stops and goes off where it is; else it flies on at half its speed.
+02CC1F  func  bomb_fly
+comment bomb_fly Falls; on landing, sound 52 and its steps (state FE).
+02CC34  func  bomb_toss
+comment bomb_toss State 6: sent up (z speed 6) and half a pixel a frame the way the object in its field 40 faces, then flies.
+# (the body rule had put the World program's charging_scenery_charge on bomb_toss: the obstacle's update, which follows
+# it in the World program, follows the bomb here)
+# ---- type DB (bank 17): the thing that throws type DC's food out ----
+02E078  func  food_thrower_update
+comment food_thrower_update Type DB (kind 05, the unused obstacle's setup): every 16 frames, while a place is free, puts in a type DC food with field 30 at random 0 or 1, with sound 1C. No stage's list has it.
+02E1BD  func  food_thrower_start
+02E1CC  func  food_thrower_throw
+# ---- type D7 (bank 18): an obstacle that takes hits and lets a pickup out ----
+030054  func  strongbox_update
+comment strongbox_update Type D7 (kind 05; once, in spawn list 6): an obstacle that raises the floor under it as the World program's does (its own copies of obstacle_raise_floor and obstacle_restore_floor), shakes when hit and, its field 3D used up, flies off and breaks, a type D8 pickup thrown out. The name is for what it does.
+0316FE  func  strongbox_remove
+031702  func  strongbox_start
+comment strongbox_start Sets it up (40 in its fields 28, 3D and 5B) and, once left of 0160 on screen, raises the floor under it by 4.
+031731  func  strongbox_raise_floor
+0317CF  func  strongbox_restore_floor
+031847  func  strongbox_stand
+031830  func  strongbox_shake_steps
+031812  func  strongbox_hit
+comment strongbox_hit With field 3D used up, animation B7 and it flies off; else back to shaking, the floor under it given back.
+03185A  func  strongbox_burst
+comment strongbox_burst Sent up and back, its hit box out, and the pickup (a type D8 object) put in.
+03187E  func  strongbox_fall
+031897  func  strongbox_end
+
+# ======== the name entry (bank 11) ========
+# its states by 3840 are three here (7510): set up, the initials typed, the last wait, which goes on to save
+022199  func  name_entry_type_initials
+0222A5  func  name_entry_linger
+022216  func  name_entry_run_maggies
+comment name_entry_run_maggies The name entry's seven Maggies (the objects from 4D40, 60 apart), which the typing and the last wait run each frame: one past x 0180 goes back to 0030, then its step; the flag of a letter taken (386C) cleared after them. The World program only brings them back to the left.
+02223B  func  name_entry_maggie_steps
+comment name_entry_maggie_steps A Maggie's step by its field 01: walking until a letter is taken (then animation 88 of kind 11, stopped), that animation to its end (sound 48 once for all, animation 89), that one to its end (animation 87 for 40 frames), then walking again.
+
+# ======== the rest of the Japanese program's own routines, and World routines placed by reading ========
+# ---- files the match left without a start ----
+033749  file  objects/rabbit    # the kind 95 character of stage 2 (in bank 19 here)
+034000  file  objects/bank_entries    # (bank 1A's entries)
+0354BD  file  objects/item_boxes    # the Japanese program's containers and the pickups thrown out of them (types D5, D6, D8, D9)
+02CB50  file  objects/bomb    # the Japanese program's bomb (type DA)
+0316FE  file  objects/strongbox    # the Japanese program's obstacle that takes hits and lets a pickup out (type D7)
+04095C  file  players/gauges    # (the gauges' drawing)
+# ---- the bonus games ----
+020A0F  func  bonus_no_reward
+comment bonus_no_reward Where the bonuses' ends call the World program's bonus_reward_winners (20 health to each player in first place): nothing here.
+# ---- stage 7's boss (bank 11) ----
+022CE9  func  stage_7_boss_charge_wind_up
+comment stage_7_boss_charge_wind_up The charge's first step here (stage_7_boss_charge_actions has three): sound 76 every 64 frames and the boss's second look for the frames in its field 29, before it charges.
+# ---- stage 8's end (bank 12) ----
+0252F4  func  stage_8_end_taker_done
+025322  func  stage_8_end_late_run_done
+0252F5  func  stage_8_end_late_run_steps
+comment stage_8_end_late_run_steps A sixth state of stage_8_end_run_family_states: by field 28, waits the frames in field 2A and runs right at 0140, waits those in field 2B and stops with the animation in field 2C, then nothing.
+0252FE  func  stage_8_end_late_run_wait
+02530D  func  stage_8_end_late_run_stop
+# ---- the cemetery's umbrella goon (bank 14) ----
+0295EC  func  cemetery_umbrella_goon_descend
+comment cemetery_umbrella_goon_descend Floats down (cemetery_umbrella_goon_float_down, which says here when it is down); once down, animation A2 and the next state.
+# ---- the obstacles (bank 16) ----
+02C143  func  cemetery_obstacle_stand
+comment cemetery_obstacle_stand A state more of the cemetery's obstacle: in scene 4 it waits for the boss as the World program's does; in any other it is taken away once left of 0040.
+02C212  func  obstacle_smash_blast
+comment obstacle_smash_blast The smash's second step here (it is kind 9E's animation 87, the bomb's explosion): at the animation's mark its hit box (7AD0), hurting the enemies it touches.
+02C614  func  carried_obstacle_open_steps
+comment carried_obstacle_open_steps An eighth state of the carried obstacle: by field 28, stops with animation 80 and puts a food in (type 27, the child record at 7C9B), then obstacle_break_end.
+02D51E  func  running_animal_vanish
+comment running_animal_vanish State FD: taken away when its animation (the puff) ends.
+02D6A6  func  running_animal_throw
+comment running_animal_throw Thrown: over a floor too high for it, it becomes the puff (kind 04's animation 80, state FD); else running_animal_thrown, the World program's.
+# ---- the items (bank 17) ----
+02E24B  func  item_taken
+# ---- Mr. Burns's robot (bank 1D) ----
+03B39B  func  burns_robot_go_stop
+comment burns_robot_go_stop A long jump to burns_robot_stop (the World program's routines branch to it).
+03B53D  func  burns_robot_slow_down
+# ---- the stories and the ending (bank 1F) ----
+03E971  func  story_print_count
+comment story_print_count Prints the BCD byte in A as two digits ending at the tile RAM's U in colour B, no digit for a leading 0: the ending's count of the life left.
+03E98B  func  story_add_points
+comment story_add_points Adds the BCD points in D to the score of the record at X (its field 04): the ending gives a point for each two of a character's life left, every fourth frame.
+# ---- the gauges (bank 20) ----
+040015  func  vector_gauges_byte_to_bcd
+040CA9  func  gauge_draw_picture_mapped
+comment gauge_draw_picture_mapped gauge_draw_picture, the colour's index taken through the table in the record at X's field 13, by the byte its field 11 points at.
+040CC9  func  gauge_draw_picture_plain
+comment gauge_draw_picture_plain gauge_draw_picture with no colour and in the first place.
+# ---- the test mode (bank 2F) ----
+05E2B8  func  test_print_coinage
+05E2BB  func  test_print_coinage_at
+comment test_print_coinage_at test_print_coinage for the setting at Y (the second coin mechanism's).
+05E3BC  func  test_coin_2_setting_page
+comment test_coin_2_setting_page The COIN SETTING page of the second coin mechanism: a 2 after its title and the setting at 5A5A.
+05EA18  func  eeprom_delay_watchdog
+comment eeprom_delay_watchdog Reads the watchdog's port, then eeprom_delay.
+# ---- PLAYER SELECT's portraits (bank 2F): the World program's wait for their players to join; here they start
+# animated, and come alive when their character is taken ----
+# drop portrait_wait_join
+# drop portrait_wait
+05EFEF  func  portrait_animate
+comment portrait_animate Runs the portrait's animation by its field 02: its first frames, then the idle animation now and then.
+05EFF8  func  portrait_first_frames
+comment portrait_first_frames A frame every other frame up to 16, then the shadow shown and the idle animation's turn.
+05F039  func  portrait_live
+comment portrait_live A portrait after its start, by its field 31: animated (0, and FF once it has come alive), or coming alive (1: its character was taken).
+# ---- the fixed program ----
+078F46  func  print_bcd_digits
+comment print_bcd_digits print_bcd_byte's routine, which the Japanese program also calls directly.
+07BB23  func  palette_clear_and_flash
+comment palette_clear_and_flash The white flash's end, which reset_for_game calls too: the palette RAM's first 100 colours cleared and the flash's registers set (1FB9, 1FBA).
+# ---- tables the match left without a place ----
+# the title cards' steps: stages 2 and 4 fill the players' life first (refill_players_life, then the ready screen)
+027D64  data  stage_2_title_card_steps  record=2 count=3 code=0
+027D6A  data  stage_3_title_card_steps  record=2 count=3 code=0
+027D70  data  stage_4_title_card_steps  record=2 count=3 code=0
+02DBAA  data  timed_throwable_states
+021DE0  data  bonus_result_box_tiles
+# the smash's hit box, another here: 0815 2010 2000 0000 (a hit of kind 15, the Japanese program's own)
+02DAD0  data  obstacle_smash_box
+# ---- World routines whose first line changed: the match put each on the routine before it, with its body ----
+038562  func  player_team_fall
+038B7E  func  player_jump_attack
+03A793  func  stage_8_boss_vanish
+03D4F6  func  stage_3_boss_defeated
+079D52  func  high_scores_start
+079E10  func  warning_start
+03E7CF  func  story_actor_continue
+# (player_start_swing_6 goes on into the swing here, with no entry of its own for it; the attract's warning has no
+# step to skip it; the two routines before player_team_move are gone)
+# drop player_start_swing
+# drop warning_skip
+# drop player_next_state_at_animation_end
+# drop player_land_at_animation_end
 
 # ======== lengths of tables of code, worked out by tools/port_world.py ========
 023602  data  code_table_023602  record=2 count=8 code=0    # (World 023683: 8 entries, none before it)

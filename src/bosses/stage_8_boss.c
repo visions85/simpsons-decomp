@@ -102,12 +102,12 @@ uint16_t stage_8_boss_run(uint16_t boss, uint16_t enemy_handlers)
 		return stage_8_boss_defeat_blast(boss, enemy_handlers);
 	case 54:
 		leftover_y = states;
-		stage_8_boss_vanish(boss);
+		stage_8_boss_defeat_wait(boss);
 		return enemy_handlers;
 	case 56:
 		leftover_y = states;
 		countdown_value = random_or_vitality;
-		sub_03A793(boss, countdown_value);
+		stage_8_boss_vanish(boss, countdown_value);
 		return enemy_handlers;
 	case 58:
 		return stage_8_boss_attack_wind_up(boss, enemy_handlers);
@@ -1625,9 +1625,8 @@ uint16_t stage_8_boss_defeat_blast(uint16_t boss, uint16_t enemy_handlers)
 	return u;
 }
 
-/* Blinks out; then frees the scroll, says a boss is beaten (direct page 7D) and moves the step on
-   (07ADD2 then plays the story before the robot). */
-void stage_8_boss_vanish(uint16_t boss)
+/* Lies beaten until its timer runs out, then sends sound FD and goes on. */
+void stage_8_boss_defeat_wait(uint16_t boss)
 {
 	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
@@ -1645,7 +1644,9 @@ void stage_8_boss_vanish(uint16_t boss)
 	stage_8_boss_next_state(boss);
 }
 
-void sub_03A793(uint16_t boss, uint16_t countdown_value)
+/* Blinks out; then frees the scroll, says a boss is beaten (direct page 7D) and moves the step on
+   (07ADD2 then plays the story before the robot). */
+void stage_8_boss_vanish(uint16_t boss, uint16_t countdown_value)
 {
 	uint32_t gone = 0;
 	uint32_t step_subphase_halfword = 0;

@@ -319,7 +319,7 @@ void stage_8_end_run_family(uint16_t *p_object, uint16_t *p_steps)
 					steps = stage_8_end_slow_extra(object);
 					break;
 				case 10:
-					steps = sub_0252F5(object);
+					steps = stage_8_end_late_run_steps(object);
 					break;
 				case 12:
 				case 20:
@@ -357,16 +357,16 @@ void stage_8_end_run_family(uint16_t *p_object, uint16_t *p_steps)
 					stage_8_end_holding_maggie(object);
 					break;
 				case 42:
-					sub_0252F4();
+					stage_8_end_taker_done();
 					break;
 				case 44:
-					sub_0252FE(object);
+					stage_8_end_late_run_wait(object);
 					break;
 				case 46:
-					sub_02530D(object);
+					stage_8_end_late_run_stop(object);
 					break;
 				case 48:
-					stage_8_end_taker_done();
+					stage_8_end_late_run_done();
 					break;
 				}
 			}

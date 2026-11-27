@@ -34,13 +34,13 @@ uint16_t game_start_portraits(uint16_t u)
 		break;
 	case 8:
 	case 18:
-		u = sub_05EFEF(subphase_steps, u);
+		u = portrait_animate(subphase_steps, u);
 		break;
 	case 10:
-		u = sub_05F039(subphase_steps, u);
+		u = portrait_live(subphase_steps, u);
 		break;
 	case 12:
-		sub_05EFF8(subphase_steps);
+		portrait_first_frames(subphase_steps);
 		break;
 	case 14:
 		portrait_blink_now_and_then(subphase_steps);
@@ -68,7 +68,7 @@ uint16_t game_start_join_players(void)
 	do
 	{
 		x = game_start_join_players_table[(int8_t)((uint8_t)((uint32_t)stack << 1)) / 2];
-		sub_05EF6D(x);
+		player_select_show_cursor(x);
 		stack = stack + 1u;
 	} while (stack != 2u);
 	object = OBJECT_ADDRESS(14);
@@ -127,7 +127,9 @@ uint16_t game_start_run_portraits(void)
 	return test_player;
 }
 
-void sub_05EF6D(uint16_t x)
+/* Shows a seat's cursor object under the portrait of the character it is on (the x by character from
+   7E6F), unless the seat has none. */
+void player_select_show_cursor(uint16_t x)
 {
 	uint16_t u = 0;
 	uint16_t t1 = 0, t2 = 0, t3 = 0, t4 = 0;
@@ -158,11 +160,11 @@ uint16_t portrait_run(uint16_t object, uint16_t test_player)
 		return test_player;
 	case 2:
 	case 12:
-		return sub_05EFEF(object, test_player);
+		return portrait_animate(object, test_player);
 	case 4:
-		return sub_05F039(object, test_player);
+		return portrait_live(object, test_player);
 	case 6:
-		sub_05EFF8(object);
+		portrait_first_frames(object);
 		return test_player;
 	case 8:
 		portrait_blink_now_and_then(object);
@@ -203,7 +205,8 @@ void portrait_start(uint16_t object, uint16_t u)
 	OBJECT(object)->state = 0u;
 }
 
-uint16_t sub_05EFEF(uint16_t object, uint16_t u)
+/* Runs the portrait's animation by its field 02: its first frames, then the idle animation now and then. */
+uint16_t portrait_animate(uint16_t object, uint16_t u)
 {
 	uint8_t state = 0;
 
@@ -213,7 +216,7 @@ uint16_t sub_05EFEF(uint16_t object, uint16_t u)
 		switch ((int8_t)(uint8_t)((uint32_t)state << 1))
 		{
 		case 0:
-			sub_05EFF8(object);
+			portrait_first_frames(object);
 			return u;
 		case 2:
 			portrait_blink_now_and_then(object);
@@ -227,27 +230,28 @@ uint16_t sub_05EFEF(uint16_t object, uint16_t u)
 		case 8:
 			break;
 		case -2:
-			return sub_05F039(object, u);
+			return portrait_live(object, u);
 		}
 		break;
 	}
 	return portrait_come_alive(object, u);
 }
 
-void sub_05EFF8(uint16_t object)
+/* A frame every other frame up to 16, then the shadow shown and the idle animation's turn. */
+void portrait_first_frames(uint16_t object)
 {
 	uint8_t a = 0;
-	uint8_t action = 0, action_step = 0, action_step_2 = 0, state = 0;
+	uint8_t t1 = 0, portrait_frame = 0, portrait_frame_2 = 0, state = 0;
 
-	action = OBJECT(object)->action;
-	OBJECT(object)->action = action - 1u;
-	if (action != 1u)
+	t1 = OBJECT(object)->portrait.frame_wait;
+	OBJECT(object)->portrait.frame_wait = t1 - 1u;
+	if (t1 != 1u)
 		return;
-	OBJECT(object)->action = 2u;
-	action_step = OBJECT(object)->action_step;
-	OBJECT(object)->action_step = action_step + 1u;
-	action_step_2 = OBJECT(object)->action_step;
-	a = action_step_2;
+	OBJECT(object)->portrait.frame_wait = 2u;
+	portrait_frame = OBJECT(object)->portrait.portrait_frame;
+	OBJECT(object)->portrait.portrait_frame = portrait_frame + 1u;
+	portrait_frame_2 = OBJECT(object)->portrait.portrait_frame;
+	a = portrait_frame_2;
 	if (a == 0x16u)
 	{
 		OBJECT(object + 0x60u)->flags = 0x80u;
@@ -285,7 +289,9 @@ void portrait_wait_animation(uint16_t object)
 	}
 }
 
-uint16_t sub_05F039(uint16_t object, uint16_t u)
+/* A portrait after its start, by its field 31: animated (0, and FF once it has come alive), or coming
+   alive (1: its character was taken). */
+uint16_t portrait_live(uint16_t object, uint16_t u)
 {
 	uint8_t blocked = 0;
 
@@ -298,11 +304,11 @@ uint16_t sub_05F039(uint16_t object, uint16_t u)
 			break;
 		case -12:
 		case -2:
-			return sub_05EFEF(object, u);
+			return portrait_animate(object, u);
 		case -10:
 			continue;
 		case -8:
-			sub_05EFF8(object);
+			portrait_first_frames(object);
 			return u;
 		case -6:
 			portrait_blink_now_and_then(object);
@@ -335,7 +341,7 @@ uint16_t portrait_come_alive(uint16_t object, uint16_t u)
 	request = t2;
 	vector_palette_request(u_2, request);
 	test_player_again = saved_test_player;
-	test_player_again = sub_05EFEF(object, test_player_again);
+	test_player_again = portrait_animate(object, test_player_again);
 	OBJECT(object)->blocked = 0xFFu;
 	return test_player_again;
 }

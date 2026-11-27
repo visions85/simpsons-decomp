@@ -77,7 +77,8 @@ void add_coin(uint16_t slot)
 	}
 }
 
-void sub_078D6A(uint16_t controls, uint16_t *p_port, uint16_t *p_d)
+/* Reads a player's controls from the port at U into its block at X, unless the attract runs. */
+void read_controls(uint16_t controls, uint16_t *p_port, uint16_t *p_d)
 {
 	uint16_t port = (uint16_t)*p_port;
 	uint16_t d = (uint16_t)*p_d;

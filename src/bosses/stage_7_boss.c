@@ -101,7 +101,7 @@ void stage_7_boss_update(uint16_t *p_object, uint16_t *p_u)
 		stage_7_boss_recover(object);
 		break;
 	case 48:
-		sub_022CE9(object);
+		stage_7_boss_charge_wind_up(object);
 		break;
 	case 50:
 		stage_7_boss_charging(object);
@@ -206,7 +206,7 @@ void stage_7_boss_beaten(uint16_t object)
 			stage_7_boss_recover(object);
 			return;
 		case 34:
-			sub_022CE9(object);
+			stage_7_boss_charge_wind_up(object);
 			return;
 		case 36:
 			stage_7_boss_charging(object);
@@ -366,7 +366,7 @@ void stage_7_boss_knocked_down(uint16_t object)
 			stage_7_boss_recover(object);
 			return;
 		case 30:
-			sub_022CE9(object);
+			stage_7_boss_charge_wind_up(object);
 			return;
 		case 32:
 			stage_7_boss_charging(object);
@@ -544,7 +544,7 @@ void stage_7_boss_flinch(uint16_t object)
 			stage_7_boss_recover(object);
 			return;
 		case 24:
-			sub_022CE9(object);
+			stage_7_boss_charge_wind_up(object);
 			return;
 		case 26:
 			stage_7_boss_charging(object);
@@ -683,7 +683,7 @@ void stage_7_boss_entrance(uint16_t object)
 			stage_7_boss_recover(object);
 			return;
 		case 20:
-			sub_022CE9(object);
+			stage_7_boss_charge_wind_up(object);
 			return;
 		case 22:
 			stage_7_boss_charging(object);
@@ -982,7 +982,7 @@ void stage_7_boss_attack(uint16_t object)
 			stage_7_boss_recover(object);
 			return;
 		case 6:
-			sub_022CE9(object);
+			stage_7_boss_charge_wind_up(object);
 			return;
 		case 8:
 			stage_7_boss_charging(object);
@@ -1151,7 +1151,7 @@ void stage_7_boss_charge(uint16_t object)
 		switch ((int8_t)(uint8_t)((uint32_t)action_index << 1))
 		{
 		case 0:
-			sub_022CE9(object);
+			stage_7_boss_charge_wind_up(object);
 			return;
 		case 2:
 			stage_7_boss_charging(object);
@@ -1253,7 +1253,9 @@ void stage_7_boss_charge(uint16_t object)
 	stage_7_boss_jump_end(object);
 }
 
-void sub_022CE9(uint16_t object)
+/* The charge's first step here (stage_7_boss_charge_actions has three): sound 76 every 64 frames and the
+   boss's second look for the frames in its field 29, before it charges. */
+void stage_7_boss_charge_wind_up(uint16_t object)
 {
 	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t box_number = 0, command = 0, ignored16 = 0, target_or_box_end = 0;
@@ -1493,7 +1495,7 @@ void stage_7_boss_jump_away(uint16_t object)
 			stage_7_boss_recover(object);
 			return;
 		case -6:
-			sub_022CE9(object);
+			stage_7_boss_charge_wind_up(object);
 			return;
 		case -4:
 			stage_7_boss_charging(object);

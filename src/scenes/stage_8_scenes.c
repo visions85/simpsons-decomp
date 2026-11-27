@@ -1074,13 +1074,13 @@ uint16_t stage_8_end_walker(uint16_t object)
 			stage_8_end_holding_maggie(object);
 			return walker_steps;
 		case 30:
-			sub_0252F4();
+			stage_8_end_taker_done();
 			return walker_steps;
 		case 32:
-			sub_0252FE(object);
+			stage_8_end_late_run_wait(object);
 			return walker_steps;
 		case 34:
-			sub_02530D(object);
+			stage_8_end_late_run_stop(object);
 			return walker_steps;
 		case 36:
 			break;
@@ -1096,11 +1096,11 @@ uint16_t stage_8_end_walker(uint16_t object)
 		case -4:
 			return stage_8_end_slow_extra(object);
 		case -2:
-			return sub_0252F5(object);
+			return stage_8_end_late_run_steps(object);
 		}
 		break;
 	}
-	stage_8_end_taker_done();
+	stage_8_end_late_run_done();
 	return walker_steps;
 }
 
@@ -1201,13 +1201,13 @@ uint16_t stage_8_end_extra(uint16_t object)
 			stage_8_end_holding_maggie(object);
 			return extra_steps;
 		case 22:
-			sub_0252F4();
+			stage_8_end_taker_done();
 			return extra_steps;
 		case 24:
-			sub_0252FE(object);
+			stage_8_end_late_run_wait(object);
 			return extra_steps;
 		case 26:
-			sub_02530D(object);
+			stage_8_end_late_run_stop(object);
 			return extra_steps;
 		case 28:
 			break;
@@ -1223,7 +1223,7 @@ uint16_t stage_8_end_extra(uint16_t object)
 		case -12:
 			return stage_8_end_slow_extra(object);
 		case -10:
-			return sub_0252F5(object);
+			return stage_8_end_late_run_steps(object);
 		case -6:
 			stage_8_end_walker_go(object);
 			return extra_steps;
@@ -1233,7 +1233,7 @@ uint16_t stage_8_end_extra(uint16_t object)
 		}
 		break;
 	}
-	stage_8_end_taker_done();
+	stage_8_end_late_run_done();
 	return extra_steps;
 }
 
@@ -1313,13 +1313,13 @@ uint16_t stage_8_end_slow_extra(uint16_t object)
 			stage_8_end_holding_maggie(object);
 			return slow_extra_steps;
 		case 14:
-			sub_0252F4();
+			stage_8_end_taker_done();
 			return slow_extra_steps;
 		case 16:
-			sub_0252FE(object);
+			stage_8_end_late_run_wait(object);
 			return slow_extra_steps;
 		case 18:
-			sub_02530D(object);
+			stage_8_end_late_run_stop(object);
 			return slow_extra_steps;
 		case 20:
 			break;
@@ -1335,7 +1335,7 @@ uint16_t stage_8_end_slow_extra(uint16_t object)
 		case -20:
 			continue;
 		case -18:
-			return sub_0252F5(object);
+			return stage_8_end_late_run_steps(object);
 		case -14:
 			stage_8_end_walker_go(object);
 			return slow_extra_steps;
@@ -1348,7 +1348,7 @@ uint16_t stage_8_end_slow_extra(uint16_t object)
 		}
 		break;
 	}
-	stage_8_end_taker_done();
+	stage_8_end_late_run_done();
 	return slow_extra_steps;
 }
 
@@ -1389,13 +1389,13 @@ uint16_t stage_8_end_maggie_taker(uint16_t object)
 			stage_8_end_holding_maggie(object);
 			return taker_steps;
 		case 6:
-			sub_0252F4();
+			stage_8_end_taker_done();
 			return taker_steps;
 		case 8:
-			sub_0252FE(object);
+			stage_8_end_late_run_wait(object);
 			return taker_steps;
 		case 10:
-			sub_02530D(object);
+			stage_8_end_late_run_stop(object);
 			return taker_steps;
 		case 12:
 			break;
@@ -1411,7 +1411,7 @@ uint16_t stage_8_end_maggie_taker(uint16_t object)
 		case -28:
 			return stage_8_end_slow_extra(object);
 		case -26:
-			return sub_0252F5(object);
+			return stage_8_end_late_run_steps(object);
 		case -24:
 		case -16:
 		case -8:
@@ -1441,7 +1441,7 @@ uint16_t stage_8_end_maggie_taker(uint16_t object)
 		}
 		break;
 	}
-	stage_8_end_taker_done();
+	stage_8_end_late_run_done();
 	return taker_steps;
 }
 
@@ -1500,26 +1500,29 @@ void stage_8_end_holding_maggie(uint16_t object)
 	OBJECT(object)->action = action + 1u;
 }
 
-void sub_0252F4(void)
+/* The scene after stage 8's last boss: the picked player has finished. */
+void stage_8_end_taker_done(void)
 {
 }
 
-uint16_t sub_0252F5(uint16_t object)
+/* A sixth state of stage_8_end_run_family_states: by field 28, waits the frames in field 2A and runs
+   right at 0140, waits those in field 2B and stops with the animation in field 2C, then nothing. */
+uint16_t stage_8_end_late_run_steps(uint16_t object)
 {
 	uint16_t u = 0;
 	uint8_t action = 0;
 
 	for (;;)
 	{
-		u = stage_8_end_holding_maggie_table_ADDRESS;
+		u = stage_8_end_late_run_steps_table_ADDRESS;
 		action = OBJECT(object)->action;
 		switch ((int8_t)(uint8_t)((uint32_t)action << 1))
 		{
 		case 0:
-			sub_0252FE(object);
+			stage_8_end_late_run_wait(object);
 			return u;
 		case 2:
-			sub_02530D(object);
+			stage_8_end_late_run_stop(object);
 			return u;
 		case 4:
 			break;
@@ -1572,22 +1575,22 @@ uint16_t sub_0252F5(uint16_t object)
 			stage_8_end_holding_maggie(object);
 			return u;
 		case -2:
-			sub_0252F4();
+			stage_8_end_taker_done();
 			return u;
 		}
 		break;
 	}
-	stage_8_end_taker_done();
+	stage_8_end_late_run_done();
 	return u;
 }
 
-void sub_0252FE(uint16_t object)
+void stage_8_end_late_run_wait(uint16_t object)
 {
-	uint8_t behaviour = 0, action = 0;
+	uint8_t actor_wait = 0, action = 0;
 
-	behaviour = (uint8_t)(OBJECT(object)->behaviour >> 8u);
-	OBJECT(object)->behaviour = (OBJECT(object)->behaviour & 0xFFu) | ((behaviour - 1u & 0xFFu) << 8u);
-	if (behaviour == 1u)
+	actor_wait = OBJECT(object)->stage_8_end.actor_wait;
+	OBJECT(object)->stage_8_end.actor_wait = actor_wait - 1u;
+	if (actor_wait == 1u)
 	{
 		OBJECT(object)->x_speed = 0x140;
 		action = OBJECT(object)->action;
@@ -1595,24 +1598,23 @@ void sub_0252FE(uint16_t object)
 	}
 }
 
-void sub_02530D(uint16_t object)
+void stage_8_end_late_run_stop(uint16_t object)
 {
-	uint8_t t1 = 0, target_dx = 0, action = 0;
+	uint8_t t1 = 0, t2 = 0, action = 0;
 
-	t1 = (uint8_t)OBJECT(object)->behaviour;
-	OBJECT(object)->behaviour = (OBJECT(object)->behaviour & 0xFF00u) | (t1 - 1u & 0xFFu);
+	t1 = (uint8_t)(OBJECT(object)->stage_8_end.stop_offset >> 8u);
+	OBJECT(object)->stage_8_end.stop_offset = (OBJECT(object)->stage_8_end.stop_offset & 0xFFu) | ((t1 - 1u & 0xFFu) << 8u);
 	if (t1 == 1u)
 	{
-		target_dx = (uint8_t)(OBJECT(object)->target_dx >> 8u);
-		OBJECT(object)->animation = target_dx | 0x80u;
+		t2 = (uint8_t)OBJECT(object)->stage_8_end.stop_offset;
+		OBJECT(object)->animation = t2 | 0x80u;
 		OBJECT(object)->x_speed = 0;
 		action = OBJECT(object)->action;
 		OBJECT(object)->action = action + 1u;
 	}
 }
 
-/* The scene after stage 8's last boss: the picked player has finished. */
-void stage_8_end_taker_done(void)
+void stage_8_end_late_run_done(void)
 {
 }
 

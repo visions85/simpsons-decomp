@@ -116,7 +116,8 @@ void woman_in_apron_device_reset_end(uint16_t object)
 	}
 }
 
-void sub_036354(uint16_t object)
+/* After its rest, waits for the next hit. */
+void woman_in_apron_device_rest(uint16_t object)
 {
 	uint8_t timer = 0;
 

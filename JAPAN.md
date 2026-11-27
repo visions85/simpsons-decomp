@@ -49,7 +49,9 @@ some routines moved to other banks, some changed, some new. Three tools carry up
   them. Functions are then placed over their instructions: one whose body is matched inside another Japanese routine
   than its first instruction goes with its body; one left between two placed neighbours is the Japanese routine left
   between them, when there is no doubt. Data is placed through the code that names it, then through the pointers of
-  matched data. It writes `build/port/`: `places.txt` (every place `symbols.txt` names), `functions.txt` (every World
+  matched data. (A World function's lines, as the listing has them, can end in another routine's: the target of a
+  jump table's slot has no start of its own. So a function whose first lines, down to a return, are matched whole
+  in a Japanese routine stays there, wherever the rest went.) It writes `build/port/`: `places.txt` (every place `symbols.txt` names), `functions.txt` (every World
   function, where it is and how alike), `trusted.txt`, `report.txt`, `table_lengths.txt` (below).
 - `tools/port_sound.py` does the same for the Z80 sound program; its tables of handlers (`jumps` lines) say which of
   its look-alike routines is which.
@@ -112,6 +114,24 @@ table's address and the Japanese one would (`table_lengths.txt`); the rest are i
   say: the rabbit and the rising scenery from bank 16 to 19, the woman in apron's device from 16 to 1B, the kid in
   sunglasses from 1B to 14; a spare slot more in two jump tables, and four entries of bank 1A's that are spare in the
   World program used.
+- **Things to break open and a bomb**: eight object types the World program does not have, D5 to DC of list 1
+  (`tools/port/japan_symbols.txt` describes each from its code). An item box (type D9, 25 in the stages' spawn
+  lists) stands until it is hit and throws out the pickup its spawn names (type D8: a food, the broom, the hammer,
+  the slingshot, a throwable or a bomb, which becomes the real object where it lands); a stack (D5, three) breaks
+  into food packages (D6) or a pickup; a strongbox (D7, once) takes hits first. The bomb (DA, four lying in the
+  stages) is picked up and thrown like an obstacle and goes off where it lands: a white flash, sound 4C and a hit
+  box in two sizes. Types DB and DC, a thing that throws food out and the food it throws, are in no stage's list.
+  The names are for what the code does; none was checked against the picture.
+- A smashed obstacle is that explosion too (kind 9E's animation 87, a hit box at its mark) where the World one is
+  kind 9C's animation A2; a carried obstacle can open and leave a food; a thrown animal over a wall is a puff.
+- The ending counts each character's life left into its seat's score, a point for every two, before the name entry;
+  there the Maggies along the bottom stop and look when a letter is taken.
+- PLAYER SELECT's portraits are animated from the start and come alive when their character is taken (the World
+  program's wait for their player to join).
+- Stage 7's boss winds up before its charge (a third step of the charge); stage 8's end has a sixth state of the
+  family's run; the cemetery's obstacle leaves at the left outside scene 4.
+- The bonus games give no health to their winners (the World routine's call reaches an RTS).
+- The test mode's COIN SETTING has a page for the second mechanism; the EEPROM's delay reads the watchdog.
 - The boot: a short wait after the FIRQ's, the watchdog read inside the ROM test's adding loop; a copyright text in
   bank 10.
 - Some 45 constants (speeds, waits, places): `build/port/report.txt` lists the RAM operands, `functions.txt` the
@@ -141,18 +161,20 @@ As of 27-11-2026:
       and the static analysis finding all the code they run (44,623 places) without traces. Upstream's 25 World
       scripts compared the same too, before these replaced them
 - [x] The World routines the Japanese program changed too much to match placed by reading the two side by side,
-      and the Japanese program's own routines named and described where they carry its own mechanics
-      (`tools/port/japan_symbols.txt`): PLAYER SELECT and the seats, the controls, the stages' shared setup, the
-      bonus games' timer, sign and places, the fifth hit reaction, the big digits, the gauges' count
+      and the Japanese program's own routines named and described (`tools/port/japan_symbols.txt`, some 150
+      routines): PLAYER SELECT and the seats, the controls, the stages' shared setup, the bonus games' timer, sign
+      and places, the fifth hit reaction, the big digits, the gauges' count, the eight object types of its own (the
+      item boxes, the packages, the strongbox, the bomb), the name entry's Maggies, the ending's count, the
+      portraits, the test mode's page of the second coin mechanism. Every routine of the listing has a name, and
+      every World function a place or a `drop` line (16 the Japanese program does not have); the 27 scripts are
+      the same in state, picture and sound after it
 - [ ] The rest of the names: of the World program's 3,626 functions 3,322 are the same in the Japanese one,
       instruction for instruction, 9 more but for a value, 212 changed and 83 not matched by their first instruction
-      (most of them placed by their body, their neighbours or by hand); 20 have no place, nearly all because the
-      Japanese program does not have them. 309 lines of `symbols.txt` and 76 of `sound_symbols.txt` are still held
-      back (`#? `), most of them the locals of changed functions (their lines name instructions that moved), with
-      41 and 45 lines about them. Some 130 Japanese functions have no name yet (`sub_0xxxxx`): states of objects in
-      banks 16, 18 and 1A (the charging scenery's own, and the objects of bank 1A's four new entries), pieces a call
-      of the Japanese program's makes routines of, the name entry's objects. `src/objects/rabbit.c` and
-      `src/sound/unused_effects.c` wait for their `file` lines (the rabbit's routines are in the file before it)
+      (placed by their body, their neighbours or by hand). 294 lines of `symbols.txt` and 76 of `sound_symbols.txt`
+      are still held back (`#? `), nearly all the locals of changed functions (their lines name instructions that
+      moved), with 20 and 45 lines about them. 24 functions of `src/` have no name yet (`sub_0xxxxx`): entries of
+      tables that are no routine's start in the listing (the Maggies' steps, the strongbox's shaking, the fifth hit
+      reaction's steps and a dozen not read yet). `src/sound/unused_effects.c` waits for its `file` line
 - [ ] The comments of `symbols.txt` are the World program's: the places they quote are moved where matched, the CPU
       addresses in their quotes are not
 - [ ] The 212 changed functions read one by one against the World's (what each change does)

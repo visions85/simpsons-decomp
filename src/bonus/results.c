@@ -127,7 +127,7 @@ void bonus_results_start(uint16_t *p_u, uint32_t *p_results_done)
 	{
 		stack = a;
 		d = ((uint32_t)a << 8) | 9u;
-		d = sub_0212D2(d);
+		d = bonus_place_times(d);
 		a = (uint8_t)(d >> 8);
 		b = (uint8_t)d;
 		t1 = (((uint32_t)a << 8) | b) + 0x2310u;
@@ -337,7 +337,7 @@ void bonus_results_count_points(uint16_t *p_object, uint32_t *p_results_done)
 		{
 			stack = a;
 			d = ((uint32_t)a << 8) | 9u;
-			d = sub_0212D2(d);
+			d = bonus_place_times(d);
 			a = (uint8_t)(d >> 8);
 			b = (uint8_t)d;
 			x = 0x2410u + (((uint32_t)a << 8) | b);
@@ -366,7 +366,7 @@ void bonus_results_count_points(uint16_t *p_object, uint32_t *p_results_done)
 				if (t1 == 3u)
 				{
 					d = 1u;
-					sub_0213BE(object, d);
+					bonus_add_score(object, d);
 				}
 			}
 			object += 0xC0u;
@@ -390,7 +390,7 @@ void bonus_results_count_points(uint16_t *p_object, uint32_t *p_results_done)
 					{
 						stack = a;
 						d = (d & 0xFFu) | ((uint32_t)a << 8);
-						d = sub_0212D0(d);
+						d = bonus_place_x(d);
 						a = (uint8_t)(d >> 8);
 						b = (uint8_t)d;
 						box_x = 0x78u + (((uint32_t)a << 8) | b);
@@ -398,7 +398,7 @@ void bonus_results_count_points(uint16_t *p_object, uint32_t *p_results_done)
 						y = bonus_results_read_places_table_ADDRESS;
 						bonus_results_draw_box(box_x, y, object);
 						d = ((uint32_t)stack << 8) | 9u;
-						d = sub_0212D2(d);
+						d = bonus_place_times(d);
 						a = (uint8_t)(d >> 8);
 						b = (uint8_t)d;
 						x = 0x2711u + (((uint32_t)a << 8) | b);
@@ -409,7 +409,7 @@ void bonus_results_count_points(uint16_t *p_object, uint32_t *p_results_done)
 						b = (((bonus_frames >> 1) >> 1) >> 1) >> 1;
 						mem_write8(t3 + 1u, b);
 						d = b | stack_2;
-						sub_0213BE(object, d);
+						bonus_add_score(object, d);
 						a = stack;
 					}
 				}
@@ -482,7 +482,7 @@ void bonus_results_place_next(uint16_t sign_kind)
 		{
 			stack_2 = look;
 			d = (d & 0xFFu) | ((uint32_t)stack << 8);
-			d = sub_0212D0(d);
+			d = bonus_place_x(d);
 			a = (uint8_t)(d >> 8);
 			b = (uint8_t)d;
 			t2 = (((uint32_t)a << 8) | b) + 0x78u;
@@ -545,7 +545,9 @@ void bonus_results_place_next(uint16_t sign_kind)
 	io_write8(results_place, t4 + 1u);
 }
 
-uint16_t sub_0211CA(void)
+/* The bonuses: keeps the row of the players' portraits (an absent player's sign instead) at the given
+   place. */
+uint16_t bonus_show_player_portraits(void)
 {
 	uint8_t a = 0, b = 0;
 	uint16_t d = 0, kind = 0, object = 0, u = 0, x = 0;
@@ -600,7 +602,7 @@ uint16_t sub_0211CA(void)
 							kind = 0xEC2u;
 							t7 = mem_read8(x + 0x31F3u);
 							d = 0x100u | (uint8_t)(t7 + 1u);
-							bonus_show_player_portraits(kind, object, d);
+							bonus_show_portrait(kind, object, d);
 							u = ((uint32_t)stack_A << 8) | stack_9;
 						}
 					}
@@ -612,7 +614,7 @@ uint16_t sub_0211CA(void)
 			if ((stack & 1u) != 0u)
 			{
 				mem_write8(u + 2u, 0xFFu);
-				stack_9 = scratch_f0(0);
+				stack_9 = portrait_animation;
 				stack_A = mem_read8(x) + 9u;
 				kind = ((uint32_t)stack_A << 8) | stack_9;
 				a = 3u;
@@ -623,7 +625,7 @@ uint16_t sub_0211CA(void)
 				a = 2u;
 			}
 			d = ((uint32_t)a << 8) | mem_read8(x);
-			bonus_show_player_portraits(kind, u, d);
+			bonus_show_portrait(kind, u, d);
 		}
 		u += 0xC0u;
 		x++;
@@ -634,9 +636,8 @@ uint16_t sub_0211CA(void)
 	return u;
 }
 
-/* The bonuses: keeps the row of the players' portraits (an absent player's sign instead) at the given
-   place. */
-void bonus_show_player_portraits(uint16_t kind, uint16_t object, uint16_t d)
+/* Keeps one portrait of the bonuses' row: the object Y at the place and with the look it is given. */
+void bonus_show_portrait(uint16_t kind, uint16_t object, uint16_t d)
 {
 	uint16_t portrait_offset = 0, portrait_x = 0, portrait_y = 0;
 
@@ -645,14 +646,17 @@ void bonus_show_player_portraits(uint16_t kind, uint16_t object, uint16_t d)
 	OBJECT(object)->animation = (uint8_t)kind;
 	OBJECT(object)->flags = 0x80u;
 	portrait_offset = 0x48u * (uint8_t)d;
-	portrait_x = portrait_offset + bonus_draw_x;
+	portrait_x = portrait_offset + unk_48F8;
 	OBJECT(object)->x = portrait_x;
-	portrait_y = bonus_draw_y;
+	portrait_y = unk_48FA;
 	OBJECT(object)->y = portrait_y;
 	OBJECT(object)->z = 0u;
 }
 
-void sub_021275(void)
+/* Sets where each of the four characters stands in the bonus games, at 1847-184A: the first seat's
+   character first, the second seat's next, the characters no one plays after them; and at 184B-184E the
+   character at each place. */
+void bonus_arrange_players(void)
 {
 	uint8_t a = 0, b = 0;
 	uint16_t x = 0;
@@ -711,15 +715,17 @@ void sub_021275(void)
 	} while (b != 4u);
 }
 
-uint16_t sub_0212D0(uint16_t d)
+/* The place of character A times 48: how far along the row it stands. */
+uint16_t bonus_place_x(uint16_t d)
 {
 	uint16_t d_2 = 0;
 
 	d_2 = (d & ~0xFFu) | 0x48u;
-	return sub_0212D2(d_2);
+	return bonus_place_times(d_2);
 }
 
-uint16_t sub_0212D2(uint16_t d)
+/* The place of character A (1847) times B. */
+uint16_t bonus_place_times(uint16_t d)
 {
 	uint8_t a = 0;
 
@@ -918,7 +924,9 @@ void bonus_results_draw_box(uint16_t box_x, uint16_t y, uint16_t box)
 	} while (colour_rows_before != 1u);
 }
 
-void sub_0213BE(uint16_t object, uint16_t d)
+/* Adds the BCD points in D to the score of the seat whose character the bonus object is
+   (character_seats; in step 3 by the object's own number). */
+void bonus_add_score(uint16_t object, uint16_t d)
 {
 	uint32_t carry = 0, half_carry = 0;
 	uint8_t a = 0, b = 0;

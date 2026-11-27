@@ -31,12 +31,13 @@ void item_lie(void)
 {
 }
 
-void sub_02E24B(uint16_t object)
+/* Taken: the item goes away. */
+void item_taken(uint16_t object)
 {
 	OBJECT(object)->flags = 0u;
 }
 
-uint16_t sub_02E255(uint16_t object)
+uint16_t food_scatter_start(uint16_t object)
 {
 	uint8_t a = 0;
 	uint16_t animation = 0, setup = 0;
@@ -81,7 +82,7 @@ uint16_t sub_02E255(uint16_t object)
 	return animation;
 }
 
-void sub_02E2C6(uint16_t object)
+void food_scatter_bounce(uint16_t object)
 {
 	uint32_t negative = 0, landed = 0;
 	uint8_t a = 0;
@@ -226,7 +227,7 @@ void food_jump_out_expire(uint16_t object)
 	}
 }
 
-void sub_02E3D1(uint16_t object)
+void food_scatter_puff(uint16_t object)
 {
 	uint8_t state = 0;
 

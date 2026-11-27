@@ -38,7 +38,7 @@ uint16_t cemetery_obstacle_broken_steps(uint16_t object)
 		case -6:
 			return cemetery_obstacle_raise_floor(object, step_handlers);
 		case -4:
-			return sub_02C143(object, step_handlers);
+			return cemetery_obstacle_stand(object, step_handlers);
 		case -2:
 			cemetery_obstacle_idle();
 			return step_handlers;
@@ -171,7 +171,9 @@ uint16_t cemetery_obstacle_raise_floor(uint16_t object, uint16_t floor_place)
 	return floor_place;
 }
 
-uint16_t sub_02C143(uint16_t object, uint16_t u)
+/* A state more of the cemetery's obstacle: in scene 4 it waits for the boss as the World program's does;
+   in any other it is taken away once left of 0040. */
+uint16_t cemetery_obstacle_stand(uint16_t object, uint16_t u)
 {
 	uint16_t t1 = 0;
 
@@ -262,7 +264,7 @@ uint16_t heavy_obstacle_hit_steps(uint16_t object)
 			obstacle_smash(object);
 			return action_handlers;
 		case 2:
-			sub_02C212(object);
+			obstacle_smash_blast(object);
 			return action_handlers;
 		case 4:
 			obstacle_smash_end(object);
@@ -344,7 +346,9 @@ void obstacle_smash(uint16_t object)
 	OBJECT(object)->action = action + 1u;
 }
 
-void sub_02C212(uint16_t object)
+/* The smash's second step here (it is kind 9E's animation 87, the bomb's explosion): at the animation's
+   mark its hit box (7AD0), hurting the enemies it touches. */
+void obstacle_smash_blast(uint16_t object)
 {
 	uint8_t animation_flags = 0, action = 0;
 
@@ -354,7 +358,7 @@ void sub_02C212(uint16_t object)
 		obstacle_smash_end(object);
 		return;
 	}
-	leftover_y = obstacle_smash_table_ADDRESS;
+	leftover_y = obstacle_smash_box_ADDRESS;
 	vector_set_hit_box(object);
 	action = OBJECT(object)->action;
 	OBJECT(object)->action = action + 1u;
@@ -671,12 +675,14 @@ void obstacle_fall_and_break(uint16_t object)
 	OBJECT(object)->action = action + 1u;
 }
 
-uint16_t sub_02C614(uint16_t object)
+/* An eighth state of the carried obstacle: by field 28, stops with animation 80 and puts a food in (type
+   27, the child record at 7C9B), then obstacle_break_end. */
+uint16_t carried_obstacle_open_steps(uint16_t object)
 {
 	uint16_t u = 0;
 	uint8_t action = 0;
 
-	u = obstacle_fall_and_break_table_ADDRESS;
+	u = carried_obstacle_open_steps_table_ADDRESS;
 	action = OBJECT(object)->action;
 	switch ((int8_t)(uint8_t)((uint32_t)action << 1))
 	{
@@ -708,7 +714,7 @@ uint16_t sub_02C61D(uint16_t object)
 	OBJECT(object)->x_speed = 0;
 	OBJECT(object)->z_speed = 0;
 	OBJECT(object)->animation = 0x80u;
-	leftover_y = obstacle_fall_and_break_table_2_ADDRESS;
+	leftover_y = carried_obstacle_open_steps_table_2_ADDRESS;
 	vector_spawn_child(object, &ignored16, &u, &ignored16_2, &carry);
 	action = OBJECT(object)->action;
 	OBJECT(object)->action = action + 1u;

@@ -541,7 +541,8 @@ void shaking_scenery_recover(uint16_t object)
 	}
 }
 
-void sub_02D51E(uint16_t object)
+/* State FD: taken away when its animation (the puff) ends. */
+void running_animal_vanish(uint16_t object)
 {
 	uint8_t animation_flags = 0;
 

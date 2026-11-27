@@ -353,7 +353,7 @@ void player_team_move(uint16_t player)
 	}
 	player_set_in_air(player);
 	OBJECT(player)->z_speed = 0x600;
-	player_team_fall(player);
+	player_team_start_fall(player);
 }
 
 /* The player standing: jumps, attacks, picks up or uses what it touches, walks by its joystick, gets
@@ -815,7 +815,7 @@ void sub_0384F9(uint16_t object)
 		OBJECT(object)->z_speed = slowed_z_speed;
 		if ((int16_t)slowed_z_speed < 0)
 		{
-			player_team_fall(object);
+			player_team_start_fall(object);
 			return;
 		}
 		controls = OBJECT(object)->player.controls;
@@ -825,7 +825,7 @@ void sub_0384F9(uint16_t object)
 			state_timer_2 = OBJECT(object)->player.state_timer;
 			if ((int8_t)state_timer_2 > 3)
 			{
-				player_team_fall(object);
+				player_team_start_fall(object);
 				return;
 			}
 		}
@@ -983,8 +983,8 @@ void player_team_jump(uint16_t player, uint16_t *p_x, uint16_t *p_y, uint16_t *p
 	*p_carry = carry;
 }
 
-/* A team falling: lands both on the floor, back to moving together; a team Marge leads bounces first. */
-void player_team_fall(uint16_t player)
+/* Starts the team's fall (state 34) with its falling animation. */
+void player_team_start_fall(uint16_t player)
 {
 	uint8_t animation_base = 0, animation_offset = 0, attack_state = 0, owner_kind = 0;
 	uint16_t animation_offsets = 0, player_z = 0, teammate = 0;
@@ -1059,7 +1059,8 @@ void player_team_fall(uint16_t player)
 	player_take_touches(animation_offsets, player);
 }
 
-void sub_038562(uint16_t object)
+/* A team falling: lands both on the floor, back to moving together; a team Marge leads bounces first. */
+void player_team_fall(uint16_t player)
 {
 	uint32_t at_floor = 0, below_floor = 0, compare_overflow = 0, carry = 0;
 	uint8_t animation_base = 0, animation_offset = 0, attack_state = 0, b = 0, owner_kind = 0, z_speed_high = 0, z_speed_low = 0;
@@ -1068,25 +1069,25 @@ void sub_038562(uint16_t object)
 	uint16_t floor_z = 0, z_speed = 0, bounce_z_speed = 0, bounce_up_speed = 0, z_speed_2 = 0, new_z_speed = 0, faster_z_speed = 0, partner = 0, action = 0, z = 0, floor_z_2 = 0;
 	uint32_t action_halfword = 0, action_halfword_2 = 0;
 
-	player_team_jump(object, &x, &animation_offsets, &d, &carry);
+	player_team_jump(player, &x, &animation_offsets, &d, &carry);
 	b = (uint8_t)d;
 	if (carry || (b & 0x10u) == 0u)
 	{
-		player_next_height_against_floor(object, &at_floor, &below_floor, &compare_overflow);
+		player_next_height_against_floor(player, &at_floor, &below_floor, &compare_overflow);
 		if ((below_floor ^ compare_overflow) | at_floor)
 		{
-			OBJECT(object)->x_speed = 0;
-			OBJECT(object)->y_speed = 0;
-			floor_z = OBJECT(object)->floor_z;
+			OBJECT(player)->x_speed = 0;
+			OBJECT(player)->y_speed = 0;
+			floor_z = OBJECT(player)->floor_z;
 			y = floor_z;
-			OBJECT(object)->z = y;
+			OBJECT(player)->z = y;
 			mem_write16(x + 0x16u, y);
-			OBJECT(object)->z_fraction = 0u;
+			OBJECT(player)->z_fraction = 0u;
 			mem_write8(x + 0x18u, 0u);
-			kind = OBJECT(object)->kind;
+			kind = OBJECT(player)->kind;
 			if (kind == 0u)
 			{
-				z_speed = OBJECT(object)->z_speed;
+				z_speed = OBJECT(player)->z_speed;
 				bounce_z_speed = (int16_t)z_speed >> 1;
 				z_speed_high = (uint8_t)(bounce_z_speed >> 8);
 				z_speed_low = (uint8_t)bounce_z_speed;
@@ -1094,23 +1095,23 @@ void sub_038562(uint16_t object)
 				{
 					bounce_up_speed = 0u - (((uint32_t)z_speed_high << 8) | z_speed_low);
 					z_speed_high = (uint8_t)(bounce_up_speed >> 8);
-					OBJECT(object)->z_speed = ((uint32_t)z_speed_high << 8) | (uint8_t)bounce_up_speed;
-					OBJECT(object)->z = y + (int8_t)(0u - z_speed_high);
-					player_team_fall(object);
+					OBJECT(player)->z_speed = ((uint32_t)z_speed_high << 8) | (uint8_t)bounce_up_speed;
+					OBJECT(player)->z = y + (int8_t)(0u - z_speed_high);
+					player_team_start_fall(player);
 					return;
 				}
-				OBJECT(object)->animation = 0xE4u;
-				player_set_on_floor(object);
-				OBJECT(object)->z_speed = 0;
-				player_team_resume(object);
+				OBJECT(player)->animation = 0xE4u;
+				player_set_on_floor(player);
+				OBJECT(player)->z_speed = 0;
+				player_team_resume(player);
 				return;
 			}
-			player_set_on_floor(object);
-			OBJECT(object)->z_speed = 0;
-			player_team_resume(object);
+			player_set_on_floor(player);
+			OBJECT(player)->z_speed = 0;
+			player_team_resume(player);
 			return;
 		}
-		z_speed_2 = OBJECT(object)->z_speed;
+		z_speed_2 = OBJECT(player)->z_speed;
 		new_z_speed = z_speed_2 - 0x40u;
 		z_speed_high = (uint8_t)(new_z_speed >> 8);
 		z_speed_low = (uint8_t)new_z_speed;
@@ -1120,103 +1121,103 @@ void sub_038562(uint16_t object)
 			z_speed_high = (uint8_t)(faster_z_speed >> 8);
 			z_speed_low = (uint8_t)faster_z_speed;
 		}
-		OBJECT(object)->z_speed = ((uint32_t)z_speed_high << 8) | z_speed_low;
-		partner = OBJECT(object)->player.partner;
+		OBJECT(player)->z_speed = ((uint32_t)z_speed_high << 8) | z_speed_low;
+		partner = OBJECT(player)->player.partner;
 		teammate = partner;
-		player_team_follow(teammate, object);
+		player_team_follow(teammate, player);
 		kind_2 = OBJECT(teammate)->kind;
 		owner_kind = kind_2;
 		if ((int8_t)random_number < 0)
 		{
-			kind_3 = OBJECT(object)->kind;
+			kind_3 = OBJECT(player)->kind;
 			owner_kind = kind_3;
 		}
-		OBJECT(object)->shadow_player = ((((uint32_t)owner_kind << 1) << 1) << 1) << 1;
-		action = (((uint32_t)OBJECT(object)->action << 8u) | OBJECT(object)->action_step);
+		OBJECT(player)->shadow_player = ((((uint32_t)owner_kind << 1) << 1) << 1) << 1;
+		action = (((uint32_t)OBJECT(player)->action << 8u) | OBJECT(player)->action_step);
 		action_halfword = action - 1u;
-		OBJECT(object)->action = (uint8_t)(action_halfword >> 8u);
-		OBJECT(object)->action_step = (uint8_t)action_halfword;
+		OBJECT(player)->action = (uint8_t)(action_halfword >> 8u);
+		OBJECT(player)->action_step = (uint8_t)action_halfword;
 		if (action != 1u)
 		{
-			player_take_touches(animation_offsets, object);
+			player_take_touches(animation_offsets, player);
 			return;
 		}
-		team_move_number = OBJECT(object)->player.team_move_number;
+		team_move_number = OBJECT(player)->player.team_move_number;
 		if (team_move_number != 2u)
 		{
-			player_team_split(teammate, object);
+			player_team_split(teammate, player);
 			OBJECT(teammate)->flags = 0xC0u;
-			OBJECT(object)->x_speed = 0;
+			OBJECT(player)->x_speed = 0;
 			OBJECT(teammate)->x_speed = 0;
-			OBJECT(object)->y_speed = 0;
+			OBJECT(player)->y_speed = 0;
 			OBJECT(teammate)->y_speed = 0;
-			OBJECT(object)->damage = 0u;
-			OBJECT(object)->attack = 0u;
-			player_take_touches(animation_offsets, object);
+			OBJECT(player)->damage = 0u;
+			OBJECT(player)->attack = 0u;
+			player_take_touches(animation_offsets, player);
 			return;
 		}
 	}
 	do
 	{
-		team_move_number_2 = OBJECT(object)->player.team_move_number;
+		team_move_number_2 = OBJECT(player)->player.team_move_number;
 		attack_state = team_move_attack_states[(int8_t)team_move_number_2];
-		OBJECT(object)->player.attack_started = attack_state;
-		OBJECT(object)->damage = 0xCu;
-		OBJECT(object)->attack = 0x13u;
-		z = OBJECT(object)->z;
+		OBJECT(player)->player.attack_started = attack_state;
+		OBJECT(player)->damage = 0xCu;
+		OBJECT(player)->attack = 0x13u;
+		z = OBJECT(player)->z;
 		player_z = z;
-		floor_z_2 = OBJECT(object)->floor_z;
+		floor_z_2 = OBJECT(player)->floor_z;
 		if ((int16_t)floor_z_2 < (int16_t)player_z)
 		{
-			player_start_jump_attack(player_z, animation_offsets, object);
+			player_start_jump_attack(player_z, animation_offsets, player);
 			animation_base = 0xFCu;
 		}
 		else
 		{
-			OBJECT(object)->x_speed = 0;
-			OBJECT(object)->y_speed = 0;
+			OBJECT(player)->x_speed = 0;
+			OBJECT(player)->y_speed = 0;
 			animation_base = 0xF8u;
 		}
-		OBJECT(object)->player.player_state = attack_state;
-		scratch_f0(2) = animation_base;
+		OBJECT(player)->player.player_state = attack_state;
+		team_animation_base = animation_base;
 		animation_offsets = team_move_animation_offsets_ADDRESS;
-		team_move_number_3 = OBJECT(object)->player.team_move_number;
-		kind_4 = OBJECT(object)->kind;
+		team_move_number_3 = OBJECT(player)->player.team_move_number;
+		kind_4 = OBJECT(player)->kind;
 		animation_entry = team_move_animation_offsets[(int8_t)((uint8_t)((((uint32_t)team_move_number_3 << 1) << 1) + kind_4))];
 		animation_offset = animation_entry;
 		if ((int8_t)animation_entry >= 0)
-			OBJECT(object)->animation = animation_offset + scratch_f0(2);
-		partner = OBJECT(object)->player.partner;
+			OBJECT(player)->animation = animation_offset + team_animation_base;
+		partner = OBJECT(player)->player.partner;
 		teammate = partner;
-		player_team_follow(teammate, object);
+		player_team_follow(teammate, player);
 		kind_2 = OBJECT(teammate)->kind;
 		owner_kind = kind_2;
 		if ((int8_t)random_number < 0)
 		{
-			kind_3 = OBJECT(object)->kind;
+			kind_3 = OBJECT(player)->kind;
 			owner_kind = kind_3;
 		}
-		OBJECT(object)->shadow_player = ((((uint32_t)owner_kind << 1) << 1) << 1) << 1;
-		action = (((uint32_t)OBJECT(object)->action << 8u) | OBJECT(object)->action_step);
+		OBJECT(player)->shadow_player = ((((uint32_t)owner_kind << 1) << 1) << 1) << 1;
+		action = (((uint32_t)OBJECT(player)->action << 8u) | OBJECT(player)->action_step);
 		action_halfword_2 = action - 1u;
-		OBJECT(object)->action = (uint8_t)(action_halfword_2 >> 8u);
-		OBJECT(object)->action_step = (uint8_t)action_halfword_2;
+		OBJECT(player)->action = (uint8_t)(action_halfword_2 >> 8u);
+		OBJECT(player)->action_step = (uint8_t)action_halfword_2;
 		if (action != 1u)
 		{
-			player_take_touches(animation_offsets, object);
+			player_take_touches(animation_offsets, player);
 			return;
 		}
-		team_move_number = OBJECT(object)->player.team_move_number;
+		team_move_number = OBJECT(player)->player.team_move_number;
 	} while (team_move_number == 2u);
-	player_team_split(teammate, object);
+	player_team_split(teammate, player);
 	OBJECT(teammate)->flags = 0xC0u;
-	OBJECT(object)->x_speed = 0;
+	OBJECT(player)->x_speed = 0;
 	OBJECT(teammate)->x_speed = 0;
-	OBJECT(object)->y_speed = 0;
+	OBJECT(player)->y_speed = 0;
 	OBJECT(teammate)->y_speed = 0;
-	OBJECT(object)->damage = 0u;
-	OBJECT(object)->attack = 0u;
-	player_take_touches(animation_offsets, object);
+	OBJECT(player)->damage = 0u;
+	OBJECT(player)->attack = 0u;
+	player_take_touches(animation_offsets, player);
 }
 
 /* Throwing its weapon away (both buttons with a weapon in hand): sound 19 at the throw, back to standing
@@ -1451,7 +1452,7 @@ void player_use_held(uint16_t held, uint16_t player)
 		return;
 	case 4:
 		use_index_2 = use_index;
-		player_start_swing(player, use_index_2);
+		player_start_swing_6(player, use_index_2);
 		return;
 	case 6:
 		use_index_2 = use_index;
@@ -1504,8 +1505,8 @@ void player_start_throw(uint16_t y, uint16_t player, uint16_t d)
 	player_set_move_on_floor(y, player, d);
 }
 
-/* Starts swinging its weapon (6 or 7): the state and animation by its kind, hit 0813. */
-void player_start_swing(uint16_t player, uint8_t use_index_2)
+/* Starts swinging weapon 6, with its sound (6A). */
+void player_start_swing_6(uint16_t player, uint8_t use_index_2)
 {
 	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint8_t a = 0, b = 0;
@@ -2066,7 +2067,7 @@ void player_swing_6(uint16_t player)
 	uint16_t spark_height = 0;
 
 	spark_height = hit_spark_height_ADDRESS;
-	player_jump_attack(spark_height, player);
+	player_attack_move(spark_height, player);
 }
 
 /* Swinging weapon 7, with sound 1E at its hit frame. */
@@ -2075,7 +2076,7 @@ void player_swing_7(uint16_t player)
 	uint16_t y = 0;
 
 	y = hit_spark_height_ADDRESS;
-	player_jump_attack(y, player);
+	player_attack_move(y, player);
 }
 
 /* The team attack of Homer and a kid (state 38), undone at a stage's end. */
@@ -2088,7 +2089,7 @@ void player_team_attack_homer(uint16_t teammate, uint16_t y, uint16_t player)
 	if (stage_is_over == 0u)
 	{
 		spark_height = hit_spark_height_ADDRESS;
-		player_jump_attack(spark_height, player);
+		player_attack_move(spark_height, player);
 		return;
 	}
 	player_team_split(teammate, player);
@@ -2123,7 +2124,7 @@ void player_attack_walking(uint16_t y, uint16_t player)
 	animation = OBJECT(player)->animation;
 	if ((int8_t)(animation & 0x7Fu) >= 0x40)
 	{
-		sub_038B7E(y, player);
+		player_jump_attack(y, player);
 		return;
 	}
 	controls = OBJECT(player)->player.controls;
@@ -2139,7 +2140,7 @@ void player_attack_3(uint16_t player)
 	uint16_t spark_height = 0;
 
 	spark_height = hit_spark_height_ADDRESS;
-	player_jump_attack(spark_height, player);
+	player_attack_move(spark_height, player);
 }
 
 /* The combo's last move (0C, animation B8). */
@@ -2148,12 +2149,11 @@ void player_attack_finish(uint16_t player)
 	uint16_t spark_height = 0;
 
 	spark_height = hit_spark_height_ADDRESS;
-	player_jump_attack(spark_height, player);
+	player_attack_move(spark_height, player);
 }
 
-/* A jump attack: falls with its gravity, hitting every 8 frames while 30 above the floor, until it
-   lands. */
-void player_jump_attack(uint16_t y, uint16_t player)
+/* Runs an attack move, on the floor or as a jump attack by its animation. */
+void player_attack_move(uint16_t y, uint16_t player)
 {
 	uint8_t animation_number = 0;
 	uint8_t animation = 0;
@@ -2165,81 +2165,83 @@ void player_jump_attack(uint16_t y, uint16_t player)
 		player_ground_attack(y, player);
 		return;
 	}
-	sub_038B7E(y, player);
+	player_jump_attack(y, player);
 }
 
-void sub_038B7E(uint16_t y, uint16_t object)
+/* A jump attack: falls with its gravity, hitting every 8 frames while 30 above the floor, until it
+   lands. */
+void player_jump_attack(uint16_t y, uint16_t player)
 {
 	uint32_t at_floor = 0, below_floor = 0, compare_overflow = 0;
 	uint8_t blow_landed = 0, jump_attack = 0;
 	uint16_t z_speed = 0, attack_gravity = 0, new_z_speed = 0, floor_z = 0, z = 0, move_hit = 0;
 
-	blow_landed = OBJECT(object)->player.blow_landed;
+	blow_landed = OBJECT(player)->player.blow_landed;
 	if (blow_landed != 0u)
 	{
 		y = hit_spark_height_in_air_ADDRESS;
-		y = player_show_hit_spark(y, object);
-		OBJECT(object)->damage = 0u;
-		OBJECT(object)->attack = 0u;
-		z_speed = OBJECT(object)->z_speed;
-		attack_gravity = OBJECT(object)->player.attack_gravity;
+		y = player_show_hit_spark(y, player);
+		OBJECT(player)->damage = 0u;
+		OBJECT(player)->attack = 0u;
+		z_speed = OBJECT(player)->z_speed;
+		attack_gravity = OBJECT(player)->player.attack_gravity;
 		new_z_speed = z_speed - attack_gravity;
-		OBJECT(object)->z_speed = new_z_speed;
-		player_next_height_against_floor(object, &at_floor, &below_floor, &compare_overflow);
+		OBJECT(player)->z_speed = new_z_speed;
+		player_next_height_against_floor(player, &at_floor, &below_floor, &compare_overflow);
 		if (((below_floor ^ compare_overflow) | at_floor) == 0u)
 		{
-			player_take_touches(y, object);
+			player_take_touches(y, player);
 			return;
 		}
-		OBJECT(object)->animation_flags = 1u;
-		OBJECT(object)->player.jump_attack = 0u;
-		player_attack_land(y, object);
+		OBJECT(player)->animation_flags = 1u;
+		OBJECT(player)->player.jump_attack = 0u;
+		player_attack_land(y, player);
 		return;
 	}
-	jump_attack = OBJECT(object)->player.jump_attack;
+	jump_attack = OBJECT(player)->player.jump_attack;
 	if (jump_attack == 0u)
 	{
-		z_speed = OBJECT(object)->z_speed;
-		attack_gravity = OBJECT(object)->player.attack_gravity;
+		z_speed = OBJECT(player)->z_speed;
+		attack_gravity = OBJECT(player)->player.attack_gravity;
 		new_z_speed = z_speed - attack_gravity;
-		OBJECT(object)->z_speed = new_z_speed;
-		player_next_height_against_floor(object, &at_floor, &below_floor, &compare_overflow);
+		OBJECT(player)->z_speed = new_z_speed;
+		player_next_height_against_floor(player, &at_floor, &below_floor, &compare_overflow);
 		if (((below_floor ^ compare_overflow) | at_floor) == 0u)
 		{
-			player_take_touches(y, object);
+			player_take_touches(y, player);
 			return;
 		}
-		OBJECT(object)->animation_flags = 1u;
-		OBJECT(object)->player.jump_attack = 0u;
-		player_attack_land(y, object);
+		OBJECT(player)->animation_flags = 1u;
+		OBJECT(player)->player.jump_attack = 0u;
+		player_attack_land(y, player);
 		return;
 	}
-	floor_z = OBJECT(object)->floor_z;
-	z = OBJECT(object)->z;
+	floor_z = OBJECT(player)->floor_z;
+	z = OBJECT(player)->z;
 	if ((int16_t)z <= (int16_t)(floor_z + 0x1Eu) || (frame_count & 7u) != 0u)
 	{
-		OBJECT(object)->damage = 0u;
-		OBJECT(object)->attack = 0u;
+		OBJECT(player)->damage = 0u;
+		OBJECT(player)->attack = 0u;
 	}
 	else
 	{
-		move_hit = OBJECT(object)->player.move_hit;
-		OBJECT(object)->damage = (uint8_t)(move_hit >> 8u);
-		OBJECT(object)->attack = (uint8_t)move_hit;
+		move_hit = OBJECT(player)->player.move_hit;
+		OBJECT(player)->damage = (uint8_t)(move_hit >> 8u);
+		OBJECT(player)->attack = (uint8_t)move_hit;
 	}
-	z_speed = OBJECT(object)->z_speed;
-	attack_gravity = OBJECT(object)->player.attack_gravity;
+	z_speed = OBJECT(player)->z_speed;
+	attack_gravity = OBJECT(player)->player.attack_gravity;
 	new_z_speed = z_speed - attack_gravity;
-	OBJECT(object)->z_speed = new_z_speed;
-	player_next_height_against_floor(object, &at_floor, &below_floor, &compare_overflow);
+	OBJECT(player)->z_speed = new_z_speed;
+	player_next_height_against_floor(player, &at_floor, &below_floor, &compare_overflow);
 	if (((below_floor ^ compare_overflow) | at_floor) == 0u)
 	{
-		player_take_touches(y, object);
+		player_take_touches(y, player);
 		return;
 	}
-	OBJECT(object)->animation_flags = 1u;
-	OBJECT(object)->player.jump_attack = 0u;
-	player_attack_land(y, object);
+	OBJECT(player)->animation_flags = 1u;
+	OBJECT(player)->player.jump_attack = 0u;
+	player_attack_land(y, player);
 }
 
 /* An attack on the floor: at the animation's hit frame its hit and the box of player_attack_boxes (state
@@ -2418,7 +2420,7 @@ void player_attack_end(uint16_t animation_offsets, uint16_t player)
 			player_team_together(player);
 			return;
 		}
-		player_team_fall(player);
+		player_team_start_fall(player);
 		return;
 	}
 	floor_z_3 = OBJECT(player)->floor_z;

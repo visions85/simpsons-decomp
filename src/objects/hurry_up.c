@@ -101,10 +101,10 @@ uint16_t hurry_up(uint16_t object, uint16_t child_handlers)
 	case 52:
 		return stage_3_boss_knocked(object, child_handlers);
 	case 54:
-		stage_3_boss_defeated(object);
+		stage_3_boss_down(object);
 		return child_handlers;
 	case 56:
-		sub_03D4F6(object);
+		stage_3_boss_defeated(object);
 		return child_handlers;
 	case 58:
 		return stage_3_boss_push(object, child_handlers);

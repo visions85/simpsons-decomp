@@ -125,7 +125,6 @@ drop bonus_reward_winners
 026F82  func  stage_3_title_ready_screen
 # objects
 033749  func  rabbit_beaten
-drop item_taken
 038525  func  player_team_jump
 # the test mode's I/O page is always the same one (no row of start buttons to leave out)
 05E180  func  test_io_check_open
@@ -177,3 +176,228 @@ comment enemy_knocked_far_back_start Starts it: thrown back at speed 4, then as 
 # cursor's character (4A38, 4A39), 1F of its controls block (4A30, 4A33), 21 and 22 two bytes (01 00, 08 03), 23 the
 # address of the other seat's cursor, 25 of the character it took (49F4, 49F5). They are no fields of struct player
 # here: the structure is the ROM's record, 1B bytes for all four, and the C reads them as PLAYER(player + 0x1B)
+
+# ---- the bonus games, the Japanese program's own ----
+# (the World routine is this one from its start; the match put its name on the part a BSR makes a routine of, 021204)
+0211CA  func  bonus_show_player_portraits
+021204  func  bonus_show_portrait
+comment bonus_show_portrait Keeps one portrait of the bonuses' row: the object Y at the place and with the look it is given.
+021275  func  bonus_arrange_players
+comment bonus_arrange_players Sets where each of the four characters stands in the bonus games, at 1847-184A: the first seat's character first, the second seat's next, the characters no one plays after them; and at 184B-184E the character at each place.
+0212D2  func  bonus_place_times
+comment bonus_place_times The place of character A (1847) times B.
+0212D0  func  bonus_place_x
+comment bonus_place_x The place of character A times 48: how far along the row it stands.
+0213BE  func  bonus_add_score
+comment bonus_add_score Adds the BCD points in D to the score of the seat whose character the bonus object is (character_seats; in step 3 by the object's own number).
+020E7E  func  bonus_draw_sign
+comment bonus_draw_sign Prints the bonus games' sign, the big text at 7D6D of bank 10. The World program's two routines for it do nothing.
+0207CA  func  bonus_1_show_part
+comment bonus_1_show_part Shows the object Y with the kind and animation that bonus 1's table at 7C00 gives for A.
+0207E3  func  bonus_1_place_part
+comment bonus_1_place_part Places the object that bonus 1's table at 7CA0 names for A, at the x and z of its record and y B0.
+# ---- the stages' title cards ----
+026E5B  func  refill_players_life
+comment refill_players_life Gives each character in the game its whole life again (28), at a stage's title card.
+# ---- PLAYER SELECT's page (bank 2F) ----
+05EF6D  func  player_select_show_cursor
+comment player_select_show_cursor Shows a seat's cursor object under the portrait of the character it is on (the x by character from 7E6F), unless the seat has none.
+# ---- the gauges (bank 20) ----
+04095C  func  gauge_print_score
+040BB4  func  gauge_print_seat_count
+comment gauge_print_seat_count Prints the BCD byte in A as two digits at the tile RAM's U, a blank for a leading 0, or two blanks when B is FF: a seat's count on PLAYER SELECT.
+# ---- the controls ----
+078D6A  func  read_controls
+
+# ======== the Japanese program's own objects: list 1's types D5 to DC, which the World program does not have ========
+# (07F3EA's entries before the World program's last negative type, DD: bank and handler by type as for the others.
+# What they are is read from their code and tables; what they look like, from their kinds: 05 obstacles, 09 food)
+# ---- type D8 (bank 1A): a pickup thrown out, which becomes the pickup itself when it lands ----
+034000  func  dropped_pickup_update
+comment dropped_pickup_update Type D8, a pickup thrown out of something broken: by its field 30 (the table at 7F34: kind and animation, the type it becomes, attributes) a food (kind 09, type 27 once down), the broom, the hammer or the slingshot (type FC), a bomb (type DA) or a throwable (type 2D); it goes up and lands.
+0354BD  func  dropped_pickup_start
+comment dropped_pickup_start Sets it up from its record: the look, the type to become, a z speed of 6 and a random time.
+035520  func  dropped_pickup_land
+comment dropped_pickup_land Falls; once down, sound 20 and it is the object of the type its record gave, from that type's first state.
+# ---- type D9 (bank 1A): a thing that breaks when hit and throws a pickup out ----
+034003  func  item_box_update
+comment item_box_update Type D9, a container: stands until a hit breaks it, then throws out the pickup its field 30 names (a type D8 object).
+035547  func  item_box_start
+035567  func  item_box_wait
+035572  func  item_box_hit_steps
+03557B  func  item_box_break
+comment item_box_break Broken: its broken look (kind 12's animation 98, or the puff of kind 04), sound 1C, and the pickup put in as its child with its own field 30.
+0355AB  func  item_box_vanish
+# ---- type D5 (bank 1A): a container of containers ----
+034021  func  item_stack_update
+comment item_stack_update Type D5: when hit, breaks into what its field 30 says, two food packages (type D6) to its sides, two more, or one pickup thrown out (type D8), with sound 1C.
+0355C1  func  item_stack_start
+0355D4  func  item_stack_wait
+0355D5  func  item_stack_break
+0355DE  func  item_stack_break_in_two
+0355EC  func  item_stack_break_in_two_more
+0355FA  func  item_stack_throw_pickup
+# ---- type D6 (bank 1A): a package that opens into a food ----
+034024  func  food_package_update
+comment food_package_update Type D6: shown, and when its animation ends it is a food (kind 09, the animation its field 30 picks at 7FFC) that falls as a thrown-out pickup does and becomes type 27.
+035629  func  food_package_start
+03563D  func  food_package_open
+035671  func  food_package_done
+035616  func  food_package_hit_steps
+03561F  func  food_package_hit_sound
+# ---- type DA (bank 16): the bomb ----
+02C030  func  bomb_update
+comment bomb_update Type DA (kind 05; a stage's list puts it in, or a thrown-out pickup becomes it): a thing to pick up and throw that goes off where it lands, by the looks of its code a bomb. Its states are the obstacle's by number (lie, picked up, thrown, fly).
+02CB50  func  bomb_start
+02CB69  func  bomb_steps
+02CB72  func  bomb_bounce
+comment bomb_bounce Once landed (state FE): falls and slides for 20 frames more, turning back where the floor ahead is too high; then stops.
+02CB98  func  bomb_explode
+comment bomb_explode Goes off: the white flash requested, sound 4C, the explosion's look and its first hit box.
+02CBD4  func  bomb_blast
+02CBE5  func  bomb_blast_end
+# ---- type DC (bank 17): a food thrown out with no one to throw it ----
+02E075  func  food_scatter_update
+comment food_scatter_update Type DC: a food that jumps out as food_jump_out's does, but to a side and at a speed picked at random, not away from a target; it bounces, lies a while and vanishes.
+02E255  func  food_scatter_start
+02E2C6  func  food_scatter_bounce
+02E3D1  func  food_scatter_puff
+02CBEF  func  bomb_lie
+02CBF0  func  bomb_pick_up
+02CBF9  func  bomb_throw
+comment bomb_throw Thrown: over a floor too high for it, it stops and goes off where it is; else it flies on at half its speed.
+02CC1F  func  bomb_fly
+comment bomb_fly Falls; on landing, sound 52 and its steps (state FE).
+02CC34  func  bomb_toss
+comment bomb_toss State 6: sent up (z speed 6) and half a pixel a frame the way the object in its field 40 faces, then flies.
+# (the body rule had put the World program's charging_scenery_charge on bomb_toss: the obstacle's update, which follows
+# it in the World program, follows the bomb here)
+# ---- type DB (bank 17): the thing that throws type DC's food out ----
+02E078  func  food_thrower_update
+comment food_thrower_update Type DB (kind 05, the unused obstacle's setup): every 16 frames, while a place is free, puts in a type DC food with field 30 at random 0 or 1, with sound 1C. No stage's list has it.
+02E1BD  func  food_thrower_start
+02E1CC  func  food_thrower_throw
+# ---- type D7 (bank 18): an obstacle that takes hits and lets a pickup out ----
+030054  func  strongbox_update
+comment strongbox_update Type D7 (kind 05; once, in spawn list 6): an obstacle that raises the floor under it as the World program's does (its own copies of obstacle_raise_floor and obstacle_restore_floor), shakes when hit and, its field 3D used up, flies off and breaks, a type D8 pickup thrown out. The name is for what it does.
+0316FE  func  strongbox_remove
+031702  func  strongbox_start
+comment strongbox_start Sets it up (40 in its fields 28, 3D and 5B) and, once left of 0160 on screen, raises the floor under it by 4.
+031731  func  strongbox_raise_floor
+0317CF  func  strongbox_restore_floor
+031847  func  strongbox_stand
+031830  func  strongbox_shake_steps
+031812  func  strongbox_hit
+comment strongbox_hit With field 3D used up, animation B7 and it flies off; else back to shaking, the floor under it given back.
+03185A  func  strongbox_burst
+comment strongbox_burst Sent up and back, its hit box out, and the pickup (a type D8 object) put in.
+03187E  func  strongbox_fall
+031897  func  strongbox_end
+
+# ======== the name entry (bank 11) ========
+# its states by 3840 are three here (7510): set up, the initials typed, the last wait, which goes on to save
+022199  func  name_entry_type_initials
+0222A5  func  name_entry_linger
+022216  func  name_entry_run_maggies
+comment name_entry_run_maggies The name entry's seven Maggies (the objects from 4D40, 60 apart), which the typing and the last wait run each frame: one past x 0180 goes back to 0030, then its step; the flag of a letter taken (386C) cleared after them. The World program only brings them back to the left.
+02223B  func  name_entry_maggie_steps
+comment name_entry_maggie_steps A Maggie's step by its field 01: walking until a letter is taken (then animation 88 of kind 11, stopped), that animation to its end (sound 48 once for all, animation 89), that one to its end (animation 87 for 40 frames), then walking again.
+
+# ======== the rest of the Japanese program's own routines, and World routines placed by reading ========
+# ---- files the match left without a start ----
+033749  file  objects/rabbit    # the kind 95 character of stage 2 (in bank 19 here)
+034000  file  objects/bank_entries    # (bank 1A's entries)
+0354BD  file  objects/item_boxes    # the Japanese program's containers and the pickups thrown out of them (types D5, D6, D8, D9)
+02CB50  file  objects/bomb    # the Japanese program's bomb (type DA)
+0316FE  file  objects/strongbox    # the Japanese program's obstacle that takes hits and lets a pickup out (type D7)
+04095C  file  players/gauges    # (the gauges' drawing)
+# ---- the bonus games ----
+020A0F  func  bonus_no_reward
+comment bonus_no_reward Where the bonuses' ends call the World program's bonus_reward_winners (20 health to each player in first place): nothing here.
+# ---- stage 7's boss (bank 11) ----
+022CE9  func  stage_7_boss_charge_wind_up
+comment stage_7_boss_charge_wind_up The charge's first step here (stage_7_boss_charge_actions has three): sound 76 every 64 frames and the boss's second look for the frames in its field 29, before it charges.
+# ---- stage 8's end (bank 12) ----
+0252F4  func  stage_8_end_taker_done
+025322  func  stage_8_end_late_run_done
+0252F5  func  stage_8_end_late_run_steps
+comment stage_8_end_late_run_steps A sixth state of stage_8_end_run_family_states: by field 28, waits the frames in field 2A and runs right at 0140, waits those in field 2B and stops with the animation in field 2C, then nothing.
+0252FE  func  stage_8_end_late_run_wait
+02530D  func  stage_8_end_late_run_stop
+# ---- the cemetery's umbrella goon (bank 14) ----
+0295EC  func  cemetery_umbrella_goon_descend
+comment cemetery_umbrella_goon_descend Floats down (cemetery_umbrella_goon_float_down, which says here when it is down); once down, animation A2 and the next state.
+# ---- the obstacles (bank 16) ----
+02C143  func  cemetery_obstacle_stand
+comment cemetery_obstacle_stand A state more of the cemetery's obstacle: in scene 4 it waits for the boss as the World program's does; in any other it is taken away once left of 0040.
+02C212  func  obstacle_smash_blast
+comment obstacle_smash_blast The smash's second step here (it is kind 9E's animation 87, the bomb's explosion): at the animation's mark its hit box (7AD0), hurting the enemies it touches.
+02C614  func  carried_obstacle_open_steps
+comment carried_obstacle_open_steps An eighth state of the carried obstacle: by field 28, stops with animation 80 and puts a food in (type 27, the child record at 7C9B), then obstacle_break_end.
+02D51E  func  running_animal_vanish
+comment running_animal_vanish State FD: taken away when its animation (the puff) ends.
+02D6A6  func  running_animal_throw
+comment running_animal_throw Thrown: over a floor too high for it, it becomes the puff (kind 04's animation 80, state FD); else running_animal_thrown, the World program's.
+# ---- the items (bank 17) ----
+02E24B  func  item_taken
+# ---- Mr. Burns's robot (bank 1D) ----
+03B39B  func  burns_robot_go_stop
+comment burns_robot_go_stop A long jump to burns_robot_stop (the World program's routines branch to it).
+03B53D  func  burns_robot_slow_down
+# ---- the stories and the ending (bank 1F) ----
+03E971  func  story_print_count
+comment story_print_count Prints the BCD byte in A as two digits ending at the tile RAM's U in colour B, no digit for a leading 0: the ending's count of the life left.
+03E98B  func  story_add_points
+comment story_add_points Adds the BCD points in D to the score of the record at X (its field 04): the ending gives a point for each two of a character's life left, every fourth frame.
+# ---- the gauges (bank 20) ----
+040015  func  vector_gauges_byte_to_bcd
+040CA9  func  gauge_draw_picture_mapped
+comment gauge_draw_picture_mapped gauge_draw_picture, the colour's index taken through the table in the record at X's field 13, by the byte its field 11 points at.
+040CC9  func  gauge_draw_picture_plain
+comment gauge_draw_picture_plain gauge_draw_picture with no colour and in the first place.
+# ---- the test mode (bank 2F) ----
+05E2B8  func  test_print_coinage
+05E2BB  func  test_print_coinage_at
+comment test_print_coinage_at test_print_coinage for the setting at Y (the second coin mechanism's).
+05E3BC  func  test_coin_2_setting_page
+comment test_coin_2_setting_page The COIN SETTING page of the second coin mechanism: a 2 after its title and the setting at 5A5A.
+05EA18  func  eeprom_delay_watchdog
+comment eeprom_delay_watchdog Reads the watchdog's port, then eeprom_delay.
+# ---- PLAYER SELECT's portraits (bank 2F): the World program's wait for their players to join; here they start
+# animated, and come alive when their character is taken ----
+drop portrait_wait_join
+drop portrait_wait
+05EFEF  func  portrait_animate
+comment portrait_animate Runs the portrait's animation by its field 02: its first frames, then the idle animation now and then.
+05EFF8  func  portrait_first_frames
+comment portrait_first_frames A frame every other frame up to 16, then the shadow shown and the idle animation's turn.
+05F039  func  portrait_live
+comment portrait_live A portrait after its start, by its field 31: animated (0, and FF once it has come alive), or coming alive (1: its character was taken).
+# ---- the fixed program ----
+078F46  func  print_bcd_digits
+comment print_bcd_digits print_bcd_byte's routine, which the Japanese program also calls directly.
+07BB23  func  palette_clear_and_flash
+comment palette_clear_and_flash The white flash's end, which reset_for_game calls too: the palette RAM's first 100 colours cleared and the flash's registers set (1FB9, 1FBA).
+# ---- tables the match left without a place ----
+# the title cards' steps: stages 2 and 4 fill the players' life first (refill_players_life, then the ready screen)
+027D64  data  stage_2_title_card_steps  record=2 count=3 code=0
+027D6A  data  stage_3_title_card_steps  record=2 count=3 code=0
+027D70  data  stage_4_title_card_steps  record=2 count=3 code=0
+02DBAA  data  timed_throwable_states
+021DE0  data  bonus_result_box_tiles
+# the smash's hit box, another here: 0815 2010 2000 0000 (a hit of kind 15, the Japanese program's own)
+02DAD0  data  obstacle_smash_box
+# ---- World routines whose first line changed: the match put each on the routine before it, with its body ----
+038562  func  player_team_fall
+038B7E  func  player_jump_attack
+03A793  func  stage_8_boss_vanish
+03D4F6  func  stage_3_boss_defeated
+079D52  func  high_scores_start
+079E10  func  warning_start
+03E7CF  func  story_actor_continue
+# (player_start_swing_6 goes on into the swing here, with no entry of its own for it; the attract's warning has no
+# step to skip it; the two routines before player_team_move are gone)
+drop player_start_swing
+drop warning_skip
+drop player_next_state_at_animation_end
+drop player_land_at_animation_end

@@ -768,6 +768,23 @@ def function_owners(world, japan, matcher):
         at = matcher.mapping.get(function, (None,))[0]
         if at is not None and function_of(at) == theirs:
             continue                                    # (its first instruction is in its body's function)
+        if at in japan.functions:
+            # it starts a Japanese function that holds its own lines whole, down to a return or a jump: what its span
+            # has after them is another routine's (a jump table slot's target, with no start of its own), and that
+            # went elsewhere. Not so when the match leaves the function in the middle of its flow: look-alike first
+            # lines of the routine before
+            lead = 0
+            for k, mine in enumerate(world_spans[function]):
+                if mine not in matcher.mapping or function_of(matcher.mapping[mine][0]) != at:
+                    break
+                lead = k + 1
+                if world.instructions[mine].flow in (dis.FLOW_JUMP, dis.FLOW_RETURN):
+                    break
+            else:
+                lead = 0
+            if lead >= 3 and world.instructions[world_spans[function][lead - 1]].flow in (dis.FLOW_JUMP,
+                                                                                          dis.FLOW_RETURN):
+                continue
         if own:
             moved[function] = theirs
         elif at is not None and at in japan.functions and owner.get(at, (0, function))[1] != function:
@@ -864,7 +881,14 @@ def main():
     world = analyse(world_image, world_symbols(arguments.world_symbols))
 
     own_path = ROOT / "tools" / "port" / "japan_symbols.txt"
-    own_symbols = konami_analysis.load_symbols(own_path) if own_path.exists() else {}
+    own_symbols = {}
+    if own_path.exists():
+        # ('drop NAME' is port_symbols.py's own, a World name to keep out: not a line of symbols.txt's)
+        kept = out / "japan_symbols.read.txt"
+        kept.write_text("".join(line if not line.startswith("drop ") else "\n"
+                                for line in own_path.read_text(encoding="utf-8").splitlines(keepends=True)),
+                        encoding="utf-8")
+        own_symbols = konami_analysis.load_symbols(kept)
     japan_symbols, placed_by = dict(own_symbols), {}
     for round_number in range(1, arguments.rounds + 1):
         japan = analyse(japan_image, japan_symbols)

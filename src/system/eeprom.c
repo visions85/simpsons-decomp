@@ -169,7 +169,7 @@ void eeprom_send_unlock(void)
 		signals = signal_place + 1u;
 		signal = mem_read8(signal_place);
 		io_write8(board_control_register, signal);
-		sub_05EA18();
+		eeprom_delay_watchdog();
 	} while (signal != 0xFFu);
 }
 
@@ -188,7 +188,7 @@ void eeprom_send_write(void)
 		signals = signal_place + 1u;
 		signal = mem_read8(signal_place);
 		io_write8(board_control_register, signal);
-		sub_05EA18();
+		eeprom_delay_watchdog();
 	} while (signal != 0xFFu);
 }
 
@@ -207,7 +207,7 @@ void eeprom_send_address(void)
 		if ((b & 0x40u) != 0u)
 			a |= 0x80u;
 		io_write8(board_control_register, a);
-		sub_05EA18();
+		eeprom_delay_watchdog();
 		clock_place = x;
 		x = clock_place + 1u;
 		io_write8(board_control_register, a | mem_read8(clock_place));
@@ -234,7 +234,7 @@ void eeprom_send_data(void)
 		if ((b & 0x80u) != 0u)
 			a |= 0x80u;
 		io_write8(board_control_register, a);
-		sub_05EA18();
+		eeprom_delay_watchdog();
 		clock_place = x;
 		x = clock_place + 1u;
 		io_write8(board_control_register, a | mem_read8(clock_place));
@@ -261,7 +261,7 @@ void eeprom_deselect(void)
 		signals = signal_place + 1u;
 		signal = mem_read8(signal_place);
 		io_write8(board_control_register, signal);
-		sub_05EA18();
+		eeprom_delay_watchdog();
 	} while (signal != 0xFFu);
 }
 
@@ -292,7 +292,7 @@ uint16_t eeprom_send_lock(void)
 		signals = signal_place + 1u;
 		signal = mem_read8(signal_place);
 		io_write8(board_control_register, signal);
-		sub_05EA18();
+		eeprom_delay_watchdog();
 	} while (signal != 0xFFu);
 	return signals;
 }
@@ -312,7 +312,7 @@ void eeprom_send_read(void)
 		signals = signal_place + 1u;
 		signal = mem_read8(signal_place);
 		io_write8(board_control_register, signal);
-		sub_05EA18();
+		eeprom_delay_watchdog();
 	} while (signal != 0xFFu);
 }
 
@@ -335,7 +335,7 @@ void eeprom_receive_data(void)
 		signal_place = signals;
 		signals = signal_place + 1u;
 		io_write8(board_control_register, mem_read8(signal_place));
-		sub_05EA18();
+		eeprom_delay_watchdog();
 		clock_place = signals;
 		signals = clock_place + 1u;
 		io_write8(board_control_register, mem_read8(clock_place));
@@ -370,11 +370,12 @@ void unused_eeprom_send_ones(void)
 		signals = signal_place + 1u;
 		signal = mem_read8(signal_place);
 		io_write8(board_control_register, signal);
-		sub_05EA18();
+		eeprom_delay_watchdog();
 	} while (signal != 0xFFu);
 }
 
-void sub_05EA18(void)
+/* Reads the watchdog's port, then eeprom_delay. */
+void eeprom_delay_watchdog(void)
 {
 	uint8_t t1 = 0;
 

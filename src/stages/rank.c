@@ -30,7 +30,7 @@ void rank_update(void)
 		rank = start_rank;
 }
 
-void sub_040015(uint16_t *p_value, uint32_t *p_past_99)
+void vector_gauges_byte_to_bcd(uint16_t *p_value, uint32_t *p_past_99)
 {
 	uint16_t value = (uint16_t)*p_value;
 	uint32_t past_99 = *p_past_99;

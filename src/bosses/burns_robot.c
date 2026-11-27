@@ -224,14 +224,14 @@ uint16_t burns_robot_run(uint16_t robot)
 	{
 		walk_direction = OBJECT(robot)->burns_robot.walk_direction;
 		OBJECT(robot)->burns_robot.walk_direction = 0x80u - walk_direction;
-		sub_03B39B(robot);
+		burns_robot_go_stop(robot);
 		return handlers;
 	}
 	vector_floor_ahead_y(robot, &floor_cell, &negative);
 	cell = (uint8_t)(floor_cell >> 8);
 	if ((int8_t)cell < 0)
 	{
-		sub_03B39B(robot);
+		burns_robot_go_stop(robot);
 		walk_direction_2 = OBJECT(robot)->burns_robot.walk_direction;
 		OBJECT(robot)->burns_robot.walk_direction = 0u - walk_direction_2;
 		return handlers;
@@ -246,7 +246,7 @@ uint16_t burns_robot_run(uint16_t robot)
 	{
 		walk_direction_3 = OBJECT(robot)->burns_robot.walk_direction;
 		OBJECT(robot)->burns_robot.walk_direction = walk_direction_3 - 0x80u;
-		sub_03B39B(robot);
+		burns_robot_go_stop(robot);
 		return handlers;
 	}
 	t1 = (((uint32_t)(OBJECT(robot)->y & 0xFFu) << 8u) | OBJECT(robot)->y_fraction);
@@ -901,7 +901,7 @@ void burns_robot_start_breaking(uint16_t robot)
 	a = 0x6Eu;
 	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	d = (uint32_t)a << 8;
-	sub_03B53D(robot, d, zero, negative, overflow, carry);
+	burns_robot_slow_down(robot, d, zero, negative, overflow, carry);
 	step = OBJECT(robot)->burns_robot.step;
 	OBJECT(robot)->burns_robot.step = step + 1u;
 }
@@ -2631,7 +2631,7 @@ void burns_robot_slow_down_step(uint16_t robot, uint16_t d, uint32_t zero, uint3
 {
 	uint8_t step = 0;
 
-	sub_03B53D(robot, d, zero, negative, overflow, carry);
+	burns_robot_slow_down(robot, d, zero, negative, overflow, carry);
 	step = OBJECT(robot)->burns_robot.step;
 	OBJECT(robot)->burns_robot.step = step + 1u;
 }
@@ -2895,7 +2895,7 @@ void burns_robot_lob_aim(uint16_t robot)
 	if (a == 2u)
 	{
 		d = (d & 0xFFu) | ((uint32_t)a << 8);
-		sub_03B53D(robot, d, zero, negative, overflow, carry);
+		burns_robot_slow_down(robot, d, zero, negative, overflow, carry);
 		return;
 	}
 	burns_robot_stop(robot);
@@ -3509,7 +3509,8 @@ uint16_t burns_robot_set_box(uint16_t self, uint16_t box_number)
 	return box_end;
 }
 
-void sub_03B39B(uint16_t self)
+/* A long jump to burns_robot_stop (the World program's routines branch to it). */
+void burns_robot_go_stop(uint16_t self)
 {
 	burns_robot_stop(self);
 }
@@ -3728,14 +3729,15 @@ void burns_robot_stop(uint16_t self)
 	OBJECT(self)->y_speed = 0;
 }
 
-void sub_03B53D(uint16_t object, uint16_t d, uint32_t zero, uint32_t negative, uint32_t overflow, uint32_t carry)
+/* Slows to a quarter of its x and y speeds. */
+void burns_robot_slow_down(uint16_t robot, uint16_t d, uint32_t zero, uint32_t negative, uint32_t overflow, uint32_t carry)
 {
 	uint8_t t1 = 0, t6 = 0, t11 = 0;
 	uint16_t x_speed = 0, t2 = 0, x_speed_2 = 0, t7 = 0, y_speed = 0, t12 = 0, y_speed_2 = 0;
 	uint32_t t3 = 0, t4 = 0, t5 = 0, t8 = 0, t9 = 0, t10 = 0, t13 = 0, t14 = 0, t15 = 0;
 
 	t1 = d >> 8;
-	x_speed = OBJECT(object)->x_speed;
+	x_speed = OBJECT(robot)->x_speed;
 	t2 = konami_shift(KONAMI_ASRDI, KONAMI_RESULT, x_speed, t1, negative, zero, overflow, carry);
 	t3 = konami_shift(KONAMI_ASRDI, KONAMI_Z, x_speed, t1, negative, zero, overflow, carry);
 	t4 = konami_shift(KONAMI_ASRDI, KONAMI_V, x_speed, t1, negative, zero, overflow, carry);
@@ -3744,9 +3746,9 @@ void sub_03B53D(uint16_t object, uint16_t d, uint32_t zero, uint32_t negative, u
 	zero = t3;
 	overflow = t4;
 	carry = t5;
-	OBJECT(object)->x_speed = t2;
+	OBJECT(robot)->x_speed = t2;
 	t6 = d >> 8;
-	x_speed_2 = OBJECT(object)->x_speed;
+	x_speed_2 = OBJECT(robot)->x_speed;
 	t7 = konami_shift(KONAMI_ASRDI, KONAMI_RESULT, x_speed_2, t6, negative, zero, overflow, carry);
 	t8 = konami_shift(KONAMI_ASRDI, KONAMI_Z, x_speed_2, t6, negative, zero, overflow, carry);
 	t9 = konami_shift(KONAMI_ASRDI, KONAMI_V, x_speed_2, t6, negative, zero, overflow, carry);
@@ -3755,9 +3757,9 @@ void sub_03B53D(uint16_t object, uint16_t d, uint32_t zero, uint32_t negative, u
 	zero = t8;
 	overflow = t9;
 	carry = t10;
-	OBJECT(object)->x_speed = t7;
+	OBJECT(robot)->x_speed = t7;
 	t11 = d >> 8;
-	y_speed = OBJECT(object)->y_speed;
+	y_speed = OBJECT(robot)->y_speed;
 	t12 = konami_shift(KONAMI_ASRDI, KONAMI_RESULT, y_speed, t11, negative, zero, overflow, carry);
 	t13 = konami_shift(KONAMI_ASRDI, KONAMI_Z, y_speed, t11, negative, zero, overflow, carry);
 	t14 = konami_shift(KONAMI_ASRDI, KONAMI_V, y_speed, t11, negative, zero, overflow, carry);
@@ -3766,9 +3768,9 @@ void sub_03B53D(uint16_t object, uint16_t d, uint32_t zero, uint32_t negative, u
 	zero = t13;
 	overflow = t14;
 	carry = t15;
-	OBJECT(object)->y_speed = t12;
-	y_speed_2 = OBJECT(object)->y_speed;
-	OBJECT(object)->y_speed = konami_shift(KONAMI_ASRDI, KONAMI_RESULT, y_speed_2, d >> 8, negative, zero, overflow, carry);
+	OBJECT(robot)->y_speed = t12;
+	y_speed_2 = OBJECT(robot)->y_speed;
+	OBJECT(robot)->y_speed = konami_shift(KONAMI_ASRDI, KONAMI_RESULT, y_speed_2, d >> 8, negative, zero, overflow, carry);
 }
 
 /* Sets up the new object U as part A of object_1d_parts at the robot's place (turned round when A has

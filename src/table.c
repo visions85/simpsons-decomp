@@ -216,9 +216,9 @@ const void *object_1a_path_choices_data;
 const void *object_1a_path_starts_data;
 const void *object_1a_path_times_data;
 const void *object_1a_sines_data;
-const void *chain_link_offset_table_data;
-const void *chain_link_offset_table_3_data;
-const void *chain_link_offset_table_17_data;
+const void *dropped_pickup_start_table_data;
+const void *item_box_start_table_data;
+const void *food_package_open_table_data;
 const void *door_spawn_lists_data;
 const void *door_spawns_data;
 const void *channel_6_scenery_door_openings_data;
@@ -519,9 +519,9 @@ const game_table game_tables[] =
 	{ "object_1a_path_starts", 0x035929u, &object_1a_path_starts_data, 4 },
 	{ "object_1a_path_times", 0x035935u, &object_1a_path_times_data, 1 },
 	{ "object_1a_sines", 0x035EE8u, &object_1a_sines_data, 1 },
-	{ "chain_link_offset_table", 0x035F78u, &chain_link_offset_table_data, 1 },
-	{ "chain_link_offset_table_3", 0x035F91u, &chain_link_offset_table_3_data, 1 },
-	{ "chain_link_offset_table_17", 0x035FFCu, &chain_link_offset_table_17_data, 1 },
+	{ "dropped_pickup_start_table", 0x035F78u, &dropped_pickup_start_table_data, 1 },
+	{ "item_box_start_table", 0x035F91u, &item_box_start_table_data, 1 },
+	{ "food_package_open_table", 0x035FFCu, &food_package_open_table_data, 1 },
 	{ "door_spawn_lists", 0x036436u, &door_spawn_lists_data, 2 },
 	{ "door_spawns", 0x03643Au, &door_spawns_data, 9 },
 	{ "channel_6_scenery_door_openings", 0x03646Au, &channel_6_scenery_door_openings_data, 4 },

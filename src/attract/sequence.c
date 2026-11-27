@@ -170,11 +170,11 @@ void attract(uint16_t u)
 		return;
 	case 12:
 		d = b;
-		high_scores_start(u, d);
+		attract_high_scores(u, d);
 		return;
 	case 14:
 		d = b;
-		warning_start(u, d);
+		attract_warning(u, d);
 		return;
 	case 16:
 		d = b;
@@ -222,7 +222,7 @@ void attract_opening_scene(uint16_t u, uint8_t d)
 			demo_play(u);
 			return;
 		case 20:
-			sub_079D52(u);
+			high_scores_start(u);
 			return;
 		case 22:
 			high_scores_draw_background();
@@ -234,7 +234,7 @@ void attract_opening_scene(uint16_t u, uint8_t d)
 			high_scores_close(u);
 			return;
 		case 28:
-			sub_079E10(u);
+			warning_start(u);
 			return;
 		case 30:
 			warning_first_page();
@@ -265,10 +265,10 @@ void attract_opening_scene(uint16_t u, uint8_t d)
 			attract_title(u, d);
 			return;
 		case -6:
-			high_scores_start(u, d);
+			attract_high_scores(u, d);
 			return;
 		case -4:
-			warning_start(u, d);
+			attract_warning(u, d);
 			return;
 		case -2:
 			attract_coin_title(u, d);
@@ -528,7 +528,7 @@ void attract_title(uint16_t u, uint8_t d)
 			demo_play(u);
 			return;
 		case 12:
-			sub_079D52(u);
+			high_scores_start(u);
 			return;
 		case 14:
 			high_scores_draw_background();
@@ -540,7 +540,7 @@ void attract_title(uint16_t u, uint8_t d)
 			high_scores_close(u);
 			return;
 		case 20:
-			sub_079E10(u);
+			warning_start(u);
 			return;
 		case 22:
 			warning_first_page();
@@ -571,10 +571,10 @@ void attract_title(uint16_t u, uint8_t d)
 		case -16:
 			continue;
 		case -14:
-			high_scores_start(u, d);
+			attract_high_scores(u, d);
 			return;
 		case -12:
-			warning_start(u, d);
+			attract_warning(u, d);
 			return;
 		case -10:
 			attract_coin_title(u, d);
