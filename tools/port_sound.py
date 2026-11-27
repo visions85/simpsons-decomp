@@ -291,11 +291,32 @@ def main():
             break
     print(f"tables of handlers placed: {len(table_places)}; routines matched again by their entries: {rematched}")
 
+    # The Japanese program is the World one with lines put in and taken out. The walk pairs routines alike in shape
+    # with one another's (the effects' steps, the samples' waits); so the two programs' instructions are also lined
+    # up as two texts are, in order, by their longest runs of the same instructions: a routine is where that puts it
+    # (a run of three or more), whatever the walk made of it. The Japanese instructions are the ones its own analysis
+    # finds with sound_symbols.txt as it stands (the names in it do not matter here, only what is code)
+    in_place = {}
+    japan_symbols_path = ROOT / "sound_symbols.txt"
+    if japan_symbols_path.exists():
+        japan = z80_analysis.load_program(japan_region, japan_symbols_path).analysis.instructions
+        japan_places = sorted(japan)
+        ours = [shape(world[at]) for at in matcher.places]
+        theirs = [shape(japan[at]) for at in japan_places]
+        for i, j, size in difflib.SequenceMatcher(None, ours, theirs, autojunk=False).get_matching_blocks():
+            if size >= 3:
+                in_place.update((matcher.places[i + n], japan_places[j + n]) for n in range(size))
+    moved = sum(1 for at, there in in_place.items() if matcher.mapping.get(at, (there,))[0] != there)
+    print(f"instructions lined up in order: {len(in_place)}, {moved} of them matched elsewhere by the walk")
+
     known = dict(data_map)
     known.update({p: t for p, (t, _) in matcher.mapping.items()})
+    known.update(in_place)
     keys = sorted(known)
 
     def place(ours):
+        if ours in in_place:
+            return in_place[ours], "placed"
         if ours in matcher.mapping:
             return matcher.mapping[ours][0], "code"
         if ours in data_map:

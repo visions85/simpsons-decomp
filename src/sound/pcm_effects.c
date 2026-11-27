@@ -1742,8 +1742,8 @@ void pcm_effect_3f_2e(uint16_t channel)
 	set_channel_handler(handler, channel);
 }
 
-/* When sample 48 has ended (pcm_voice_playing), stop_channel. */
-void pcm_effect_3f_33_wait_sample(uint16_t channel)
+/* When sample 101 has ended (pcm_voice_playing), stop_channel. */
+void pcm_effect_3f_2e_wait_sample(uint16_t channel)
 {
 	uint32_t voice_ended = 0;
 
@@ -1790,8 +1790,8 @@ void pcm_effect_3f_30(uint16_t channel)
 	set_channel_handler(handler, channel);
 }
 
-/* When sample 50 has ended (pcm_voice_playing), stop_channel. */
-void pcm_effect_3f_34_wait_sample(uint16_t channel)
+/* When sample 45 has ended (pcm_voice_playing), stop_channel. */
+void pcm_effect_3f_30_wait_sample(uint16_t channel)
 {
 	uint32_t voice_ended = 0;
 
@@ -1830,7 +1830,8 @@ void pcm_effect_3f_31(uint16_t channel)
 	set_channel_handler(handler, channel);
 }
 
-void sound_3527(uint16_t channel)
+/* When sample 46 has ended (pcm_voice_playing), stop_channel. */
+void pcm_effect_3f_31_wait_sample(uint16_t channel)
 {
 	uint32_t voice_ended = 0;
 
@@ -1869,7 +1870,8 @@ void pcm_effect_3f_32(uint16_t channel)
 	set_channel_handler(handler, channel);
 }
 
-void sound_354B(uint16_t channel)
+/* When sample 47 has ended (pcm_voice_playing), stop_channel. */
+void pcm_effect_3f_32_wait_sample(uint16_t channel)
 {
 	uint32_t voice_ended = 0;
 
@@ -1908,7 +1910,8 @@ void pcm_effect_3f_33(uint16_t channel)
 	set_channel_handler(handler, channel);
 }
 
-void sound_356F(uint16_t channel)
+/* When sample 48 has ended (pcm_voice_playing), stop_channel. */
+void pcm_effect_3f_33_wait_sample(uint16_t channel)
 {
 	uint32_t voice_ended = 0;
 
@@ -1947,7 +1950,8 @@ void pcm_effect_3f_34(uint16_t channel)
 	set_channel_handler(handler, channel);
 }
 
-void sound_3593(uint16_t channel)
+/* When sample 50 has ended (pcm_voice_playing), stop_channel. */
+void pcm_effect_3f_34_wait_sample(uint16_t channel)
 {
 	uint32_t voice_ended = 0;
 
@@ -1986,7 +1990,8 @@ void pcm_effect_3f_35(uint16_t channel)
 	set_channel_handler(handler, channel);
 }
 
-void sound_35B7(uint16_t channel)
+/* When sample 51 has ended (pcm_voice_playing), stop_channel. */
+void pcm_effect_3f_35_wait_sample(uint16_t channel)
 {
 	uint32_t voice_ended = 0;
 
@@ -2025,7 +2030,8 @@ void pcm_effect_3f_36(uint16_t channel)
 	set_channel_handler(handler, channel);
 }
 
-void sound_35DB(uint16_t channel)
+/* When sample 52 has ended (pcm_voice_playing), stop_channel. */
+void pcm_effect_3f_36_wait_sample(uint16_t channel)
 {
 	uint32_t voice_ended = 0;
 
@@ -2064,7 +2070,8 @@ void pcm_effect_3f_37(uint16_t channel)
 	set_channel_handler(handler, channel);
 }
 
-void sound_35FF(uint16_t channel)
+/* When sample 49 has ended (pcm_voice_playing), stop_channel. */
+void pcm_effect_3f_37_wait_sample(uint16_t channel)
 {
 	uint32_t voice_ended = 0;
 
@@ -2120,10 +2127,10 @@ void pcm_effect_3f_38_wait_sample(uint16_t channel)
 /* Unused: set_volume with the volume it is given, then stop_channel once the record's attenuation is 7F:
    the end of a fade out, which pcm_effect_7a_fade_out, pcm_effect_7c_fade_out and pcm_effect_7e_fade_out
    do on their own. */
-void set_volume_stop_at_7f(uint16_t channel, uint8_t a)
+void set_volume_stop_at_7f(uint16_t channel, uint8_t volume)
 {
 	z80_block(17);
-	set_volume(channel, a);
+	set_volume(channel, volume);
 	z80_block(31);
 	if (CHANNEL(channel)->pcm_effect_7a.attenuation != 0x7Fu)
 	{
@@ -2251,7 +2258,7 @@ void pcm_effect_3f_3b_wait_sample(uint16_t channel)
 void pcm_effect_42(uint16_t channel)
 {
 	uint8_t pan = 0;
-	uint16_t hl = 0, patch = 0;
+	uint16_t notes = 0, patch = 0;
 
 	z80_block(27);
 	patch = pcm_effect_42_patch_ADDRESS;
@@ -2260,8 +2267,8 @@ void pcm_effect_42(uint16_t channel)
 	pan = 4u;
 	set_pan(channel, pan);
 	z80_block(20);
-	hl = pcm_effect_42_notes_ADDRESS;
-	pcm_effect_42_setup(hl, channel);
+	notes = pcm_effect_42_notes_ADDRESS;
+	pcm_effect_42_setup(notes, channel);
 }
 
 /* Command 41: sample 105 (pcm_effect_41_patch, level 10), pan 4 (centred), then pcm_effect_42_setup with
@@ -2269,7 +2276,7 @@ void pcm_effect_42(uint16_t channel)
 void pcm_effect_41(uint16_t channel)
 {
 	uint8_t pan = 0;
-	uint16_t hl = 0, patch = 0;
+	uint16_t notes = 0, patch = 0;
 
 	z80_block(27);
 	patch = pcm_effect_41_patch_ADDRESS;
@@ -2278,8 +2285,8 @@ void pcm_effect_41(uint16_t channel)
 	pan = 4u;
 	set_pan(channel, pan);
 	z80_block(20);
-	hl = pcm_effect_41_notes_ADDRESS;
-	pcm_effect_42_setup(hl, channel);
+	notes = pcm_effect_41_notes_ADDRESS;
+	pcm_effect_42_setup(notes, channel);
 }
 
 /* Command 40: sample 115 (pcm_effect_40_patch, level 30), pan 4 (centred), then pcm_effect_42_setup with
@@ -2288,7 +2295,7 @@ void pcm_effect_41(uint16_t channel)
 void pcm_effect_40(uint16_t channel)
 {
 	uint8_t pan = 0;
-	uint16_t hl = 0, patch = 0;
+	uint16_t notes = 0, patch = 0;
 
 	z80_block(27);
 	patch = pcm_effect_40_patch_ADDRESS;
@@ -2297,18 +2304,18 @@ void pcm_effect_40(uint16_t channel)
 	pan = 4u;
 	set_pan(channel, pan);
 	z80_block(10);
-	hl = pcm_effect_40_notes_ADDRESS;
-	pcm_effect_42_setup(hl, channel);
+	notes = pcm_effect_40_notes_ADDRESS;
+	pcm_effect_42_setup(notes, channel);
 }
 
 /* The list of notes of effect 40, 41 or 42 into notes, 1 pass to wait, then pcm_effect_42_next_note. */
-void pcm_effect_42_setup(uint16_t hl, uint16_t channel)
+void pcm_effect_42_setup(uint16_t notes, uint16_t channel)
 {
 	uint16_t handler = 0;
 
 	z80_block(96);
-	z80_write16(channel, hl);
-	z80_write16((uint16_t)(channel + 2u), 1u);
+	CHANNEL(channel)->pcm_effect_42.notes = notes;
+	CHANNEL(channel)->pcm_effect_42.passes = 1u;
 	handler = 0x37F7u;
 	set_channel_handler(handler, channel);
 }
@@ -2320,7 +2327,7 @@ void pcm_effect_42_next_note(uint16_t channel)
 {
 	uint32_t passes_ran_out = 0;
 	uint8_t word_high = 0, word_low = 0;
-	uint16_t handler = 0, hl = 0, note = 0, pitch = 0;
+	uint16_t handler = 0, note = 0, notes = 0, pitch = 0;
 	uint16_t saved_note = 0;
 
 	z80_block(17);
@@ -2332,7 +2339,7 @@ void pcm_effect_42_next_note(uint16_t channel)
 		return;
 	}
 	z80_block(82);
-	note = z80_read16(channel);
+	note = CHANNEL(channel)->pcm_effect_42.notes;
 	word_low = z80_read8(note);
 	note++;
 	word_high = z80_read8(note);
@@ -2347,13 +2354,13 @@ void pcm_effect_42_next_note(uint16_t channel)
 	pitch = ((uint32_t)word_high << 8) | word_low;
 	set_pitch(pitch, channel);
 	z80_block(129);
-	hl = saved_note;
-	word_low = z80_read8(hl);
-	hl++;
-	word_high = z80_read8(hl);
-	hl++;
-	z80_write16((uint16_t)(channel + 2u), ((uint32_t)word_high << 8) | word_low);
-	z80_write16(channel, hl);
+	notes = saved_note;
+	word_low = z80_read8(notes);
+	notes++;
+	word_high = z80_read8(notes);
+	notes++;
+	CHANNEL(channel)->pcm_effect_42.passes = ((uint32_t)word_high << 8) | word_low;
+	CHANNEL(channel)->pcm_effect_42.notes = notes;
 	key_on(channel);
 	z80_block(20);
 	handler = 0x3829u;
@@ -2366,7 +2373,7 @@ void pcm_effect_42_rest(uint16_t channel)
 {
 	uint32_t passes_ran_out = 0;
 	uint8_t word_high = 0, word_low = 0;
-	uint16_t handler = 0, hl = 0;
+	uint16_t handler = 0, notes = 0;
 
 	z80_block(17);
 	passes_ran_out = pcm_effect_42_update(channel);
@@ -2377,13 +2384,13 @@ void pcm_effect_42_rest(uint16_t channel)
 		return;
 	}
 	z80_block(157);
-	hl = z80_read16(channel);
-	word_low = z80_read8(hl);
-	hl++;
-	word_high = z80_read8(hl);
-	hl++;
-	z80_write16((uint16_t)(channel + 2u), ((uint32_t)word_high << 8) | word_low);
-	z80_write16(channel, hl);
+	notes = CHANNEL(channel)->pcm_effect_42.notes;
+	word_low = z80_read8(notes);
+	notes++;
+	word_high = z80_read8(notes);
+	notes++;
+	CHANNEL(channel)->pcm_effect_42.passes = ((uint32_t)word_high << 8) | word_low;
+	CHANNEL(channel)->pcm_effect_42.notes = notes;
 	key_off(channel);
 	z80_block(20);
 	handler = 0x37F7u;
@@ -2398,10 +2405,10 @@ uint32_t pcm_effect_42_update(uint16_t channel)
 	uint16_t passes_left = 0;
 
 	z80_block(100);
-	passes_left = z80_read16((uint16_t)(channel + 2u)) - 1u;
+	passes_left = CHANNEL(channel)->pcm_effect_42.passes - 1u;
 	passes_high = (uint8_t)(passes_left >> 8);
 	passes_low = (uint8_t)passes_left;
-	z80_write16((uint16_t)(channel + 2u), ((uint32_t)passes_high << 8) | passes_low);
+	CHANNEL(channel)->pcm_effect_42.passes = ((uint32_t)passes_high << 8) | passes_low;
 	passes_ran_out = (passes_low | passes_high) == 0u;
 	return passes_ran_out;
 }
@@ -2426,8 +2433,8 @@ void pcm_effect_43(uint16_t channel)
 	set_channel_handler(handler, channel);
 }
 
-/* When sample 81 has ended (pcm_voice_playing), stop_channel. */
-void pcm_effect_47_wait_sample(uint16_t channel)
+/* When sample 145 has ended (pcm_voice_playing), stop_channel. */
+void pcm_effect_43_wait_sample(uint16_t channel)
 {
 	uint32_t voice_ended = 0;
 
@@ -2463,8 +2470,8 @@ void pcm_effect_44(uint16_t channel)
 	set_channel_handler(handler, channel);
 }
 
-/* When sample 70 has ended (pcm_voice_playing), stop_channel. */
-void pcm_effect_48_wait_sample(uint16_t channel)
+/* When sample 53 has ended (pcm_voice_playing), stop_channel. */
+void pcm_effect_44_wait_sample(uint16_t channel)
 {
 	uint32_t voice_ended = 0;
 
@@ -2500,8 +2507,8 @@ void pcm_effect_45(uint16_t channel)
 	set_channel_handler(handler, channel);
 }
 
-/* When sample 91 has ended (pcm_voice_playing), stop_channel. */
-void pcm_effect_49_wait_sample(uint16_t channel)
+/* When sample 54 has ended (pcm_voice_playing), stop_channel. */
+void pcm_effect_45_wait_sample(uint16_t channel)
 {
 	uint32_t voice_ended = 0;
 
@@ -2533,7 +2540,7 @@ void pcm_effect_46(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(39);
-	z80_write8(channel, 4u);
+	CHANNEL(channel)->count = 4u;
 	handler = 0x38D1u;
 	set_channel_handler(handler, channel);
 }
@@ -2543,7 +2550,7 @@ void pcm_effect_46(uint16_t channel)
 void pcm_effect_46_retrigger(uint16_t channel)
 {
 	uint32_t voice_ended = 0;
-	uint8_t t1 = 0;
+	uint8_t count = 0;
 
 	z80_block(17);
 	voice_ended = pcm_voice_playing(channel);
@@ -2554,9 +2561,9 @@ void pcm_effect_46_retrigger(uint16_t channel)
 		return;
 	}
 	z80_block(33);
-	t1 = z80_read8(channel);
-	z80_write8(channel, t1 - 1u);
-	if (t1 == 1u)
+	count = CHANNEL(channel)->count;
+	CHANNEL(channel)->count = count - 1u;
+	if (count == 1u)
 	{
 		stop_channel(channel);
 		return;
@@ -2587,8 +2594,8 @@ void pcm_effect_47(uint16_t channel)
 	set_channel_handler(handler, channel);
 }
 
-/* When sample 54 has ended (pcm_voice_playing), stop_channel. */
-void pcm_effect_4a_wait_sample(uint16_t channel)
+/* When sample 81 has ended (pcm_voice_playing), stop_channel. */
+void pcm_effect_47_wait_sample(uint16_t channel)
 {
 	uint32_t voice_ended = 0;
 
@@ -2624,7 +2631,8 @@ void pcm_effect_48(uint16_t channel)
 	set_channel_handler(handler, channel);
 }
 
-void sound_3916(uint16_t channel)
+/* When sample 70 has ended (pcm_voice_playing), stop_channel. */
+void pcm_effect_48_wait_sample(uint16_t channel)
 {
 	uint32_t voice_ended = 0;
 
@@ -2660,7 +2668,8 @@ void pcm_effect_49(uint16_t channel)
 	set_channel_handler(handler, channel);
 }
 
-void sound_3934(uint16_t channel)
+/* When sample 91 has ended (pcm_voice_playing), stop_channel. */
+void pcm_effect_49_wait_sample(uint16_t channel)
 {
 	uint32_t voice_ended = 0;
 
@@ -2696,7 +2705,8 @@ void pcm_effect_4a(uint16_t channel)
 	set_channel_handler(handler, channel);
 }
 
-void sound_3952(uint16_t channel)
+/* When sample 54 has ended (pcm_voice_playing), stop_channel. */
+void pcm_effect_4a_wait_sample(uint16_t channel)
 {
 	uint32_t voice_ended = 0;
 
@@ -2901,7 +2911,7 @@ void pcm_effect_4f_wait_sample(uint16_t channel)
    (attenuation 7F, set_volume), timer 1; then pcm_effect_50_fade. */
 void pcm_effect_50(uint16_t channel)
 {
-	uint8_t a = 0, pan = 0;
+	uint8_t pan = 0, volume = 0;
 	uint16_t handler = 0, patch = 0, pitch = 0;
 
 	z80_block(27);
@@ -2914,13 +2924,13 @@ void pcm_effect_50(uint16_t channel)
 	pan = 4u;
 	set_pan(channel, pan);
 	z80_block(43);
-	a = 0x7Fu;
-	z80_write8(channel, 0x7Fu);
-	set_volume(channel, a);
+	volume = 0x7Fu;
+	CHANNEL(channel)->pcm_effect_50.attenuation = 0x7Fu;
+	set_volume(channel, volume);
 	z80_block(17);
 	key_on(channel);
 	z80_block(39);
-	z80_write8((uint16_t)(channel + 1u), 1u);
+	CHANNEL(channel)->timer = 1u;
 	handler = 0x3A18u;
 	set_channel_handler(handler, channel);
 }
@@ -2929,25 +2939,25 @@ void pcm_effect_50(uint16_t channel)
    pcm_effect_50_wait_sample. */
 void pcm_effect_50_fade(uint16_t channel)
 {
-	uint8_t a = 0;
+	uint8_t attenuation = 0;
 	uint16_t handler = 0;
-	uint8_t t1 = 0;
+	uint8_t timer = 0;
 
 	z80_block(28);
-	t1 = z80_read8((uint16_t)(channel + 1u));
-	z80_write8((uint16_t)(channel + 1u), t1 - 1u);
-	if (t1 != 1u)
+	timer = CHANNEL(channel)->timer;
+	CHANNEL(channel)->timer = timer - 1u;
+	if (timer != 1u)
 	{
 		z80_cycles(6);
 		return;
 	}
 	z80_block(78);
-	z80_write8((uint16_t)(channel + 1u), 1u);
-	z80_write8(channel, z80_read8(channel) - 1u);
-	a = z80_read8(channel);
-	set_volume(channel, a);
+	CHANNEL(channel)->timer = 1u;
+	CHANNEL(channel)->pcm_effect_50.attenuation--;
+	attenuation = CHANNEL(channel)->pcm_effect_50.attenuation;
+	set_volume(channel, attenuation);
 	z80_block(28);
-	if (z80_read8(channel) != 0u)
+	if (CHANNEL(channel)->pcm_effect_50.attenuation != 0u)
 	{
 		z80_cycles(6);
 		return;
@@ -2957,8 +2967,8 @@ void pcm_effect_50_fade(uint16_t channel)
 	set_channel_handler(handler, channel);
 }
 
-/* When sample 55 has ended (pcm_voice_playing), stop_channel. */
-void pcm_effect_54_wait_sample(uint16_t channel)
+/* When sample 147 has ended (pcm_voice_playing), stop_channel. */
+void pcm_effect_50_wait_sample(uint16_t channel)
 {
 	uint32_t voice_ended = 0;
 
@@ -2997,7 +3007,8 @@ void pcm_effect_51(uint16_t channel)
 	set_channel_handler(handler, channel);
 }
 
-void sound_3A58(uint16_t channel)
+/* When sample 146 has ended (pcm_voice_playing), stop_channel. */
+void pcm_effect_51_wait_sample(uint16_t channel)
 {
 	uint32_t voice_ended = 0;
 
@@ -3032,7 +3043,7 @@ void pcm_effect_52(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(39);
-	z80_write8(channel, 0x70u);
+	CHANNEL(channel)->count = 0x70u;
 	handler = 0x3A80u;
 	set_channel_handler(handler, channel);
 }
@@ -3042,12 +3053,12 @@ void pcm_effect_52(uint16_t channel)
 void pcm_effect_52_delay(uint16_t channel)
 {
 	uint16_t handler = 0;
-	uint8_t t1 = 0;
+	uint8_t count = 0;
 
 	z80_block(28);
-	t1 = z80_read8(channel);
-	z80_write8(channel, t1 - 1u);
-	if (t1 != 1u)
+	count = CHANNEL(channel)->count;
+	CHANNEL(channel)->count = count - 1u;
+	if (count != 1u)
 	{
 		z80_cycles(6);
 		return;
@@ -3055,7 +3066,7 @@ void pcm_effect_52_delay(uint16_t channel)
 	z80_block(17);
 	key_off(channel);
 	z80_block(39);
-	z80_write8(channel, 0u);
+	CHANNEL(channel)->count = 0u;
 	handler = 0x3A91u;
 	set_channel_handler(handler, channel);
 }
@@ -3063,12 +3074,12 @@ void pcm_effect_52_delay(uint16_t channel)
 /* After 256 passes, stop_channel, whether the sample has ended or not. */
 void pcm_effect_52_hold(uint16_t channel)
 {
-	uint8_t t1 = 0;
+	uint8_t count = 0;
 
 	z80_block(28);
-	t1 = z80_read8(channel);
-	z80_write8(channel, t1 - 1u);
-	if (t1 != 1u)
+	count = CHANNEL(channel)->count;
+	CHANNEL(channel)->count = count - 1u;
+	if (count != 1u)
 	{
 		z80_cycles(6);
 		return;
@@ -3097,8 +3108,8 @@ void pcm_effect_53(uint16_t channel)
 	set_channel_handler(handler, channel);
 }
 
-/* When sample 68 has ended (pcm_voice_playing), stop_channel. */
-void pcm_effect_55_wait_sample(uint16_t channel)
+/* When sample 92 has ended (pcm_voice_playing), stop_channel. */
+void pcm_effect_53_wait_sample(uint16_t channel)
 {
 	uint32_t voice_ended = 0;
 
@@ -3126,12 +3137,12 @@ void pcm_effect_54(uint16_t channel)
 	load_patch(patch, channel);
 	z80_block(43);
 	pan = 6u;
-	z80_write8((uint16_t)(channel + 1u), 6u);
+	CHANNEL(channel)->pcm_effect_54.pan = 6u;
 	set_pan(channel, pan);
 	z80_block(17);
 	key_on(channel);
 	z80_block(39);
-	z80_write8(channel, 0x90u);
+	CHANNEL(channel)->pcm_effect_54.timer = 0x90u;
 	handler = 0x3AD4u;
 	set_channel_handler(handler, channel);
 }
@@ -3142,23 +3153,23 @@ void pcm_effect_54_modulate(uint16_t channel)
 {
 	uint8_t pan = 0;
 	uint16_t handler = 0;
-	uint8_t t1 = 0;
+	uint8_t timer = 0;
 
 	z80_block(28);
-	t1 = z80_read8(channel);
-	z80_write8(channel, t1 - 1u);
-	if (t1 != 1u)
+	timer = CHANNEL(channel)->pcm_effect_54.timer;
+	CHANNEL(channel)->pcm_effect_54.timer = timer - 1u;
+	if (timer != 1u)
 	{
 		z80_cycles(6);
 		return;
 	}
 	z80_block(78);
-	z80_write8(channel, 0x90u);
-	z80_write8((uint16_t)(channel + 1u), z80_read8((uint16_t)(channel + 1u)) - 1u);
-	pan = z80_read8((uint16_t)(channel + 1u));
+	CHANNEL(channel)->pcm_effect_54.timer = 0x90u;
+	CHANNEL(channel)->pcm_effect_54.pan--;
+	pan = CHANNEL(channel)->pcm_effect_54.pan;
 	set_pan(channel, pan);
 	z80_block(31);
-	if (z80_read8((uint16_t)(channel + 1u)) != 2u)
+	if (CHANNEL(channel)->pcm_effect_54.pan != 2u)
 	{
 		z80_cycles(6);
 		return;
@@ -3168,7 +3179,8 @@ void pcm_effect_54_modulate(uint16_t channel)
 	set_channel_handler(handler, channel);
 }
 
-void sound_3AF1(uint16_t channel)
+/* When sample 55 has ended (pcm_voice_playing), stop_channel. */
+void pcm_effect_54_wait_sample(uint16_t channel)
 {
 	uint32_t voice_ended = 0;
 
@@ -3207,8 +3219,8 @@ void pcm_effect_55(uint16_t channel)
 	set_channel_handler(handler, channel);
 }
 
-/* When sample 79 has ended (pcm_voice_playing), stop_channel. */
-void pcm_effect_56_wait_sample(uint16_t channel)
+/* When sample 68 has ended (pcm_voice_playing), stop_channel. */
+void pcm_effect_55_wait_sample(uint16_t channel)
 {
 	uint32_t voice_ended = 0;
 
@@ -3228,7 +3240,7 @@ void pcm_effect_56_wait_sample(uint16_t channel)
    the right), keyed on; then pcm_effect_56_retrigger. */
 void pcm_effect_56(uint16_t channel)
 {
-	uint8_t a = 0, pan = 0;
+	uint8_t pan = 0, volume = 0;
 	uint16_t handler = 0, patch = 0, pitch = 0;
 
 	z80_block(27);
@@ -3238,8 +3250,8 @@ void pcm_effect_56(uint16_t channel)
 	pitch = 0xE00u;
 	set_pitch(pitch, channel);
 	z80_block(24);
-	a = 0u;
-	set_volume(channel, a);
+	volume = 0u;
+	set_volume(channel, volume);
 	z80_block(24);
 	pan = 6u;
 	set_pan(channel, pan);
@@ -3250,10 +3262,12 @@ void pcm_effect_56(uint16_t channel)
 	set_channel_handler(handler, channel);
 }
 
-void sound_3B3E(uint16_t channel)
+/* When the sample ends (pcm_voice_playing), key off and on again at volume 60, pan 3 (a little to the
+   left): an echo; then pcm_effect_56_retrigger_2. */
+void pcm_effect_56_retrigger(uint16_t channel)
 {
 	uint32_t voice_ended = 0;
-	uint8_t a = 0, pan = 0;
+	uint8_t pan = 0, volume = 0;
 	uint16_t handler = 0;
 
 	z80_block(17);
@@ -3267,8 +3281,8 @@ void sound_3B3E(uint16_t channel)
 	z80_block(17);
 	key_off(channel);
 	z80_block(24);
-	a = 0x60u;
-	set_volume(channel, a);
+	volume = 0x60u;
+	set_volume(channel, volume);
 	z80_block(24);
 	pan = 3u;
 	set_pan(channel, pan);
@@ -3279,10 +3293,11 @@ void sound_3B3E(uint16_t channel)
 	set_channel_handler(handler, channel);
 }
 
-void sound_3B58(uint16_t channel)
+/* When it ends, a third time at volume 70, pan 2 (to the left); then pcm_effect_56_wait_sample. */
+void pcm_effect_56_retrigger_2(uint16_t channel)
 {
 	uint32_t voice_ended = 0;
-	uint8_t a = 0, pan = 0;
+	uint8_t pan = 0, volume = 0;
 	uint16_t handler = 0;
 
 	z80_block(17);
@@ -3296,8 +3311,8 @@ void sound_3B58(uint16_t channel)
 	z80_block(17);
 	key_off(channel);
 	z80_block(24);
-	a = 0x70u;
-	set_volume(channel, a);
+	volume = 0x70u;
+	set_volume(channel, volume);
 	z80_block(24);
 	pan = 2u;
 	set_pan(channel, pan);
@@ -3308,7 +3323,8 @@ void sound_3B58(uint16_t channel)
 	set_channel_handler(handler, channel);
 }
 
-void sound_3B72(uint16_t channel)
+/* When sample 79 has ended (pcm_voice_playing), stop_channel. */
+void pcm_effect_56_wait_sample(uint16_t channel)
 {
 	uint32_t voice_ended = 0;
 
@@ -3343,7 +3359,7 @@ void pcm_effect_57(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(68);
-	z80_write16(channel, 0x200u);
+	CHANNEL(channel)->pcm_effect_57.passes = 0x200u;
 	handler = 0x3BA2u;
 	set_channel_handler(handler, channel);
 }
@@ -3374,7 +3390,7 @@ void pcm_effect_57_retrigger(uint16_t channel)
 	z80_block(17);
 	key_off(channel);
 	z80_block(68);
-	z80_write16(channel, 0x280u);
+	CHANNEL(channel)->pcm_effect_57.passes = 0x280u;
 	handler = 0x3BC4u;
 	set_channel_handler(handler, channel);
 }
@@ -3436,10 +3452,10 @@ uint32_t pcm_effect_57_update(uint16_t channel)
 	uint16_t passes_left = 0;
 
 	z80_block(100);
-	passes_left = z80_read16(channel) - 1u;
+	passes_left = CHANNEL(channel)->pcm_effect_57.passes - 1u;
 	passes_high = (uint8_t)(passes_left >> 8);
 	passes_low = (uint8_t)passes_left;
-	z80_write16(channel, ((uint32_t)passes_high << 8) | passes_low);
+	CHANNEL(channel)->pcm_effect_57.passes = ((uint32_t)passes_high << 8) | passes_low;
 	passes_ran_out = (passes_high | passes_low) == 0u;
 	return passes_ran_out;
 }
@@ -3463,15 +3479,17 @@ void pcm_effect_58(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(39);
-	z80_write8(channel, 5u);
+	CHANNEL(channel)->count = 5u;
 	handler = 0x3C1Au;
 	set_channel_handler(handler, channel);
 }
 
-void sound_3C1A(uint16_t channel)
+/* Each time the sample ends (pcm_voice_playing), one play less: after the last, stop_channel; before,
+   key off and on (the sample again from its start). */
+void pcm_effect_58_retrigger(uint16_t channel)
 {
 	uint32_t voice_ended = 0;
-	uint8_t t1 = 0;
+	uint8_t count = 0;
 
 	z80_block(17);
 	voice_ended = pcm_voice_playing(channel);
@@ -3482,9 +3500,9 @@ void sound_3C1A(uint16_t channel)
 		return;
 	}
 	z80_block(33);
-	t1 = z80_read8(channel);
-	z80_write8(channel, t1 - 1u);
-	if (t1 == 1u)
+	count = CHANNEL(channel)->count;
+	CHANNEL(channel)->count = count - 1u;
+	if (count == 1u)
 	{
 		stop_channel(channel);
 		return;
@@ -3628,7 +3646,7 @@ void pcm_effect_5c(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(39);
-	z80_write8(channel, 0x40u);
+	CHANNEL(channel)->count = 0x40u;
 	handler = 0x3CA8u;
 	set_channel_handler(handler, channel);
 }
@@ -3638,12 +3656,12 @@ void pcm_effect_5c(uint16_t channel)
 void pcm_effect_5c_delay(uint16_t channel)
 {
 	uint16_t handler = 0;
-	uint8_t t1 = 0;
+	uint8_t count = 0;
 
 	z80_block(28);
-	t1 = z80_read8(channel);
-	z80_write8(channel, t1 - 1u);
-	if (t1 != 1u)
+	count = CHANNEL(channel)->count;
+	CHANNEL(channel)->count = count - 1u;
+	if (count != 1u)
 	{
 		z80_cycles(6);
 		return;
@@ -3651,7 +3669,7 @@ void pcm_effect_5c_delay(uint16_t channel)
 	z80_block(17);
 	key_off(channel);
 	z80_block(39);
-	z80_write8(channel, 0u);
+	CHANNEL(channel)->count = 0u;
 	handler = 0x3CB9u;
 	set_channel_handler(handler, channel);
 }
@@ -3659,12 +3677,12 @@ void pcm_effect_5c_delay(uint16_t channel)
 /* After 256 passes, stop_channel, whether the sample has ended or not. */
 void pcm_effect_5c_hold(uint16_t channel)
 {
-	uint8_t t1 = 0;
+	uint8_t count = 0;
 
 	z80_block(28);
-	t1 = z80_read8(channel);
-	z80_write8(channel, t1 - 1u);
-	if (t1 != 1u)
+	count = CHANNEL(channel)->count;
+	CHANNEL(channel)->count = count - 1u;
+	if (count != 1u)
 	{
 		z80_cycles(6);
 		return;
@@ -3689,7 +3707,7 @@ void pcm_effect_5d(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(39);
-	z80_write8(channel, 0x80u);
+	CHANNEL(channel)->count = 0x80u;
 	handler = 0x3CDBu;
 	set_channel_handler(handler, channel);
 }
@@ -3699,12 +3717,12 @@ void pcm_effect_5d(uint16_t channel)
 void pcm_effect_5d_delay(uint16_t channel)
 {
 	uint16_t handler = 0;
-	uint8_t t1 = 0;
+	uint8_t count = 0;
 
 	z80_block(28);
-	t1 = z80_read8(channel);
-	z80_write8(channel, t1 - 1u);
-	if (t1 != 1u)
+	count = CHANNEL(channel)->count;
+	CHANNEL(channel)->count = count - 1u;
+	if (count != 1u)
 	{
 		z80_cycles(6);
 		return;
@@ -3712,7 +3730,7 @@ void pcm_effect_5d_delay(uint16_t channel)
 	z80_block(17);
 	key_off(channel);
 	z80_block(39);
-	z80_write8(channel, 0u);
+	CHANNEL(channel)->count = 0u;
 	handler = 0x3CECu;
 	set_channel_handler(handler, channel);
 }
@@ -3720,12 +3738,12 @@ void pcm_effect_5d_delay(uint16_t channel)
 /* After 256 passes, stop_channel, whether the sample has ended or not. */
 void pcm_effect_5d_hold(uint16_t channel)
 {
-	uint8_t t1 = 0;
+	uint8_t count = 0;
 
 	z80_block(28);
-	t1 = z80_read8(channel);
-	z80_write8(channel, t1 - 1u);
-	if (t1 != 1u)
+	count = CHANNEL(channel)->count;
+	CHANNEL(channel)->count = count - 1u;
+	if (count != 1u)
 	{
 		z80_cycles(6);
 		return;
@@ -4675,7 +4693,7 @@ void pcm_effect_77(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(39);
-	z80_write8(channel, 0x80u);
+	CHANNEL(channel)->count = 0x80u;
 	handler = 0x3FFCu;
 	set_channel_handler(handler, channel);
 }
@@ -4685,12 +4703,12 @@ void pcm_effect_77(uint16_t channel)
 void pcm_effect_77_delay(uint16_t channel)
 {
 	uint16_t handler = 0;
-	uint8_t t1 = 0;
+	uint8_t count = 0;
 
 	z80_block(28);
-	t1 = z80_read8(channel);
-	z80_write8(channel, t1 - 1u);
-	if (t1 != 1u)
+	count = CHANNEL(channel)->count;
+	CHANNEL(channel)->count = count - 1u;
+	if (count != 1u)
 	{
 		z80_cycles(6);
 		return;
@@ -4698,7 +4716,7 @@ void pcm_effect_77_delay(uint16_t channel)
 	z80_block(17);
 	key_off(channel);
 	z80_block(39);
-	z80_write8(channel, 0u);
+	CHANNEL(channel)->count = 0u;
 	handler = 0x400Du;
 	set_channel_handler(handler, channel);
 }
@@ -4706,12 +4724,12 @@ void pcm_effect_77_delay(uint16_t channel)
 /* After 256 passes, stop_channel, whether the sample has ended or not. */
 void pcm_effect_77_hold(uint16_t channel)
 {
-	uint8_t t1 = 0;
+	uint8_t count = 0;
 
 	z80_block(28);
-	t1 = z80_read8(channel);
-	z80_write8(channel, t1 - 1u);
-	if (t1 != 1u)
+	count = CHANNEL(channel)->count;
+	CHANNEL(channel)->count = count - 1u;
+	if (count != 1u)
 	{
 		z80_cycles(6);
 		return;
@@ -4769,7 +4787,7 @@ void pcm_effect_79_wait_sample(uint16_t channel)
    attenuation 60 (set_volume), timer 1; then pcm_effect_7a_fade_in. */
 void pcm_effect_7a(uint16_t channel)
 {
-	uint8_t a = 0, pan = 0;
+	uint8_t pan = 0, volume = 0;
 	uint16_t handler = 0, patch = 0;
 
 	z80_block(27);
@@ -4779,13 +4797,13 @@ void pcm_effect_7a(uint16_t channel)
 	pan = 4u;
 	set_pan(channel, pan);
 	z80_block(43);
-	a = 0x60u;
-	z80_write8(channel, 0x60u);
-	set_volume(channel, a);
+	volume = 0x60u;
+	CHANNEL(channel)->pcm_effect_7a.attenuation = 0x60u;
+	set_volume(channel, volume);
 	z80_block(17);
 	key_on(channel);
 	z80_block(39);
-	z80_write8((uint16_t)(channel + 1u), 1u);
+	CHANNEL(channel)->timer = 1u;
 	handler = 0x4058u;
 	set_channel_handler(handler, channel);
 }
@@ -4795,33 +4813,33 @@ void pcm_effect_7a(uint16_t channel)
    timer) and pcm_effect_7a_delay. */
 void pcm_effect_7a_fade_in(uint16_t channel)
 {
-	uint8_t a = 0;
+	uint8_t attenuation = 0;
 	uint16_t handler = 0;
-	uint8_t t1 = 0;
+	uint8_t timer = 0;
 
 	z80_block(17);
 	pcm_effect_7a_replay(channel);
 	z80_block(28);
-	t1 = z80_read8((uint16_t)(channel + 1u));
-	z80_write8((uint16_t)(channel + 1u), t1 - 1u);
-	if (t1 != 1u)
+	timer = CHANNEL(channel)->timer;
+	CHANNEL(channel)->timer = timer - 1u;
+	if (timer != 1u)
 	{
 		z80_cycles(6);
 		return;
 	}
 	z80_block(78);
-	z80_write8((uint16_t)(channel + 1u), 1u);
-	z80_write8(channel, z80_read8(channel) - 1u);
-	a = z80_read8(channel);
-	set_volume(channel, a);
+	CHANNEL(channel)->timer = 1u;
+	CHANNEL(channel)->pcm_effect_7a.attenuation--;
+	attenuation = CHANNEL(channel)->pcm_effect_7a.attenuation;
+	set_volume(channel, attenuation);
 	z80_block(28);
-	if (z80_read8(channel) != 0u)
+	if (CHANNEL(channel)->pcm_effect_7a.attenuation != 0u)
 	{
 		z80_cycles(6);
 		return;
 	}
 	z80_block(68);
-	z80_write16(channel, 0xA00u);
+	CHANNEL(channel)->pcm_effect_7a.passes = 0xA00u;
 	handler = 0x4080u;
 	set_channel_handler(handler, channel);
 }
@@ -4837,17 +4855,17 @@ void pcm_effect_7a_delay(uint16_t channel)
 	z80_block(17);
 	pcm_effect_7a_replay(channel);
 	z80_block(95);
-	passes_left = z80_read16(channel) - 1u;
+	passes_left = CHANNEL(channel)->pcm_effect_7a.passes - 1u;
 	passes_high = (uint8_t)(passes_left >> 8);
 	passes_low = (uint8_t)passes_left;
-	z80_write16(channel, ((uint32_t)passes_high << 8) | passes_low);
+	CHANNEL(channel)->pcm_effect_7a.passes = ((uint32_t)passes_high << 8) | passes_low;
 	if ((passes_low | passes_high) != 0u)
 	{
 		z80_cycles(6);
 		return;
 	}
 	z80_block(58);
-	z80_write16(channel, 0x100u);
+	CHANNEL(channel)->pcm_effect_7a.passes = 0x100u;
 	handler = 0x40A1u;
 	set_channel_handler(handler, channel);
 }
@@ -4856,26 +4874,26 @@ void pcm_effect_7a_delay(uint16_t channel)
    ends; at 7F, stop_channel. */
 void pcm_effect_7a_fade_out(uint16_t channel)
 {
-	uint8_t a = 0;
-	uint8_t t1 = 0;
+	uint8_t attenuation = 0;
+	uint8_t timer = 0;
 
 	z80_block(17);
 	pcm_effect_7a_replay(channel);
 	z80_block(28);
-	t1 = z80_read8((uint16_t)(channel + 1u));
-	z80_write8((uint16_t)(channel + 1u), t1 - 1u);
-	if (t1 != 1u)
+	timer = CHANNEL(channel)->timer;
+	CHANNEL(channel)->timer = timer - 1u;
+	if (timer != 1u)
 	{
 		z80_cycles(6);
 		return;
 	}
 	z80_block(78);
-	z80_write8((uint16_t)(channel + 1u), 8u);
-	z80_write8(channel, z80_read8(channel) + 1u);
-	a = z80_read8(channel);
-	set_volume(channel, a);
+	CHANNEL(channel)->timer = 8u;
+	CHANNEL(channel)->pcm_effect_7a.attenuation++;
+	attenuation = CHANNEL(channel)->pcm_effect_7a.attenuation;
+	set_volume(channel, attenuation);
 	z80_block(31);
-	if (z80_read8(channel) != 0x7Fu)
+	if (CHANNEL(channel)->pcm_effect_7a.attenuation != 0x7Fu)
 	{
 		z80_cycles(6);
 		return;
@@ -4944,7 +4962,7 @@ void pcm_effect_7b_wait_sample(uint16_t channel)
    attenuation 40 (set_volume), timer 1; then pcm_effect_7c_fade_in. */
 void pcm_effect_7c(uint16_t channel)
 {
-	uint8_t a = 0, pan = 0;
+	uint8_t pan = 0, volume = 0;
 	uint16_t handler = 0, patch = 0;
 
 	z80_block(27);
@@ -4954,13 +4972,13 @@ void pcm_effect_7c(uint16_t channel)
 	pan = 4u;
 	set_pan(channel, pan);
 	z80_block(43);
-	a = 0x40u;
-	z80_write8(channel, 0x40u);
-	set_volume(channel, a);
+	volume = 0x40u;
+	CHANNEL(channel)->pcm_effect_7c.attenuation = 0x40u;
+	set_volume(channel, volume);
 	z80_block(17);
 	key_on(channel);
 	z80_block(39);
-	z80_write8((uint16_t)(channel + 1u), 1u);
+	CHANNEL(channel)->timer = 1u;
 	handler = 0x4109u;
 	set_channel_handler(handler, channel);
 }
@@ -4970,33 +4988,33 @@ void pcm_effect_7c(uint16_t channel)
    and the timer) and pcm_effect_7c_delay. */
 void pcm_effect_7c_fade_in(uint16_t channel)
 {
-	uint8_t a = 0;
+	uint8_t attenuation = 0;
 	uint16_t handler = 0;
-	uint8_t t1 = 0;
+	uint8_t timer = 0;
 
 	z80_block(17);
 	pcm_effect_7c_replay(channel);
 	z80_block(28);
-	t1 = z80_read8((uint16_t)(channel + 1u));
-	z80_write8((uint16_t)(channel + 1u), t1 - 1u);
-	if (t1 != 1u)
+	timer = CHANNEL(channel)->timer;
+	CHANNEL(channel)->timer = timer - 1u;
+	if (timer != 1u)
 	{
 		z80_cycles(6);
 		return;
 	}
 	z80_block(78);
-	z80_write8((uint16_t)(channel + 1u), 4u);
-	z80_write8(channel, z80_read8(channel) - 1u);
-	a = z80_read8(channel);
-	set_volume(channel, a);
+	CHANNEL(channel)->timer = 4u;
+	CHANNEL(channel)->pcm_effect_7c.attenuation--;
+	attenuation = CHANNEL(channel)->pcm_effect_7c.attenuation;
+	set_volume(channel, attenuation);
 	z80_block(28);
-	if (z80_read8(channel) != 0u)
+	if (CHANNEL(channel)->pcm_effect_7c.attenuation != 0u)
 	{
 		z80_cycles(6);
 		return;
 	}
 	z80_block(68);
-	z80_write16(channel, 0x1100u);
+	CHANNEL(channel)->pcm_effect_7c.passes = 0x1100u;
 	handler = 0x4131u;
 	set_channel_handler(handler, channel);
 }
@@ -5012,17 +5030,17 @@ void pcm_effect_7c_delay(uint16_t channel)
 	z80_block(17);
 	pcm_effect_7c_replay(channel);
 	z80_block(95);
-	passes_left = z80_read16(channel) - 1u;
+	passes_left = CHANNEL(channel)->pcm_effect_7c.passes - 1u;
 	passes_high = (uint8_t)(passes_left >> 8);
 	passes_low = (uint8_t)passes_left;
-	z80_write16(channel, ((uint32_t)passes_high << 8) | passes_low);
+	CHANNEL(channel)->pcm_effect_7c.passes = ((uint32_t)passes_high << 8) | passes_low;
 	if ((passes_low | passes_high) != 0u)
 	{
 		z80_cycles(6);
 		return;
 	}
 	z80_block(58);
-	z80_write16(channel, 0x100u);
+	CHANNEL(channel)->pcm_effect_7c.passes = 0x100u;
 	handler = 0x4152u;
 	set_channel_handler(handler, channel);
 }
@@ -5031,26 +5049,26 @@ void pcm_effect_7c_delay(uint16_t channel)
    ends; at 7F, stop_channel. */
 void pcm_effect_7c_fade_out(uint16_t channel)
 {
-	uint8_t a = 0;
-	uint8_t t1 = 0;
+	uint8_t attenuation = 0;
+	uint8_t timer = 0;
 
 	z80_block(17);
 	pcm_effect_7c_replay(channel);
 	z80_block(28);
-	t1 = z80_read8((uint16_t)(channel + 1u));
-	z80_write8((uint16_t)(channel + 1u), t1 - 1u);
-	if (t1 != 1u)
+	timer = CHANNEL(channel)->timer;
+	CHANNEL(channel)->timer = timer - 1u;
+	if (timer != 1u)
 	{
 		z80_cycles(6);
 		return;
 	}
 	z80_block(78);
-	z80_write8((uint16_t)(channel + 1u), 8u);
-	z80_write8(channel, z80_read8(channel) + 1u);
-	a = z80_read8(channel);
-	set_volume(channel, a);
+	CHANNEL(channel)->timer = 8u;
+	CHANNEL(channel)->pcm_effect_7c.attenuation++;
+	attenuation = CHANNEL(channel)->pcm_effect_7c.attenuation;
+	set_volume(channel, attenuation);
 	z80_block(31);
-	if (z80_read8(channel) != 0x7Fu)
+	if (CHANNEL(channel)->pcm_effect_7c.attenuation != 0x7Fu)
 	{
 		z80_cycles(6);
 		return;
@@ -5129,7 +5147,7 @@ void pcm_effect_7e(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(68);
-	z80_write16(channel, 0x600u);
+	CHANNEL(channel)->pcm_effect_7e.passes = 0x600u;
 	handler = 0x41B7u;
 	set_channel_handler(handler, channel);
 }
@@ -5145,17 +5163,17 @@ void pcm_effect_7e_delay(uint16_t channel)
 	z80_block(17);
 	pcm_effect_7e_replay(channel);
 	z80_block(95);
-	passes_left = z80_read16(channel) - 1u;
+	passes_left = CHANNEL(channel)->pcm_effect_7e.passes - 1u;
 	passes_high = (uint8_t)(passes_left >> 8);
 	passes_low = (uint8_t)passes_left;
-	z80_write16(channel, ((uint32_t)passes_high << 8) | passes_low);
+	CHANNEL(channel)->pcm_effect_7e.passes = ((uint32_t)passes_high << 8) | passes_low;
 	if ((passes_low | passes_high) != 0u)
 	{
 		z80_cycles(6);
 		return;
 	}
 	z80_block(58);
-	z80_write16(channel, 0x100u);
+	CHANNEL(channel)->pcm_effect_7e.passes = 0x100u;
 	handler = 0x41D8u;
 	set_channel_handler(handler, channel);
 }
@@ -5164,26 +5182,26 @@ void pcm_effect_7e_delay(uint16_t channel)
    ends; at 7F, stop_channel. */
 void pcm_effect_7e_fade_out(uint16_t channel)
 {
-	uint8_t a = 0;
-	uint8_t t1 = 0;
+	uint8_t attenuation = 0;
+	uint8_t timer = 0;
 
 	z80_block(17);
 	pcm_effect_7e_replay(channel);
 	z80_block(28);
-	t1 = z80_read8((uint16_t)(channel + 1u));
-	z80_write8((uint16_t)(channel + 1u), t1 - 1u);
-	if (t1 != 1u)
+	timer = CHANNEL(channel)->timer;
+	CHANNEL(channel)->timer = timer - 1u;
+	if (timer != 1u)
 	{
 		z80_cycles(6);
 		return;
 	}
 	z80_block(78);
-	z80_write8((uint16_t)(channel + 1u), 8u);
-	z80_write8(channel, z80_read8(channel) + 1u);
-	a = z80_read8(channel);
-	set_volume(channel, a);
+	CHANNEL(channel)->timer = 8u;
+	CHANNEL(channel)->pcm_effect_7e.attenuation++;
+	attenuation = CHANNEL(channel)->pcm_effect_7e.attenuation;
+	set_volume(channel, attenuation);
 	z80_block(31);
-	if (z80_read8(channel) != 0x7Fu)
+	if (CHANNEL(channel)->pcm_effect_7e.attenuation != 0x7Fu)
 	{
 		z80_cycles(6);
 		return;
@@ -5259,7 +5277,7 @@ void pcm_effect_7f_set_volume(uint16_t channel)
 	uint16_t level = 0;
 
 	z80_block(40);
-	position = z80_read8(channel) & 7u;
+	position = CHANNEL(channel)->pcm_effect_7f.position & 7u;
 	if (position == 0u)
 	{
 		stop_channel(channel);

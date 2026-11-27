@@ -1509,26 +1509,26 @@ void stage_8_end_taker_done(void)
    right at 0140, waits those in field 2B and stops with the animation in field 2C, then nothing. */
 uint16_t stage_8_end_late_run_steps(uint16_t object)
 {
-	uint16_t u = 0;
+	uint16_t steps = 0;
 	uint8_t action = 0;
 
 	for (;;)
 	{
-		u = stage_8_end_late_run_steps_table_ADDRESS;
+		steps = stage_8_end_late_run_steps_table_ADDRESS;
 		action = OBJECT(object)->action;
 		switch ((int8_t)(uint8_t)((uint32_t)action << 1))
 		{
 		case 0:
 			stage_8_end_late_run_wait(object);
-			return u;
+			return steps;
 		case 2:
 			stage_8_end_late_run_stop(object);
-			return u;
+			return steps;
 		case 4:
 			break;
 		case -44:
 			stage_8_end_actor_rest();
-			return u;
+			return steps;
 		case -42:
 			return stage_8_end_walker(object);
 		case -40:
@@ -1543,45 +1543,45 @@ uint16_t stage_8_end_late_run_steps(uint16_t object)
 		case -24:
 		case -16:
 			stage_8_end_actor_start(object);
-			return u;
+			return steps;
 		case -30:
 			stage_8_end_walker_go(object);
-			return u;
+			return steps;
 		case -28:
 			stage_8_end_walker_arrive(object);
-			return u;
+			return steps;
 		case -26:
 		case -18:
 		case -10:
 			stage_8_end_actor_done();
-			return u;
+			return steps;
 		case -22:
 			stage_8_end_extra_go(object);
-			return u;
+			return steps;
 		case -20:
 		case -12:
 			stage_8_end_extra_arrive(object);
-			return u;
+			return steps;
 		case -14:
 			stage_8_end_slow_extra_go(object);
-			return u;
+			return steps;
 		case -8:
 			stage_8_end_taker_wait(object);
-			return u;
+			return steps;
 		case -6:
 			stage_8_end_take_maggie(object);
-			return u;
+			return steps;
 		case -4:
 			stage_8_end_holding_maggie(object);
-			return u;
+			return steps;
 		case -2:
 			stage_8_end_taker_done();
-			return u;
+			return steps;
 		}
 		break;
 	}
 	stage_8_end_late_run_done();
-	return u;
+	return steps;
 }
 
 void stage_8_end_late_run_wait(uint16_t object)

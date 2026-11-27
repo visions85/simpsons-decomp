@@ -77,9 +77,14 @@ def main():
         ours, theirs, _ = line.split()
         if not set(theirs) <= {"-"}:
             places[ours] = theirs
+    if arguments.sound:
+        # (the Z80's work RAM and ports, F000 and up: the two drivers use the same ones, as their matched
+        # instructions show, which name the same addresses)
+        places.update((f"{address:04X}", f"{address:04X}") for address in range(0xF000, 0x10000))
 
     # the Japanese program's own lines, by the name they give (an address line's third word, else the line itself)
     own_lines, own_by_name, own_structs, own_scoped, dropped, own_comments = [], {}, set(), set(), set(), set()
+    own_params = set()
     for line in Path(arguments.own).read_text(encoding="utf-8").splitlines():
         own_lines.append(line)
         parts = line.split("#", 1)[0].split()
@@ -92,6 +97,8 @@ def main():
         elif len(parts) == 2 and parts[0] == "drop":
             dropped.add(parts[1])         # (a World name with no place in the Japanese program, whatever the match says)
             own_lines[-1] = "# " + line
+        elif len(parts) >= 4 and parts[0] == "param":
+            own_params.add((parts[1], parts[2]))    # (its own name or type for a routine's register: the World's gives way)
         elif len(parts) >= 5 and parts[0] == "scoped":
             own_scoped.add(tuple(parts[1:4]))    # (scoped STRUCT FAMILY OFFSET: the World's line for it gives way)
 
@@ -130,6 +137,10 @@ def main():
         unmatched = [token for token in PLACE.findall(body) if token not in places]
         comment = PLACE.sub(lambda m: places.get(m.group(0), m.group(0)), comment)
         parts = body.split()
+        if len(parts) >= 4 and parts[0] == "param" and (parts[1], parts[2]) in own_params:
+            out.append(f"# (tools/port/japan_symbols.txt's line instead) {line}")
+            counts["replaced"] += 1
+            continue
         if len(parts) >= 3 and parts[1] == "var" and parts[0] in own_variables \
                 and parts[2].split("[")[0] not in own_by_name:
             # (a work RAM address the Japanese program uses for something else: its own name for it)

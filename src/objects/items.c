@@ -85,15 +85,15 @@ uint16_t food_scatter_start(uint16_t object)
 void food_scatter_bounce(uint16_t object)
 {
 	uint32_t negative = 0, landed = 0;
-	uint8_t a = 0;
+	uint8_t floor_height = 0;
 	uint16_t d = 0;
 	uint8_t per_kind_3C = 0, per_kind_3C_2 = 0, per_kind = 0;
-	uint16_t z_speed = 0, per_kind_3E = 0, t1 = 0;
+	uint16_t z_speed = 0, per_kind_3E = 0, slowed_z_speed = 0;
 
 	z_speed = OBJECT(object)->z_speed;
 	per_kind_3E = (((uint32_t)OBJECT(object)->per_kind_3E << 8u) | OBJECT(object)->per_kind_3F);
-	t1 = z_speed - per_kind_3E;
-	OBJECT(object)->z_speed = t1;
+	slowed_z_speed = z_speed - per_kind_3E;
+	OBJECT(object)->z_speed = slowed_z_speed;
 	landed = vector_check_landing(object);
 	if (landed)
 	{
@@ -115,8 +115,8 @@ void food_scatter_bounce(uint16_t object)
 	if (per_kind == 0u)
 		return;
 	vector_floor_ahead(object, &d, &negative);
-	a = (uint8_t)(d >> 8);
-	if ((int8_t)a < 0)
+	floor_height = (uint8_t)(d >> 8);
+	if ((int8_t)floor_height < 0)
 	{
 		OBJECT(object)->x_speed = 0;
 		OBJECT(object)->y_speed = 0;

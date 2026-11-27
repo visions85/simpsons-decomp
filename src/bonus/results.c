@@ -663,20 +663,20 @@ void bonus_arrange_players(void)
 /* The place of character A times 48: how far along the row it stands. */
 uint16_t bonus_place_x(uint16_t d)
 {
-	uint16_t d_2 = 0;
+	uint16_t character_and_factor = 0;
 
-	d_2 = (d & ~0xFFu) | 0x48u;
-	return bonus_place_times(d_2);
+	character_and_factor = (d & ~0xFFu) | 0x48u;
+	return bonus_place_times(character_and_factor);
 }
 
 /* The place of character A (1847) times B. */
-uint16_t bonus_place_times(uint16_t d)
+uint16_t bonus_place_times(uint16_t character_and_factor)
 {
-	uint8_t a = 0;
+	uint8_t place = 0;
 
-	a = io_read8(0x1847u + (int8_t)(d >> 8));
-	d = (uint32_t)a * (uint8_t)d;
-	return d;
+	place = io_read8(0x1847u + (int8_t)(character_and_factor >> 8));
+	character_and_factor = (uint32_t)place * (uint8_t)character_and_factor;
+	return character_and_factor;
 }
 
 /* The bonuses' results: types a box's text one letter every 4 frames into the tile RAM ('$' moves, '%'

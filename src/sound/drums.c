@@ -22,33 +22,33 @@ void fm_drum_1_1(uint16_t channel)
 	load_patch(patch, channel);
 	z80_block(65);
 	pitch = 0xD00u;
-	z80_write16((uint16_t)(channel + 1u), 0xD00u);
+	CHANNEL(channel)->fm_drum_1_1.pitch = 0xD00u;
 	set_pitch(pitch, channel);
 	z80_block(17);
 	key_on(channel);
 	z80_block(39);
-	z80_write8(channel, 0x50u);
+	CHANNEL(channel)->count = 0x50u;
 	handler = 0x4A7Eu;
 	set_channel_handler(handler, channel);
 }
 
-/* Counts the passes down, then drum_done; the note rings on all the while. */
-void fm_drum_1_2_hold(uint16_t channel)
+/* The pitch 20 lower each pass (half a semitone), 79 times; at the 80th pass, drum_done. */
+void fm_drum_1_1_slide(uint16_t channel)
 {
 	uint16_t pitch = 0;
-	uint8_t t1 = 0;
+	uint8_t count = 0;
 
 	z80_block(33);
-	t1 = z80_read8(channel);
-	z80_write8(channel, t1 - 1u);
-	if (t1 == 1u)
+	count = CHANNEL(channel)->count;
+	CHANNEL(channel)->count = count - 1u;
+	if (count == 1u)
 	{
 		drum_done(channel);
 		return;
 	}
 	z80_block(115);
-	pitch = z80_read16((uint16_t)(channel + 1u)) - 0x20u;
-	z80_write16((uint16_t)(channel + 1u), pitch);
+	pitch = CHANNEL(channel)->fm_drum_1_1.pitch - 0x20u;
+	CHANNEL(channel)->fm_drum_1_1.pitch = pitch;
 	set_pitch(pitch, channel);
 }
 
@@ -66,20 +66,20 @@ void fm_drum_1_2(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(39);
-	z80_write8(channel, 0xFFu);
+	CHANNEL(channel)->count = 0xFFu;
 	handler = 0x4ACBu;
 	set_channel_handler(handler, channel);
 }
 
 /* Counts the passes down, then drum_done; the note rings on all the while. */
-void fm_drum_1_3_hold(uint16_t channel)
+void fm_drum_1_2_hold(uint16_t channel)
 {
-	uint8_t t1 = 0;
+	uint8_t count = 0;
 
 	z80_block(28);
-	t1 = z80_read8(channel);
-	z80_write8(channel, t1 - 1u);
-	if (t1 != 1u)
+	count = CHANNEL(channel)->count;
+	CHANNEL(channel)->count = count - 1u;
+	if (count != 1u)
 	{
 		z80_cycles(6);
 		return;
@@ -102,20 +102,20 @@ void fm_drum_1_3(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(39);
-	z80_write8(channel, 0x80u);
+	CHANNEL(channel)->count = 0x80u;
 	handler = 0x4B04u;
 	set_channel_handler(handler, channel);
 }
 
 /* Counts the passes down, then drum_done; the note rings on all the while. */
-void fm_drum_1_4_hold(uint16_t channel)
+void fm_drum_1_3_hold(uint16_t channel)
 {
-	uint8_t t1 = 0;
+	uint8_t count = 0;
 
 	z80_block(28);
-	t1 = z80_read8(channel);
-	z80_write8(channel, t1 - 1u);
-	if (t1 != 1u)
+	count = CHANNEL(channel)->count;
+	CHANNEL(channel)->count = count - 1u;
+	if (count != 1u)
 	{
 		z80_cycles(6);
 		return;
@@ -131,7 +131,7 @@ void fm_drum_1_4(uint16_t channel)
 	uint16_t handler = 0, patch = 0, pitch = 0;
 
 	z80_block(27);
-	patch = 0x4B0Bu;
+	patch = fm_drum_1_4_patch_ADDRESS;
 	load_patch(patch, channel);
 	z80_block(27);
 	pitch = 0xE00u;
@@ -139,19 +139,20 @@ void fm_drum_1_4(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(39);
-	z80_write8(channel, 0x80u);
+	CHANNEL(channel)->count = 0x80u;
 	handler = 0x4B3Du;
 	set_channel_handler(handler, channel);
 }
 
-void sound_4B3D(uint16_t channel)
+/* Counts the passes down, then drum_done; the note rings on all the while. */
+void fm_drum_1_4_hold(uint16_t channel)
 {
-	uint8_t t1 = 0;
+	uint8_t count = 0;
 
 	z80_block(28);
-	t1 = z80_read8(channel);
-	z80_write8(channel, t1 - 1u);
-	if (t1 != 1u)
+	count = CHANNEL(channel)->count;
+	CHANNEL(channel)->count = count - 1u;
+	if (count != 1u)
 	{
 		z80_cycles(6);
 		return;
@@ -171,30 +172,30 @@ void fm_drum_1_5(uint16_t channel)
 	load_patch(patch, channel);
 	z80_block(65);
 	pitch = 0xE00u;
-	z80_write16((uint16_t)(channel + 2u), 0xE00u);
+	CHANNEL(channel)->pitch = 0xE00u;
 	set_pitch(pitch, channel);
 	z80_block(17);
 	key_on(channel);
 	z80_block(68);
-	z80_write16(channel, 0x300u);
+	CHANNEL(channel)->fm_drum_1_5.passes = 0x300u;
 	handler = 0x4B81u;
 	set_channel_handler(handler, channel);
 }
 
-/* The pitch 0C lower each pass, for 768 passes, then drum_done; it runs off the bottom of set_pitch's
-   range twice, and the wrap takes it back up each time. */
-void fm_drum_1_6_slide(uint16_t channel)
+/* The pitch 0C lower each pass (3/16 of a semitone), for 768 passes, then drum_done; it runs off the
+   bottom of set_pitch's range twice, and the wrap takes it back up each time. */
+void fm_drum_1_5_slide(uint16_t channel)
 {
-	uint16_t hl = 0, pitch = 0;
+	uint16_t passes = 0, pitch = 0;
 
 	z80_block(114);
-	pitch = z80_read16((uint16_t)(channel + 2u)) - 0xCu;
-	z80_write16((uint16_t)(channel + 2u), pitch);
+	pitch = CHANNEL(channel)->pitch - 0xCu;
+	CHANNEL(channel)->pitch = pitch;
 	set_pitch(pitch, channel);
 	z80_block(95);
-	hl = z80_read16(channel) - 1u;
-	z80_write16(channel, hl);
-	if ((uint8_t)(hl | (hl >> 8)) != 0u)
+	passes = CHANNEL(channel)->fm_drum_1_5.passes - 1u;
+	CHANNEL(channel)->fm_drum_1_5.passes = passes;
+	if ((uint8_t)(passes | (passes >> 8)) != 0u)
 	{
 		z80_cycles(6);
 		return;
@@ -214,30 +215,30 @@ void fm_drum_1_6(uint16_t channel)
 	load_patch(patch, channel);
 	z80_block(65);
 	pitch = 0xD00u;
-	z80_write16((uint16_t)(channel + 2u), 0xD00u);
+	CHANNEL(channel)->pitch = 0xD00u;
 	set_pitch(pitch, channel);
 	z80_block(17);
 	key_on(channel);
 	z80_block(68);
-	z80_write16(channel, 0x300u);
+	CHANNEL(channel)->fm_drum_1_6.passes = 0x300u;
 	handler = 0x4BE4u;
 	set_channel_handler(handler, channel);
 }
 
 /* The pitch 0C lower each pass, for 768 passes, then drum_done; it runs off the bottom of set_pitch's
    range twice, and the wrap takes it back up each time. */
-void fm_drum_1_7_slide(uint16_t channel)
+void fm_drum_1_6_slide(uint16_t channel)
 {
-	uint16_t hl = 0, pitch = 0;
+	uint16_t passes = 0, pitch = 0;
 
 	z80_block(114);
-	pitch = z80_read16((uint16_t)(channel + 2u)) - 0xCu;
-	z80_write16((uint16_t)(channel + 2u), pitch);
+	pitch = CHANNEL(channel)->pitch - 0xCu;
+	CHANNEL(channel)->pitch = pitch;
 	set_pitch(pitch, channel);
 	z80_block(95);
-	hl = z80_read16(channel) - 1u;
-	z80_write16(channel, hl);
-	if ((uint8_t)(hl | (hl >> 8)) != 0u)
+	passes = CHANNEL(channel)->fm_drum_1_6.passes - 1u;
+	CHANNEL(channel)->fm_drum_1_6.passes = passes;
+	if ((uint8_t)(passes | (passes >> 8)) != 0u)
 	{
 		z80_cycles(6);
 		return;
@@ -257,28 +258,30 @@ void fm_drum_1_7(uint16_t channel)
 	load_patch(patch, channel);
 	z80_block(65);
 	pitch = 0xC00u;
-	z80_write16((uint16_t)(channel + 2u), 0xC00u);
+	CHANNEL(channel)->pitch = 0xC00u;
 	set_pitch(pitch, channel);
 	z80_block(17);
 	key_on(channel);
 	z80_block(68);
-	z80_write16(channel, 0x300u);
+	CHANNEL(channel)->fm_drum_1_7.passes = 0x300u;
 	handler = 0x4C47u;
 	set_channel_handler(handler, channel);
 }
 
-void sound_4C47(uint16_t channel)
+/* The pitch 0C lower each pass, for 768 passes, then drum_done; it runs off the bottom of set_pitch's
+   range twice, and the wrap takes it back up each time. */
+void fm_drum_1_7_slide(uint16_t channel)
 {
-	uint16_t hl = 0, pitch = 0;
+	uint16_t passes = 0, pitch = 0;
 
 	z80_block(114);
-	pitch = z80_read16((uint16_t)(channel + 2u)) - 0xCu;
-	z80_write16((uint16_t)(channel + 2u), pitch);
+	pitch = CHANNEL(channel)->pitch - 0xCu;
+	CHANNEL(channel)->pitch = pitch;
 	set_pitch(pitch, channel);
 	z80_block(95);
-	hl = z80_read16(channel) - 1u;
-	z80_write16(channel, hl);
-	if ((uint8_t)(hl | (hl >> 8)) != 0u)
+	passes = CHANNEL(channel)->fm_drum_1_7.passes - 1u;
+	CHANNEL(channel)->fm_drum_1_7.passes = passes;
+	if ((uint8_t)(passes | (passes >> 8)) != 0u)
 	{
 		z80_cycles(6);
 		return;
@@ -298,12 +301,12 @@ void fm_drum_1_8(uint16_t channel)
 	load_patch(patch, channel);
 	z80_block(65);
 	pitch = 0x900u;
-	z80_write16((uint16_t)(channel + 2u), 0x900u);
+	CHANNEL(channel)->pitch = 0x900u;
 	set_pitch(pitch, channel);
 	z80_block(17);
 	key_on(channel);
 	z80_block(68);
-	z80_write16(channel, 0x300u);
+	CHANNEL(channel)->fm_drum_1_8.passes = 0x300u;
 	handler = 0x4CAAu;
 	set_channel_handler(handler, channel);
 }
@@ -312,16 +315,16 @@ void fm_drum_1_8(uint16_t channel)
    drum_done. */
 void fm_drum_1_8_slide(uint16_t channel)
 {
-	uint16_t hl = 0, pitch = 0;
+	uint16_t passes = 0, pitch = 0;
 
 	z80_block(114);
-	pitch = z80_read16((uint16_t)(channel + 2u)) - 2u;
-	z80_write16((uint16_t)(channel + 2u), pitch);
+	pitch = CHANNEL(channel)->pitch - 2u;
+	CHANNEL(channel)->pitch = pitch;
 	set_pitch(pitch, channel);
 	z80_block(95);
-	hl = z80_read16(channel) - 1u;
-	z80_write16(channel, hl);
-	if ((uint8_t)(hl | (hl >> 8)) != 0u)
+	passes = CHANNEL(channel)->fm_drum_1_8.passes - 1u;
+	CHANNEL(channel)->fm_drum_1_8.passes = passes;
+	if ((uint8_t)(passes | (passes >> 8)) != 0u)
 	{
 		z80_cycles(6);
 		return;
@@ -353,7 +356,7 @@ void fm_drum_2_1(uint16_t channel)
 void fm_drum_2_1_setup(uint16_t channel)
 {
 	z80_block(19);
-	z80_write8(channel, 0xAu);
+	CHANNEL(channel)->count = 0xAu;
 	fm_drum_2_1_retrigger(channel);
 }
 
@@ -363,9 +366,9 @@ void fm_drum_2_1_retrigger(uint16_t channel)
 	uint16_t handler = 0, pitch = 0;
 
 	z80_block(84);
-	z80_write8((uint16_t)(channel + 1u), 0xC0u);
+	CHANNEL(channel)->timer = 0xC0u;
 	pitch = 0xC00u;
-	z80_write16((uint16_t)(channel + 2u), 0xC00u);
+	CHANNEL(channel)->pitch = 0xC00u;
 	set_pitch(pitch, channel);
 	z80_block(17);
 	key_on(channel);
@@ -379,24 +382,24 @@ void fm_drum_2_1_retrigger(uint16_t channel)
 void fm_drum_2_1_slide(uint16_t channel)
 {
 	uint16_t pitch = 0;
-	uint8_t t1 = 0, t2 = 0;
+	uint8_t timer = 0, count = 0;
 
 	z80_block(114);
-	pitch = z80_read16((uint16_t)(channel + 2u)) + 2u;
-	z80_write16((uint16_t)(channel + 2u), pitch);
+	pitch = CHANNEL(channel)->pitch + 2u;
+	CHANNEL(channel)->pitch = pitch;
 	set_pitch(pitch, channel);
 	z80_block(28);
-	t1 = z80_read8((uint16_t)(channel + 1u));
-	z80_write8((uint16_t)(channel + 1u), t1 - 1u);
-	if (t1 != 1u)
+	timer = CHANNEL(channel)->timer;
+	CHANNEL(channel)->timer = timer - 1u;
+	if (timer != 1u)
 	{
 		z80_cycles(6);
 		return;
 	}
 	z80_block(33);
-	t2 = z80_read8(channel);
-	z80_write8(channel, t2 - 1u);
-	if (t2 != 1u)
+	count = CHANNEL(channel)->count;
+	CHANNEL(channel)->count = count - 1u;
+	if (count != 1u)
 	{
 		fm_drum_2_1_retrigger(channel);
 		return;
@@ -423,7 +426,7 @@ void fm_drum_2_2(uint16_t channel)
 void fm_drum_2_2_setup(uint16_t channel)
 {
 	z80_block(19);
-	z80_write8(channel, 0xAu);
+	CHANNEL(channel)->count = 0xAu;
 	fm_drum_2_2_retrigger(channel);
 }
 
@@ -433,9 +436,9 @@ void fm_drum_2_2_retrigger(uint16_t channel)
 	uint16_t handler = 0, pitch = 0;
 
 	z80_block(84);
-	z80_write8((uint16_t)(channel + 1u), 0xC0u);
+	CHANNEL(channel)->timer = 0xC0u;
 	pitch = 0xC00u;
-	z80_write16((uint16_t)(channel + 2u), 0xC00u);
+	CHANNEL(channel)->pitch = 0xC00u;
 	set_pitch(pitch, channel);
 	z80_block(17);
 	key_on(channel);
@@ -449,24 +452,24 @@ void fm_drum_2_2_retrigger(uint16_t channel)
 void fm_drum_2_2_slide(uint16_t channel)
 {
 	uint16_t pitch = 0;
-	uint8_t t1 = 0, t2 = 0;
+	uint8_t timer = 0, count = 0;
 
 	z80_block(114);
-	pitch = z80_read16((uint16_t)(channel + 2u)) + 2u;
-	z80_write16((uint16_t)(channel + 2u), pitch);
+	pitch = CHANNEL(channel)->pitch + 2u;
+	CHANNEL(channel)->pitch = pitch;
 	set_pitch(pitch, channel);
 	z80_block(28);
-	t1 = z80_read8((uint16_t)(channel + 1u));
-	z80_write8((uint16_t)(channel + 1u), t1 - 1u);
-	if (t1 != 1u)
+	timer = CHANNEL(channel)->timer;
+	CHANNEL(channel)->timer = timer - 1u;
+	if (timer != 1u)
 	{
 		z80_cycles(6);
 		return;
 	}
 	z80_block(33);
-	t2 = z80_read8(channel);
-	z80_write8(channel, t2 - 1u);
-	if (t2 != 1u)
+	count = CHANNEL(channel)->count;
+	CHANNEL(channel)->count = count - 1u;
+	if (count != 1u)
 	{
 		fm_drum_2_2_retrigger(channel);
 		return;
@@ -495,12 +498,12 @@ void fm_drum_2_3_retrigger(uint16_t channel)
 
 	z80_block(65);
 	pitch = 0x600u;
-	z80_write16((uint16_t)(channel + 2u), 0x600u);
+	CHANNEL(channel)->pitch = 0x600u;
 	set_pitch(pitch, channel);
 	z80_block(17);
 	key_on(channel);
 	z80_block(39);
-	z80_write8((uint16_t)(channel + 1u), 0x80u);
+	CHANNEL(channel)->timer = 0x80u;
 	handler = 0x4DC9u;
 	set_channel_handler(handler, channel);
 }
@@ -509,16 +512,16 @@ void fm_drum_2_3_retrigger(uint16_t channel)
 void fm_drum_2_3_slide(uint16_t channel)
 {
 	uint16_t pitch = 0;
-	uint8_t t1 = 0;
+	uint8_t timer = 0;
 
 	z80_block(114);
-	pitch = z80_read16((uint16_t)(channel + 2u)) + 2u;
-	z80_write16((uint16_t)(channel + 2u), pitch);
+	pitch = CHANNEL(channel)->pitch + 2u;
+	CHANNEL(channel)->pitch = pitch;
 	set_pitch(pitch, channel);
 	z80_block(28);
-	t1 = z80_read8((uint16_t)(channel + 1u));
-	z80_write8((uint16_t)(channel + 1u), t1 - 1u);
-	if (t1 != 1u)
+	timer = CHANNEL(channel)->timer;
+	CHANNEL(channel)->timer = timer - 1u;
+	if (timer != 1u)
 	{
 		z80_cycles(6);
 		return;
@@ -534,12 +537,12 @@ void fm_drum_2_4(uint16_t channel)
 	uint16_t patch = 0, pitch = 0;
 
 	z80_block(46);
-	z80_write8(channel, 0u);
+	CHANNEL(channel)->fm_drum_2_4.random_index = 0u;
 	patch = fm_drum_2_4_patch_ADDRESS;
 	load_patch(patch, channel);
 	z80_block(65);
 	pitch = 0x1700u;
-	z80_write16((uint16_t)(channel + 4u), 0x1700u);
+	CHANNEL(channel)->fm_drum_2_4.pitch = 0x1700u;
 	set_pitch(pitch, channel);
 	fm_drum_2_4_retrigger(channel);
 }
@@ -553,8 +556,8 @@ void fm_drum_2_4_retrigger(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(65);
-	z80_write16((uint16_t)(channel + 6u), 0x1800u);
-	sound_4E92(channel);
+	CHANNEL(channel)->fm_drum_2_4.passes = 0x1800u;
+	fm_drum_2_4_random_turn(channel);
 	z80_block(20);
 	handler = 0x4E27u;
 	set_channel_handler(handler, channel);
@@ -565,37 +568,37 @@ void fm_drum_2_4_retrigger(uint16_t channel)
    after the 61DE passes, key off and fm_drum_2_4_retrigger again. */
 void fm_drum_2_4_slide(uint16_t channel)
 {
-	uint16_t hl = 0, pitch = 0;
-	uint8_t t1 = 0;
+	uint16_t passes = 0, pitch = 0;
+	uint8_t timer = 0;
 
 	z80_block(142);
-	pitch = z80_read16((uint16_t)(channel + 4u)) + z80_read16((uint16_t)(channel + 2u));
-	z80_write16((uint16_t)(channel + 4u), pitch);
+	pitch = CHANNEL(channel)->fm_drum_2_4.pitch + CHANNEL(channel)->fm_drum_2_4.pitch_step;
+	CHANNEL(channel)->fm_drum_2_4.pitch = pitch;
 	set_pitch(pitch, channel);
 	z80_block(36);
-	if (z80_read8((uint16_t)(channel + 5u)) < 8u)
+	if ((uint8_t)(CHANNEL(channel)->fm_drum_2_4.pitch >> 8u) < 8u)
 	{
 		z80_cycles(7);
-		sound_4E69(channel);
+		fm_drum_2_4_random_step(channel);
 	}
 	z80_block(36);
-	if (z80_read8((uint16_t)(channel + 5u)) >= 0x17u)
+	if ((uint8_t)(CHANNEL(channel)->fm_drum_2_4.pitch >> 8u) >= 0x17u)
 	{
 		z80_cycles(7);
-		sound_4E7C(channel);
+		fm_drum_2_4_random_step_down(channel);
 	}
 	z80_block(33);
-	t1 = z80_read8((uint16_t)(channel + 1u));
-	z80_write8((uint16_t)(channel + 1u), t1 - 1u);
-	if (t1 == 1u)
+	timer = CHANNEL(channel)->timer;
+	CHANNEL(channel)->timer = timer - 1u;
+	if (timer == 1u)
 	{
 		z80_cycles(7);
-		sound_4E92(channel);
+		fm_drum_2_4_random_turn(channel);
 	}
 	z80_block(95);
-	hl = z80_read16((uint16_t)(channel + 6u)) - 1u;
-	z80_write16((uint16_t)(channel + 6u), hl);
-	if ((uint8_t)(hl | (hl >> 8)) != 0u)
+	passes = CHANNEL(channel)->fm_drum_2_4.passes - 1u;
+	CHANNEL(channel)->fm_drum_2_4.passes = passes;
+	if ((uint8_t)(passes | (passes >> 8)) != 0u)
 	{
 		z80_cycles(6);
 		return;
@@ -606,46 +609,51 @@ void fm_drum_2_4_slide(uint16_t channel)
 	fm_drum_2_4_retrigger(channel);
 }
 
-void sound_4E69(uint16_t channel)
+/* A new timer and a new pitch_step up, 0 to 1F, from the next two random numbers
+   (fm_drum_2_4_next_random). */
+void fm_drum_2_4_random_step(uint16_t channel)
 {
-	uint8_t a = 0;
+	uint8_t random = 0, timer = 0;
 
 	z80_block(17);
-	a = fm_drum_2_4_next_random(channel);
+	timer = fm_drum_2_4_next_random(channel);
 	z80_block(36);
-	z80_write8((uint16_t)(channel + 1u), a);
-	a = fm_drum_2_4_next_random(channel);
+	CHANNEL(channel)->timer = timer;
+	random = fm_drum_2_4_next_random(channel);
 	z80_block(55);
-	z80_write16((uint16_t)(channel + 2u), a & 0x1Fu);
+	CHANNEL(channel)->fm_drum_2_4.pitch_step = random & 0x1Fu;
 }
 
-void sound_4E7C(uint16_t channel)
+/* A new timer and pitch_step (fm_drum_2_4_random_step), turned down (fm_drum_2_4_reverse). */
+void fm_drum_2_4_random_step_down(uint16_t channel)
 {
 	z80_block(17);
-	sound_4E69(channel);
+	fm_drum_2_4_random_step(channel);
 	fm_drum_2_4_reverse(channel);
 }
 
 /* The pitch_step negated: the wandering turns the other way. */
 void fm_drum_2_4_reverse(uint16_t channel)
 {
-	uint16_t hl = 0;
+	uint16_t pitch_step = 0;
 
 	z80_block(115);
-	hl = 0u - z80_read16((uint16_t)(channel + 2u));
-	z80_write16((uint16_t)(channel + 2u), hl);
+	pitch_step = 0u - CHANNEL(channel)->fm_drum_2_4.pitch_step;
+	CHANNEL(channel)->fm_drum_2_4.pitch_step = pitch_step;
 }
 
-void sound_4E92(uint16_t channel)
+/* A new timer and pitch_step (fm_drum_2_4_random_step), turned down when the next random number is odd
+   (fm_drum_2_4_reverse). */
+void fm_drum_2_4_random_turn(uint16_t channel)
 {
-	uint8_t a = 0;
+	uint8_t random = 0;
 
 	z80_block(17);
-	sound_4E69(channel);
+	fm_drum_2_4_random_step(channel);
 	z80_block(17);
-	a = fm_drum_2_4_next_random(channel);
+	random = fm_drum_2_4_next_random(channel);
 	z80_block(13);
-	if ((a & 1u) == 0u)
+	if ((random & 1u) == 0u)
 	{
 		z80_cycles(6);
 		return;
@@ -661,8 +669,8 @@ uint8_t fm_drum_2_4_next_random(uint16_t channel)
 	uint8_t random = 0;
 
 	z80_block(66);
-	random = z80_read8(RANDOM_BYTES | z80_read8(channel));
-	z80_write8(channel, z80_read8(channel) + 1u);
+	random = z80_read8(RANDOM_BYTES | CHANNEL(channel)->fm_drum_2_4.random_index);
+	CHANNEL(channel)->fm_drum_2_4.random_index++;
 	return random;
 }
 
@@ -685,13 +693,13 @@ void fm_drum_2_5_retrigger(uint16_t channel)
 
 	z80_block(65);
 	pitch = 0x1500u;
-	z80_write16((uint16_t)(channel + 2u), 0x1500u);
+	CHANNEL(channel)->pitch = 0x1500u;
 	set_pitch(pitch, channel);
 	z80_block(17);
 	key_on(channel);
 	z80_block(58);
-	z80_write8(channel, 0xCu);
-	z80_write8((uint16_t)(channel + 1u), 0x40u);
+	CHANNEL(channel)->count = 0xCu;
+	CHANNEL(channel)->timer = 0x40u;
 	handler = 0x4EE4u;
 	set_channel_handler(handler, channel);
 }
@@ -701,28 +709,28 @@ void fm_drum_2_5_retrigger(uint16_t channel)
 void fm_drum_2_5_slide(uint16_t channel)
 {
 	uint16_t pitch = 0;
-	uint8_t t1 = 0, t2 = 0;
+	uint8_t timer = 0, count = 0;
 
 	z80_block(28);
-	t1 = z80_read8((uint16_t)(channel + 1u));
-	z80_write8((uint16_t)(channel + 1u), t1 - 1u);
-	if (t1 != 1u)
+	timer = CHANNEL(channel)->timer;
+	CHANNEL(channel)->timer = timer - 1u;
+	if (timer != 1u)
 	{
 		z80_cycles(6);
 		return;
 	}
 	z80_block(52);
-	z80_write8((uint16_t)(channel + 1u), 0x40u);
-	t2 = z80_read8(channel);
-	z80_write8(channel, t2 - 1u);
-	if (t2 == 1u)
+	CHANNEL(channel)->timer = 0x40u;
+	count = CHANNEL(channel)->count;
+	CHANNEL(channel)->count = count - 1u;
+	if (count == 1u)
 	{
 		fm_drum_2_5_retrigger(channel);
 		return;
 	}
 	z80_block(107);
-	pitch = z80_read16((uint16_t)(channel + 2u)) + 0x40u;
-	z80_write16((uint16_t)(channel + 2u), pitch);
+	pitch = CHANNEL(channel)->pitch + 0x40u;
+	CHANNEL(channel)->pitch = pitch;
 	set_pitch(pitch, channel);
 }
 
@@ -999,7 +1007,7 @@ void pcm_drum_1_c(uint16_t channel)
 	uint16_t handler = 0;
 
 	z80_block(39);
-	z80_write8(channel, 0x10u);
+	CHANNEL(channel)->count = 0x10u;
 	handler = 0x519Bu;
 	set_channel_handler(handler, channel);
 }
@@ -1010,12 +1018,12 @@ void pcm_drum_1_c_note(uint16_t channel)
 {
 	uint8_t pan = 0;
 	uint16_t handler = 0, patch = 0;
-	uint8_t t1 = 0;
+	uint8_t count = 0;
 
 	z80_block(28);
-	t1 = z80_read8(channel);
-	z80_write8(channel, t1 - 1u);
-	if (t1 != 1u)
+	count = CHANNEL(channel)->count;
+	CHANNEL(channel)->count = count - 1u;
+	if (count != 1u)
 	{
 		z80_cycles(6);
 		return;

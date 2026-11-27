@@ -13,66 +13,66 @@
 
 uint16_t bomb_start(uint16_t object)
 {
-	uint16_t u = 0;
+	uint16_t setup = 0;
 	uint8_t attributes = 0, state = 0;
 
-	u = bomb_start_table_ADDRESS;
-	vector_object_setup(object, u);
+	setup = bomb_start_table_ADDRESS;
+	vector_object_setup(object, setup);
 	attributes = OBJECT(object)->attributes;
 	OBJECT(object)->attributes = (attributes & 0x30u) | 0x87u;
 	OBJECT(object)->timer = 0x20u;
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;
-	return u;
+	return setup;
 }
 
 uint16_t bomb_steps(uint16_t object)
 {
-	uint16_t u = 0;
+	uint16_t steps = 0;
 	uint8_t action_step = 0;
 
-	u = bomb_steps_table_ADDRESS;
+	steps = bomb_steps_table_ADDRESS;
 	action_step = OBJECT(object)->action_step;
 	switch ((int8_t)(uint8_t)((uint32_t)action_step << 1))
 	{
 	case 0:
 		bomb_bounce(object);
-		return u;
+		return steps;
 	case 2:
-		return bomb_explode(object, u);
+		return bomb_explode(object, steps);
 	case 4:
 		bomb_blast(object);
-		return u;
+		return steps;
 	case 6:
 		bomb_blast_end(object);
-		return u;
+		return steps;
 	case 8:
 		return obstacle_smashed_steps(object);
 	case 10:
 		return obstacle_knocked_steps(object);
 	case 12:
-		return obstacle_start(object, u);
+		return obstacle_start(object, steps);
 	case 14:
-		return obstacle_settle(object, u);
+		return obstacle_settle(object, steps);
 	case 16:
 		obstacle_lie();
-		return u;
+		return steps;
 	case 18:
 		return obstacle_pick_up(object);
 	case 20:
 		obstacle_throw(object);
-		return u;
+		return steps;
 	case 22:
 		obstacle_fly(object);
-		return u;
+		return steps;
 	case 24:
 		return obstacle_rebound(object);
 	case 26:
 		obstacle_rebound_rise(object);
-		return u;
+		return steps;
 	case 28:
 		obstacle_rebound_fall(object);
-		return u;
+		return steps;
 	}
 	unreachable();
 }
@@ -82,9 +82,9 @@ uint16_t bomb_steps(uint16_t object)
 void bomb_bounce(uint16_t object)
 {
 	uint32_t negative = 0;
-	uint8_t a = 0;
+	uint8_t floor_height = 0;
 	uint16_t d = 0;
-	uint8_t timer = 0, t1 = 0, action_step = 0;
+	uint8_t timer = 0, z_low = 0, action_step = 0;
 	uint16_t x_speed = 0;
 
 	vector_apply_gravity(object);
@@ -93,9 +93,9 @@ void bomb_bounce(uint16_t object)
 	if (timer != 1u)
 	{
 		vector_floor_ahead(object, &d, &negative);
-		a = (uint8_t)(d >> 8);
-		t1 = (uint8_t)OBJECT(object)->z;
-		if (t1 < (uint8_t)((((a & 0xFu) << 1) << 1) << 1))
+		floor_height = (uint8_t)(d >> 8);
+		z_low = (uint8_t)OBJECT(object)->z;
+		if (z_low < (uint8_t)((((floor_height & 0xFu) << 1) << 1) << 1))
 		{
 			x_speed = OBJECT(object)->x_speed;
 			OBJECT(object)->x_speed = 0u - x_speed;
@@ -175,16 +175,16 @@ void bomb_pick_up(uint16_t object)
 void bomb_throw(uint16_t object)
 {
 	uint32_t negative = 0;
-	uint8_t a = 0;
-	uint16_t d = 0;
-	uint8_t t1 = 0, state = 0;
+	uint8_t floor_height = 0;
+	uint16_t floor_cell = 0;
+	uint8_t z_low = 0, state = 0;
 	uint16_t x_speed = 0;
 
-	d = 0u;
-	vector_floor_at_offset(object, &d, &negative);
-	a = (uint8_t)(d >> 8);
-	t1 = (uint8_t)OBJECT(object)->z;
-	if (t1 <= (uint8_t)((((a & 0xFu) << 1) << 1) << 1))
+	floor_cell = 0u;
+	vector_floor_at_offset(object, &floor_cell, &negative);
+	floor_height = (uint8_t)(floor_cell >> 8);
+	z_low = (uint8_t)OBJECT(object)->z;
+	if (z_low <= (uint8_t)((((floor_height & 0xFu) << 1) << 1) << 1))
 	{
 		OBJECT(object)->x_speed = 0;
 		OBJECT(object)->state = 0xFEu;

@@ -2322,15 +2322,15 @@ uint16_t attract_profile_place(uint16_t object, uint16_t picture)
 /* Runs move A of the profile picture in X by its step */
 void attract_profile_move(uint16_t object, uint16_t move_number)
 {
-	uint8_t b = 0, d = 0;
+	uint8_t b = 0, d = 0, state_index = 0;
 	uint16_t move = 0, move_steps = 0;
 	uint8_t move_step = 0;
 
 	move_steps = attract_profile_move_steps_ADDRESS;
 	leftover_y = profile_moves[((move_number | b) >> 8) & 0x7Fu];
 	move_step = OBJECT(object)->attract_profile.move_step;
-	b = (uint32_t)move_step << 1;
-	switch ((int8_t)b)
+	state_index = (uint32_t)move_step << 1;
+	switch ((int8_t)state_index)
 	{
 	case 0:
 		move = (uint16_t)leftover_y;
@@ -2351,39 +2351,39 @@ void attract_profile_move(uint16_t object, uint16_t move_number)
 		attract_profile_move_done();
 		return;
 	case -92:
-		move_number |= b;
+		move_number |= state_index;
 		gauge_draw_seat_choosing(object, move_number);
 		return;
 	case -90:
-		d = b;
+		d = state_index;
 		attract_opening(move_steps, d);
 		return;
 	case -88:
-		d = b;
+		d = state_index;
 		attract_opening_end(move_steps, d);
 		return;
 	case -86:
-		d = b;
+		d = state_index;
 		attract_bart(move_steps, d);
 		return;
 	case -84:
-		d = b;
+		d = state_index;
 		attract_homer(move_steps, d);
 		return;
 	case -82:
-		d = b;
+		d = state_index;
 		attract_lisa(move_steps, d);
 		return;
 	case -80:
-		d = b;
+		d = state_index;
 		attract_marge(move_steps, d);
 		return;
 	case -78:
-		d = b;
+		d = state_index;
 		attract_leap(move_steps, d);
 		return;
 	case -76:
-		d = b;
+		d = state_index;
 		attract_last_screen(move_steps, d);
 		return;
 	case -74:

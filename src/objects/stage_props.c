@@ -521,11 +521,11 @@ void poster_idle(void)
 uint16_t poster_pair_start(uint16_t object)
 {
 	uint32_t slot_found = 0;
-	uint16_t ignored16 = 0, ignored16_2 = 0, u = 0;
+	uint16_t ignored16 = 0, ignored16_2 = 0, setup = 0, u = 0;
 	uint8_t state = 0, parameter = 0;
 
-	u = poster_pair_setup_ADDRESS;
-	vector_object_setup(object, u);
+	setup = poster_pair_setup_ADDRESS;
+	vector_object_setup(object, setup);
 	OBJECT(object)->flags = 0x80u;
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;
@@ -535,7 +535,7 @@ uint16_t poster_pair_start(uint16_t object)
 		OBJECT(object)->attributes = 0x10u;
 		OBJECT(object)->animation = 0x84u;
 		OBJECT(object)->z = 0u;
-		return u;
+		return setup;
 	}
 	OBJECT(object)->attributes = 0x20u;
 	leftover_y = poster_pair_child_ADDRESS;

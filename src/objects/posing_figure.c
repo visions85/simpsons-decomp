@@ -1404,27 +1404,27 @@ uint16_t strongbox_update(uint16_t object, uint8_t state)
 {
 	uint32_t carry = 0;
 	uint8_t b = 0;
-	uint16_t u = 0;
+	uint16_t states = 0;
 
 	b = (uint8_t)state;
-	u = woman_in_green_carrier_done_table_ADDRESS;
+	states = woman_in_green_carrier_done_table_ADDRESS;
 	switch ((int8_t)(uint8_t)((uint32_t)b << 1))
 	{
 	case 0:
-		u = strongbox_start(object, u);
+		states = strongbox_start(object, states);
 		break;
 	case 2:
 	case 20:
 		strongbox_stand();
 		break;
 	case 4:
-		u = strongbox_shake_steps(object);
+		states = strongbox_shake_steps(object);
 		break;
 	case 6:
-		u = strongbox_hit(object, u);
+		states = strongbox_hit(object, states);
 		break;
 	case 8:
-		u = strongbox_burst(object);
+		states = strongbox_burst(object);
 		break;
 	case 10:
 		strongbox_fall(object);
@@ -1438,5 +1438,5 @@ uint16_t strongbox_update(uint16_t object, uint8_t state)
 		break;
 	}
 	remove_off_screen(object, carry);
-	return u;
+	return states;
 }

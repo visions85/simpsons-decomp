@@ -25,9 +25,9 @@ void game_continue_phase(void)
    continue screen */
 uint16_t game_phase_check(uint16_t u)
 {
-	uint16_t player = 0;
+	uint16_t seat = 0;
 
-	player = game_phase_checks_ADDRESS;
+	seat = game_phase_checks_ADDRESS;
 	switch ((int8_t)(uint8_t)((uint32_t)mode_phase << 1))
 	{
 	case 0:
@@ -44,22 +44,22 @@ uint16_t game_phase_check(uint16_t u)
 		game_phase_check_choosing();
 		return u;
 	case -14:
-		player_out(player, u);
+		player_out(seat, u);
 		return u;
 	case -12:
 	case -2:
-		player_join(player);
+		player_join(seat);
 		return u;
 	case -10:
-		return player_select(player, u);
+		return player_select(seat, u);
 	case -8:
-		player_playing(player, u);
+		player_playing(seat, u);
 		return u;
 	case -6:
-		player_continue_countdown(player, u);
+		player_continue_countdown(seat, u);
 		return u;
 	case -4:
-		player_game_over(player, u);
+		player_game_over(seat, u);
 		return u;
 	}
 	unreachable();

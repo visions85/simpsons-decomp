@@ -114,22 +114,22 @@ uint16_t erase_text(uint16_t text)
 }
 
 /* Prints the digit in B (its character) as four tiles, two by two, at the tile RAM's X in colour A. */
-void print_big_digit(uint16_t x, uint16_t d)
+void print_big_digit(uint16_t place, uint16_t digit_and_colour)
 {
 	uint8_t tile = 0;
 
-	tile = ((d - 0x30u) << 1) << 1;
-	io_write8(x - 0x2000u, ((d & ~0xFFu) | tile) >> 8);
-	io_write8(x, tile);
+	tile = ((digit_and_colour - 0x30u) << 1) << 1;
+	io_write8(place - 0x2000u, ((digit_and_colour & ~0xFFu) | tile) >> 8);
+	io_write8(place, tile);
 	tile++;
-	io_write8(x - 0x1FFFu, ((d & ~0xFFu) | tile) >> 8);
-	mem_write8(x + 1u, tile);
+	io_write8(place - 0x1FFFu, ((digit_and_colour & ~0xFFu) | tile) >> 8);
+	mem_write8(place + 1u, tile);
 	tile++;
-	io_write8(x - 0x1FC0u, ((d & ~0xFFu) | tile) >> 8);
-	mem_write8(x + 0x40u, tile);
+	io_write8(place - 0x1FC0u, ((digit_and_colour & ~0xFFu) | tile) >> 8);
+	mem_write8(place + 0x40u, tile);
 	tile++;
-	io_write8(x - 0x1FBFu, ((d & ~0xFFu) | tile) >> 8);
-	mem_write8(x + 0x41u, tile);
+	io_write8(place - 0x1FBFu, ((digit_and_colour & ~0xFFu) | tile) >> 8);
+	mem_write8(place + 0x41u, tile);
 }
 
 /* print_bcd_byte's routine, which the Japanese program also calls directly. */

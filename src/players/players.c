@@ -583,24 +583,24 @@ uint16_t update_players(void)
 }
 
 /* A player out of the game: not playing; a credit (its slot's own with separate coin slots) lets it join */
-void player_out(uint16_t player, uint16_t slot)
+void player_out(uint16_t seat, uint16_t slot)
 {
 	uint16_t play_status = 0, state = 0, state_2 = 0;
 
-	play_status = PLAYER(player)->play_status;
+	play_status = SEAT(seat)->play_status;
 	mem_write8(play_status, 0u);
 	if (separate_coin_slots != 0u)
 	{
 		if (COIN_SLOT(slot)->own_credits != 0u)
 		{
-			state = PLAYER(player)->state;
+			state = SEAT(seat)->state;
 			mem_write8(state, 1u);
 		}
 		return;
 	}
 	if (credits != 0u)
 	{
-		state_2 = PLAYER(player)->state;
+		state_2 = SEAT(seat)->state;
 		mem_write8(state_2, 1u);
 	}
 }
@@ -608,48 +608,48 @@ void player_out(uint16_t player, uint16_t slot)
 /* A seat that may join: its start button with a credit takes the credit (a new seat's last score goes
    into the high scores first), puts its cursor on the first character not taken or playing, and the seat
    goes on to choose (player_select). The lives and the life are given once it has chosen. */
-void player_join(uint16_t player)
+void player_join(uint16_t seat)
 {
 	uint32_t in_high_scores = 0;
 	uint8_t a = 0, b = 0, character = 0, seat_character = 0;
-	uint16_t counters = 0, d = 0;
+	uint16_t counters = 0, d = 0, player = 0;
 	uint8_t stack = 0, stack_2 = 0, stack_3 = 0;
 	uint8_t initial_3 = 0, tries_before = 0;
-	uint16_t play_status = 0, pressed = 0, state = 0, pressed_2 = 0, credits_before = 0, credits_left = 0, countdown = 0, state_2 = 0, score = 0, last_score = 0, score_2 = 0, t1 = 0, t2 = 0, initial = 0, character_address = 0, character_and_bit = 0, cursor_address = 0, t3 = 0, play_status_address = 0, state_address = 0;
+	uint16_t play_status = 0, seat_pressed = 0, state = 0, seat_pressed_2 = 0, credits_before = 0, credits_left = 0, countdown = 0, state_2 = 0, score = 0, last_score = 0, score_2 = 0, t1 = 0, character_2 = 0, initial = 0, character_address = 0, character_and_bit = 0, cursor_address = 0, t2 = 0, play_status_address = 0, state_address = 0;
 
-	play_status = PLAYER(player)->play_status;
+	play_status = SEAT(seat)->play_status;
 	mem_write8(play_status, 0u);
 	if (separate_coin_slots != 0u)
 	{
-		pressed = PLAYER(player + 0x1Bu)->pressed;
-		if ((mem_read8(pressed) & 0x80u) == 0u)
+		seat_pressed = SEAT(seat)->seat_pressed;
+		if ((mem_read8(seat_pressed) & 0x80u) == 0u)
 			return;
 	}
 	else
 	{
 		if (credits == 0u)
 		{
-			state = PLAYER(player)->state;
+			state = SEAT(seat)->state;
 			mem_write8(state, 0u);
 			return;
 		}
-		pressed_2 = PLAYER(player + 0x1Bu)->pressed;
-		if ((mem_read8(pressed_2) & 0x80u) == 0u)
+		seat_pressed_2 = SEAT(seat)->seat_pressed;
+		if ((mem_read8(seat_pressed_2) & 0x80u) == 0u)
 			return;
 		credits_before = credits;
 		credits_left = credits_before - 1u;
 		credits = credits_left;
 	}
-	countdown = PLAYER(player)->countdown;
+	countdown = SEAT(seat)->countdown;
 	PLAYER_COUNTERS(countdown)->seconds = 0u;
 	PLAYER_COUNTERS(countdown)->frames = 0u;
-	state_2 = PLAYER(player)->state;
+	state_2 = SEAT(seat)->state;
 	if (mem_read8(state_2) != 6u)
 	{
-		score = PLAYER(player)->score;
+		score = SEAT(seat)->score;
 		last_score = mem_read16(score);
 		new_high_score_points = last_score;
-		score_2 = PLAYER(player)->score;
+		score_2 = SEAT(seat)->score;
 		mem_write16(score_2, 0u);
 		t1 = new_high_score_points;
 		d = t1;
@@ -657,11 +657,11 @@ void player_join(uint16_t player)
 		a = (uint8_t)(d >> 8);
 		if (in_high_scores)
 		{
-			stack_2 = player >> 8;
-			stack = (uint8_t)player;
+			stack_2 = seat >> 8;
+			stack = (uint8_t)seat;
 			stack_3 = a;
-			t2 = (((uint32_t)(PLAYER(player + 0x1Bu)->score & 0xFFu) << 8u) | PLAYER(player + 0x1Bu)->initial_1);
-			seat_character = mem_read8(t2);
+			character_2 = SEAT(seat)->character;
+			seat_character = mem_read8(character_2);
 			new_high_score_player = seat_character;
 			player = player_records[(int8_t)((uint8_t)((uint32_t)seat_character << 1)) / 2];
 			initial = (((uint32_t)PLAYER(player)->initial_1 << 8u) | PLAYER(player)->initial_2);
@@ -669,12 +669,12 @@ void player_join(uint16_t player)
 			new_high_score = ((uint32_t)(initial >> 8) << 8) | b;
 			initial_3 = PLAYER(player)->initial_3;
 			new_high_score_initial_3 = initial_3;
-			player = ((uint32_t)stack_2 << 8) | stack;
+			seat = ((uint32_t)stack_2 << 8) | stack;
 			d = ((uint32_t)stack_3 << 8) | b;
 			insert_high_score(d);
 		}
 	}
-	character_address = mem_read16(player + 0x25u);
+	character_address = mem_read16(seat + 0x25u);
 	character = mem_read8(character_address);
 	stack = character;
 	d = (d & 0xFFu) | ((uint32_t)character << 8);
@@ -698,16 +698,16 @@ void player_join(uint16_t player)
 	} while (tries_before != 1u);
 	character_and_bit = new_high_score;
 	b = character_and_bit | characters_taken;
-	cursor_address = mem_read16(player + 0x1Du);
+	cursor_address = mem_read16(seat + 0x1Du);
 	mem_write8(cursor_address, character_and_bit >> 8);
 	characters_taken = b;
-	t3 = mem_read16(player + 7u);
-	counters = t3;
+	t2 = mem_read16(seat + 7u);
+	counters = t2;
 	mem_write8(counters, 5u);
 	mem_write8(counters + 1u, 0u);
-	play_status_address = mem_read16(player + 0x19u);
+	play_status_address = mem_read16(seat + 0x19u);
 	mem_write8(play_status_address, 1u);
-	state_address = mem_read16(player + 0x17u);
+	state_address = mem_read16(seat + 0x17u);
 	mem_write8(state_address, 2u);
 }
 
@@ -716,17 +716,17 @@ void player_join(uint16_t player)
    and at a button or the count's end takes the character: its sound and palette, its bits in
    players_playing and seats_playing, the seat in character_seats, its lives, and the seat's state 3
    (playing). */
-uint16_t player_select(uint16_t player, uint16_t slot)
+uint16_t player_select(uint16_t seat, uint16_t slot)
 {
 	bool L_07B33F = false, L_07B3B9 = false;
 	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0, half_carry = 0;
 	uint8_t character = 0, cursor_bit = 0, new_lives = 0, pressed_now = 0, seconds_left = 0;
-	uint16_t coins = 0, command = 0, cursor_bits = 0, kept_slot = 0, player_counters = 0, request = 0;
+	uint16_t coins = 0, command = 0, cursor_bits = 0, kept_slot = 0, player = 0, player_counters = 0, request = 0;
 	uint8_t moving_bit = 0, saved_slot_high = 0;
 	uint8_t frames = 0, frames_2 = 0, seconds = 0, bit = 0, lives_added = 0, lives_before = 0, character_before = 0;
-	uint16_t play_status = 0, countdown = 0, pressed = 0, credit_given = 0, effect_number = 0, credit_given_2 = 0, play_status_2 = 0, state = 0, credit_given_3 = 0, character_place = 0, number = 0, credit_given_4 = 0, life = 0, object_life = 0, lives = 0, lives_2 = 0, lives_3 = 0, coins_left = 0, lives_4 = 0, pressed_2 = 0, credit_given_5 = 0, credit_given_6 = 0, credit_given_7 = 0, credit_given_8 = 0;
+	uint16_t play_status = 0, countdown = 0, seat_pressed = 0, cursor = 0, effect_number = 0, cursor_2 = 0, play_status_2 = 0, state = 0, cursor_3 = 0, character_place = 0, number = 0, cursor_4 = 0, life = 0, object_life = 0, lives = 0, lives_2 = 0, lives_3 = 0, coins_left = 0, lives_4 = 0, seat_pressed_2 = 0, cursor_5 = 0, cursor_6 = 0, cursor_7 = 0, cursor_8 = 0;
 
-	play_status = PLAYER(player)->play_status;
+	play_status = SEAT(seat)->play_status;
 	mem_write8(play_status, 1u);
 	if (gauges_shown == 0u)
 		return slot;
@@ -736,7 +736,7 @@ uint16_t player_select(uint16_t player, uint16_t slot)
 		{
 			if (!L_07B33F)
 			{
-				countdown = PLAYER(player)->countdown;
+				countdown = SEAT(seat)->countdown;
 				player_counters = countdown;
 				frames = PLAYER_COUNTERS(player_counters)->frames;
 				PLAYER_COUNTERS(player_counters)->frames = frames + 1u;
@@ -757,39 +757,39 @@ uint16_t player_select(uint16_t player, uint16_t slot)
 			}
 			if (!L_07B3B9)
 			{
-				pressed = PLAYER(player + 0x1Bu)->pressed;
-				pressed_now = mem_read8(pressed);
+				seat_pressed = SEAT(seat)->seat_pressed;
+				pressed_now = mem_read8(seat_pressed);
 			}
 			if (L_07B3B9 || (pressed_now & 0x30u) != 0u)
 			{
 				palette_request_kind = 2u;
-				credit_given = PLAYER(player + 0x1Bu)->credit_given;
-				effect_number = mem_read8(credit_given) + 0x49u;
+				cursor = SEAT(seat)->cursor;
+				effect_number = mem_read8(cursor) + 0x49u;
 				saved_slot_high = slot >> 8;
 				moving_bit = (uint8_t)slot;
 				request = effect_number;
 				palette_request(slot, request);
 				kept_slot = ((uint32_t)saved_slot_high << 8) | moving_bit;
-				credit_given_2 = PLAYER(player + 0x1Bu)->credit_given;
-				command = 0x3F00u | (uint8_t)(0x18u + mem_read8(credit_given_2));
+				cursor_2 = SEAT(seat)->cursor;
+				command = 0x3F00u | (uint8_t)(0x18u + mem_read8(cursor_2));
 				queue_sound(command, &zero, &negative, &overflow, &carry);
-				cursor_bits = player_cursor_bit(player);
+				cursor_bits = player_cursor_bit(seat);
 				cursor_bit = (uint8_t)cursor_bits;
 				players_playing |= cursor_bit;
-				bit = PLAYER(player)->bit;
+				bit = SEAT(seat)->bit;
 				seats_playing |= bit;
-				play_status_2 = PLAYER(player)->play_status;
+				play_status_2 = SEAT(seat)->play_status;
 				mem_write8(play_status_2, 2u);
-				state = PLAYER(player)->state;
+				state = SEAT(seat)->state;
 				mem_write8(state, 3u);
-				credit_given_3 = PLAYER(player + 0x1Bu)->credit_given;
-				character = mem_read8(credit_given_3);
-				character_place = (((uint32_t)(PLAYER(player + 0x1Bu)->score & 0xFFu) << 8u) | PLAYER(player + 0x1Bu)->initial_1);
+				cursor_3 = SEAT(seat)->cursor;
+				character = mem_read8(cursor_3);
+				character_place = SEAT(seat)->character;
 				mem_write8(character_place, character);
-				number = (((uint32_t)PLAYER(player)->number << 8u) | (PLAYER(player)->life >> 8u));
+				number = (((uint32_t)SEAT(seat)->number << 8u) | (SEAT(seat)->life >> 8u));
 				mem_write8(character_seats_ADDRESS + (int8_t)character, mem_read8(number));
-				credit_given_4 = PLAYER(player + 0x1Bu)->credit_given;
-				player = player_records[(int8_t)((uint8_t)((uint32_t)mem_read8(credit_given_4) << 1)) / 2];
+				cursor_4 = SEAT(seat)->cursor;
+				player = player_records[(int8_t)((uint8_t)((uint32_t)mem_read8(cursor_4) << 1)) / 2];
 				life = PLAYER(player)->life;
 				mem_write8(life, 0x28u);
 				object_life = PLAYER(player)->object_life;
@@ -821,17 +821,17 @@ uint16_t player_select(uint16_t player, uint16_t slot)
 			}
 			if ((pressed_now & 1u) == 0u)
 			{
-				pressed_2 = PLAYER(player + 0x1Bu)->pressed;
-				if ((mem_read8(pressed_2) & 2u) == 0u)
+				seat_pressed_2 = SEAT(seat)->seat_pressed;
+				if ((mem_read8(seat_pressed_2) & 2u) == 0u)
 					return slot;
 				command = 0x3901u;
 				queue_sound(command, &zero, &negative, &overflow, &carry);
-				cursor_bits = player_cursor_bit(player);
+				cursor_bits = player_cursor_bit(seat);
 				cursor_bit = (uint8_t)cursor_bits;
 				moving_bit = cursor_bit;
 				characters_taken &= ~cursor_bit;
-				credit_given_5 = PLAYER(player + 0x1Bu)->credit_given;
-				character = mem_read8(credit_given_5);
+				cursor_5 = SEAT(seat)->cursor;
+				character = mem_read8(cursor_5);
 				do
 				{
 					moving_bit = (uint32_t)moving_bit << 1;
@@ -843,19 +843,19 @@ uint16_t player_select(uint16_t player, uint16_t slot)
 					}
 				} while ((moving_bit & characters_taken) != 0u);
 				characters_taken |= moving_bit;
-				credit_given_6 = PLAYER(player + 0x1Bu)->credit_given;
-				mem_write8(credit_given_6, character);
+				cursor_6 = SEAT(seat)->cursor;
+				mem_write8(cursor_6, character);
 			}
 			else
 			{
 				command = 0x3901u;
 				queue_sound(command, &zero, &negative, &overflow, &carry);
-				cursor_bits = player_cursor_bit(player);
+				cursor_bits = player_cursor_bit(seat);
 				cursor_bit = (uint8_t)cursor_bits;
 				moving_bit = cursor_bit;
 				characters_taken &= ~cursor_bit;
-				credit_given_7 = PLAYER(player + 0x1Bu)->credit_given;
-				character = mem_read8(credit_given_7);
+				cursor_7 = SEAT(seat)->cursor;
+				character = mem_read8(cursor_7);
 				do
 				{
 					moving_bit = moving_bit >> 1;
@@ -868,8 +868,8 @@ uint16_t player_select(uint16_t player, uint16_t slot)
 					}
 				} while ((moving_bit & characters_taken) != 0u);
 				characters_taken |= moving_bit;
-				credit_given_8 = PLAYER(player + 0x1Bu)->credit_given;
-				mem_write8(credit_given_8, character);
+				cursor_8 = SEAT(seat)->cursor;
+				mem_write8(cursor_8, character);
 			}
 			return slot;
 		}
@@ -879,14 +879,14 @@ uint16_t player_select(uint16_t player, uint16_t slot)
 }
 
 /* The bit of the character the seat's cursor is on. */
-uint16_t player_cursor_bit(uint16_t player)
+uint16_t player_cursor_bit(uint16_t seat)
 {
 	uint8_t d = 0;
 	uint16_t character = 0;
-	uint16_t credit_given = 0;
+	uint16_t cursor = 0;
 
-	credit_given = PLAYER(player + 0x1Bu)->credit_given;
-	character = (d & 0xFFu) | ((uint32_t)mem_read8(credit_given) << 8);
+	cursor = SEAT(seat)->cursor;
+	character = (d & 0xFFu) | ((uint32_t)mem_read8(cursor) << 8);
 	return character_bit(character);
 }
 
@@ -910,18 +910,18 @@ uint16_t character_bit(uint16_t character)
 /* A seat playing: when its character's lives run out the character is free again (characters_taken,
    seats_playing, the seat's cursor none) and its continue's countdown starts at 20 seconds, which the
    continue screen shows; with separate coin slots its slot's coins add lives */
-void player_playing(uint16_t player, uint16_t slot)
+void player_playing(uint16_t seat, uint16_t slot)
 {
 	uint8_t new_lives = 0;
-	uint16_t coins = 0, x = 0;
+	uint16_t coins = 0, player = 0, x = 0;
 	uint8_t bit = 0, bit_2 = 0, t1 = 0, t2 = 0, lives_added = 0, lives_before = 0;
-	uint16_t play_status = 0, credit_given = 0, lives = 0, t3 = 0, t4 = 0, t5 = 0, t6 = 0, t7 = 0, lives_2 = 0, coins_left = 0, lives_3 = 0;
+	uint16_t play_status = 0, cursor = 0, lives = 0, t3 = 0, t4 = 0, t5 = 0, t6 = 0, t7 = 0, lives_2 = 0, coins_left = 0, lives_3 = 0;
 
-	play_status = PLAYER(player)->play_status;
+	play_status = SEAT(seat)->play_status;
 	mem_write8(play_status, 2u);
-	unk_48F8 = player;
-	credit_given = PLAYER(player + 0x1Bu)->credit_given;
-	player = player_records[(int8_t)((uint8_t)((uint32_t)mem_read8(credit_given) << 1)) / 2];
+	unk_48F8 = seat;
+	cursor = SEAT(seat)->cursor;
+	player = player_records[(int8_t)((uint8_t)((uint32_t)mem_read8(cursor) << 1)) / 2];
 	lives = PLAYER(player)->lives;
 	if (mem_read8(lives) == 0u)
 	{
@@ -970,7 +970,7 @@ void player_playing(uint16_t player, uint16_t slot)
 
 /* A player whose lives ran out: a credit lets it join again; else its countdown loses a second each 60
    frames while the gauges are shown, and at 0 it is game over */
-void player_continue_countdown(uint16_t player, uint16_t slot)
+void player_continue_countdown(uint16_t seat, uint16_t slot)
 {
 	uint32_t carry = 0, half_carry = 0;
 	uint8_t seconds_left = 0;
@@ -978,30 +978,30 @@ void player_continue_countdown(uint16_t player, uint16_t slot)
 	uint8_t frames_before = 0, frames_now = 0, seconds_now = 0, seconds_sum = 0;
 	uint16_t play_status = 0, play_status_2 = 0, state = 0, play_status_3 = 0, state_2 = 0, countdown = 0, credit_given = 0, play_status_4 = 0, state_3 = 0;
 
-	play_status = PLAYER(player)->play_status;
+	play_status = SEAT(seat)->play_status;
 	mem_write8(play_status, 0u);
 	if (separate_coin_slots != 0u)
 	{
 		if (COIN_SLOT(slot)->own_credits != 0u)
 		{
-			play_status_2 = PLAYER(player)->play_status;
+			play_status_2 = SEAT(seat)->play_status;
 			mem_write8(play_status_2, 0u);
-			state = PLAYER(player)->state;
+			state = SEAT(seat)->state;
 			mem_write8(state, 6u);
 			return;
 		}
 	}
 	else if (credits != 0u)
 	{
-		play_status_3 = PLAYER(player)->play_status;
+		play_status_3 = SEAT(seat)->play_status;
 		mem_write8(play_status_3, 0u);
-		state_2 = PLAYER(player)->state;
+		state_2 = SEAT(seat)->state;
 		mem_write8(state_2, 6u);
 		return;
 	}
 	if (gauges_shown != 0u)
 	{
-		countdown = PLAYER(player)->countdown;
+		countdown = SEAT(seat)->countdown;
 		countdown_digits = countdown;
 		frames_before = PLAYER_COUNTERS(countdown_digits)->frames;
 		PLAYER_COUNTERS(countdown_digits)->frames = frames_before + 1u;
@@ -1019,11 +1019,11 @@ void player_continue_countdown(uint16_t player, uint16_t slot)
 			{
 				PLAYER_COUNTERS(countdown_digits)->seconds = 0u;
 				PLAYER_COUNTERS(countdown_digits)->frames = 0u;
-				credit_given = PLAYER(player)->credit_given;
+				credit_given = SEAT(seat)->credit_given;
 				mem_write8(credit_given, 0u);
-				play_status_4 = PLAYER(player)->play_status;
+				play_status_4 = SEAT(seat)->play_status;
 				mem_write8(play_status_4, 0u);
-				state_3 = PLAYER(player)->state;
+				state_3 = SEAT(seat)->state;
 				mem_write8(state_3, 5u);
 			}
 		}
@@ -1031,24 +1031,24 @@ void player_continue_countdown(uint16_t player, uint16_t slot)
 }
 
 /* A player's game over: C0 frames during which a credit still lets it in, then out of the game */
-void player_game_over(uint16_t player, uint16_t slot)
+void player_game_over(uint16_t seat, uint16_t slot)
 {
 	uint16_t play_status = 0, countdown = 0, countdown_2 = 0, countdown_3 = 0, state = 0;
 
-	play_status = PLAYER(player)->play_status;
+	play_status = SEAT(seat)->play_status;
 	mem_write8(play_status, 0u);
-	countdown = PLAYER(player)->countdown;
+	countdown = SEAT(seat)->countdown;
 	PLAYER_COUNTERS(countdown)->seconds++;
-	countdown_2 = PLAYER(player)->countdown;
+	countdown_2 = SEAT(seat)->countdown;
 	if (PLAYER_COUNTERS(countdown_2)->seconds < 0xC0u)
 	{
-		player_out(player, slot);
+		player_out(seat, slot);
 		return;
 	}
-	countdown_3 = PLAYER(player)->countdown;
+	countdown_3 = SEAT(seat)->countdown;
 	PLAYER_COUNTERS(countdown_3)->seconds = 0u;
 	PLAYER_COUNTERS(countdown_3)->frames = 0u;
-	state = PLAYER(player)->state;
+	state = SEAT(seat)->state;
 	mem_write8(state, 0u);
 }
 

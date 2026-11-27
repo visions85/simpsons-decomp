@@ -1426,7 +1426,7 @@ void bonus_draw_timer(void)
 void bonus_1_put_players(uint16_t x)
 {
 	uint8_t a = 0, b = 0;
-	uint16_t d = 0, part = 0, player_object = 0, y = 0;
+	uint16_t part = 0, part_number = 0, player_object = 0, y = 0;
 	uint8_t player_or_object_low = 0;
 	uint8_t t1 = 0, t2 = 0, t3 = 0, t4 = 0, player_in_game = 0, in_game = 0;
 	uint16_t flyer = 0;
@@ -1444,8 +1444,8 @@ void bonus_1_put_players(uint16_t x)
 		}
 		else
 			a = 0x10u;
-		d = (uint32_t)a << 8;
-		bonus_1_show_part(y, d);
+		part_number = (uint32_t)a << 8;
+		bonus_1_show_part(y, part_number);
 		mem_write8(y, mem_read8(y));
 		mem_write8(y + 0x3Bu, 1u);
 		b = 0x40u;
@@ -1476,13 +1476,13 @@ void bonus_1_put_players(uint16_t x)
 			if ((int8_t)player_in_game >= 0)
 			{
 				in_game = OBJECT(player_object)->bonus_1.in_game;
-				d = (uint32_t)(uint8_t)((((balloon_part + 1u) << 1) << 1) + in_game) << 8;
-				bonus_1_show_part(y, d);
+				part_number = (uint32_t)(uint8_t)((((balloon_part + 1u) << 1) << 1) + in_game) << 8;
+				bonus_1_show_part(y, part_number);
 			}
 			else
 			{
-				d = (uint32_t)(uint8_t)(0x11u + balloon_part) << 8;
-				bonus_1_show_part(y, d);
+				part_number = (uint32_t)(uint8_t)(0x11u + balloon_part) << 8;
+				bonus_1_show_part(y, part_number);
 			}
 			mem_write16(player_object + (int8_t)(((uint32_t)balloon_part << 1) + 0x33u), y);
 			balloon_part++;
@@ -1531,15 +1531,18 @@ uint16_t bonus_put_placement(uint16_t default_object, uint16_t record_number)
 }
 
 /* Shows the object Y with the kind and animation that bonus 1's table at 7C00 gives for A. */
-void bonus_1_show_part(uint16_t y, uint16_t d)
+void bonus_1_show_part(uint16_t part, uint16_t part_number)
 {
 	uint16_t placement = 0;
 	uint16_t object = 0;
+	uint32_t kind_halfword = 0;
 
-	placement = bonus_placements[(int8_t)((uint8_t)((uint32_t)(d >> 8) << 1)) / 2];
-	mem_write8(y, mem_read8(y) | 0x80u);
+	placement = bonus_placements[(int8_t)((uint8_t)((uint32_t)(part_number >> 8) << 1)) / 2];
+	OBJECT(part)->flags |= 0x80u;
 	object = PLACEMENT(placement)->object;
-	mem_write16(y + 4u, ((uint32_t)(object >> 8) << 8) | (uint8_t)(object | 0x80u));
+	kind_halfword = ((uint32_t)(object >> 8) << 8) | (uint8_t)(object | 0x80u);
+	OBJECT(part)->kind = (uint8_t)(kind_halfword >> 8u);
+	OBJECT(part)->animation = (uint8_t)kind_halfword;
 }
 
 /* Places the object that bonus 1's table at 7CA0 names for A, at the x and z of its record and y B0. */

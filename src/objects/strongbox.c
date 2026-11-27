@@ -178,9 +178,9 @@ uint16_t strongbox_restore_floor(uint16_t object)
 
 /* With field 3D used up, animation B7 and it flies off; else back to shaking, the floor under it given
    back. */
-uint16_t strongbox_hit(uint16_t object, uint16_t u)
+uint16_t strongbox_hit(uint16_t object, uint16_t states)
 {
-	uint16_t u_2 = 0;
+	uint16_t u = 0;
 	uint8_t carried = 0, state = 0;
 
 	carried = OBJECT(object)->carried;
@@ -189,35 +189,35 @@ uint16_t strongbox_hit(uint16_t object, uint16_t u)
 		OBJECT(object)->animation = 0xB7u;
 		OBJECT(object)->state = 5u;
 		strongbox_fall(object);
-		return u;
+		return states;
 	}
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state - 1u;
 	OBJECT(object)->action = 0u;
 	OBJECT(object)->attack = 0u;
-	u_2 = strongbox_restore_floor(object);
-	return u_2;
+	u = strongbox_restore_floor(object);
+	return u;
 }
 
 uint16_t strongbox_shake_steps(uint16_t object)
 {
-	uint16_t u = 0;
+	uint16_t steps = 0;
 	uint8_t action = 0;
 
-	u = strongbox_shake_steps_table_ADDRESS;
+	steps = strongbox_shake_steps_table_ADDRESS;
 	action = OBJECT(object)->action;
 	switch ((int8_t)(uint8_t)((uint32_t)action << 1))
 	{
 	case -18:
 	case 0:
 		strongbox_stand();
-		return u;
+		return steps;
 	case 2:
 		strongbox_shake_back(object);
-		return u;
+		return steps;
 	case 4:
 		strongbox_shake_up(object);
-		return u;
+		return steps;
 	}
 	unreachable();
 }

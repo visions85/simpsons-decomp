@@ -17,17 +17,17 @@
 uint16_t dropped_pickup_update(uint16_t object, uint8_t state)
 {
 	uint8_t b = 0;
-	uint16_t u = 0;
+	uint16_t states = 0;
 
 	b = (uint8_t)state;
-	u = 0x7F30u;
+	states = 0x7F30u;
 	switch ((int8_t)(uint8_t)((uint32_t)b << 1))
 	{
 	case 0:
 		return dropped_pickup_start(object);
 	case 2:
 		dropped_pickup_land(object);
-		return u;
+		return states;
 	}
 	unreachable();
 }
@@ -38,26 +38,26 @@ uint16_t item_box_update(uint16_t object, uint8_t state)
 {
 	uint32_t carry = 0;
 	uint8_t b = 0;
-	uint16_t u = 0;
+	uint16_t states = 0;
 
 	b = (uint8_t)state;
-	u = dropped_pickup_land_table_ADDRESS;
+	states = dropped_pickup_land_table_ADDRESS;
 	switch ((int8_t)(uint8_t)((uint32_t)b << 1))
 	{
 	case 0:
-		u = item_box_start(object);
+		states = item_box_start(object);
 		break;
 	case 2:
 		item_box_wait(object);
 		break;
 	case -4:
 	case -2:
-		u = item_box_hit_steps(object);
+		states = item_box_hit_steps(object);
 		break;
 	}
-	u = object_take_special_hit(object, u);
+	states = object_take_special_hit(object, states);
 	remove_off_screen(object, carry);
-	return u;
+	return states;
 }
 
 /* The handler of the stage events' type 02: does nothing. */
@@ -259,32 +259,32 @@ uint16_t item_stack_update(uint16_t object, uint8_t state)
 {
 	uint32_t carry = 0;
 	uint8_t b = 0;
-	uint16_t u = 0;
+	uint16_t states = 0;
 
 	b = (uint8_t)state;
-	u = item_box_vanish_table_ADDRESS;
+	states = item_box_vanish_table_ADDRESS;
 	switch ((int8_t)(uint8_t)((uint32_t)b << 1))
 	{
 	case 0:
-		u = item_stack_start(object);
+		states = item_stack_start(object);
 		break;
 	case 2:
 		item_stack_wait();
 		break;
 	case -8:
-		u = item_box_break(object);
+		states = item_box_break(object);
 		break;
 	case -6:
 		item_box_vanish(object);
 		break;
 	case -4:
 	case -2:
-		u = item_stack_break(object);
+		states = item_stack_break(object);
 		break;
 	}
-	u = object_take_special_hit(object, u);
+	states = object_take_special_hit(object, states);
 	remove_off_screen(object, carry);
-	return u;
+	return states;
 }
 
 /* Type D6: shown, and when its animation ends it is a food (kind 09, the animation its field 30 picks at
@@ -293,17 +293,17 @@ uint16_t food_package_update(uint16_t object, uint8_t state)
 {
 	uint32_t carry = 0;
 	uint8_t b = 0;
-	uint16_t u = 0;
+	uint16_t states = 0;
 
 	b = (uint8_t)state;
-	u = item_stack_throw_pickup_table_2_ADDRESS;
+	states = item_stack_throw_pickup_table_2_ADDRESS;
 	switch ((int8_t)(uint8_t)((uint32_t)b << 1))
 	{
 	case 0:
-		u = food_package_start(object);
+		states = food_package_start(object);
 		break;
 	case 2:
-		u = food_package_open(object, u);
+		states = food_package_open(object, states);
 		break;
 	case 4:
 		food_package_done();
@@ -315,22 +315,22 @@ uint16_t food_package_update(uint16_t object, uint8_t state)
 		dropped_pickup_land(object);
 		break;
 	case -10:
-		u = item_stack_break_in_two(object);
+		states = item_stack_break_in_two(object);
 		break;
 	case -8:
-		u = item_stack_break_in_two_more(object);
+		states = item_stack_break_in_two_more(object);
 		break;
 	case -6:
-		u = item_stack_throw_pickup(object);
+		states = item_stack_throw_pickup(object);
 		break;
 	case -4:
 	case -2:
-		u = food_package_hit_steps(object);
+		states = food_package_hit_steps(object);
 		break;
 	}
-	u = object_take_special_hit(object, u);
+	states = object_take_special_hit(object, states);
 	remove_off_screen(object, carry);
-	return u;
+	return states;
 }
 
 /* Unused: prints in hex the first enemy's vitality, a scene variable, the camera's x and the cemetery's

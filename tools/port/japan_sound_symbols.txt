@@ -8,3 +8,58 @@
 # game plays: a stage's end reaches 28B2 and 2924), their handlers from entry 1 and their priorities
 109E  jumps  effect_handlers  61  first=1
 1118  data   effect_priorities  u8[60]
+
+# ======== the FM effects 39 to 3C, the Japanese driver's own ========
+# The World driver has a group of four effects no command reaches where these are (unused_effect_3c to 3f, on the
+# noise): the Japanese one does not have them. start_sound still takes the commands above the effects' through the
+# World program's two bases (2901 and 2941 here, unused_effect_handlers_by_sound and
+# unused_effect_priorities_by_sound: those lines stay), which only command 3E finds something at: a jump to
+# stop_channel (2980)
+drop unused_effects
+drop unused_effect_group
+drop unused_effect_priorities
+drop unused_effect_3c
+drop unused_effect_3c_patch
+drop unused_effect_3c_slide
+drop unused_effect_3d
+drop unused_effect_3d_patch
+drop unused_effect_3d_lower_noise
+drop unused_effect_3e
+drop unused_effect_3e_patch
+drop unused_effect_3e_end
+drop unused_effect_3f
+drop unused_effect_3f_patch
+drop unused_effect_3f_step
+drop unused_effect_3f_end
+drop unused_effect_3f_update
+280A  table  fm_effect_39_patch  fm_patch
+283C  func  fm_effect_39
+2840  func  fm_effect_39_load
+284A  func  fm_effect_39_retrigger
+2863  func  fm_effect_39_warble
+2823  func  fm_effect_3a
+2835  func  fm_effect_3a_wait
+2899  table  fm_effect_3b_patch  fm_patch
+28B2  func  fm_effect_3b
+28BC  func  fm_effect_3b_retrigger
+28D9  func  fm_effect_3b_step
+290B  table  fm_effect_3c_patch  fm_patch
+2924  func  fm_effect_3c
+292E  func  fm_effect_3c_retrigger
+294B  func  fm_effect_3c_step
+scoped  channel fm_effect_39 04 attenuation u8
+scoped  channel fm_effect_3a 04 attenuation u8
+scoped  channel fm_effect_3b 04 attenuation u8
+scoped  channel fm_effect_3c 04 attenuation u8
+comment fm_effect_39 Command 39's handler: attenuation 18, then fm_effect_39_load.
+comment fm_effect_39_load Loads fm_effect_39_patch for four notes (fm_effect_39_retrigger); effect 3A comes in here after its wait.
+comment fm_effect_39_retrigger Sets pitch 700 and keys on, for 128 passes of fm_effect_39_warble.
+comment fm_effect_39_warble The pitch 12 higher each pass, played 400 higher while bit 4 of the passes left is set (a warble that rises); after the 128 passes 18 quieter (set_volume) and the next note, and stop_channel after the fourth.
+comment fm_effect_3a Command 3A's handler: attenuation 20 (set_volume) and 112 passes of fm_effect_3a_wait.
+comment fm_effect_3a_wait After its passes, effect 39 from fm_effect_39_load on, at the attenuation effect 3A set.
+comment fm_effect_3b Command 3B's handler: loads fm_effect_3b_patch at attenuation 0, then fm_effect_3b_retrigger. The game plays it at a stage's end.
+comment fm_effect_3b_retrigger Sets pitch E00 and keys on: four steps of 32 passes (fm_effect_3b_step).
+comment fm_effect_3b_step Every 32 passes the pitch 180 higher; after the four steps 10 quieter and the notes again (fm_effect_3b_retrigger), stop_channel once the attenuation reaches 80.
+comment fm_effect_3c Command 3C's handler: effect 3B's with fm_effect_3c_patch and from pitch EC0 (fm_effect_3c_retrigger).
+comment fm_effect_3c_retrigger Sets pitch EC0 and keys on: four steps of 32 passes (fm_effect_3c_step).
+comment fm_effect_3c_step Every 32 passes the pitch 180 higher; after the four steps 10 quieter and the notes again, stop_channel once the attenuation reaches 80.

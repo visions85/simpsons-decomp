@@ -357,23 +357,23 @@ uint16_t stage_6_title_sound(void)
 /* Gives each character in the game its whole life again (28), at a stage's title card. */
 uint16_t refill_players_life(void)
 {
-	uint16_t x = 0;
-	uint8_t t1 = 0;
+	uint16_t life_place = 0;
+	uint8_t characters_left_before = 0;
 
-	x = 0x49D2u;
+	life_place = 0x49D2u;
 	scratch_f0(0) = players_playing;
 	scratch_f0(1) = 4u;
 	do
 	{
 		if ((scratch_f0(0) & 1u) != 0u)
-			mem_write8(x, 0x28u);
-		x += 8u;
+			mem_write8(life_place, 0x28u);
+		life_place += 8u;
 		scratch_f0(0) = scratch_f0(0) >> 1;
-		t1 = scratch_f0(1);
-		scratch_f0(1) = t1 - 1u;
-	} while (t1 != 1u);
+		characters_left_before = scratch_f0(1);
+		scratch_f0(1) = characters_left_before - 1u;
+	} while (characters_left_before != 1u);
 	title_card_ready_screen();
-	return x;
+	return life_place;
 }
 
 /* Puts the layers and the camera at x FFF0, y 0, queues job 1 (counted in direct page 5D, which the next

@@ -107,10 +107,10 @@ void item_box_wait(uint16_t object)
 
 uint16_t item_box_hit_steps(uint16_t object)
 {
-	uint16_t u = 0;
+	uint16_t steps = 0;
 	uint8_t action_step = 0;
 
-	u = item_box_hit_steps_table_ADDRESS;
+	steps = item_box_hit_steps_table_ADDRESS;
 	action_step = OBJECT(object)->action_step;
 	switch ((int8_t)(uint8_t)((uint32_t)action_step << 1))
 	{
@@ -118,7 +118,7 @@ uint16_t item_box_hit_steps(uint16_t object)
 		return item_box_break(object);
 	case 2:
 		item_box_vanish(object);
-		return u;
+		return steps;
 	case 4:
 	case 6:
 		return item_stack_break(object);
@@ -126,7 +126,7 @@ uint16_t item_box_hit_steps(uint16_t object)
 		return item_stack_start(object);
 	case 10:
 		item_stack_wait();
-		return u;
+		return steps;
 	}
 	unreachable();
 }
@@ -176,17 +176,17 @@ void item_box_vanish(uint16_t object)
 
 uint16_t item_stack_start(uint16_t object)
 {
-	uint16_t u = 0;
+	uint16_t setup = 0;
 	uint8_t state = 0;
 
-	u = dropped_pickup_start_table_2_ADDRESS;
-	vector_object_setup(object, u);
+	setup = dropped_pickup_start_table_2_ADDRESS;
+	vector_object_setup(object, setup);
 	OBJECT(object)->flags = 0x40u;
 	OBJECT(object)->attributes = 0x10u;
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;
 	item_stack_wait();
-	return u;
+	return setup;
 }
 
 void item_stack_wait(void)
@@ -195,10 +195,10 @@ void item_stack_wait(void)
 
 uint16_t item_stack_break(uint16_t object)
 {
-	uint16_t u = 0;
+	uint16_t steps = 0;
 	uint8_t parameter = 0;
 
-	u = item_stack_break_table_ADDRESS;
+	steps = item_stack_break_table_ADDRESS;
 	parameter = OBJECT(object)->parameter;
 	switch ((int8_t)(uint8_t)((uint32_t)parameter << 1))
 	{
@@ -214,16 +214,16 @@ uint16_t item_stack_break(uint16_t object)
 	case 10:
 		return food_package_start(object);
 	case 12:
-		return food_package_open(object, u);
+		return food_package_open(object, steps);
 	case 14:
 		food_package_done();
-		return u;
+		return steps;
 	case 16:
 		food_package_hit_sound(object);
-		return u;
+		return steps;
 	case 18:
 		dropped_pickup_land(object);
-		return u;
+		return steps;
 	}
 	unreachable();
 }
@@ -273,18 +273,18 @@ uint16_t item_stack_throw_pickup(uint16_t object)
 
 uint16_t food_package_hit_steps(uint16_t object)
 {
-	uint16_t u = 0;
+	uint16_t steps = 0;
 	uint8_t action_step = 0;
 
 	for (;;)
 	{
-		u = food_package_hit_steps_table_ADDRESS;
+		steps = food_package_hit_steps_table_ADDRESS;
 		action_step = OBJECT(object)->action_step;
 		switch ((int8_t)(uint8_t)((uint32_t)action_step << 1))
 		{
 		case 0:
 			food_package_hit_sound(object);
-			return u;
+			return steps;
 		case 2:
 			break;
 		case -16:
@@ -299,15 +299,15 @@ uint16_t food_package_hit_steps(uint16_t object)
 		case -6:
 			return food_package_start(object);
 		case -4:
-			return food_package_open(object, u);
+			return food_package_open(object, steps);
 		case -2:
 			food_package_done();
-			return u;
+			return steps;
 		}
 		break;
 	}
 	dropped_pickup_land(object);
-	return u;
+	return steps;
 }
 
 void food_package_hit_sound(uint16_t object)
@@ -324,23 +324,23 @@ void food_package_hit_sound(uint16_t object)
 
 uint16_t food_package_start(uint16_t object)
 {
-	uint16_t u = 0;
+	uint16_t setup = 0;
 	uint8_t state = 0;
 
-	u = food_package_start_table_ADDRESS;
-	vector_object_setup(object, u);
+	setup = food_package_start_table_ADDRESS;
+	vector_object_setup(object, setup);
 	OBJECT(object)->flags = 0x80u;
 	OBJECT(object)->attributes = 0x10u;
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;
-	return u;
+	return setup;
 }
 
 uint16_t food_package_open(uint16_t object, uint16_t u)
 {
 	uint32_t negative = 0;
-	uint8_t a = 0, animation = 0;
-	uint16_t d = 0, u_2 = 0;
+	uint8_t animation = 0, floor_height = 0;
+	uint16_t animations = 0, floor_cell = 0;
 	uint8_t animation_flags = 0, parameter = 0, state = 0;
 
 	animation_flags = OBJECT(object)->animation_flags;
@@ -351,20 +351,20 @@ uint16_t food_package_open(uint16_t object, uint16_t u)
 	}
 	OBJECT(object)->flags = 0xC0u;
 	OBJECT(object)->kind = 9u;
-	u_2 = food_package_open_table_ADDRESS;
+	animations = food_package_open_table_ADDRESS;
 	parameter = OBJECT(object)->parameter;
 	animation = food_package_open_table[(int8_t)parameter];
 	OBJECT(object)->animation = animation;
 	OBJECT(object)->parameter = animation & 0x7Fu;
 	OBJECT(object)->per_kind_3E = 0x27u;
-	d = 0u;
-	vector_floor_at_offset(object, &d, &negative);
-	a = (uint8_t)(d >> 8);
-	OBJECT(object)->floor_z = (OBJECT(object)->floor_z & 0xFF00u) | ((((a & 0xFu) << 1) << 1) << 1 & 0xFFu);
+	floor_cell = 0u;
+	vector_floor_at_offset(object, &floor_cell, &negative);
+	floor_height = (uint8_t)(floor_cell >> 8);
+	OBJECT(object)->floor_z = (OBJECT(object)->floor_z & 0xFF00u) | ((((floor_height & 0xFu) << 1) << 1) << 1 & 0xFFu);
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;
 	food_package_done();
-	return u_2;
+	return animations;
 }
 
 void food_package_done(void)

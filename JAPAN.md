@@ -140,6 +140,8 @@ table's address and the Japanese one would (`table_lengths.txt`); the rest are i
   it threw; the swing of the second weapon has its sound at its start; two coin slots and a service coin.
 - The Japanese program is also a tidier build of the same source: some 95 routines differ only in how they say the
   same thing (`CLRD` for `LDD #$0000`, a jump for a call and a return, lines several routines had made one).
+- The sound driver has four FM effects of its own (commands 39 to 3C; the game plays 3B and 3C at a stage's end)
+  where the World one has four that no command reaches.
 - The boot: a short wait after the FIRQ's, the watchdog read inside the ROM test's adding loop; a copyright text in
   bank 10.
 - Some 45 constants (speeds, waits, places): `build/port/report.txt` lists the RAM operands, `functions.txt` the
@@ -184,20 +186,25 @@ As of 27-11-2026:
       register here (`japan_symbols.txt`). 184 lines of `symbols.txt` and 76 of `sound_symbols.txt` are still held
       back (`#? `), with 20 and 45 lines about them: 148 locals (those carried by hand under another routine, the
       ones of the 16 routines the Japanese program does not have, and the ones whose instructions are gone) and
-      the lines of those 16 routines. No function of the 053248's C is left without a name (`sub_0xxxxx`): the
-      entries of tables that are no routine's start in the listing have theirs too. The sound program's C has
-      52 (`sound_XXXX`), and `src/sound/unused_effects.c` waits for its `file` line
+      the lines of those 16 routines. No function of either program's C is left without a name (`sub_0xxxxx`,
+      `sound_XXXX`): the entries of tables that are no routine's start in the listing have theirs too
+- [x] The sound program's names: the two drivers are lined up as two texts are, in order, by their longest runs
+      of the same instructions (`tools/port_sound.py`; the walk alone had put some 70 names on routines alike in
+      shape, the effects' steps and the samples' waits), its work RAM keeps its names (the same addresses in both),
+      and the Japanese driver's four FM effects of its own are named and described. Its C has two locals more
+      named after a register than the World decompilation's; 32 lines of `sound_symbols.txt` are held back, those
+      of the World driver's unused group of effects, which the Japanese one does not have
 - [ ] The C as readable as the World decompilation's. Upstream's meter (`tools/noise_report.py`, the World figures
-      in brackets): 457 parameters and locals named after a register (187), 341 values named by a number (0), 58
-      stack slots named after their offset (0), 165 addresses of memory with no name (0), 103 functions with no
-      comment (1), 480 of 3,609 prototypes other than the World ones; 84.1% of the functions with none of it
-      (85.6%). Done so far: the gauges' records as the Japanese program lays them out (the World structure put
-      its field names on the wrong bytes), the seats' score, state and play status under their own names, the
-      locals of some 20 of its own and of its most changed routines, and one `unread` line that took U out of
-      360 prototypes. Left: the seats' 12 bytes of the player record (no structure of their own: the C reads them
-      as `PLAYER(player + 0x1B)->` with the World record's field names), the rest of the locals, the sound
-      program's, and the causes of the other prototypes (each a routine of the Japanese program's that takes or
-      hands back a register the World one does not)
+      in brackets): 298 parameters and locals named after a register (187), 185 values named by a number (0), 58
+      stack slots named after their offset (0), 43 addresses of memory with no name (0), 50 functions with no
+      comment (1), 480 of 3,609 prototypes other than the World ones; 84.9% of the functions with none of it
+      (85.6%). Done: the gauges' and the seats' records as the Japanese program lays them out (`struct
+      gauge_player`, `gauge_character`, `seat`: the World structures put their field names on the wrong bytes),
+      the seats' score, state and play status under their own names, the locals of some 40 of its own and of its
+      most changed routines, the states' tables and setups named by rule, and one `unread` line that took U out of
+      360 prototypes. Left: the locals of the most changed routines (`story_actor_run`, the bonus games' results,
+      stage 8's reunion), and the causes of the other prototypes (each a routine of the Japanese program's that
+      takes or hands back a register the World one does not)
 - [ ] The comments of `symbols.txt` are the World program's: the places they quote are moved where matched, the CPU
       addresses in their quotes are not
 - [x] The changed functions read one by one against the World's ([JAPAN_CHANGES.md](JAPAN_CHANGES.md)): the 304

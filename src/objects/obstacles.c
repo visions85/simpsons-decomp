@@ -121,12 +121,12 @@ void cemetery_obstacle_food_fall(uint16_t object)
    it holds food. */
 uint16_t cemetery_obstacle_start(uint16_t object)
 {
-	uint16_t u = 0, x_table = 0;
+	uint16_t setup = 0, x_table = 0;
 	uint8_t parameter = 0, state = 0, parameter_2 = 0, parameter_3 = 0, state_2 = 0;
 	uint16_t old_y = 0, new_y = 0, entry_x = 0;
 
-	u = cemetery_obstacle_setup_ADDRESS;
-	vector_object_setup(object, u);
+	setup = cemetery_obstacle_setup_ADDRESS;
+	vector_object_setup(object, setup);
 	old_y = OBJECT(object)->y;
 	new_y = old_y - 2u;
 	OBJECT(object)->y = new_y;
@@ -137,7 +137,7 @@ uint16_t cemetery_obstacle_start(uint16_t object)
 		OBJECT(object)->cemetery_obstacle.holds_food = 1u;
 		state = OBJECT(object)->state;
 		OBJECT(object)->state = state + 1u;
-		return u;
+		return setup;
 	}
 	parameter_2 = OBJECT(object)->parameter;
 	OBJECT(object)->cemetery_obstacle.holds_food = TABLE8(cemetery_obstacle_food, (uint16_t)((uint8_t)((((((uint8_t)seat_1_score + (uint8_t)seat_2_score + (uint8_t)bart_score + (uint8_t)lisa_score) & 7u) << 1) << 1) << 1) + (int8_t)parameter_2));
@@ -680,28 +680,28 @@ void obstacle_fall_and_break(uint16_t object)
    27, the child record at 7C9B), then obstacle_break_end. */
 uint16_t carried_obstacle_open_steps(uint16_t object)
 {
-	uint16_t u = 0;
+	uint16_t steps = 0;
 	uint8_t action = 0;
 
-	u = carried_obstacle_open_steps_table_ADDRESS;
+	steps = carried_obstacle_open_steps_table_ADDRESS;
 	action = OBJECT(object)->action;
 	switch ((int8_t)(uint8_t)((uint32_t)action << 1))
 	{
 	case -6:
 	case 0:
 		obstacle_fall_and_break(object);
-		return u;
+		return steps;
 	case 2:
 		return carried_obstacle_open(object);
 	case -8:
 	case -2:
 	case 4:
 		obstacle_break_end(object);
-		return u;
+		return steps;
 	case -10:
 	case -4:
 		obstacle_break(object);
-		return u;
+		return steps;
 	}
 	unreachable();
 }

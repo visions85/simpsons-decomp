@@ -782,9 +782,9 @@ uint32_t vector_check_landing(uint16_t object)
 }
 
 /* Jumps to print_big_digit. */
-void vector_print_big_digit(uint16_t x, uint16_t digit_and_colour)
+void vector_print_big_digit(uint16_t place, uint16_t digit_and_colour)
 {
-	print_big_digit(x, digit_and_colour);
+	print_big_digit(place, digit_and_colour);
 }
 
 /* Unused: jumps to unused_take_floor_priority. */
@@ -1288,7 +1288,7 @@ void vector_set_scroll_y(uint16_t scroll_y)
 void print_big_text(uint16_t text, uint16_t colour)
 {
 	uint8_t attribute = 0, character = 0;
-	uint16_t d = 0, place = 0;
+	uint16_t digit_and_colour = 0, place = 0;
 	uint16_t place_source = 0, character_source = 0;
 
 	attribute = (uint8_t)(colour >> 8);
@@ -1307,8 +1307,8 @@ void print_big_text(uint16_t text, uint16_t colour)
 				return;
 			if (character == 0x2Fu)
 				break;
-			d = ((uint32_t)attribute << 8) | character;
-			print_big_digit(place, d);
+			digit_and_colour = ((uint32_t)attribute << 8) | character;
+			print_big_digit(place, digit_and_colour);
 			place += 2u;
 		}
 	}

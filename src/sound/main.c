@@ -22,7 +22,7 @@ uint16_t BOARD_ORIGINAL(sound_reset)(void)
 	z80_block(61);
 	z80_write16(PCM_FC02, 0u);
 	self_test_failures = 0u;
-	address = unk_F000_ADDRESS;
+	address = held_command_ADDRESS;
 	bytes_left = 0x800u;
 	do
 	{
@@ -39,7 +39,7 @@ uint16_t BOARD_ORIGINAL(sound_reset)(void)
 		bytes_left--;
 	} while ((uint8_t)(bytes_left | (bytes_left >> 8)) != 0u);
 	z80_block(20);
-	address = unk_F000_ADDRESS;
+	address = held_command_ADDRESS;
 	bytes_left = 0x800u;
 	do
 	{
@@ -68,7 +68,7 @@ uint16_t BOARD_ORIGINAL(sound_reset)(void)
    commands after it as the argument says. */
 void sound_command(void)
 {
-	uint8_t a = 0, command = 0, failure_bits = 0, failures = 0, priority = 0, sound_2 = 0;
+	uint8_t command = 0, failure_bits = 0, failures = 0, priority = 0, sound_2 = 0, volume = 0;
 	uint16_t bytes_left = 0, channel = 0, count = 0, handler = 0, program_sum = 0, sample_1_sum = 0, sample_2_sum = 0, sound = 0, stride = 0, sum = 0;
 	uint8_t saved_sound_2 = 0;
 	uint16_t channel_copy = 0, saved_sound = 0;
@@ -77,7 +77,7 @@ void sound_command(void)
 
 	z80_block(10);
 	z80_block(38);
-	sound = AS16(unk_F000);
+	sound = held_command;
 	if ((uint8_t)((sound >> 8) | sound) == 0u)
 	{
 		z80_block(20);
@@ -551,16 +551,16 @@ void sound_command(void)
 		if (failures == 0xF8u)
 		{
 			z80_block(31);
-			unk_F3D1++;
+			command_f8_count++;
 			return;
 		}
 		z80_block(17);
 		if (failures == 0xFDu)
 		{
 			z80_block(63);
-			unk_F3CA = 1u;
-			unk_F3CC = 0x20u;
-			unk_F3CD = 0x20u;
+			fade = 1u;
+			fade_period = 0x20u;
+			fade_timer = 0x20u;
 			return;
 		}
 		z80_block(10);
@@ -612,8 +612,8 @@ void sound_command(void)
 				CHANNEL(channel)->handler = handler;
 				key_off(channel);
 				z80_block(14);
-				a = 0u;
-				set_volume(channel, a);
+				volume = 0u;
+				set_volume(channel, volume);
 				return;
 			}
 			z80_block(23);
@@ -663,8 +663,8 @@ void sound_command(void)
 		CHANNEL(channel)->handler = handler;
 		key_off(channel);
 		z80_block(14);
-		a = 0u;
-		set_volume(channel, a);
+		volume = 0u;
+		set_volume(channel, volume);
 		return;
 	}
 	z80_block(17);
@@ -735,8 +735,8 @@ void sound_command(void)
 		CHANNEL(channel)->handler = handler;
 		key_off(channel);
 		z80_block(21);
-		a = 0u;
-		set_volume(channel, a);
+		volume = 0u;
+		set_volume(channel, volume);
 		z80_block(42);
 		CHANNEL(channel)->count = z80_read8(0xFC01u);
 		return;
@@ -776,8 +776,8 @@ void nmi_return(void)
 void start_sound(uint8_t sound)
 {
 	uint32_t no_song = 0;
-	uint8_t a = 0, c = 0, count = 0, next_song = 0, priority = 0, sensitivity = 0, song = 0, sound_2 = 0;
-	uint16_t channel = 0, de = 0, handler = 0, hl = 0, ix = 0, lowest = 0, stride = 0;
+	uint8_t count = 0, next_song = 0, priority = 0, sensitivity = 0, song = 0, sound_2 = 0, volume = 0;
+	uint16_t channel = 0, handler = 0, hl = 0, lowest = 0, stride = 0;
 	uint16_t channel_copy = 0;
 
 	z80_block(17);
@@ -785,74 +785,74 @@ void start_sound(uint8_t sound)
 	{
 		z80_block(42);
 		next_song = sound - 0x40u;
-		ix = FM_0;
-		no_song = music_channel_song(ix);
+		channel = FM_0;
+		no_song = music_channel_song(channel);
 		z80_block(10);
 		if (no_song)
 		{
 			z80_block(31);
-			ix = FM_1;
-			no_song = music_channel_song(ix);
+			channel = FM_1;
+			no_song = music_channel_song(channel);
 			z80_block(10);
 			if (no_song)
 			{
 				z80_block(31);
-				ix = FM_2;
-				no_song = music_channel_song(ix);
+				channel = FM_2;
+				no_song = music_channel_song(channel);
 				z80_block(10);
 				if (no_song)
 				{
 					z80_block(31);
-					ix = FM_3;
-					no_song = music_channel_song(ix);
+					channel = FM_3;
+					no_song = music_channel_song(channel);
 					z80_block(10);
 					if (no_song)
 					{
 						z80_block(31);
-						ix = FM_4;
-						no_song = music_channel_song(ix);
+						channel = FM_4;
+						no_song = music_channel_song(channel);
 						z80_block(10);
 						if (no_song)
 						{
 							z80_block(31);
-							ix = FM_5;
-							no_song = music_channel_song(ix);
+							channel = FM_5;
+							no_song = music_channel_song(channel);
 							z80_block(10);
 							if (no_song)
 							{
 								z80_block(31);
-								ix = FM_6;
-								no_song = music_channel_song(ix);
+								channel = FM_6;
+								no_song = music_channel_song(channel);
 								z80_block(10);
 								if (no_song)
 								{
 									z80_block(31);
-									ix = FM_7;
-									no_song = music_channel_song(ix);
+									channel = FM_7;
+									no_song = music_channel_song(channel);
 									z80_block(10);
 									if (no_song)
 									{
 										z80_block(31);
-										ix = PCM_0;
-										no_song = music_channel_song(ix);
+										channel = PCM_0;
+										no_song = music_channel_song(channel);
 										z80_block(10);
 										if (no_song)
 										{
 											z80_block(31);
-											ix = PCM_1;
-											no_song = music_channel_song(ix);
+											channel = PCM_1;
+											no_song = music_channel_song(channel);
 											z80_block(10);
 											if (no_song)
 											{
 												z80_block(31);
-												ix = PCM_2;
-												no_song = music_channel_song(ix);
+												channel = PCM_2;
+												no_song = music_channel_song(channel);
 												z80_block(10);
 												if (no_song)
 												{
 													z80_block(31);
-													ix = PCM_3;
-													no_song = music_channel_song(ix);
+													channel = PCM_3;
+													no_song = music_channel_song(channel);
 													z80_block(10);
 													if (no_song)
 													{
@@ -873,10 +873,10 @@ void start_sound(uint8_t sound)
 			}
 		}
 		z80_block(80);
-		unk_F3CE = next_song;
-		unk_F3CA = 1u;
-		unk_F3CC = 8u;
-		unk_F3CD = 8u;
+		fade_next_song = next_song;
+		fade = 1u;
+		fade_period = 8u;
+		fade_timer = 8u;
 		return;
 	}
 	z80_block(17);
@@ -910,8 +910,8 @@ void start_sound(uint8_t sound)
 				CHANNEL(channel)->handler = handler;
 				key_off(channel);
 				z80_block(14);
-				a = 0u;
-				set_volume(channel, a);
+				volume = 0u;
+				set_volume(channel, volume);
 				return;
 			}
 			z80_block(23);
@@ -961,8 +961,8 @@ void start_sound(uint8_t sound)
 		CHANNEL(channel)->handler = handler;
 		key_off(channel);
 		z80_block(14);
-		a = 0u;
-		set_volume(channel, a);
+		volume = 0u;
+		set_volume(channel, volume);
 		return;
 	}
 	z80_block(17);
@@ -975,33 +975,33 @@ void start_sound(uint8_t sound)
 			return;
 		}
 		z80_block(89);
-		c = sound;
-		ix = FM_7;
-		a = (uint32_t)unused_effect_priorities_by_sound[c] << 1;
-		if (a < unk_F275)
+		sound_2 = sound;
+		channel = FM_7;
+		priority = (uint32_t)unused_effect_priorities_by_sound[sound_2] << 1;
+		if (priority < CHANNEL(FM_7)->priority)
 		{
 			z80_cycles(6);
 			return;
 		}
 		z80_block(172);
-		unk_F274 = c;
-		unk_F275 = a;
-		c = (uint32_t)c << 1;
-		de = unused_effect_handlers_by_sound[c / 2u];
-		unk_F276 = de;
-		unk_F278 = 0u;
+		CHANNEL(channel)->sound = sound_2;
+		CHANNEL(channel)->priority = priority;
+		sound_2 = (uint32_t)sound_2 << 1;
+		handler = unused_effect_handlers_by_sound[sound_2 / 2u];
+		CHANNEL(channel)->handler = handler;
+		CHANNEL(channel)->volume = 0u;
 		sensitivity = 0u;
-		set_channel_am_sensitivity(ix, sensitivity);
+		set_channel_am_sensitivity(channel, sensitivity);
 		z80_block(21);
 		sensitivity = 0u;
-		set_channel_pm_sensitivity(ix, sensitivity);
+		set_channel_pm_sensitivity(channel, sensitivity);
 		z80_block(17);
-		key_off(ix);
+		key_off(channel);
 		z80_block(17);
-		fast_release(ix);
+		fast_release(channel);
 		z80_block(14);
-		a = 0u;
-		set_volume(ix, a);
+		volume = 0u;
+		set_volume(channel, volume);
 		return;
 	}
 	z80_block(17);
@@ -1087,8 +1087,8 @@ void start_sound(uint8_t sound)
 	z80_block(17);
 	noise_off(channel);
 	z80_block(14);
-	a = 0u;
-	set_volume(channel, a);
+	volume = 0u;
+	set_volume(channel, volume);
 }
 
 /* Command 00: stops every record but those of priority C0 or more (stop_channel_unless_kept), then the
@@ -1096,44 +1096,44 @@ void start_sound(uint8_t sound)
 uint16_t stop_all_channels(void)
 {
 	uint8_t ignored8 = 0;
-	uint16_t ix = 0, last_channel = 0;
+	uint16_t channel = 0, last_channel = 0;
 
 	z80_block(31);
-	ix = FM_0;
-	stop_channel_unless_kept(ix);
+	channel = FM_0;
+	stop_channel_unless_kept(channel);
 	z80_block(31);
-	ix = FM_1;
-	stop_channel_unless_kept(ix);
+	channel = FM_1;
+	stop_channel_unless_kept(channel);
 	z80_block(31);
-	ix = FM_2;
-	stop_channel_unless_kept(ix);
+	channel = FM_2;
+	stop_channel_unless_kept(channel);
 	z80_block(31);
-	ix = FM_3;
-	stop_channel_unless_kept(ix);
+	channel = FM_3;
+	stop_channel_unless_kept(channel);
 	z80_block(31);
-	ix = FM_4;
-	stop_channel_unless_kept(ix);
+	channel = FM_4;
+	stop_channel_unless_kept(channel);
 	z80_block(31);
-	ix = FM_5;
-	stop_channel_unless_kept(ix);
+	channel = FM_5;
+	stop_channel_unless_kept(channel);
 	z80_block(31);
-	ix = FM_6;
-	stop_channel_unless_kept(ix);
+	channel = FM_6;
+	stop_channel_unless_kept(channel);
 	z80_block(31);
-	ix = FM_7;
-	stop_channel_unless_kept(ix);
+	channel = FM_7;
+	stop_channel_unless_kept(channel);
 	z80_block(31);
-	ix = PCM_0;
-	stop_channel_unless_kept(ix);
+	channel = PCM_0;
+	stop_channel_unless_kept(channel);
 	z80_block(31);
-	ix = PCM_1;
-	stop_channel_unless_kept(ix);
+	channel = PCM_1;
+	stop_channel_unless_kept(channel);
 	z80_block(31);
-	ix = PCM_2;
-	stop_channel_unless_kept(ix);
+	channel = PCM_2;
+	stop_channel_unless_kept(channel);
 	z80_block(31);
-	ix = PCM_3;
-	stop_channel_unless_kept(ix);
+	channel = PCM_3;
+	stop_channel_unless_kept(channel);
 	stop_music(&last_channel, &ignored8);
 	return last_channel;
 }
@@ -1143,66 +1143,66 @@ uint16_t stop_all_channels(void)
 void stop_music(uint16_t *p_last_channel, uint8_t *p_cleared)
 {
 	uint8_t cleared = 0;
-	uint16_t ix = 0, last_channel = 0;
+	uint16_t channel = 0, last_channel = 0;
 
 	z80_block(31);
-	ix = FM_0;
-	stop_music_channel(ix);
+	channel = FM_0;
+	stop_music_channel(channel);
 	z80_block(31);
-	ix = FM_1;
-	stop_music_channel(ix);
+	channel = FM_1;
+	stop_music_channel(channel);
 	z80_block(31);
-	ix = FM_2;
-	stop_music_channel(ix);
+	channel = FM_2;
+	stop_music_channel(channel);
 	z80_block(31);
-	ix = FM_3;
-	stop_music_channel(ix);
+	channel = FM_3;
+	stop_music_channel(channel);
 	z80_block(31);
-	ix = FM_4;
-	stop_music_channel(ix);
+	channel = FM_4;
+	stop_music_channel(channel);
 	z80_block(31);
-	ix = FM_5;
-	stop_music_channel(ix);
+	channel = FM_5;
+	stop_music_channel(channel);
 	z80_block(31);
-	ix = FM_6;
-	stop_music_channel(ix);
+	channel = FM_6;
+	stop_music_channel(channel);
 	z80_block(31);
-	ix = FM_7;
-	stop_music_channel(ix);
+	channel = FM_7;
+	stop_music_channel(channel);
 	z80_block(31);
-	ix = PCM_0;
-	stop_music_channel(ix);
+	channel = PCM_0;
+	stop_music_channel(channel);
 	z80_block(31);
-	ix = PCM_1;
-	stop_music_channel(ix);
+	channel = PCM_1;
+	stop_music_channel(channel);
 	z80_block(31);
-	ix = PCM_2;
-	stop_music_channel(ix);
+	channel = PCM_2;
+	stop_music_channel(channel);
 	z80_block(31);
 	last_channel = PCM_3;
 	stop_music_channel(last_channel);
 	z80_block(79);
 	cleared = 0u;
-	unk_F3CA = 0u;
-	unk_F3CB = 0u;
-	unk_F3CD = 0u;
-	unk_F3CE = 0u;
-	unk_F3CF = 0u;
+	fade = 0u;
+	fade_attenuation = 0u;
+	fade_timer = 0u;
+	fade_next_song = 0u;
+	fade_hold = 0u;
 	*p_last_channel = last_channel;
 	*p_cleared = cleared;
 }
 
 /* stop_channel, unless the record's priority is C0 or more (PCM effects 40 to 42). */
-void stop_channel_unless_kept(uint16_t ix)
+void stop_channel_unless_kept(uint16_t channel)
 {
 	z80_block(31);
-	if (z80_read8((uint16_t)(ix + 0x42u)) >= 0xC0u)
+	if (CHANNEL(channel)->priority >= 0xC0u)
 	{
 		z80_cycles(6);
 		return;
 	}
 	z80_block(10);
-	stop_channel(ix);
+	stop_channel(channel);
 }
 
 /* A song, commands 80-AF: its bank (song_banks_by_sound) into the bank register, each record's track
@@ -1210,7 +1210,7 @@ void stop_channel_unless_kept(uint16_t ix)
 void start_song(uint8_t song)
 {
 	uint8_t command = 0;
-	uint16_t header_entry = 0, ix = 0;
+	uint16_t channel = 0, header_entry = 0;
 	uint8_t saved_song = 0;
 
 	z80_block(12);
@@ -1225,63 +1225,63 @@ void start_song(uint8_t song)
 	command = saved_song;
 	header_entry = command * 2u + song_headers_by_sound_ADDRESS;
 	header_entry = SONG_HEADER_ADDRESS(header_entry)[0];
-	ix = FM_0;
-	header_entry = start_music_channel(header_entry, ix, command);
+	channel = FM_0;
+	header_entry = start_music_channel(header_entry, channel, command);
 	z80_block(31);
-	ix = FM_1;
-	header_entry = start_music_channel(header_entry, ix, command);
+	channel = FM_1;
+	header_entry = start_music_channel(header_entry, channel, command);
 	z80_block(31);
-	ix = FM_2;
-	header_entry = start_music_channel(header_entry, ix, command);
+	channel = FM_2;
+	header_entry = start_music_channel(header_entry, channel, command);
 	z80_block(31);
-	ix = FM_3;
-	header_entry = start_music_channel(header_entry, ix, command);
+	channel = FM_3;
+	header_entry = start_music_channel(header_entry, channel, command);
 	z80_block(31);
-	ix = FM_4;
-	header_entry = start_music_channel(header_entry, ix, command);
+	channel = FM_4;
+	header_entry = start_music_channel(header_entry, channel, command);
 	z80_block(31);
-	ix = FM_5;
-	header_entry = start_music_channel(header_entry, ix, command);
+	channel = FM_5;
+	header_entry = start_music_channel(header_entry, channel, command);
 	z80_block(31);
-	ix = FM_6;
-	header_entry = start_music_channel(header_entry, ix, command);
+	channel = FM_6;
+	header_entry = start_music_channel(header_entry, channel, command);
 	z80_block(31);
-	ix = FM_7;
-	header_entry = start_music_channel(header_entry, ix, command);
+	channel = FM_7;
+	header_entry = start_music_channel(header_entry, channel, command);
 	z80_block(31);
-	ix = PCM_0;
-	header_entry = start_music_channel(header_entry, ix, command);
+	channel = PCM_0;
+	header_entry = start_music_channel(header_entry, channel, command);
 	z80_block(31);
-	ix = PCM_1;
-	header_entry = start_music_channel(header_entry, ix, command);
+	channel = PCM_1;
+	header_entry = start_music_channel(header_entry, channel, command);
 	z80_block(31);
-	ix = PCM_2;
-	header_entry = start_music_channel(header_entry, ix, command);
+	channel = PCM_2;
+	header_entry = start_music_channel(header_entry, channel, command);
 	z80_block(31);
-	ix = PCM_3;
-	start_music_channel(header_entry, ix, command);
+	channel = PCM_3;
+	start_music_channel(header_entry, channel, command);
 	z80_block(79);
-	unk_F3CA = 0u;
-	unk_F3CB = 0u;
-	unk_F3CD = 0u;
-	unk_F3CE = 0u;
-	unk_F3CF = 0u;
+	fade = 0u;
+	fade_attenuation = 0u;
+	fade_timer = 0u;
+	fade_next_song = 0u;
+	fade_hold = 0u;
 }
 
 /* The record's track from the song header's next word (start_music_track); hands back the place of the
    word after it. */
-uint16_t start_music_channel(uint16_t header_entry, uint16_t ix, uint8_t command)
+uint16_t start_music_channel(uint16_t header_entry, uint16_t channel, uint8_t song)
 {
 	uint8_t track_high = 0, track_low = 0;
-	uint16_t de = 0;
+	uint16_t track = 0;
 
 	z80_block(54);
 	track_low = z80_read8(header_entry);
 	header_entry++;
 	track_high = z80_read8(header_entry);
 	header_entry++;
-	de = ((uint32_t)track_high << 8) | track_low;
-	start_music_track(de, ix, command);
+	track = ((uint32_t)track_high << 8) | track_low;
+	start_music_track(track, channel, song);
 	z80_block(20);
 	return header_entry;
 }
@@ -1382,8 +1382,8 @@ uint16_t sound_main(void)
 	uint16_t last_channel = 0;
 
 	z80_block(1340);
-	unk_F000 = 0u;
-	move_block(unk_F000_ADDRESS, 0xF001u, 0x7FFu, 1u);
+	AS8(held_command) = 0u;
+	move_block(held_command_ADDRESS, 0xF001u, 0x7FFu, 1u);
 	z80_write8(PCM_FC2F, 0u);
 	z80_write16(PCM_FC08, 0xFFFu);
 	z80_write16(PCM_FC10, 0xFFFu);
@@ -1403,43 +1403,39 @@ uint16_t sound_main(void)
 	z80_write16(PCM_FC26, 0u);
 	z80_write8(PCM_FC28, 0xFu);
 	z80_write8(PCM_FC2F, 6u);
-	unk_F043 = 0u;
-	unk_F093 = 1u;
-	unk_F0E3 = 2u;
-	unk_F133 = 3u;
-	unk_F183 = 4u;
-	unk_F1D3 = 5u;
-	unk_F223 = 6u;
-	unk_F273 = 7u;
-	unk_F2C3 = 8u;
-	unk_F2CD = 8u;
-	unk_F2CE = 0xFCu;
-	unk_F2CF = 0xFEu;
-	unk_F2D0 = 1u;
-	unk_F2D1 = 0xEFu;
-	unk_F2D2 = 0x10u;
-	unk_F313 = 9u;
-	unk_F31D = 0x10u;
-	unk_F31E = 0xFCu;
-	unk_F31F = 0xFDu;
-	unk_F320 = 2u;
-	unk_F321 = 0xDFu;
-	unk_F322 = 0x20u;
-	unk_F363 = 0xAu;
-	unk_F36D = 0x18u;
-	unk_F36E = 0xFCu;
-	unk_F36F = 0xFBu;
-	unk_F370 = 4u;
-	unk_F371 = 0xBFu;
-	unk_F372 = 0x40u;
-	unk_F3B3 = 0xBu;
-	unk_F3BD = 0x20u;
-	unk_F3BE = 0xFCu;
-	unk_F3BF = 0xF7u;
-	unk_F3C0 = 8u;
-	unk_F3C1 = 0x7Fu;
-	unk_F3C2 = 0x80u;
-	unk_F3C8 = 0x100u;
+	CHANNEL(FM_0)->chip_channel = 0u;
+	CHANNEL(FM_1)->chip_channel = 1u;
+	CHANNEL(FM_2)->chip_channel = 2u;
+	CHANNEL(FM_3)->chip_channel = 3u;
+	CHANNEL(FM_4)->chip_channel = 4u;
+	CHANNEL(FM_5)->chip_channel = 5u;
+	CHANNEL(FM_6)->chip_channel = 6u;
+	CHANNEL(FM_7)->chip_channel = 7u;
+	CHANNEL(PCM_0)->chip_channel = 8u;
+	CHANNEL(PCM_0)->pcm.registers = PCM_FC08;
+	CHANNEL(PCM_0)->pcm.key_mask = 0xFEu;
+	CHANNEL(PCM_0)->pcm.key_bit = 1u;
+	CHANNEL(PCM_0)->pcm.kadpcm_mask = 0xEFu;
+	CHANNEL(PCM_0)->pcm.kadpcm_bit = 0x10u;
+	CHANNEL(PCM_1)->chip_channel = 9u;
+	CHANNEL(PCM_1)->pcm.registers = PCM_FC10;
+	CHANNEL(PCM_1)->pcm.key_mask = 0xFDu;
+	CHANNEL(PCM_1)->pcm.key_bit = 2u;
+	CHANNEL(PCM_1)->pcm.kadpcm_mask = 0xDFu;
+	CHANNEL(PCM_1)->pcm.kadpcm_bit = 0x20u;
+	CHANNEL(PCM_2)->chip_channel = 0xAu;
+	CHANNEL(PCM_2)->pcm.registers = PCM_FC18;
+	CHANNEL(PCM_2)->pcm.key_mask = 0xFBu;
+	CHANNEL(PCM_2)->pcm.key_bit = 4u;
+	CHANNEL(PCM_2)->pcm.kadpcm_mask = 0xBFu;
+	CHANNEL(PCM_2)->pcm.kadpcm_bit = 0x40u;
+	CHANNEL(PCM_3)->chip_channel = 0xBu;
+	CHANNEL(PCM_3)->pcm.registers = PCM_FC20;
+	CHANNEL(PCM_3)->pcm.key_mask = 0xF7u;
+	CHANNEL(PCM_3)->pcm.key_bit = 8u;
+	CHANNEL(PCM_3)->pcm.kadpcm_mask = 0x7Fu;
+	CHANNEL(PCM_3)->pcm.kadpcm_bit = 0x80u;
+	byte_pointer = 0x100u;
 	failures = self_test_failures;
 	self_test_failures = failures;
 	if ((failures & 1u) != 0u)
@@ -1534,50 +1530,50 @@ void sound_main_loop(void)
 	channel = PCM_3;
 	run_pcm_channel(channel);
 	z80_block(27);
-	fade_kind = unk_F3CA;
+	fade_kind = fade;
 	if (fade_kind == 0u)
 	{
 		z80_block(8);
 		interrupts_on();
 		z80_block(43);
 		interrupts_off();
-		if (unk_F002 != 0u)
+		if (command_held != 0u)
 		{
 			z80_block(34);
-			unk_F002 = 0u;
+			command_held = 0u;
 			sound_command();
 		}
 		z80_block(31);
-		unk_F3D0++;
+		pass_count++;
 		return;
 	}
 	z80_block(17);
 	if (fade_kind == 1u)
 	{
 		z80_block(31);
-		timer_address = unk_F3CD_ADDRESS;
-		old_fade_timer = unk_F3CD;
-		unk_F3CD = old_fade_timer - 1u;
+		timer_address = fade_timer_ADDRESS;
+		old_fade_timer = fade_timer;
+		fade_timer = old_fade_timer - 1u;
 		if (old_fade_timer != 1u)
 		{
 			z80_block(8);
 			interrupts_on();
 			z80_block(43);
 			interrupts_off();
-			if (unk_F002 != 0u)
+			if (command_held != 0u)
 			{
 				z80_block(34);
-				unk_F002 = 0u;
+				command_held = 0u;
 				sound_command();
 			}
 			z80_block(31);
-			unk_F3D0++;
+			pass_count++;
 			return;
 		}
 		z80_block(67);
-		unk_F3CD = unk_F3CC;
-		attenuation = unk_F3CB + 1u;
-		unk_F3CB = attenuation;
+		fade_timer = fade_period;
+		attenuation = fade_attenuation + 1u;
+		fade_attenuation = attenuation;
 		if (attenuation == 0x7Fu)
 		{
 			z80_cycles(7);
@@ -1590,18 +1586,18 @@ void sound_main_loop(void)
 			interrupts_on();
 			z80_block(43);
 			interrupts_off();
-			if (unk_F002 != 0u)
+			if (command_held != 0u)
 			{
 				z80_block(34);
-				unk_F002 = 0u;
+				command_held = 0u;
 				sound_command();
 			}
 			z80_block(31);
-			unk_F3D0++;
+			pass_count++;
 			return;
 		}
 		z80_block(27);
-		next_song = unk_F3CE;
+		next_song = fade_next_song;
 		if (next_song != 0u)
 		{
 			z80_cycles(7);
@@ -1610,63 +1606,63 @@ void sound_main_loop(void)
 			interrupts_on();
 			z80_block(43);
 			interrupts_off();
-			if (unk_F002 != 0u)
+			if (command_held != 0u)
 			{
 				z80_block(34);
-				unk_F002 = 0u;
+				command_held = 0u;
 				sound_command();
 			}
 			z80_block(31);
-			unk_F3D0++;
+			pass_count++;
 			return;
 		}
 		z80_block(8);
 		interrupts_on();
 		z80_block(43);
 		interrupts_off();
-		if (unk_F002 != 0u)
+		if (command_held != 0u)
 		{
 			z80_block(34);
-			unk_F002 = 0u;
+			command_held = 0u;
 			sound_command();
 		}
 		z80_block(31);
-		unk_F3D0++;
+		pass_count++;
 		return;
 	}
 	z80_block(31);
-	old_fade_hold = unk_F3CF;
-	unk_F3CF = old_fade_hold - 1u;
+	old_fade_hold = fade_hold;
+	fade_hold = old_fade_hold - 1u;
 	if (old_fade_hold != 1u)
 	{
 		z80_block(8);
 		interrupts_on();
 		z80_block(43);
 		interrupts_off();
-		if (unk_F002 != 0u)
+		if (command_held != 0u)
 		{
 			z80_block(34);
-			unk_F002 = 0u;
+			command_held = 0u;
 			sound_command();
 		}
 		z80_block(31);
-		unk_F3D0++;
+		pass_count++;
 		return;
 	}
 	z80_block(27);
-	unk_F3CA = 0u;
+	fade = 0u;
 	z80_block(8);
 	interrupts_on();
 	z80_block(43);
 	interrupts_off();
-	if (unk_F002 != 0u)
+	if (command_held != 0u)
 	{
 		z80_block(34);
-		unk_F002 = 0u;
+		command_held = 0u;
 		sound_command();
 	}
 	z80_block(31);
-	unk_F3D0++;
+	pass_count++;
 }
 
 /* A K053260 record's pass: on one pass in 16 (its own, by its chip_channel), while its voice is not
@@ -1677,10 +1673,10 @@ void run_pcm_channel(uint16_t channel)
 	uint8_t next_decay = 0;
 
 	z80_block(49);
-	if ((unk_F3D0 & 0xFu) == CHANNEL(channel)->chip_channel)
+	if ((pass_count & 0xFu) == CHANNEL(channel)->chip_channel)
 	{
 		z80_block(42);
-		if ((unk_F3C7 & CHANNEL(channel)->pcm.key_bit) == 0u)
+		if ((pcm_keyed & CHANNEL(channel)->pcm.key_bit) == 0u)
 		{
 			z80_block(48);
 			next_decay = CHANNEL(channel)->pcm.decay + CHANNEL(channel)->pcm.decay_step;
@@ -1706,7 +1702,7 @@ void run_channel(uint16_t channel)
 	z80_block(17);
 	channel = music_tick(channel);
 	z80_block(42);
-	jump_target = z80_read16((uint16_t)(channel + 0x43u));
+	jump_target = CHANNEL(channel)->handler;
 	switch (jump_target)
 	{
 	case channel_idle_ADDRESS:
@@ -1805,14 +1801,14 @@ void run_channel(uint16_t channel)
 	case fm_effect_0f_ADDRESS:
 		fm_effect_0f(channel);
 		return;
-	case fm_effect_10_slide_ADDRESS:
-		fm_effect_10_slide(channel);
+	case fm_effect_0f_slide_ADDRESS:
+		fm_effect_0f_slide(channel);
 		return;
 	case fm_effect_10_ADDRESS:
 		fm_effect_10(channel);
 		return;
-	case sound_15DB_ADDRESS:
-		sound_15DB(channel);
+	case fm_effect_10_slide_ADDRESS:
+		fm_effect_10_slide(channel);
 		return;
 	case fm_effect_11_ADDRESS:
 		fm_effect_11(channel);
@@ -1937,11 +1933,11 @@ void run_channel(uint16_t channel)
 	case fm_effect_20_ADDRESS:
 		fm_effect_20(channel);
 		return;
-	case sound_1D9E_ADDRESS:
-		sound_1D9E(channel);
+	case fm_effect_20_pitch_ADDRESS:
+		fm_effect_20_pitch(channel);
 		return;
-	case sound_1DAF_ADDRESS:
-		sound_1DAF(channel);
+	case fm_effect_20_pitch_2_ADDRESS:
+		fm_effect_20_pitch_2(channel);
 		return;
 	case fm_effect_21_ADDRESS:
 		fm_effect_21(channel);
@@ -1967,8 +1963,8 @@ void run_channel(uint16_t channel)
 	case fm_effect_24_retrigger_ADDRESS:
 		fm_effect_24_retrigger(channel);
 		return;
-	case fm_effect_25_hold_ADDRESS:
-		fm_effect_25_hold(channel);
+	case fm_effect_24_hold_ADDRESS:
+		fm_effect_24_hold(channel);
 		return;
 	case fm_effect_25_ADDRESS:
 		fm_effect_25(channel);
@@ -1979,8 +1975,8 @@ void run_channel(uint16_t channel)
 	case fm_effect_25_retrigger_ADDRESS:
 		fm_effect_25_retrigger(channel);
 		return;
-	case sound_1FDF_ADDRESS:
-		sound_1FDF(channel);
+	case fm_effect_25_hold_ADDRESS:
+		fm_effect_25_hold(channel);
 		return;
 	case fm_effect_26_ADDRESS:
 		fm_effect_26(channel);
@@ -1994,8 +1990,8 @@ void run_channel(uint16_t channel)
 	case fm_effect_27_ADDRESS:
 		fm_effect_27(channel);
 		return;
-	case sound_20B0_ADDRESS:
-		sound_20B0(channel);
+	case fm_effect_27_retrigger_ADDRESS:
+		fm_effect_27_retrigger(channel);
 		return;
 	case fm_effect_27_hold_ADDRESS:
 		fm_effect_27_hold(channel);
@@ -2036,14 +2032,26 @@ void run_channel(uint16_t channel)
 	case fm_effect_2c_ADDRESS:
 		fm_effect_2c(channel);
 		return;
+	case fm_effect_2c_step_up_ADDRESS:
+		fm_effect_2c_step_up(channel);
+		return;
+	case fm_effect_2c_step_down_ADDRESS:
+		fm_effect_2c_step_down(channel);
+		return;
+	case fm_effect_2d_ADDRESS:
+		fm_effect_2d(channel);
+		return;
+	case fm_effect_2d_note_ADDRESS:
+		fm_effect_2d_note(channel);
+		return;
 	case fm_effect_2d_step_up_ADDRESS:
 		fm_effect_2d_step_up(channel);
 		return;
 	case fm_effect_2d_step_down_ADDRESS:
 		fm_effect_2d_step_down(channel);
 		return;
-	case fm_effect_2d_ADDRESS:
-		fm_effect_2d(channel);
+	case fm_effect_2e_ADDRESS:
+		fm_effect_2e(channel);
 		return;
 	case fm_effect_2e_note_ADDRESS:
 		fm_effect_2e_note(channel);
@@ -2053,18 +2061,6 @@ void run_channel(uint16_t channel)
 		return;
 	case fm_effect_2e_step_down_ADDRESS:
 		fm_effect_2e_step_down(channel);
-		return;
-	case fm_effect_2e_ADDRESS:
-		fm_effect_2e(channel);
-		return;
-	case sound_23F0_ADDRESS:
-		sound_23F0(channel);
-		return;
-	case sound_241B_ADDRESS:
-		sound_241B(channel);
-		return;
-	case sound_243C_ADDRESS:
-		sound_243C(channel);
 		return;
 	case fm_effect_2f_ADDRESS:
 		fm_effect_2f(channel);
@@ -2099,8 +2095,8 @@ void run_channel(uint16_t channel)
 	case fm_effect_34_ADDRESS:
 		fm_effect_34(channel);
 		return;
-	case fm_effect_36_slide_ADDRESS:
-		fm_effect_36_slide(channel);
+	case fm_effect_34_slide_ADDRESS:
+		fm_effect_34_slide(channel);
 		return;
 	case fm_effect_35_ADDRESS:
 		fm_effect_35(channel);
@@ -2108,14 +2104,14 @@ void run_channel(uint16_t channel)
 	case fm_effect_35_note_ADDRESS:
 		fm_effect_35_note(channel);
 		return;
-	case sound_26A5_ADDRESS:
-		sound_26A5(channel);
+	case fm_effect_35_slide_ADDRESS:
+		fm_effect_35_slide(channel);
 		return;
 	case fm_effect_36_ADDRESS:
 		fm_effect_36(channel);
 		return;
-	case sound_270A_ADDRESS:
-		sound_270A(channel);
+	case fm_effect_36_slide_ADDRESS:
+		fm_effect_36_slide(channel);
 		return;
 	case fm_effect_37_ADDRESS:
 		fm_effect_37(channel);
@@ -2129,29 +2125,29 @@ void run_channel(uint16_t channel)
 	case fm_effect_38_slide_ADDRESS:
 		fm_effect_38_slide(channel);
 		return;
-	case sound_2823_ADDRESS:
-		sound_2823(channel);
+	case fm_effect_3a_ADDRESS:
+		fm_effect_3a(channel);
 		return;
-	case unused_effect_3d_lower_noise_ADDRESS:
-		unused_effect_3d_lower_noise(channel);
+	case fm_effect_3a_wait_ADDRESS:
+		fm_effect_3a_wait(channel);
 		return;
-	case sound_283C_ADDRESS:
-		sound_283C(channel);
+	case fm_effect_39_ADDRESS:
+		fm_effect_39(channel);
 		return;
-	case sound_2863_ADDRESS:
-		sound_2863(channel);
+	case fm_effect_39_warble_ADDRESS:
+		fm_effect_39_warble(channel);
 		return;
-	case sound_28B2_ADDRESS:
-		sound_28B2(channel);
+	case fm_effect_3b_ADDRESS:
+		fm_effect_3b(channel);
 		return;
-	case sound_28D9_ADDRESS:
-		sound_28D9(channel);
+	case fm_effect_3b_step_ADDRESS:
+		fm_effect_3b_step(channel);
 		return;
-	case sound_2924_ADDRESS:
-		sound_2924(channel);
+	case fm_effect_3c_ADDRESS:
+		fm_effect_3c(channel);
 		return;
-	case sound_294B_ADDRESS:
-		sound_294B(channel);
+	case fm_effect_3c_step_ADDRESS:
+		fm_effect_3c_step(channel);
 		return;
 	case pcm_effect_3f_00_ADDRESS:
 		pcm_effect_3f_00(channel);
@@ -2432,8 +2428,8 @@ void run_channel(uint16_t channel)
 	case pcm_effect_3f_2e_ADDRESS:
 		pcm_effect_3f_2e(channel);
 		return;
-	case pcm_effect_3f_33_wait_sample_ADDRESS:
-		pcm_effect_3f_33_wait_sample(channel);
+	case pcm_effect_3f_2e_wait_sample_ADDRESS:
+		pcm_effect_3f_2e_wait_sample(channel);
 		return;
 	case pcm_effect_3f_2f_ADDRESS:
 		pcm_effect_3f_2f(channel);
@@ -2441,50 +2437,50 @@ void run_channel(uint16_t channel)
 	case pcm_effect_3f_30_ADDRESS:
 		pcm_effect_3f_30(channel);
 		return;
-	case pcm_effect_3f_34_wait_sample_ADDRESS:
-		pcm_effect_3f_34_wait_sample(channel);
+	case pcm_effect_3f_30_wait_sample_ADDRESS:
+		pcm_effect_3f_30_wait_sample(channel);
 		return;
 	case pcm_effect_3f_31_ADDRESS:
 		pcm_effect_3f_31(channel);
 		return;
-	case sound_3527_ADDRESS:
-		sound_3527(channel);
+	case pcm_effect_3f_31_wait_sample_ADDRESS:
+		pcm_effect_3f_31_wait_sample(channel);
 		return;
 	case pcm_effect_3f_32_ADDRESS:
 		pcm_effect_3f_32(channel);
 		return;
-	case sound_354B_ADDRESS:
-		sound_354B(channel);
+	case pcm_effect_3f_32_wait_sample_ADDRESS:
+		pcm_effect_3f_32_wait_sample(channel);
 		return;
 	case pcm_effect_3f_33_ADDRESS:
 		pcm_effect_3f_33(channel);
 		return;
-	case sound_356F_ADDRESS:
-		sound_356F(channel);
+	case pcm_effect_3f_33_wait_sample_ADDRESS:
+		pcm_effect_3f_33_wait_sample(channel);
 		return;
 	case pcm_effect_3f_34_ADDRESS:
 		pcm_effect_3f_34(channel);
 		return;
-	case sound_3593_ADDRESS:
-		sound_3593(channel);
+	case pcm_effect_3f_34_wait_sample_ADDRESS:
+		pcm_effect_3f_34_wait_sample(channel);
 		return;
 	case pcm_effect_3f_35_ADDRESS:
 		pcm_effect_3f_35(channel);
 		return;
-	case sound_35B7_ADDRESS:
-		sound_35B7(channel);
+	case pcm_effect_3f_35_wait_sample_ADDRESS:
+		pcm_effect_3f_35_wait_sample(channel);
 		return;
 	case pcm_effect_3f_36_ADDRESS:
 		pcm_effect_3f_36(channel);
 		return;
-	case sound_35DB_ADDRESS:
-		sound_35DB(channel);
+	case pcm_effect_3f_36_wait_sample_ADDRESS:
+		pcm_effect_3f_36_wait_sample(channel);
 		return;
 	case pcm_effect_3f_37_ADDRESS:
 		pcm_effect_3f_37(channel);
 		return;
-	case sound_35FF_ADDRESS:
-		sound_35FF(channel);
+	case pcm_effect_3f_37_wait_sample_ADDRESS:
+		pcm_effect_3f_37_wait_sample(channel);
 		return;
 	case pcm_effect_3f_38_ADDRESS:
 		pcm_effect_3f_38(channel);
@@ -2528,20 +2524,20 @@ void run_channel(uint16_t channel)
 	case pcm_effect_43_ADDRESS:
 		pcm_effect_43(channel);
 		return;
-	case pcm_effect_47_wait_sample_ADDRESS:
-		pcm_effect_47_wait_sample(channel);
+	case pcm_effect_43_wait_sample_ADDRESS:
+		pcm_effect_43_wait_sample(channel);
 		return;
 	case pcm_effect_44_ADDRESS:
 		pcm_effect_44(channel);
 		return;
-	case pcm_effect_48_wait_sample_ADDRESS:
-		pcm_effect_48_wait_sample(channel);
+	case pcm_effect_44_wait_sample_ADDRESS:
+		pcm_effect_44_wait_sample(channel);
 		return;
 	case pcm_effect_45_ADDRESS:
 		pcm_effect_45(channel);
 		return;
-	case pcm_effect_49_wait_sample_ADDRESS:
-		pcm_effect_49_wait_sample(channel);
+	case pcm_effect_45_wait_sample_ADDRESS:
+		pcm_effect_45_wait_sample(channel);
 		return;
 	case pcm_effect_46_ADDRESS:
 		pcm_effect_46(channel);
@@ -2552,26 +2548,26 @@ void run_channel(uint16_t channel)
 	case pcm_effect_47_ADDRESS:
 		pcm_effect_47(channel);
 		return;
-	case pcm_effect_4a_wait_sample_ADDRESS:
-		pcm_effect_4a_wait_sample(channel);
+	case pcm_effect_47_wait_sample_ADDRESS:
+		pcm_effect_47_wait_sample(channel);
 		return;
 	case pcm_effect_48_ADDRESS:
 		pcm_effect_48(channel);
 		return;
-	case sound_3916_ADDRESS:
-		sound_3916(channel);
+	case pcm_effect_48_wait_sample_ADDRESS:
+		pcm_effect_48_wait_sample(channel);
 		return;
 	case pcm_effect_49_ADDRESS:
 		pcm_effect_49(channel);
 		return;
-	case sound_3934_ADDRESS:
-		sound_3934(channel);
+	case pcm_effect_49_wait_sample_ADDRESS:
+		pcm_effect_49_wait_sample(channel);
 		return;
 	case pcm_effect_4a_ADDRESS:
 		pcm_effect_4a(channel);
 		return;
-	case sound_3952_ADDRESS:
-		sound_3952(channel);
+	case pcm_effect_4a_wait_sample_ADDRESS:
+		pcm_effect_4a_wait_sample(channel);
 		return;
 	case pcm_effect_4b_ADDRESS:
 		pcm_effect_4b(channel);
@@ -2609,14 +2605,14 @@ void run_channel(uint16_t channel)
 	case pcm_effect_50_fade_ADDRESS:
 		pcm_effect_50_fade(channel);
 		return;
-	case pcm_effect_54_wait_sample_ADDRESS:
-		pcm_effect_54_wait_sample(channel);
+	case pcm_effect_50_wait_sample_ADDRESS:
+		pcm_effect_50_wait_sample(channel);
 		return;
 	case pcm_effect_51_ADDRESS:
 		pcm_effect_51(channel);
 		return;
-	case sound_3A58_ADDRESS:
-		sound_3A58(channel);
+	case pcm_effect_51_wait_sample_ADDRESS:
+		pcm_effect_51_wait_sample(channel);
 		return;
 	case pcm_effect_52_ADDRESS:
 		pcm_effect_52(channel);
@@ -2630,8 +2626,8 @@ void run_channel(uint16_t channel)
 	case pcm_effect_53_ADDRESS:
 		pcm_effect_53(channel);
 		return;
-	case pcm_effect_55_wait_sample_ADDRESS:
-		pcm_effect_55_wait_sample(channel);
+	case pcm_effect_53_wait_sample_ADDRESS:
+		pcm_effect_53_wait_sample(channel);
 		return;
 	case pcm_effect_54_ADDRESS:
 		pcm_effect_54(channel);
@@ -2639,26 +2635,26 @@ void run_channel(uint16_t channel)
 	case pcm_effect_54_modulate_ADDRESS:
 		pcm_effect_54_modulate(channel);
 		return;
-	case sound_3AF1_ADDRESS:
-		sound_3AF1(channel);
+	case pcm_effect_54_wait_sample_ADDRESS:
+		pcm_effect_54_wait_sample(channel);
 		return;
 	case pcm_effect_55_ADDRESS:
 		pcm_effect_55(channel);
 		return;
-	case pcm_effect_56_wait_sample_ADDRESS:
-		pcm_effect_56_wait_sample(channel);
+	case pcm_effect_55_wait_sample_ADDRESS:
+		pcm_effect_55_wait_sample(channel);
 		return;
 	case pcm_effect_56_ADDRESS:
 		pcm_effect_56(channel);
 		return;
-	case sound_3B3E_ADDRESS:
-		sound_3B3E(channel);
+	case pcm_effect_56_retrigger_ADDRESS:
+		pcm_effect_56_retrigger(channel);
 		return;
-	case sound_3B58_ADDRESS:
-		sound_3B58(channel);
+	case pcm_effect_56_retrigger_2_ADDRESS:
+		pcm_effect_56_retrigger_2(channel);
 		return;
-	case sound_3B72_ADDRESS:
-		sound_3B72(channel);
+	case pcm_effect_56_wait_sample_ADDRESS:
+		pcm_effect_56_wait_sample(channel);
 		return;
 	case pcm_effect_57_ADDRESS:
 		pcm_effect_57(channel);
@@ -2675,8 +2671,8 @@ void run_channel(uint16_t channel)
 	case pcm_effect_58_ADDRESS:
 		pcm_effect_58(channel);
 		return;
-	case sound_3C1A_ADDRESS:
-		sound_3C1A(channel);
+	case pcm_effect_58_retrigger_ADDRESS:
+		pcm_effect_58_retrigger(channel);
 		return;
 	case pcm_effect_59_ADDRESS:
 		pcm_effect_59(channel);
@@ -2951,44 +2947,44 @@ void run_channel(uint16_t channel)
 	case fm_drum_1_1_ADDRESS:
 		fm_drum_1_1(channel);
 		return;
-	case fm_drum_1_2_hold_ADDRESS:
-		fm_drum_1_2_hold(channel);
+	case fm_drum_1_1_slide_ADDRESS:
+		fm_drum_1_1_slide(channel);
 		return;
 	case fm_drum_1_2_ADDRESS:
 		fm_drum_1_2(channel);
 		return;
-	case fm_drum_1_3_hold_ADDRESS:
-		fm_drum_1_3_hold(channel);
+	case fm_drum_1_2_hold_ADDRESS:
+		fm_drum_1_2_hold(channel);
 		return;
 	case fm_drum_1_3_ADDRESS:
 		fm_drum_1_3(channel);
 		return;
-	case fm_drum_1_4_hold_ADDRESS:
-		fm_drum_1_4_hold(channel);
+	case fm_drum_1_3_hold_ADDRESS:
+		fm_drum_1_3_hold(channel);
 		return;
 	case fm_drum_1_4_ADDRESS:
 		fm_drum_1_4(channel);
 		return;
-	case sound_4B3D_ADDRESS:
-		sound_4B3D(channel);
+	case fm_drum_1_4_hold_ADDRESS:
+		fm_drum_1_4_hold(channel);
 		return;
 	case fm_drum_1_5_ADDRESS:
 		fm_drum_1_5(channel);
 		return;
-	case fm_drum_1_6_slide_ADDRESS:
-		fm_drum_1_6_slide(channel);
+	case fm_drum_1_5_slide_ADDRESS:
+		fm_drum_1_5_slide(channel);
 		return;
 	case fm_drum_1_6_ADDRESS:
 		fm_drum_1_6(channel);
 		return;
-	case fm_drum_1_7_slide_ADDRESS:
-		fm_drum_1_7_slide(channel);
+	case fm_drum_1_6_slide_ADDRESS:
+		fm_drum_1_6_slide(channel);
 		return;
 	case fm_drum_1_7_ADDRESS:
 		fm_drum_1_7(channel);
 		return;
-	case sound_4C47_ADDRESS:
-		sound_4C47(channel);
+	case fm_drum_1_7_slide_ADDRESS:
+		fm_drum_1_7_slide(channel);
 		return;
 	case fm_drum_1_8_ADDRESS:
 		fm_drum_1_8(channel);

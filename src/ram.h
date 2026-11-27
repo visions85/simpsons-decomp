@@ -12593,7 +12593,6 @@ extern const void *reset_vector_data;
 #define name_entry_phase_table_ADDRESS 0xE76Du    /* 07E76D */
 #define player_status_handlers_ADDRESS 0xE7A3u    /* 07E7A3 */
 #define game_phase_checks_ADDRESS 0xE7B1u    /* 07E7B1 */
-#define player_variable_records_rest_ADDRESS 0xE831u    /* 07E831 */
 #define stage_music_lists_ADDRESS 0xE859u    /* 07E859 */
 #define resumed_stage_music_lists_ADDRESS 0xE871u    /* 07E871 */
 #define palette_effect_directions_ADDRESS 0xE92Du    /* 07E92D */
@@ -15379,6 +15378,33 @@ struct gauge_character
 	uint16_t lives;
 };
 
+struct seat
+{
+	uint16_t character;
+	uint16_t other_cursor;
+	uint8_t first_character;
+	uint8_t first_bit;
+	uint16_t seat_controls;
+	uint16_t cursor;
+	uint16_t seat_pressed;
+	uint16_t play_status;
+	uint16_t state;
+	uint16_t object_kind;
+	uint16_t object_life;
+	uint16_t controls;
+	uint16_t life;
+	uint8_t number;
+	uint8_t initial_3;
+	uint8_t initial_2;
+	uint8_t initial_1;
+	uint16_t score;
+	uint16_t countdown;
+	uint8_t bit;
+	uint16_t lives;
+	uint16_t credit_given;
+	uint16_t pressed;
+};
+
 #pragma pack(pop)
 
 _Static_assert(sizeof(struct animation_set) == 0x2, "struct animation_set has the size of the program ROM's records");
@@ -15507,6 +15533,7 @@ _Static_assert(sizeof(struct camera_check) == 0x3, "struct camera_check has the 
 _Static_assert(sizeof(struct demo) == 0x8, "struct demo has the size of the program ROM's records");
 _Static_assert(sizeof(struct gauge_player) == 0x19, "struct gauge_player has the size of the program ROM's records");
 _Static_assert(sizeof(struct gauge_character) == 0x8, "struct gauge_character has the size of the program ROM's records");
+_Static_assert(sizeof(struct seat) == 0x27, "struct seat has the size of the program ROM's records");
 
 #define ANIMATION_SET(address) ((const struct animation_set *)data_record((address), sizeof(struct animation_set)))
 #define SHADOW_SPRITE(address) ((const struct shadow_sprite *)data_record((address), sizeof(struct shadow_sprite)))
@@ -15715,6 +15742,7 @@ _Static_assert(sizeof(struct gauge_character) == 0x8, "struct gauge_character ha
 #define DEMO(address) ((const struct demo *)data_record((address), sizeof(struct demo)))
 #define GAUGE_PLAYER(address) ((const struct gauge_player *)data_record((address), sizeof(struct gauge_player)))
 #define GAUGE_CHARACTER(address) ((const struct gauge_character *)data_record((address), sizeof(struct gauge_character)))
+#define SEAT(address) ((const struct seat *)data_record((address), sizeof(struct seat)))
 
 /* the program ROM's tables of records, by name: name[i].field */
 #define bonus_1_players_ADDRESS 0x7BD0u    /* 021BD0 */
@@ -16049,7 +16077,10 @@ extern const void *scene_routines_data;
 #define scene_routines ((const struct scene_routine *)(scene_routines_data))
 #define player_variable_records_ADDRESS 0xE7C5u    /* 07E7C5 */
 extern const void *player_variable_records_data;
-#define player_variable_records ((const struct player *)(player_variable_records_data))
+#define player_variable_records ((const struct seat *)(player_variable_records_data))
+#define character_variable_records_ADDRESS 0xE813u    /* 07E813 */
+extern const void *character_variable_records_data;
+#define character_variable_records ((const struct player *)(character_variable_records_data))
 #define fade_ranges_ADDRESS 0xE93Bu    /* 07E93B */
 extern const void *fade_ranges_data;
 #define fade_ranges ((const struct fade_range *)(fade_ranges_data))

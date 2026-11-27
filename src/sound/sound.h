@@ -33,10 +33,10 @@ extern uint8_t self_test_failures;
 #define PCM_1 0xF2D3u
 #define PCM_2 0xF323u
 #define PCM_3 0xF373u
-#define unk_F000_ADDRESS 0xF000u
-#define unk_F000 SOUND_RAM8(unk_F000_ADDRESS)
-#define unk_F002_ADDRESS 0xF002u
-#define unk_F002 SOUND_RAM8(unk_F002_ADDRESS)
+#define held_command_ADDRESS 0xF000u
+#define held_command SOUND_RAM16(held_command_ADDRESS)
+#define command_held_ADDRESS 0xF002u
+#define command_held SOUND_RAM8(command_held_ADDRESS)
 #define unk_F043_ADDRESS 0xF043u
 #define unk_F043 SOUND_RAM8(unk_F043_ADDRESS)
 #define unk_F093_ADDRESS 0xF093u
@@ -53,20 +53,12 @@ extern uint8_t self_test_failures;
 #define unk_F223 SOUND_RAM8(unk_F223_ADDRESS)
 #define unk_F273_ADDRESS 0xF273u
 #define unk_F273 SOUND_RAM8(unk_F273_ADDRESS)
-#define unk_F274_ADDRESS 0xF274u
-#define unk_F274 SOUND_RAM8(unk_F274_ADDRESS)
 #define unk_F275_ADDRESS 0xF275u
 #define unk_F275 SOUND_RAM8(unk_F275_ADDRESS)
-#define unk_F276_ADDRESS 0xF276u
-#define unk_F276 SOUND_RAM16(unk_F276_ADDRESS)
-#define unk_F278_ADDRESS 0xF278u
-#define unk_F278 SOUND_RAM8(unk_F278_ADDRESS)
 #define unk_F2C3_ADDRESS 0xF2C3u
 #define unk_F2C3 SOUND_RAM8(unk_F2C3_ADDRESS)
 #define unk_F2CD_ADDRESS 0xF2CDu
-#define unk_F2CD SOUND_RAM8(unk_F2CD_ADDRESS)
-#define unk_F2CE_ADDRESS 0xF2CEu
-#define unk_F2CE SOUND_RAM8(unk_F2CE_ADDRESS)
+#define unk_F2CD SOUND_RAM16(unk_F2CD_ADDRESS)
 #define unk_F2CF_ADDRESS 0xF2CFu
 #define unk_F2CF SOUND_RAM8(unk_F2CF_ADDRESS)
 #define unk_F2D0_ADDRESS 0xF2D0u
@@ -78,9 +70,7 @@ extern uint8_t self_test_failures;
 #define unk_F313_ADDRESS 0xF313u
 #define unk_F313 SOUND_RAM8(unk_F313_ADDRESS)
 #define unk_F31D_ADDRESS 0xF31Du
-#define unk_F31D SOUND_RAM8(unk_F31D_ADDRESS)
-#define unk_F31E_ADDRESS 0xF31Eu
-#define unk_F31E SOUND_RAM8(unk_F31E_ADDRESS)
+#define unk_F31D SOUND_RAM16(unk_F31D_ADDRESS)
 #define unk_F31F_ADDRESS 0xF31Fu
 #define unk_F31F SOUND_RAM8(unk_F31F_ADDRESS)
 #define unk_F320_ADDRESS 0xF320u
@@ -92,9 +82,7 @@ extern uint8_t self_test_failures;
 #define unk_F363_ADDRESS 0xF363u
 #define unk_F363 SOUND_RAM8(unk_F363_ADDRESS)
 #define unk_F36D_ADDRESS 0xF36Du
-#define unk_F36D SOUND_RAM8(unk_F36D_ADDRESS)
-#define unk_F36E_ADDRESS 0xF36Eu
-#define unk_F36E SOUND_RAM8(unk_F36E_ADDRESS)
+#define unk_F36D SOUND_RAM16(unk_F36D_ADDRESS)
 #define unk_F36F_ADDRESS 0xF36Fu
 #define unk_F36F SOUND_RAM8(unk_F36F_ADDRESS)
 #define unk_F370_ADDRESS 0xF370u
@@ -106,9 +94,7 @@ extern uint8_t self_test_failures;
 #define unk_F3B3_ADDRESS 0xF3B3u
 #define unk_F3B3 SOUND_RAM8(unk_F3B3_ADDRESS)
 #define unk_F3BD_ADDRESS 0xF3BDu
-#define unk_F3BD SOUND_RAM8(unk_F3BD_ADDRESS)
-#define unk_F3BE_ADDRESS 0xF3BEu
-#define unk_F3BE SOUND_RAM8(unk_F3BE_ADDRESS)
+#define unk_F3BD SOUND_RAM16(unk_F3BD_ADDRESS)
 #define unk_F3BF_ADDRESS 0xF3BFu
 #define unk_F3BF SOUND_RAM8(unk_F3BF_ADDRESS)
 #define unk_F3C0_ADDRESS 0xF3C0u
@@ -117,34 +103,34 @@ extern uint8_t self_test_failures;
 #define unk_F3C1 SOUND_RAM8(unk_F3C1_ADDRESS)
 #define unk_F3C2_ADDRESS 0xF3C2u
 #define unk_F3C2 SOUND_RAM8(unk_F3C2_ADDRESS)
-#define unk_F3C3_ADDRESS 0xF3C3u
-#define unk_F3C3 SOUND_RAM8(unk_F3C3_ADDRESS)
-#define unk_F3C4_ADDRESS 0xF3C4u
-#define unk_F3C4 SOUND_RAM8(unk_F3C4_ADDRESS)
-#define unk_F3C5_ADDRESS 0xF3C5u
-#define unk_F3C5 SOUND_RAM8(unk_F3C5_ADDRESS)
-#define unk_F3C6_ADDRESS 0xF3C6u
-#define unk_F3C6 SOUND_RAM8(unk_F3C6_ADDRESS)
-#define unk_F3C7_ADDRESS 0xF3C7u
-#define unk_F3C7 SOUND_RAM8(unk_F3C7_ADDRESS)
-#define unk_F3C8_ADDRESS 0xF3C8u
-#define unk_F3C8 SOUND_RAM16(unk_F3C8_ADDRESS)
-#define unk_F3CA_ADDRESS 0xF3CAu
-#define unk_F3CA SOUND_RAM8(unk_F3CA_ADDRESS)
-#define unk_F3CB_ADDRESS 0xF3CBu
-#define unk_F3CB SOUND_RAM8(unk_F3CB_ADDRESS)
-#define unk_F3CC_ADDRESS 0xF3CCu
-#define unk_F3CC SOUND_RAM8(unk_F3CC_ADDRESS)
-#define unk_F3CD_ADDRESS 0xF3CDu
-#define unk_F3CD SOUND_RAM8(unk_F3CD_ADDRESS)
-#define unk_F3CE_ADDRESS 0xF3CEu
-#define unk_F3CE SOUND_RAM8(unk_F3CE_ADDRESS)
-#define unk_F3CF_ADDRESS 0xF3CFu
-#define unk_F3CF SOUND_RAM8(unk_F3CF_ADDRESS)
-#define unk_F3D0_ADDRESS 0xF3D0u
-#define unk_F3D0 SOUND_RAM8(unk_F3D0_ADDRESS)
-#define unk_F3D1_ADDRESS 0xF3D1u
-#define unk_F3D1 SOUND_RAM8(unk_F3D1_ADDRESS)
+#define pcm_keys_ADDRESS 0xF3C3u
+#define pcm_keys SOUND_RAM8(pcm_keys_ADDRESS)
+#define pcm_modes_ADDRESS 0xF3C4u
+#define pcm_modes SOUND_RAM8(pcm_modes_ADDRESS)
+#define pcm_pans_1_ADDRESS 0xF3C5u
+#define pcm_pans_1 SOUND_RAM8(pcm_pans_1_ADDRESS)
+#define pcm_pans_2_ADDRESS 0xF3C6u
+#define pcm_pans_2 SOUND_RAM8(pcm_pans_2_ADDRESS)
+#define pcm_keyed_ADDRESS 0xF3C7u
+#define pcm_keyed SOUND_RAM8(pcm_keyed_ADDRESS)
+#define byte_pointer_ADDRESS 0xF3C8u
+#define byte_pointer SOUND_RAM16(byte_pointer_ADDRESS)
+#define fade_ADDRESS 0xF3CAu
+#define fade SOUND_RAM8(fade_ADDRESS)
+#define fade_attenuation_ADDRESS 0xF3CBu
+#define fade_attenuation SOUND_RAM8(fade_attenuation_ADDRESS)
+#define fade_period_ADDRESS 0xF3CCu
+#define fade_period SOUND_RAM8(fade_period_ADDRESS)
+#define fade_timer_ADDRESS 0xF3CDu
+#define fade_timer SOUND_RAM8(fade_timer_ADDRESS)
+#define fade_next_song_ADDRESS 0xF3CEu
+#define fade_next_song SOUND_RAM8(fade_next_song_ADDRESS)
+#define fade_hold_ADDRESS 0xF3CFu
+#define fade_hold SOUND_RAM8(fade_hold_ADDRESS)
+#define pass_count_ADDRESS 0xF3D0u
+#define pass_count SOUND_RAM8(pass_count_ADDRESS)
+#define command_f8_count_ADDRESS 0xF3D1u
+#define command_f8_count SOUND_RAM8(command_f8_count_ADDRESS)
 
 /* data in the program ROM the code reads, which the game loads from its assets */
 #define rom_0007_ADDRESS 0x0007u
@@ -273,9 +259,9 @@ extern const void *music_pcm_transpositions_data;
 #define fm_effect_0e_pitch_2_ADDRESS 0x14CFu
 #define fm_effect_0e_pitch_3_ADDRESS 0x14F3u
 #define fm_effect_0f_ADDRESS 0x153Bu
-#define fm_effect_10_slide_ADDRESS 0x155Eu
+#define fm_effect_0f_slide_ADDRESS 0x155Eu
 #define fm_effect_10_ADDRESS 0x15B8u
-#define sound_15DB_ADDRESS 0x15DBu
+#define fm_effect_10_slide_ADDRESS 0x15DBu
 #define fm_effect_11_ADDRESS 0x1635u
 #define fm_effect_11_pitch_ADDRESS 0x1659u
 #define fm_effect_12_ADDRESS 0x16A6u
@@ -317,8 +303,8 @@ extern const void *music_pcm_transpositions_data;
 #define fm_effect_1f_retrigger_ADDRESS 0x1D34u
 #define fm_effect_1f_end_ADDRESS 0x1D53u
 #define fm_effect_20_ADDRESS 0x1D7Fu
-#define sound_1D9E_ADDRESS 0x1D9Eu
-#define sound_1DAF_ADDRESS 0x1DAFu
+#define fm_effect_20_pitch_ADDRESS 0x1D9Eu
+#define fm_effect_20_pitch_2_ADDRESS 0x1DAFu
 #define fm_effect_21_ADDRESS 0x1DF1u
 #define fm_effect_21_end_ADDRESS 0x1E0Fu
 #define fm_effect_22_ADDRESS 0x1E3Bu
@@ -327,16 +313,16 @@ extern const void *music_pcm_transpositions_data;
 #define fm_effect_23_slide_ADDRESS 0x1EC5u
 #define fm_effect_24_ADDRESS 0x1F09u
 #define fm_effect_24_retrigger_ADDRESS 0x1F2Cu
-#define fm_effect_25_hold_ADDRESS 0x1F5Du
+#define fm_effect_24_hold_ADDRESS 0x1F5Du
 #define fm_effect_25_ADDRESS 0x1F7Du
 #define fm_effect_25_note_ADDRESS 0x1F87u
 #define fm_effect_25_retrigger_ADDRESS 0x1FAEu
-#define sound_1FDF_ADDRESS 0x1FDFu
+#define fm_effect_25_hold_ADDRESS 0x1FDFu
 #define fm_effect_26_ADDRESS 0x1FFFu
 #define fm_effect_26_slide_ADDRESS 0x2032u
 #define fm_effect_26_pitch_ADDRESS 0x2050u
 #define fm_effect_27_ADDRESS 0x208Du
-#define sound_20B0_ADDRESS 0x20B0u
+#define fm_effect_27_retrigger_ADDRESS 0x20B0u
 #define fm_effect_27_hold_ADDRESS 0x20E1u
 #define fm_effect_28_ADDRESS 0x2101u
 #define fm_effect_28_slide_ADDRESS 0x2124u
@@ -350,16 +336,16 @@ extern const void *music_pcm_transpositions_data;
 #define fm_effect_2a_retrigger_2_ADDRESS 0x223Cu
 #define fm_effect_2a_hold_ADDRESS 0x225Cu
 #define fm_effect_2c_ADDRESS 0x2296u
-#define fm_effect_2d_step_up_ADDRESS 0x22BDu
-#define fm_effect_2d_step_down_ADDRESS 0x22DEu
+#define fm_effect_2c_step_up_ADDRESS 0x22BDu
+#define fm_effect_2c_step_down_ADDRESS 0x22DEu
 #define fm_effect_2d_ADDRESS 0x2337u
-#define fm_effect_2e_note_ADDRESS 0x2341u
-#define fm_effect_2e_step_up_ADDRESS 0x236Cu
-#define fm_effect_2e_step_down_ADDRESS 0x238Du
+#define fm_effect_2d_note_ADDRESS 0x2341u
+#define fm_effect_2d_step_up_ADDRESS 0x236Cu
+#define fm_effect_2d_step_down_ADDRESS 0x238Du
 #define fm_effect_2e_ADDRESS 0x23E6u
-#define sound_23F0_ADDRESS 0x23F0u
-#define sound_241B_ADDRESS 0x241Bu
-#define sound_243C_ADDRESS 0x243Cu
+#define fm_effect_2e_note_ADDRESS 0x23F0u
+#define fm_effect_2e_step_up_ADDRESS 0x241Bu
+#define fm_effect_2e_step_down_ADDRESS 0x243Cu
 #define fm_effect_2f_ADDRESS 0x2495u
 #define fm_effect_2f_slide_ADDRESS 0x24BCu
 #define fm_effect_32_ADDRESS 0x250Bu
@@ -371,24 +357,24 @@ extern const void *music_pcm_transpositions_data;
 #define fm_effect_33_ADDRESS 0x2597u
 #define fm_effect_33_retrigger_2_ADDRESS 0x25BEu
 #define fm_effect_34_ADDRESS 0x2607u
-#define fm_effect_36_slide_ADDRESS 0x262Eu
+#define fm_effect_34_slide_ADDRESS 0x262Eu
 #define fm_effect_35_ADDRESS 0x2670u
 #define fm_effect_35_note_ADDRESS 0x267Au
-#define sound_26A5_ADDRESS 0x26A5u
+#define fm_effect_35_slide_ADDRESS 0x26A5u
 #define fm_effect_36_ADDRESS 0x26E7u
-#define sound_270A_ADDRESS 0x270Au
+#define fm_effect_36_slide_ADDRESS 0x270Au
 #define fm_effect_37_ADDRESS 0x2743u
 #define fm_effect_37_slide_ADDRESS 0x276Au
 #define fm_effect_38_ADDRESS 0x27ADu
 #define fm_effect_38_slide_ADDRESS 0x27D4u
-#define sound_2823_ADDRESS 0x2823u
-#define unused_effect_3d_lower_noise_ADDRESS 0x2835u
-#define sound_283C_ADDRESS 0x283Cu
-#define sound_2863_ADDRESS 0x2863u
-#define sound_28B2_ADDRESS 0x28B2u
-#define sound_28D9_ADDRESS 0x28D9u
-#define sound_2924_ADDRESS 0x2924u
-#define sound_294B_ADDRESS 0x294Bu
+#define fm_effect_3a_ADDRESS 0x2823u
+#define fm_effect_3a_wait_ADDRESS 0x2835u
+#define fm_effect_39_ADDRESS 0x283Cu
+#define fm_effect_39_warble_ADDRESS 0x2863u
+#define fm_effect_3b_ADDRESS 0x28B2u
+#define fm_effect_3b_step_ADDRESS 0x28D9u
+#define fm_effect_3c_ADDRESS 0x2924u
+#define fm_effect_3c_step_ADDRESS 0x294Bu
 #define pcm_effect_3f_00_ADDRESS 0x2F52u
 #define pcm_effect_3f_00_wait_sample_ADDRESS 0x2F66u
 #define pcm_effect_3f_01_ADDRESS 0x2F70u
@@ -482,24 +468,24 @@ extern const void *music_pcm_transpositions_data;
 #define pcm_effect_3f_2d_ADDRESS 0x349Eu
 #define pcm_effect_3f_2d_wait_sample_ADDRESS 0x34B8u
 #define pcm_effect_3f_2e_ADDRESS 0x34C2u
-#define pcm_effect_3f_33_wait_sample_ADDRESS 0x34DCu
+#define pcm_effect_3f_2e_wait_sample_ADDRESS 0x34DCu
 #define pcm_effect_3f_2f_ADDRESS 0x34E3u
 #define pcm_effect_3f_30_ADDRESS 0x34E9u
-#define pcm_effect_3f_34_wait_sample_ADDRESS 0x3503u
+#define pcm_effect_3f_30_wait_sample_ADDRESS 0x3503u
 #define pcm_effect_3f_31_ADDRESS 0x350Du
-#define sound_3527_ADDRESS 0x3527u
+#define pcm_effect_3f_31_wait_sample_ADDRESS 0x3527u
 #define pcm_effect_3f_32_ADDRESS 0x3531u
-#define sound_354B_ADDRESS 0x354Bu
+#define pcm_effect_3f_32_wait_sample_ADDRESS 0x354Bu
 #define pcm_effect_3f_33_ADDRESS 0x3555u
-#define sound_356F_ADDRESS 0x356Fu
+#define pcm_effect_3f_33_wait_sample_ADDRESS 0x356Fu
 #define pcm_effect_3f_34_ADDRESS 0x3579u
-#define sound_3593_ADDRESS 0x3593u
+#define pcm_effect_3f_34_wait_sample_ADDRESS 0x3593u
 #define pcm_effect_3f_35_ADDRESS 0x359Du
-#define sound_35B7_ADDRESS 0x35B7u
+#define pcm_effect_3f_35_wait_sample_ADDRESS 0x35B7u
 #define pcm_effect_3f_36_ADDRESS 0x35C1u
-#define sound_35DB_ADDRESS 0x35DBu
+#define pcm_effect_3f_36_wait_sample_ADDRESS 0x35DBu
 #define pcm_effect_3f_37_ADDRESS 0x35E5u
-#define sound_35FF_ADDRESS 0x35FFu
+#define pcm_effect_3f_37_wait_sample_ADDRESS 0x35FFu
 #define pcm_effect_3f_38_ADDRESS 0x3609u
 #define pcm_effect_3f_38_wait_sample_ADDRESS 0x361Du
 #define pcm_effect_3f_39_ADDRESS 0x3633u
@@ -514,21 +500,21 @@ extern const void *music_pcm_transpositions_data;
 #define pcm_effect_42_next_note_ADDRESS 0x37F7u
 #define pcm_effect_42_rest_ADDRESS 0x3829u
 #define pcm_effect_43_ADDRESS 0x385Fu
-#define pcm_effect_47_wait_sample_ADDRESS 0x3873u
+#define pcm_effect_43_wait_sample_ADDRESS 0x3873u
 #define pcm_effect_44_ADDRESS 0x387Du
-#define pcm_effect_48_wait_sample_ADDRESS 0x3891u
+#define pcm_effect_44_wait_sample_ADDRESS 0x3891u
 #define pcm_effect_45_ADDRESS 0x389Bu
-#define pcm_effect_49_wait_sample_ADDRESS 0x38AFu
+#define pcm_effect_45_wait_sample_ADDRESS 0x38AFu
 #define pcm_effect_46_ADDRESS 0x38B9u
 #define pcm_effect_46_retrigger_ADDRESS 0x38D1u
 #define pcm_effect_47_ADDRESS 0x38E4u
-#define pcm_effect_4a_wait_sample_ADDRESS 0x38F8u
+#define pcm_effect_47_wait_sample_ADDRESS 0x38F8u
 #define pcm_effect_48_ADDRESS 0x3902u
-#define sound_3916_ADDRESS 0x3916u
+#define pcm_effect_48_wait_sample_ADDRESS 0x3916u
 #define pcm_effect_49_ADDRESS 0x3920u
-#define sound_3934_ADDRESS 0x3934u
+#define pcm_effect_49_wait_sample_ADDRESS 0x3934u
 #define pcm_effect_4a_ADDRESS 0x393Eu
-#define sound_3952_ADDRESS 0x3952u
+#define pcm_effect_4a_wait_sample_ADDRESS 0x3952u
 #define pcm_effect_4b_ADDRESS 0x395Cu
 #define pcm_effect_4b_wait_sample_ADDRESS 0x3970u
 #define pcm_effect_4c_ADDRESS 0x397Au
@@ -541,29 +527,29 @@ extern const void *music_pcm_transpositions_data;
 #define pcm_effect_4f_wait_sample_ADDRESS 0x39E8u
 #define pcm_effect_50_ADDRESS 0x39F2u
 #define pcm_effect_50_fade_ADDRESS 0x3A18u
-#define pcm_effect_54_wait_sample_ADDRESS 0x3A34u
+#define pcm_effect_50_wait_sample_ADDRESS 0x3A34u
 #define pcm_effect_51_ADDRESS 0x3A3Eu
-#define sound_3A58_ADDRESS 0x3A58u
+#define pcm_effect_51_wait_sample_ADDRESS 0x3A58u
 #define pcm_effect_52_ADDRESS 0x3A62u
 #define pcm_effect_52_delay_ADDRESS 0x3A80u
 #define pcm_effect_52_hold_ADDRESS 0x3A91u
 #define pcm_effect_53_ADDRESS 0x3A9Bu
-#define pcm_effect_55_wait_sample_ADDRESS 0x3AAFu
+#define pcm_effect_53_wait_sample_ADDRESS 0x3AAFu
 #define pcm_effect_54_ADDRESS 0x3AB9u
 #define pcm_effect_54_modulate_ADDRESS 0x3AD4u
-#define sound_3AF1_ADDRESS 0x3AF1u
+#define pcm_effect_54_wait_sample_ADDRESS 0x3AF1u
 #define pcm_effect_55_ADDRESS 0x3AFBu
-#define pcm_effect_56_wait_sample_ADDRESS 0x3B15u
+#define pcm_effect_55_wait_sample_ADDRESS 0x3B15u
 #define pcm_effect_56_ADDRESS 0x3B1Fu
-#define sound_3B3E_ADDRESS 0x3B3Eu
-#define sound_3B58_ADDRESS 0x3B58u
-#define sound_3B72_ADDRESS 0x3B72u
+#define pcm_effect_56_retrigger_ADDRESS 0x3B3Eu
+#define pcm_effect_56_retrigger_2_ADDRESS 0x3B58u
+#define pcm_effect_56_wait_sample_ADDRESS 0x3B72u
 #define pcm_effect_57_ADDRESS 0x3B7Fu
 #define pcm_effect_57_retrigger_ADDRESS 0x3BA2u
 #define pcm_effect_57_note_ADDRESS 0x3BC4u
 #define pcm_effect_57_wait_sample_ADDRESS 0x3BE2u
 #define pcm_effect_58_ADDRESS 0x3BFCu
-#define sound_3C1A_ADDRESS 0x3C1Au
+#define pcm_effect_58_retrigger_ADDRESS 0x3C1Au
 #define pcm_effect_59_ADDRESS 0x3C2Du
 #define pcm_effect_59_wait_sample_ADDRESS 0x3C41u
 #define pcm_effect_5a_ADDRESS 0x3C4Bu
@@ -683,19 +669,19 @@ extern const void *music_pcm_transpositions_data;
 #define track_set_priority_ADDRESS 0x4950u
 #define track_end_ADDRESS 0x4963u
 #define fm_drum_1_1_ADDRESS 0x4A5Fu
-#define fm_drum_1_2_hold_ADDRESS 0x4A7Eu
+#define fm_drum_1_1_slide_ADDRESS 0x4A7Eu
 #define fm_drum_1_2_ADDRESS 0x4AB2u
-#define fm_drum_1_3_hold_ADDRESS 0x4ACBu
+#define fm_drum_1_2_hold_ADDRESS 0x4ACBu
 #define fm_drum_1_3_ADDRESS 0x4AEBu
-#define fm_drum_1_4_hold_ADDRESS 0x4B04u
+#define fm_drum_1_3_hold_ADDRESS 0x4B04u
 #define fm_drum_1_4_ADDRESS 0x4B24u
-#define sound_4B3D_ADDRESS 0x4B3Du
+#define fm_drum_1_4_hold_ADDRESS 0x4B3Du
 #define fm_drum_1_5_ADDRESS 0x4B5Du
-#define fm_drum_1_6_slide_ADDRESS 0x4B81u
+#define fm_drum_1_5_slide_ADDRESS 0x4B81u
 #define fm_drum_1_6_ADDRESS 0x4BC0u
-#define fm_drum_1_7_slide_ADDRESS 0x4BE4u
+#define fm_drum_1_6_slide_ADDRESS 0x4BE4u
 #define fm_drum_1_7_ADDRESS 0x4C23u
-#define sound_4C47_ADDRESS 0x4C47u
+#define fm_drum_1_7_slide_ADDRESS 0x4C47u
 #define fm_drum_1_8_ADDRESS 0x4C86u
 #define fm_drum_1_8_slide_ADDRESS 0x4CAAu
 #define fm_drum_1_9_ADDRESS 0x4CD0u
@@ -1159,6 +1145,26 @@ struct channel
 		} fm_effect_38;
 		struct
 		{
+			uint8_t pad_00[0x4];
+			uint8_t attenuation;
+		} fm_effect_39;
+		struct
+		{
+			uint8_t pad_00[0x4];
+			uint8_t attenuation;
+		} fm_effect_3a;
+		struct
+		{
+			uint8_t pad_00[0x4];
+			uint8_t attenuation;
+		} fm_effect_3b;
+		struct
+		{
+			uint8_t pad_00[0x4];
+			uint8_t attenuation;
+		} fm_effect_3c;
+		struct
+		{
 			uint8_t pad_00[0x46];
 			uint8_t level;
 			uint8_t decay_step;
@@ -1377,6 +1383,9 @@ _Static_assert(sizeof(struct channel) == 0x50, "struct channel has the size of t
 #define fm_effect_36_patch_ADDRESS 0x26CEu
 #define fm_effect_37_patch_ADDRESS 0x272Au
 #define fm_effect_38_patch_ADDRESS 0x2794u
+#define fm_effect_39_patch_ADDRESS 0x280Au
+#define fm_effect_3b_patch_ADDRESS 0x2899u
+#define fm_effect_3c_patch_ADDRESS 0x290Bu
 #define pcm_effect_3f_00_patch_ADDRESS 0x2F4Fu
 #define pcm_effect_3f_01_patch_ADDRESS 0x2F6Du
 #define pcm_effect_3f_02_patch_ADDRESS 0x2F8Bu
@@ -1499,6 +1508,7 @@ _Static_assert(sizeof(struct channel) == 0x50, "struct channel has the size of t
 #define fm_drum_1_1_patch_ADDRESS 0x4A46u
 #define fm_drum_1_2_patch_ADDRESS 0x4A99u
 #define fm_drum_1_6_patch_ADDRESS 0x4AD2u
+#define fm_drum_1_4_patch_ADDRESS 0x4B0Bu
 #define fm_drum_1_5_patch_ADDRESS 0x4B44u
 #define fm_drum_1_7_patch_ADDRESS 0x4BA7u
 #define fm_drum_1_8_patch_ADDRESS 0x4C6Du
@@ -1650,6 +1660,7 @@ _Static_assert(sizeof(struct channel) == 0x50, "struct channel has the size of t
 #define pcm_drum_b_b_patch_ADDRESS 0x5DE8u
 #define pcm_drum_b_c_patch_ADDRESS 0x5DFCu
 #define pcm_drum_b_d_patch_ADDRESS 0x5E10u
+#define CHANNEL_ADDRESS(n) (0xF003u + (n) * 0x50u)    /* the 12 of them, from 0 */
 
 /* chips.c: the records' handlers and the chips: the YM2151's registers, patches, volumes, pitches, keys, LFO and pan; the K053260's voices */
 void stop_channel(uint16_t channel);
@@ -1660,7 +1671,7 @@ void write_fm_register(uint16_t fm_write);
 void restart_frame_timer(void);
 void load_patch(uint16_t patch, uint16_t channel);
 void pcm_load_patch(uint16_t patch, uint16_t channel);
-void set_volume(uint16_t channel, uint8_t a);
+void set_volume(uint16_t channel, uint8_t volume);
 void update_volume(uint16_t channel);
 uint16_t write_operator_level(uint16_t fm_write, uint16_t carriers, uint16_t channel, uint8_t level);
 void pcm_update_volume(uint16_t channel);
@@ -1687,19 +1698,19 @@ uint8_t next_pointer_byte(void);
 
 /* drums.c: the drum routines: a music note's low nibble on a channel with a drum kit (+12) runs one */
 void fm_drum_1_1(uint16_t channel);
-void fm_drum_1_2_hold(uint16_t channel);
+void fm_drum_1_1_slide(uint16_t channel);
 void fm_drum_1_2(uint16_t channel);
-void fm_drum_1_3_hold(uint16_t channel);
+void fm_drum_1_2_hold(uint16_t channel);
 void fm_drum_1_3(uint16_t channel);
-void fm_drum_1_4_hold(uint16_t channel);
+void fm_drum_1_3_hold(uint16_t channel);
 void fm_drum_1_4(uint16_t channel);
-void sound_4B3D(uint16_t channel);
+void fm_drum_1_4_hold(uint16_t channel);
 void fm_drum_1_5(uint16_t channel);
-void fm_drum_1_6_slide(uint16_t channel);
+void fm_drum_1_5_slide(uint16_t channel);
 void fm_drum_1_6(uint16_t channel);
-void fm_drum_1_7_slide(uint16_t channel);
+void fm_drum_1_6_slide(uint16_t channel);
 void fm_drum_1_7(uint16_t channel);
-void sound_4C47(uint16_t channel);
+void fm_drum_1_7_slide(uint16_t channel);
 void fm_drum_1_8(uint16_t channel);
 void fm_drum_1_8_slide(uint16_t channel);
 void fm_drum_1_9(uint16_t channel);
@@ -1717,10 +1728,10 @@ void fm_drum_2_3_slide(uint16_t channel);
 void fm_drum_2_4(uint16_t channel);
 void fm_drum_2_4_retrigger(uint16_t channel);
 void fm_drum_2_4_slide(uint16_t channel);
-void sound_4E69(uint16_t channel);
-void sound_4E7C(uint16_t channel);
+void fm_drum_2_4_random_step(uint16_t channel);
+void fm_drum_2_4_random_step_down(uint16_t channel);
 void fm_drum_2_4_reverse(uint16_t channel);
-void sound_4E92(uint16_t channel);
+void fm_drum_2_4_random_turn(uint16_t channel);
 uint8_t fm_drum_2_4_next_random(uint16_t channel);
 void fm_drum_2_5(uint16_t channel);
 void fm_drum_2_5_retrigger(uint16_t channel);
@@ -1934,13 +1945,12 @@ void fm_effect_0e_round(uint16_t channel);
 void fm_effect_0e_pitch_3(uint16_t channel);
 uint32_t fm_effect_0e_move_pitch(uint16_t step, uint16_t channel);
 void fm_effect_0f(uint16_t channel);
-void fm_effect_10_slide(uint16_t channel);
+void fm_effect_0f_slide(uint16_t channel);
 void fm_effect_10(uint16_t channel);
-void sound_15DB(uint16_t channel);
-void fm_effect_11_move_pitch(uint16_t step, uint16_t channel);
+void fm_effect_10_slide(uint16_t channel);
 void fm_effect_11(uint16_t channel);
 void fm_effect_11_pitch(uint16_t channel);
-void sound_1672(uint16_t de, uint16_t channel);
+void fm_effect_11_move_pitch(uint16_t step, uint16_t channel);
 void fm_effect_12(uint16_t channel);
 void fm_effect_12_delay(uint16_t channel);
 void fm_effect_12_slide(uint16_t channel);
@@ -1988,9 +1998,9 @@ void fm_effect_1f(uint16_t channel);
 void fm_effect_1f_retrigger(uint16_t channel);
 void fm_effect_1f_end(uint16_t channel);
 void fm_effect_20(uint16_t channel);
-void sound_1D9E(uint16_t channel);
-void sound_1DAF(uint16_t channel);
-uint32_t sound_1DB9(uint16_t de, uint16_t channel);
+void fm_effect_20_pitch(uint16_t channel);
+void fm_effect_20_pitch_2(uint16_t channel);
+uint32_t fm_effect_20_move_pitch(uint16_t step, uint16_t channel);
 void fm_effect_21(uint16_t channel);
 void fm_effect_21_end(uint16_t channel);
 void fm_effect_22(uint16_t channel);
@@ -2000,18 +2010,18 @@ void fm_effect_23_retrigger(uint16_t channel);
 void fm_effect_23_slide(uint16_t channel);
 void fm_effect_24(uint16_t channel);
 void fm_effect_24_retrigger(uint16_t channel);
-void fm_effect_25_hold(uint16_t channel);
+void fm_effect_24_hold(uint16_t channel);
 void fm_effect_25(uint16_t channel);
 void fm_effect_25_note(uint16_t channel);
 void fm_effect_25_retrigger(uint16_t channel);
-void sound_1FDF(uint16_t channel);
+void fm_effect_25_hold(uint16_t channel);
 void fm_effect_26(uint16_t channel);
 void fm_effect_26_transpose(uint16_t channel);
 void fm_effect_26_slide(uint16_t channel);
 void fm_effect_26_pitch(uint16_t channel);
 uint32_t fm_effect_26_move_pitch(uint16_t channel);
 void fm_effect_27(uint16_t channel);
-void sound_20B0(uint16_t channel);
+void fm_effect_27_retrigger(uint16_t channel);
 void fm_effect_27_hold(uint16_t channel);
 void fm_effect_28(uint16_t channel);
 void fm_effect_28_slide(uint16_t channel);
@@ -2026,15 +2036,23 @@ void fm_effect_2a(uint16_t channel);
 void fm_effect_2a_retrigger(uint16_t channel);
 void fm_effect_2a_retrigger_2(uint16_t channel);
 void fm_effect_2a_hold(uint16_t channel);
-void sound_2263(uint16_t de, uint16_t channel);
+void fm_effect_2a_move_pitch(uint16_t step, uint16_t channel);
 void fm_effect_2c(uint16_t channel);
 void fm_effect_2c_retrigger(uint16_t channel);
+void fm_effect_2c_step_up(uint16_t channel);
+void fm_effect_2c_step_down(uint16_t channel);
+void fm_effect_2c_transpose(uint16_t step, uint16_t channel);
+void fm_effect_2c_play(uint16_t channel);
+void fm_effect_2c_set_pitch(uint16_t pitch, uint16_t channel);
+void fm_effect_2d(uint16_t channel);
+void fm_effect_2d_note(uint16_t channel);
+void fm_effect_2d_retrigger(uint16_t channel);
 void fm_effect_2d_step_up(uint16_t channel);
 void fm_effect_2d_step_down(uint16_t channel);
 void fm_effect_2d_transpose(uint16_t step, uint16_t channel);
 void fm_effect_2d_play(uint16_t channel);
 void fm_effect_2d_set_pitch(uint16_t pitch, uint16_t channel);
-void fm_effect_2d(uint16_t channel);
+void fm_effect_2e(uint16_t channel);
 void fm_effect_2e_note(uint16_t channel);
 void fm_effect_2e_retrigger(uint16_t channel);
 void fm_effect_2e_step_up(uint16_t channel);
@@ -2042,58 +2060,49 @@ void fm_effect_2e_step_down(uint16_t channel);
 void fm_effect_2e_transpose(uint16_t step, uint16_t channel);
 void fm_effect_2e_play(uint16_t channel);
 void fm_effect_2e_set_pitch(uint16_t pitch, uint16_t channel);
-void fm_effect_2e(uint16_t channel);
-void sound_23F0(uint16_t channel);
-void fm_effect_2f_retrigger(uint16_t channel);
-void sound_241B(uint16_t channel);
-void sound_243C(uint16_t channel);
-void sound_2458(uint16_t de, uint16_t channel);
-void sound_2468(uint16_t channel);
-void sound_246E(uint16_t hl, uint16_t channel);
 void fm_effect_2f(uint16_t channel);
-void fm_effect_30_retrigger(uint16_t channel);
+void fm_effect_2f_retrigger(uint16_t channel);
 void fm_effect_2f_slide(uint16_t channel);
 void fm_effect_32(uint16_t channel);
 void fm_effect_32_delay(uint16_t channel);
 void fm_effect_31(uint16_t channel);
 void fm_effect_31_delay(uint16_t channel);
 void fm_effect_30(uint16_t channel);
-void sound_2531(uint16_t channel);
+void fm_effect_30_retrigger(uint16_t channel);
 void fm_effect_30_retrigger_2(uint16_t channel);
 void fm_effect_33(uint16_t channel);
 void fm_effect_33_retrigger(uint16_t channel);
 void fm_effect_33_retrigger_2(uint16_t channel);
 void fm_effect_34(uint16_t channel);
-void fm_effect_35_setup(uint16_t channel);
-void fm_effect_35_retrigger(uint16_t channel);
-void fm_effect_36_slide(uint16_t channel);
+void fm_effect_34_setup(uint16_t channel);
+void fm_effect_34_retrigger(uint16_t channel);
+void fm_effect_34_slide(uint16_t channel);
 void fm_effect_35(uint16_t channel);
 void fm_effect_35_note(uint16_t channel);
-void sound_2688(uint16_t channel);
-void sound_268C(uint16_t channel);
-void fm_effect_37_retrigger(uint16_t channel);
-void sound_26A5(uint16_t channel);
+void fm_effect_35_setup(uint16_t channel);
+void fm_effect_35_retrigger(uint16_t channel);
+void fm_effect_35_slide(uint16_t channel);
 void fm_effect_36(uint16_t channel);
 void fm_effect_36_retrigger(uint16_t channel);
-void sound_270A(uint16_t channel);
+void fm_effect_36_slide(uint16_t channel);
 void fm_effect_37(uint16_t channel);
-void sound_274D(uint16_t channel);
+void fm_effect_37_retrigger(uint16_t channel);
 void fm_effect_37_slide(uint16_t channel);
 void fm_effect_38(uint16_t channel);
 void fm_effect_38_retrigger(uint16_t channel);
 void fm_effect_38_slide(uint16_t channel);
-void sound_2823(uint16_t channel);
-void unused_effect_3d_lower_noise(uint16_t channel);
-void sound_283C(uint16_t channel);
-void sound_2840(uint16_t channel);
-void sound_284A(uint16_t channel);
-void sound_2863(uint16_t channel);
-void sound_28B2(uint16_t channel);
-void sound_28BC(uint16_t channel);
-void sound_28D9(uint16_t channel);
-void sound_2924(uint16_t channel);
-void sound_292E(uint16_t channel);
-void sound_294B(uint16_t channel);
+void fm_effect_3a(uint16_t channel);
+void fm_effect_3a_wait(uint16_t channel);
+void fm_effect_39(uint16_t channel);
+void fm_effect_39_load(uint16_t channel);
+void fm_effect_39_retrigger(uint16_t channel);
+void fm_effect_39_warble(uint16_t channel);
+void fm_effect_3b(uint16_t channel);
+void fm_effect_3b_retrigger(uint16_t channel);
+void fm_effect_3b_step(uint16_t channel);
+void fm_effect_3c(uint16_t channel);
+void fm_effect_3c_retrigger(uint16_t channel);
+void fm_effect_3c_step(uint16_t channel);
 
 /* main.c: the reset and its self test, the commands from the 053248, the main loop */
 uint16_t sound_reset(void);
@@ -2103,9 +2112,9 @@ void nmi_return(void);
 void start_sound(uint8_t sound);
 uint16_t stop_all_channels(void);
 void stop_music(uint16_t *p_last_channel, uint8_t *p_cleared);
-void stop_channel_unless_kept(uint16_t ix);
+void stop_channel_unless_kept(uint16_t channel);
 void start_song(uint8_t song);
-uint16_t start_music_channel(uint16_t header_entry, uint16_t ix, uint8_t command);
+uint16_t start_music_channel(uint16_t header_entry, uint16_t channel, uint8_t song);
 uint16_t check_rom(void);
 uint16_t BOARD_ORIGINAL(check_rom)(void);
 uint16_t sound_main(void);
@@ -2115,9 +2124,9 @@ void run_pcm_channel(uint16_t channel);
 void run_channel(uint16_t channel);
 
 /* music.c: the music: a song's tracks, their notes and commands, the pitch envelope, the gate, the fade's volume */
-void start_music_track(uint16_t de, uint16_t ix, uint8_t command);
-void stop_music_channel(uint16_t ix);
-uint32_t music_channel_song(uint16_t ix);
+void start_music_track(uint16_t track, uint16_t channel, uint8_t song);
+void stop_music_channel(uint16_t channel);
+uint32_t music_channel_song(uint16_t channel);
 uint16_t music_tick(uint16_t channel);
 void music_pitch_envelope_1(uint16_t channel);
 void music_pitch_envelope_2(uint16_t channel);
@@ -2127,7 +2136,7 @@ void music_note_tick(uint16_t channel);
 uint32_t add_note_length(uint8_t step, uint16_t channel);
 void set_note_gate(uint16_t channel);
 void update_music_volume(uint16_t channel);
-void set_music_volume(uint16_t channel, uint8_t a);
+void set_music_volume(uint16_t channel, uint8_t music_volume);
 uint8_t next_track_byte(uint16_t channel);
 void drum_done(uint16_t channel);
 
@@ -2225,27 +2234,27 @@ void pcm_effect_3f_2c_wait_sample(uint16_t channel);
 void pcm_effect_3f_2d(uint16_t channel);
 void pcm_effect_3f_2d_wait_sample(uint16_t channel);
 void pcm_effect_3f_2e(uint16_t channel);
-void pcm_effect_3f_33_wait_sample(uint16_t channel);
+void pcm_effect_3f_2e_wait_sample(uint16_t channel);
 void pcm_effect_3f_2f(uint16_t channel);
 void pcm_effect_3f_30(uint16_t channel);
-void pcm_effect_3f_34_wait_sample(uint16_t channel);
+void pcm_effect_3f_30_wait_sample(uint16_t channel);
 void pcm_effect_3f_31(uint16_t channel);
-void sound_3527(uint16_t channel);
+void pcm_effect_3f_31_wait_sample(uint16_t channel);
 void pcm_effect_3f_32(uint16_t channel);
-void sound_354B(uint16_t channel);
+void pcm_effect_3f_32_wait_sample(uint16_t channel);
 void pcm_effect_3f_33(uint16_t channel);
-void sound_356F(uint16_t channel);
+void pcm_effect_3f_33_wait_sample(uint16_t channel);
 void pcm_effect_3f_34(uint16_t channel);
-void sound_3593(uint16_t channel);
+void pcm_effect_3f_34_wait_sample(uint16_t channel);
 void pcm_effect_3f_35(uint16_t channel);
-void sound_35B7(uint16_t channel);
+void pcm_effect_3f_35_wait_sample(uint16_t channel);
 void pcm_effect_3f_36(uint16_t channel);
-void sound_35DB(uint16_t channel);
+void pcm_effect_3f_36_wait_sample(uint16_t channel);
 void pcm_effect_3f_37(uint16_t channel);
-void sound_35FF(uint16_t channel);
+void pcm_effect_3f_37_wait_sample(uint16_t channel);
 void pcm_effect_3f_38(uint16_t channel);
 void pcm_effect_3f_38_wait_sample(uint16_t channel);
-void set_volume_stop_at_7f(uint16_t channel, uint8_t a);
+void set_volume_stop_at_7f(uint16_t channel, uint8_t volume);
 void pcm_effect_3f_39(uint16_t channel);
 void pcm_effect_3f_39_wait_sample(uint16_t channel);
 void pcm_effect_3f_3a(uint16_t channel);
@@ -2255,26 +2264,26 @@ void pcm_effect_3f_3b_wait_sample(uint16_t channel);
 void pcm_effect_42(uint16_t channel);
 void pcm_effect_41(uint16_t channel);
 void pcm_effect_40(uint16_t channel);
-void pcm_effect_42_setup(uint16_t hl, uint16_t channel);
+void pcm_effect_42_setup(uint16_t notes, uint16_t channel);
 void pcm_effect_42_next_note(uint16_t channel);
 void pcm_effect_42_rest(uint16_t channel);
 uint32_t pcm_effect_42_update(uint16_t channel);
 void pcm_effect_43(uint16_t channel);
-void pcm_effect_47_wait_sample(uint16_t channel);
+void pcm_effect_43_wait_sample(uint16_t channel);
 void pcm_effect_44(uint16_t channel);
-void pcm_effect_48_wait_sample(uint16_t channel);
+void pcm_effect_44_wait_sample(uint16_t channel);
 void pcm_effect_45(uint16_t channel);
-void pcm_effect_49_wait_sample(uint16_t channel);
+void pcm_effect_45_wait_sample(uint16_t channel);
 void pcm_effect_46(uint16_t channel);
 void pcm_effect_46_retrigger(uint16_t channel);
 void pcm_effect_47(uint16_t channel);
-void pcm_effect_4a_wait_sample(uint16_t channel);
+void pcm_effect_47_wait_sample(uint16_t channel);
 void pcm_effect_48(uint16_t channel);
-void sound_3916(uint16_t channel);
+void pcm_effect_48_wait_sample(uint16_t channel);
 void pcm_effect_49(uint16_t channel);
-void sound_3934(uint16_t channel);
+void pcm_effect_49_wait_sample(uint16_t channel);
 void pcm_effect_4a(uint16_t channel);
-void sound_3952(uint16_t channel);
+void pcm_effect_4a_wait_sample(uint16_t channel);
 void pcm_effect_4b(uint16_t channel);
 void pcm_effect_4b_wait_sample(uint16_t channel);
 void pcm_effect_4c(uint16_t channel);
@@ -2287,30 +2296,30 @@ void pcm_effect_4f(uint16_t channel);
 void pcm_effect_4f_wait_sample(uint16_t channel);
 void pcm_effect_50(uint16_t channel);
 void pcm_effect_50_fade(uint16_t channel);
-void pcm_effect_54_wait_sample(uint16_t channel);
+void pcm_effect_50_wait_sample(uint16_t channel);
 void pcm_effect_51(uint16_t channel);
-void sound_3A58(uint16_t channel);
+void pcm_effect_51_wait_sample(uint16_t channel);
 void pcm_effect_52(uint16_t channel);
 void pcm_effect_52_delay(uint16_t channel);
 void pcm_effect_52_hold(uint16_t channel);
 void pcm_effect_53(uint16_t channel);
-void pcm_effect_55_wait_sample(uint16_t channel);
+void pcm_effect_53_wait_sample(uint16_t channel);
 void pcm_effect_54(uint16_t channel);
 void pcm_effect_54_modulate(uint16_t channel);
-void sound_3AF1(uint16_t channel);
+void pcm_effect_54_wait_sample(uint16_t channel);
 void pcm_effect_55(uint16_t channel);
-void pcm_effect_56_wait_sample(uint16_t channel);
+void pcm_effect_55_wait_sample(uint16_t channel);
 void pcm_effect_56(uint16_t channel);
-void sound_3B3E(uint16_t channel);
-void sound_3B58(uint16_t channel);
-void sound_3B72(uint16_t channel);
+void pcm_effect_56_retrigger(uint16_t channel);
+void pcm_effect_56_retrigger_2(uint16_t channel);
+void pcm_effect_56_wait_sample(uint16_t channel);
 void pcm_effect_57(uint16_t channel);
 void pcm_effect_57_retrigger(uint16_t channel);
 void pcm_effect_57_note(uint16_t channel);
 void pcm_effect_57_wait_sample(uint16_t channel);
 uint32_t pcm_effect_57_update(uint16_t channel);
 void pcm_effect_58(uint16_t channel);
-void sound_3C1A(uint16_t channel);
+void pcm_effect_58_retrigger(uint16_t channel);
 void pcm_effect_59(uint16_t channel);
 void pcm_effect_59_wait_sample(uint16_t channel);
 void pcm_effect_5a(uint16_t channel);

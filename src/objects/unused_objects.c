@@ -84,15 +84,15 @@ void unused_kind_b7_speed_up(uint16_t object)
 
 uint16_t food_thrower_start(uint16_t object)
 {
-	uint16_t u = 0;
+	uint16_t setup = 0;
 	uint8_t state = 0;
 
-	u = unused_obstacle_setup_ADDRESS;
-	vector_object_setup(object, u);
+	setup = unused_obstacle_setup_ADDRESS;
+	vector_object_setup(object, setup);
 	OBJECT(object)->flags = 0x80u;
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;
-	return u;
+	return setup;
 }
 
 uint16_t food_thrower_throw(uint16_t object, uint16_t object_2)

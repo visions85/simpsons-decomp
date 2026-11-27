@@ -1788,49 +1788,49 @@ uint16_t kent_brockman_update(uint16_t object, uint8_t state)
 uint16_t food_scatter_update(uint16_t object, uint8_t state)
 {
 	uint8_t b = 0;
-	uint16_t u = 0;
+	uint16_t states = 0;
 
 	b = (uint8_t)state;
-	u = item_taken_table_ADDRESS;
+	states = item_taken_table_ADDRESS;
 	switch ((int8_t)(uint8_t)((uint32_t)b << 1))
 	{
 	case 0:
 		return food_scatter_start(object);
 	case 2:
 		food_scatter_bounce(object);
-		return u;
+		return states;
 	case 4:
 	case 20:
 	case 98:
 		food_eaten(object);
-		return u;
+		return states;
 	case 6:
 	case 22:
 	case 100:
 		food_eaten_shrink(object);
-		return u;
+		return states;
 	case 8:
 	case 24:
 	case 102:
 		food_eaten_vanish(object);
-		return u;
+		return states;
 	case 10:
 	case 26:
 		food_jump_out_expire(object);
-		return u;
+		return states;
 	case 12:
 	case 28:
 		food_scatter_puff(object);
-		return u;
+		return states;
 	case 14:
 	case 30:
 		food_jump_out_vanish(object);
-		return u;
+		return states;
 	case 16:
 		return food_jump_out_start(object);
 	case 18:
 		food_jump_out_bounce(object);
-		return u;
+		return states;
 	}
 	unreachable();
 }

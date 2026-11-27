@@ -232,7 +232,7 @@ field behaviour_choice 02 behaviour u16 enemy_behaviour
 # player.variables_02, player.lives, player.bit, player.variables_07, player.variables_09, player.initials,
 # player.number, player.variables_0f)
 07E7BD  table  player_records[4]  u16 player
-07E7C5  table  player_variable_records[4]  player
+# (tools/port/japan_symbols.txt's line instead) 07E7C5  table  player_variable_records[4]  player
 
 # ======== the players' gauges (bank 20) ========
 # a player's record for the gauges (040914 "LDX #$7294; ASLA; LDX A,X", by the player): the addresses of its
@@ -4725,11 +4725,11 @@ comment brighten_colour Adds one step to each component of a colour that is not 
 # ======== parameters and locals ========
 # the player's record (player_records) and its coin slot's record (4817 + 8 x player: 07B20C "LDU #$4817", 07B223
 # "LEAU #$08,U") that update_players hands each state's routine (07B212 "LDX A,X", 07B221 "JSR [A,Y]")
-param player_out x player player
-param player_join x player player
-param player_playing x player player
-param player_continue_countdown x player player
-param player_game_over x player player
+# (tools/port/japan_symbols.txt's line instead) param player_out x player player
+# (tools/port/japan_symbols.txt's line instead) param player_join x player player
+# (tools/port/japan_symbols.txt's line instead) param player_playing x player player
+# (tools/port/japan_symbols.txt's line instead) param player_continue_countdown x player player
+# (tools/port/japan_symbols.txt's line instead) param player_game_over x player player
 # a player's input step in the demo (079CE2 "LDU ,Y", 079CEE "LEAU #$02,U"; 079CE4 "LDA ,U" its controls, 079CFA "LDA
 # #$01,U" its frames)
 local demo_play 079CE2,079CEE u input_step demo_input
@@ -36984,6 +36984,114 @@ local apply_settings 07852C t3 slots_mode
 local apply_settings 078501 u coinage_table
 local apply_settings 07852A x settings_again
 local apply_settings 078504,078522 y slot
+
+# ======== the seats' records (07E7C5): a player's record and 12 bytes more ========
+# player_records gives a record by character, four of them; the first two are 27 bytes long and are the seats' too:
+# their first 1B bytes are the character's (struct player: Marge's and Homer's), the rest the seat's own: the address
+# of its newly pressed controls (4A32, 4A35), of the character its cursor is on (4A38, 4A39), of its controls (4A30,
+# 4A33), the bit and the number its cursor starts from (01 00, 08 03), the address of the other seat's cursor and of
+# the character it took (49F4, 49F5). The routines of a seat's state take such a record
+struct seat 27 rom
+field seat 00 pressed u16
+field seat 02 credit_given u16
+field seat 04 lives u16
+field seat 06 bit u8
+field seat 09 score u16
+field seat 0B initial_1 u8
+field seat 0C initial_2 u8
+field seat 0D initial_3 u8
+field seat 0E number u8
+field seat 0F life u16
+field seat 11 controls u16
+field seat 13 object_life u16
+field seat 15 object_kind u16
+field seat 17 state u16
+field seat 19 play_status u16
+field seat 07 countdown u16 player_counters
+field seat 1B seat_pressed u16
+field seat 1D cursor u16
+field seat 1F seat_controls u16
+field seat 21 first_bit u8
+field seat 22 first_character u8
+field seat 23 other_cursor u16
+field seat 25 character u16
+07E7C5  table  player_variable_records[2]  seat
+07E813  table  character_variable_records[2]  player
+param player_out x seat seat
+param player_join x seat seat
+param player_select x seat seat
+param player_playing x seat seat
+param player_continue_countdown x seat seat
+param player_game_over x seat seat
+param player_cursor_bit x seat seat
+
+# ======== more locals: the tables and setups the states' routines load (named by rule: a pointer loaded for
+# vector_object_setup is a setup, one a JMP or JSR [B,U] goes through the states or the steps), and the Japanese
+# program's small routines ========
+local stage_8_end_late_run_steps 0252F5 u steps
+local poster_pair_start 02B10A u setup
+local cemetery_obstacle_start 02C0DE u setup
+local carried_obstacle_open_steps 02C614 u steps
+local bomb_start 02CB50 u setup
+local bomb_steps 02CB69 u steps
+local food_scatter_update 02E24F u states
+local food_thrower_start 02E1BD u setup
+local bluebird_start 02F62B u setup
+local strongbox_update 0316F5 u states
+local strongbox_shake_steps 031830 u steps
+local dropped_pickup_update 0354B7 u states
+local item_box_update 03553B u states
+local item_stack_update 0355B5 u states
+local food_package_update 03560A u states
+local dreamland_boss_setup 0340A8 u setup
+local dreamland_boss_entrance 0340ED u steps
+local dreamland_boss_chase 03426B u steps
+local dreamland_boss_charge 034311 u steps
+local dreamland_boss_change_to_second_form 0343F2 u steps
+local dreamland_boss_first_form_hit 03447F u steps
+local dreamland_boss_leap 034627 u steps
+local dreamland_boss_second_form_hit 034703 u steps
+local dreamland_boss_change_to_third_form 034786 u steps
+local dreamland_boss_spit 034915 u steps
+local dreamland_boss_third_form_hit 034979 u steps
+local dreamland_boss_change_to_last_form 034A56 u steps
+local dreamland_boss_wobble 034AE4 u steps
+local dreamland_boss_creep 034BE2 u steps
+local dreamland_boss_lash 034C30 u steps
+local dreamland_boss_defeat 034C6D u steps
+local item_box_hit_steps 035572 u steps
+local item_stack_start 0355C1 u setup
+local item_stack_break 0355D5 u steps
+local food_package_hit_steps 035616 u steps
+local food_package_start 035629 u setup
+local attract_profile_move 04079E b state_index
+local enemy_knocked_far_forward 07DACF u steps
+local enemy_knocked_far_back 07DB6F u steps
+local food_package_open 03564D u animations
+local food_package_open 035662,035663 d floor_cell
+local food_package_open 035663 a floor_height
+local bomb_throw 02CBF9,02CBFA d floor_cell
+local bomb_throw 02CBFA a floor_height
+local bomb_throw 02CC02 t3 z_low
+local bomb_bounce 02CB87 d floor_ahead
+local bomb_bounce 02CB87 a floor_height
+local bomb_bounce 02CB8F t3 z_low
+local food_scatter_bounce 02E2FB d floor_ahead
+local food_scatter_bounce 02E2FB a floor_height
+local food_scatter_bounce 02E2C9 t7 slowed_z_speed
+param print_big_digit x place
+param print_big_digit d digit_and_colour
+local refill_players_life 026E5B,026E74 x life_place
+local refill_players_life 026E7A t2 characters_left_before
+param bonus_place_times d character_and_factor
+local bonus_place_times 0212D9 d character_and_factor
+local bonus_place_times 0212D7 a place
+param bonus_1_show_part y part object
+param bonus_1_show_part d part_number
+local player_eat_food_on_button 039402 a partner_pressed
+local player_eat_food_on_button 03940B a partner_pressed
+local player_eat_food_on_button 03940B t3 partner_controls
+local player_eat_food_on_button 039408 x partner_object object.player
 
 # ======== lengths of tables of code, worked out by tools/port_world.py ========
 023602  data  code_table_023602  record=2 count=8 code=0    # (World 023683: 8 entries, none before it)

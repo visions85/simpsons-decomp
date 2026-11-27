@@ -583,12 +583,12 @@ void enemy_knocked_far_forward_start(uint16_t object)
 
 /* An enemy's state 0D, the fifth hit reaction's (hits of kind 15) one way: its steps by B, then the hit
    box. */
-void enemy_knocked_far_forward(uint16_t object, uint8_t d, uint16_t *p_u, uint32_t *p_left_caller)
+void enemy_knocked_far_forward(uint16_t object, uint8_t d, uint16_t *p_steps, uint32_t *p_left_caller)
 {
-	uint16_t u = 0;
+	uint16_t steps = 0;
 	uint32_t left_caller = 0;
 
-	u = enemy_knocked_far_forward_table_ADDRESS;
+	steps = enemy_knocked_far_forward_table_ADDRESS;
 	left_caller = 0u;
 	switch ((int8_t)(uint8_t)((uint32_t)d << 1))
 	{
@@ -626,7 +626,7 @@ void enemy_knocked_far_forward(uint16_t object, uint8_t d, uint16_t *p_u, uint32
 		enemy_die_start(object);
 		break;
 	case 22:
-		enemy_die_blink(object, &u, &left_caller);
+		enemy_die_blink(object, &steps, &left_caller);
 		break;
 	case 24:
 		enemy_drop_fall(object);
@@ -654,7 +654,7 @@ void enemy_knocked_far_forward(uint16_t object, uint8_t d, uint16_t *p_u, uint32
 		break;
 	case 42:
 	case 48:
-		enemy_defeated_shrink(object, &u, &left_caller);
+		enemy_defeated_shrink(object, &steps, &left_caller);
 		break;
 	case 44:
 		enemy_defeated_backward_start(object);
@@ -663,7 +663,7 @@ void enemy_knocked_far_forward(uint16_t object, uint8_t d, uint16_t *p_u, uint32
 		enemy_pit_start(object);
 		break;
 	case 52:
-		enemy_pit_fall(object, &u, &left_caller);
+		enemy_pit_fall(object, &steps, &left_caller);
 		break;
 	case -16:
 		enemy_flinch_from_behind_start(object);
@@ -682,7 +682,7 @@ void enemy_knocked_far_forward(uint16_t object, uint8_t d, uint16_t *p_u, uint32
 		left_caller = 0u;
 	else
 		vector_stop_at_screen_edges(object);
-	*p_u = u;
+	*p_steps = steps;
 	*p_left_caller = left_caller;
 }
 
@@ -901,12 +901,12 @@ void enemy_knocked_far_back_start(uint16_t object)
 }
 
 /* An enemy's state 0E, the fifth hit reaction's the other way: its steps by B, then the hit box. */
-void enemy_knocked_far_back(uint16_t object, uint8_t d, uint16_t *p_u, uint32_t *p_left_caller)
+void enemy_knocked_far_back(uint16_t object, uint8_t d, uint16_t *p_steps, uint32_t *p_left_caller)
 {
-	uint16_t u = 0;
+	uint16_t steps = 0;
 	uint32_t left_caller = 0;
 
-	u = enemy_knocked_far_back_table_ADDRESS;
+	steps = enemy_knocked_far_back_table_ADDRESS;
 	left_caller = 0u;
 	switch ((int8_t)(uint8_t)((uint32_t)d << 1))
 	{
@@ -934,7 +934,7 @@ void enemy_knocked_far_back(uint16_t object, uint8_t d, uint16_t *p_u, uint32_t 
 		enemy_die_start(object);
 		break;
 	case 12:
-		enemy_die_blink(object, &u, &left_caller);
+		enemy_die_blink(object, &steps, &left_caller);
 		break;
 	case 14:
 		enemy_drop_fall(object);
@@ -962,7 +962,7 @@ void enemy_knocked_far_back(uint16_t object, uint8_t d, uint16_t *p_u, uint32_t 
 		break;
 	case 32:
 	case 38:
-		enemy_defeated_shrink(object, &u, &left_caller);
+		enemy_defeated_shrink(object, &steps, &left_caller);
 		break;
 	case 34:
 		enemy_defeated_backward_start(object);
@@ -971,7 +971,7 @@ void enemy_knocked_far_back(uint16_t object, uint8_t d, uint16_t *p_u, uint32_t 
 		enemy_pit_start(object);
 		break;
 	case 42:
-		enemy_pit_fall(object, &u, &left_caller);
+		enemy_pit_fall(object, &steps, &left_caller);
 		break;
 	case -26:
 		enemy_flinch_from_behind_start(object);
@@ -1000,7 +1000,7 @@ void enemy_knocked_far_back(uint16_t object, uint8_t d, uint16_t *p_u, uint32_t 
 		left_caller = 0u;
 	else
 		vector_stop_at_screen_edges(object);
-	*p_u = u;
+	*p_steps = steps;
 	*p_left_caller = left_caller;
 }
 

@@ -18,7 +18,7 @@ void player_take_touches(uint16_t kind, uint16_t player)
 {
 	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint8_t box_width = 0, hit_kind = 0, move = 0;
-	uint16_t balloon_value = 0, effect_state = 0, facing = 0, other = 0, partner = 0, player_vars = 0, team_member = 0, team_move = 0, team_sound = 0, x = 0;
+	uint16_t balloon_value = 0, effect_state = 0, facing = 0, other = 0, partner = 0, partner_object = 0, player_vars = 0, team_member = 0, team_move = 0, team_sound = 0;
 	uint16_t saved_team_member = 0;
 	uint8_t blink_frames = 0, blink_frames_2 = 0, hit = 0, blink_frames_3 = 0, teamed = 0, teamed_2 = 0, hit_2 = 0, kind_2 = 0, team_move_number = 0, kind_3 = 0, kind_4 = 0, team_move_number_2 = 0, attributes = 0;
 	uint16_t running_values = 0, hit_by = 0, team_move_record = 0, sound = 0, first_object_address = 0, first_object_offset = 0, first_direction_address = 0, second_object_offset = 0, second_direction_address = 0, second_x = 0, first_x = 0, partner_2 = 0, hit_offset = 0;
@@ -157,7 +157,7 @@ void player_take_touches(uint16_t kind, uint16_t player)
 		return;
 	}
 	hit_offset = (int8_t)((uint32_t)hit_kind << 1);
-	x = player_take_touches_table_ADDRESS;
+	partner_object = player_take_touches_table_ADDRESS;
 	switch ((int16_t)hit_offset)
 	{
 	case 0:
@@ -219,7 +219,7 @@ void player_take_touches(uint16_t kind, uint16_t player)
 	case -12:
 	case -10:
 	case -8:
-		player_eat_food_on_button(x, player);
+		player_eat_food_on_button(partner_object, player);
 		return;
 	}
 }
@@ -384,33 +384,33 @@ void player_pick_up_weapon(uint16_t player)
 }
 
 /* Eats when the attack button is pressed (its partner's, in a team): then player_eat_food. */
-void player_eat_food_on_button(uint16_t x, uint16_t object)
+void player_eat_food_on_button(uint16_t partner_object, uint16_t object)
 {
-	uint8_t a = 0;
-	uint8_t teamed = 0, t1 = 0, controls_pressed = 0;
+	uint8_t partner_pressed = 0;
+	uint8_t teamed = 0, partner_controls = 0, controls_pressed = 0;
 	uint16_t partner = 0;
 
-	a = 0u;
+	partner_pressed = 0u;
 	teamed = OBJECT(object)->player.teamed;
 	if ((int8_t)teamed < 0)
 	{
 		partner = OBJECT(object)->player.partner;
-		x = partner;
-		t1 = mem_read8(x + 0x2Fu);
-		a = t1;
+		partner_object = partner;
+		partner_controls = OBJECT(partner_object)->player.controls_pressed;
+		partner_pressed = partner_controls;
 	}
 	controls_pressed = OBJECT(object)->player.controls_pressed;
-	if (((a | controls_pressed) & 0x10u) == 0u)
+	if (((partner_pressed | controls_pressed) & 0x10u) == 0u)
 	{
 		player_check_motion(object);
 		return;
 	}
-	player_eat_food(x, object);
+	player_eat_food(partner_object, object);
 }
 
 /* Food (strength F9-FC): its life goes up by pickup_vitality (at most 78, three bars of the gauge), to
    the partner with less life when teamed, with its voice and a balloon; it picks it up (state 1D). */
-void player_eat_food(uint16_t x, uint16_t player)
+void player_eat_food(uint16_t partner_object, uint16_t player)
 {
 	uint32_t same_vitality = 0, less_vitality = 0;
 	uint8_t a = 0, b = 0;
@@ -434,16 +434,16 @@ void player_eat_food(uint16_t x, uint16_t player)
 	teamed = OBJECT(player)->player.teamed;
 	if ((int8_t)teamed < 0)
 	{
-		mem_write16(x + 0xFu, 0u);
-		mem_write16(x + 0x14u, 0u);
-		mem_write16(x + 0x19u, 0u);
+		mem_write16(partner_object + 0xFu, 0u);
+		mem_write16(partner_object + 0x14u, 0u);
+		mem_write16(partner_object + 0x19u, 0u);
 		vitality = OBJECT(player)->vitality;
 		a = vitality;
-		t1 = mem_read8(x + 0x1Bu);
+		t1 = mem_read8(partner_object + 0x1Bu);
 		same_vitality = (uint8_t)(a - t1) == 0u;
 		less_vitality = a < t1;
 		if (t1 <= a && ((less_vitality | same_vitality) == 0u || (int8_t)random_number < 0))
-			player = x;
+			player = partner_object;
 	}
 	command = 0x3F0Cu;
 	player_play_voice(player, command);

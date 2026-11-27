@@ -200,6 +200,21 @@ The Japanese program is a later build of the same source, tidied:
 - `ram_rom_check`: tests 1800 to 1BFF and 3800 to 3FFF (World: 1840 on, E0 words each, then 3C00).
 - `test_colour_row`, `unused_eeprom_send_ones` (a call of `eeprom_delay` more).
 
+## The sound program (Z80)
+
+The two drivers lined up instruction by instruction (`tools/port_sound.py`): 6,865 of the World driver's 6,949
+instructions are the Japanese one's in the same order, moved by 8A, 96 or 9A bytes; 17 places differ, and its work
+RAM is the same.
+
+- The FM effects are 60 (World: 56). Commands 39 to 3C are the Japanese driver's own (`fm_effect_39` to
+  `fm_effect_3c`: a warble that rises four times, each quieter; the same after a wait; and two runs of four rising
+  notes that fade, which the game plays at a stage's end). The World driver's group of four effects on the noise
+  that no command reaches (`unused_effect_3c` to `unused_effect_3f`) is gone; `start_sound`'s limits moved with
+  them (3C to 3E, 39 to 3D, 40 to 3F).
+- The check of the sample ROMs' sums (93AB, A5A5) clears its bit when a sum is right; the World one only sets it
+  when it is wrong.
+- Its data (the songs, the patches, the samples' tables) were not compared, beyond the tables the code names.
+
 ## Values the match does not see
 
 16-bit values of 6000 and up in matched instructions, compared one by one over the whole program:

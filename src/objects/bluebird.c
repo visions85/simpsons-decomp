@@ -15,12 +15,12 @@
 uint16_t bluebird_start(uint16_t object)
 {
 	uint8_t parameter_low = 0, spawn_parameter = 0;
-	uint16_t bluebird_entry = 0, u = 0;
+	uint16_t bluebird_entry = 0, setup = 0;
 	uint8_t attributes = 0, parameter = 0, parameter_2 = 0, frames = 0, state = 0, masked_parameter = 0;
 	uint16_t z_speed = 0, x_speed = 0, entry_x = 0;
 
-	u = bluebird_setup_ADDRESS;
-	vector_object_setup(object, u);
+	setup = bluebird_setup_ADDRESS;
+	vector_object_setup(object, setup);
 	OBJECT(object)->shadow_player = 2u;
 	attributes = OBJECT(object)->attributes;
 	OBJECT(object)->attributes = (attributes & 0xCFu) | 0x10u;
@@ -51,13 +51,13 @@ uint16_t bluebird_start(uint16_t object)
 	{
 		OBJECT(object)->animation = 0x83u;
 		OBJECT(object)->state = 3u;
-		return u;
+		return setup;
 	}
 	OBJECT(object)->parameter = parameter_low - 1u;
 	OBJECT(object)->flags = 4u;
 	OBJECT(object)->animation = 0x82u;
 	OBJECT(object)->state = 8u;
-	return u;
+	return setup;
 }
 
 /* Moves in for its frames, then stops moving across. */
