@@ -18,162 +18,162 @@ void strongbox_remove(uint16_t object)
 
 /* Sets it up (40 in its fields 28, 3D and 5B) and, once left of 0160 on screen, raises the floor under
    it by 4. */
-uint16_t strongbox_start(uint16_t object, uint16_t u)
+uint16_t strongbox_start(uint16_t object, uint16_t setup)
 {
-	uint8_t d = 0;
-	uint16_t d_2 = 0;
+	uint8_t x_low = 0;
+	uint16_t raise_steps = 0;
 	uint32_t left_caller = 0;
 	uint8_t action = 0, state = 0;
-	uint16_t t1 = 0, t2 = 0, t3 = 0;
+	uint16_t y_before = 0, lowered_y = 0, x_now = 0;
 
 	action = OBJECT(object)->action;
 	if (action == 0u)
 	{
-		u = strongbox_start_table_ADDRESS;
-		vector_object_setup(object, u);
+		setup = strongbox_start_table_ADDRESS;
+		vector_object_setup(object, setup);
 		OBJECT(object)->shadow_player = 0x40u;
 		OBJECT(object)->action = 0x40u;
 		OBJECT(object)->carried = 0x40u;
-		t1 = OBJECT(object)->y;
-		t2 = t1 - 2u;
-		OBJECT(object)->y = t2;
+		y_before = OBJECT(object)->y;
+		lowered_y = y_before - 2u;
+		OBJECT(object)->y = lowered_y;
 	}
-	t3 = OBJECT(object)->x;
-	d = (uint8_t)t3;
-	if ((uint16_t)(((uint32_t)(t3 >> 8) << 8) | (d & 0xFFu)) >= 0x160u)
-		return u;
-	d_2 = (d & 0xFFu) | 0x400u;
-	strongbox_raise_floor(object, d_2, &u, &left_caller);
+	x_now = OBJECT(object)->x;
+	x_low = (uint8_t)x_now;
+	if ((uint16_t)(((uint32_t)(x_now >> 8) << 8) | (x_low & 0xFFu)) >= 0x160u)
+		return setup;
+	raise_steps = (x_low & 0xFFu) | 0x400u;
+	strongbox_raise_floor(object, raise_steps, &setup, &left_caller);
 	if (left_caller != 0u)
-		return u;
+		return setup;
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;
-	return u;
+	return setup;
 }
 
-void strongbox_raise_floor(uint16_t object, uint16_t d, uint16_t *p_u, uint32_t *p_left_caller)
+void strongbox_raise_floor(uint16_t object, uint16_t raise_steps, uint16_t *p_floor_place, uint32_t *p_left_caller)
 {
-	uint8_t a = 0, b = 0, per_kind = 0;
-	uint16_t d_2 = 0, u = 0;
+	uint8_t column = 0, control = 0, old_cell = 0, per_kind = 0, raised_cell = 0;
+	uint16_t floor_cell = 0, floor_place = 0;
 	uint32_t left_caller = 0;
-	uint8_t stack = 0, stack_2 = 0;
-	uint8_t per_kind_34 = 0, hit_from_behind = 0, t1 = 0, hit_from_behind_2 = 0, t2 = 0, hit_from_behind_3 = 0, t3 = 0, t4 = 0, blocked = 0;
+	uint8_t cell_or_column = 0, floor_row_high = 0;
+	uint8_t per_kind_34 = 0, hit_from_behind = 0, cell_below = 0, hit_from_behind_2 = 0, columns_to_check = 0, hit_from_behind_3 = 0, raise_height = 0, columns_to_raise = 0, blocked = 0;
 	uint16_t target = 0, target_2 = 0;
 
-	io_write8(floor_raise_height, d >> 8);
-	floor_cell_under(object, &u, &d_2);
-	a = (uint8_t)(d_2 >> 8);
-	stack = a;
-	a = board_control | 2u;
-	board_control = a;
-	io_write8(board_control_register, a);
-	OBJECT(object)->hit_from_behind = stack;
-	stack_2 = u >> 8;
-	stack = (uint8_t)u;
-	per_kind = stack;
+	io_write8(floor_raise_height, raise_steps >> 8);
+	floor_cell_under(object, &floor_place, &floor_cell);
+	old_cell = (uint8_t)(floor_cell >> 8);
+	cell_or_column = old_cell;
+	control = board_control | 2u;
+	board_control = control;
+	io_write8(board_control_register, control);
+	OBJECT(object)->hit_from_behind = cell_or_column;
+	floor_row_high = floor_place >> 8;
+	cell_or_column = (uint8_t)floor_place;
+	per_kind = cell_or_column;
 	OBJECT(object)->per_kind_34 = per_kind;
-	OBJECT(object)->target = ((uint32_t)stack_2 << 8) | (per_kind & 0xC0u);
+	OBJECT(object)->target = ((uint32_t)floor_row_high << 8) | (per_kind & 0xC0u);
 	unk_48F4 = 5u;
 	per_kind_34 = OBJECT(object)->per_kind_34;
-	b = per_kind_34 - 2u;
-	unk_48F5 = b;
+	column = per_kind_34 - 2u;
+	unk_48F5 = column;
 	for (;;)
 	{
 		target = OBJECT(object)->target;
-		b &= 0x3Fu;
-		u = target + b;
+		column &= 0x3Fu;
+		floor_place = target + column;
 		hit_from_behind = OBJECT(object)->hit_from_behind;
-		if (mem_read8(u) != hit_from_behind)
+		if (mem_read8(floor_place) != hit_from_behind)
 		{
 			OBJECT(object)->state = 0xFEu;
-			a = board_control & ~3u;
-			board_control = a;
-			io_write8(board_control_register, a);
+			control = board_control & ~3u;
+			board_control = control;
+			io_write8(board_control_register, control);
 			left_caller = 1u;
 			break;
 		}
-		t1 = mem_read8(u + 0x40u);
+		cell_below = mem_read8(floor_place + 0x40u);
 		hit_from_behind_2 = OBJECT(object)->hit_from_behind;
-		if (t1 != hit_from_behind_2)
+		if (cell_below != hit_from_behind_2)
 		{
 			OBJECT(object)->state = 0xFEu;
-			a = board_control & ~3u;
-			board_control = a;
-			io_write8(board_control_register, a);
+			control = board_control & ~3u;
+			board_control = control;
+			io_write8(board_control_register, control);
 			left_caller = 1u;
 			break;
 		}
-		b++;
-		t2 = unk_48F4;
-		unk_48F4 = t2 - 1u;
-		if (t2 != 1u)
+		column++;
+		columns_to_check = unk_48F4;
+		unk_48F4 = columns_to_check - 1u;
+		if (columns_to_check != 1u)
 			continue;
 		unk_48F4 = 5u;
-		b = unk_48F5;
+		column = unk_48F5;
 		hit_from_behind_3 = OBJECT(object)->hit_from_behind;
-		t3 = io_read8(floor_raise_height);
-		a = (hit_from_behind_3 & 0xFu) + t3;
-		if (a >= 0x10u)
+		raise_height = io_read8(floor_raise_height);
+		raised_cell = (hit_from_behind_3 & 0xFu) + raise_height;
+		if (raised_cell >= 0x10u)
 		{
 			OBJECT(object)->state = 0xFEu;
-			a = board_control & ~3u;
-			board_control = a;
-			io_write8(board_control_register, a);
+			control = board_control & ~3u;
+			board_control = control;
+			io_write8(board_control_register, control);
 			left_caller = 1u;
 			break;
 		}
 		do
 		{
 			target_2 = OBJECT(object)->target;
-			b &= 0x3Fu;
-			u = target_2 + b;
-			mem_write8(u, a);
-			b++;
-			t4 = unk_48F4;
-			unk_48F4 = t4 - 1u;
-		} while (t4 != 1u);
-		a = board_control & ~3u;
-		board_control = a;
-		io_write8(board_control_register, a);
+			column &= 0x3Fu;
+			floor_place = target_2 + column;
+			mem_write8(floor_place, raised_cell);
+			column++;
+			columns_to_raise = unk_48F4;
+			unk_48F4 = columns_to_raise - 1u;
+		} while (columns_to_raise != 1u);
+		control = board_control & ~3u;
+		board_control = control;
+		io_write8(board_control_register, control);
 		blocked = OBJECT(object)->blocked;
 		OBJECT(object)->blocked = blocked + 1u;
 		left_caller = 0u;
 		break;
 	}
-	*p_u = u;
+	*p_floor_place = floor_place;
 	*p_left_caller = left_caller;
 }
 
 uint16_t strongbox_restore_floor(uint16_t object)
 {
-	uint8_t a = 0, b = 0;
-	uint16_t u = 0;
-	uint8_t per_kind = 0, hit_from_behind = 0, t1 = 0;
+	uint8_t column = 0, control = 0, old_cell = 0;
+	uint16_t floor_place = 0;
+	uint8_t per_kind = 0, hit_from_behind = 0, columns_to_restore = 0;
 	uint16_t target = 0;
 
-	a = board_control | 2u;
-	board_control = a;
-	io_write8(board_control_register, a);
+	control = board_control | 2u;
+	board_control = control;
+	io_write8(board_control_register, control);
 	per_kind = OBJECT(object)->per_kind_34;
-	b = per_kind - 2u;
+	column = per_kind - 2u;
 	unk_48F4 = 5u;
 	hit_from_behind = OBJECT(object)->hit_from_behind;
-	a = hit_from_behind;
+	old_cell = hit_from_behind;
 	do
 	{
 		target = OBJECT(object)->target;
-		b &= 0x3Fu;
-		u = target + b;
-		mem_write8(u, a);
-		b++;
-		t1 = unk_48F4;
-		unk_48F4 = t1 - 1u;
-	} while (t1 != 1u);
+		column &= 0x3Fu;
+		floor_place = target + column;
+		mem_write8(floor_place, old_cell);
+		column++;
+		columns_to_restore = unk_48F4;
+		unk_48F4 = columns_to_restore - 1u;
+	} while (columns_to_restore != 1u);
 	OBJECT(object)->blocked = 0u;
-	a = board_control & ~3u;
-	board_control = a;
-	io_write8(board_control_register, a);
-	return u;
+	control = board_control & ~3u;
+	board_control = control;
+	io_write8(board_control_register, control);
+	return floor_place;
 }
 
 /* With field 3D used up, animation B7 and it flies off; else back to shaking, the floor under it given

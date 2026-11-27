@@ -266,7 +266,7 @@ uint32_t bonus_results_count_points(void)
 {
 	uint32_t zero = 0, negative = 0, overflow = 0, results_done = 0;
 	uint8_t a = 0, b = 0, players_done = 0, points_shown = 0;
-	uint16_t box = 0, box_x = 0, command = 0, d = 0, number = 0, object = 0, x = 0, y = 0;
+	uint16_t box = 0, box_x = 0, command = 0, d = 0, number = 0, object = 0, points = 0, x = 0, y = 0;
 	uint8_t stack = 0, stack_2 = 0;
 	uint8_t results_frames_left = 0, points_shown_2 = 0, target_dy = 0, target_dy_2 = 0, look = 0, per_kind = 0, t1 = 0;
 	uint16_t t2 = 0;
@@ -314,8 +314,8 @@ uint32_t bonus_results_count_points(void)
 			look = OBJECT(box)->bonus_results.look;
 			if (look == 3u)
 			{
-				d = 1u;
-				bonus_add_score(box, d);
+				points = 1u;
+				bonus_add_score(box, points);
 			}
 		}
 		box += 0xC0u;
@@ -603,61 +603,61 @@ void bonus_show_portrait(uint16_t kind, uint16_t object, uint16_t d)
    character at each place. */
 void bonus_arrange_players(void)
 {
-	uint8_t a = 0, b = 0;
-	uint16_t x = 0;
-	uint8_t stack = 0;
-	uint8_t t1 = 0, t2 = 0, t3 = 0;
+	uint8_t character = 0, first_character = 0, free_character = 0, place = 0, second_character = 0;
+	uint16_t places = 0;
+	uint8_t second_seat_plays = 0;
+	uint8_t seats = 0, character_before = 0, left_before = 0;
 
-	x = 0x1847u;
+	places = 0x1847u;
 	io_write16(0x1847u, 0xFFFFu);
 	io_write16(0x1849u, 0xFFFFu);
-	t1 = seats_playing;
-	stack = t1 >> 1;
-	if (t1 & 1u)
+	seats = seats_playing;
+	second_seat_plays = seats >> 1;
+	if (seats & 1u)
 	{
-		a = seat_characters(0);
-		io_write8(x + (int8_t)a, 1u);
-		mem_write8(x + 5u, a);
+		first_character = seat_characters(0);
+		io_write8(places + (int8_t)first_character, 1u);
+		mem_write8(places + 5u, first_character);
 	}
-	if (stack & 1u)
+	if (second_seat_plays & 1u)
 	{
-		a = seat_characters(1);
-		io_write8(x + (int8_t)a, 2u);
-		mem_write8(x + 6u, a);
+		second_character = seat_characters(1);
+		io_write8(places + (int8_t)second_character, 2u);
+		mem_write8(places + 6u, second_character);
 	}
-	b = 0u;
+	place = 0u;
 	do
 	{
-		a = 3u;
-		while (b != io_read8(x + (int8_t)a))
+		character = 3u;
+		while (place != io_read8(places + (int8_t)character))
 		{
-			t2 = a - 1u;
-			a = t2;
-			if ((int8_t)t2 >= 0)
+			character_before = character - 1u;
+			character = character_before;
+			if ((int8_t)character_before >= 0)
 				continue;
-			stack = 3u;
-			a = 0u;
+			second_seat_plays = 3u;
+			free_character = 0u;
 			for (;;)
 			{
-				if ((int8_t)io_read8(x + (int8_t)a) >= 0)
+				if ((int8_t)io_read8(places + (int8_t)free_character) >= 0)
 				{
-					a++;
-					t3 = stack - 1u;
-					stack = t3;
-					if ((int8_t)t3 < 0)
+					free_character++;
+					left_before = second_seat_plays - 1u;
+					second_seat_plays = left_before;
+					if ((int8_t)left_before < 0)
 						break;
 					continue;
 				}
-				io_write8(x + (int8_t)a, b);
+				io_write8(places + (int8_t)free_character, place);
 				break;
 			}
-			b += 4u;
-			io_write8(x + (int8_t)b, a);
-			b -= 4u;
+			place += 4u;
+			io_write8(places + (int8_t)place, free_character);
+			place -= 4u;
 			break;
 		}
-		b++;
-	} while (b != 4u);
+		place++;
+	} while (place != 4u);
 }
 
 /* The place of character A times 48: how far along the row it stands. */
@@ -868,44 +868,44 @@ void bonus_results_draw_box(uint16_t box_x, uint16_t y, uint16_t box)
 
 /* Adds the BCD points in D to the score of the seat whose character the bonus object is
    (character_seats; in step 3 by the object's own number). */
-void bonus_add_score(uint16_t object, uint16_t d)
+void bonus_add_score(uint16_t object, uint16_t points)
 {
 	uint32_t carry = 0, half_carry = 0;
-	uint8_t a = 0, b = 0;
-	uint16_t x = 0;
-	uint8_t stack = 0, stack_4 = 0, stack_5 = 0, stack_6 = 0;
-	uint8_t t5 = 0, t6 = 0, t8 = 0;
-	uint16_t t1 = 0, t2 = 0, t3 = 0, t4 = 0, t7 = 0;
+	uint8_t a = 0, character = 0, score_high = 0;
+	uint16_t score_place = 0;
+	uint8_t points_low = 0, points_high = 0, box_low = 0, box_high = 0;
+	uint8_t low_sum = 0, low_digits = 0, high_sum = 0;
+	uint16_t box_offset = 0, seat_offset = 0, score_before = 0, t1 = 0, t2 = 0;
 
-	stack = (uint8_t)d;
-	stack_4 = d >> 8;
+	points_low = (uint8_t)points;
+	points_high = points >> 8;
 	if (game_step != 3u)
-		a = OBJECT(object - 0x540u)->kind - 0xAu;
+		character = OBJECT(object - 0x540u)->kind - 0xAu;
 	else
 	{
-		stack_6 = object >> 8;
-		stack_5 = (uint8_t)object;
-		t1 = (((uint32_t)stack_6 << 8) | stack_5) - OBJECT_ADDRESS(14);
-		a = bonus_add_score_table[(int8_t)((uint8_t)(t1 >> 6))];
+		box_high = object >> 8;
+		box_low = (uint8_t)object;
+		box_offset = (((uint32_t)box_high << 8) | box_low) - OBJECT_ADDRESS(14);
+		character = bonus_add_score_table[(int8_t)((uint8_t)(box_offset >> 6))];
 	}
-	t2 = mem_read8(character_seats_ADDRESS + (int8_t)a) * 8u;
-	x = marge_score_ADDRESS + t2;
-	t3 = mem_read16(x);
-	a = (uint8_t)(t3 >> 8);
-	t4 = ((uint32_t)a << 8) | (uint8_t)t3;
-	b = a;
-	a = (uint8_t)t4;
-	t5 = a + stack;
-	half_carry = ((a ^ stack ^ t5) >> 4) & 1u;
-	carry = (uint8_t)(a + stack) < a;
-	a = t5;
-	t6 = konami_daa(a, half_carry, carry);
+	seat_offset = mem_read8(character_seats_ADDRESS + (int8_t)character) * 8u;
+	score_place = marge_score_ADDRESS + seat_offset;
+	score_before = mem_read16(score_place);
+	a = (uint8_t)(score_before >> 8);
+	t1 = ((uint32_t)a << 8) | (uint8_t)score_before;
+	score_high = a;
+	a = (uint8_t)t1;
+	low_sum = a + points_low;
+	half_carry = ((a ^ points_low ^ low_sum) >> 4) & 1u;
+	carry = (uint8_t)(a + points_low) < a;
+	a = low_sum;
+	low_digits = konami_daa(a, half_carry, carry);
 	carry = konami_daa_carry(a, half_carry, carry);
-	a = t6;
-	t7 = a | 0x1000u;
-	a = b;
-	t8 = a + stack_4 + carry;
-	half_carry = ((a ^ stack_4 ^ t8) >> 4) & 1u;
-	carry = konami_carry_add8(a, stack_4, carry);
-	mem_write16(x, (konami_daa(t8, half_carry, carry) << 8) | (uint8_t)t7);
+	a = low_digits;
+	t2 = a | 0x1000u;
+	a = score_high;
+	high_sum = a + points_high + carry;
+	half_carry = ((a ^ points_high ^ high_sum) >> 4) & 1u;
+	carry = konami_carry_add8(a, points_high, carry);
+	mem_write16(score_place, (konami_daa(high_sum, half_carry, carry) << 8) | (uint8_t)t2);
 }

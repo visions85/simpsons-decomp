@@ -2308,6 +2308,9 @@ extern const void *profile_texts_data;
 #define gauge_player_records_ADDRESS 0x7294u    /* 041294: bank 20 */
 extern const void *gauge_player_records_data;
 #define gauge_player_records ((const uint16_t *)gauge_player_records_data)
+#define gauge_character_records_ADDRESS 0x72CAu    /* 0412CA: bank 20 */
+extern const void *gauge_character_records_data;
+#define gauge_character_records ((const uint16_t *)gauge_character_records_data)
 #define gauge_pictures_ADDRESS 0x7318u    /* 041318: bank 20 */
 extern const void *gauge_pictures_data;
 #define gauge_pictures ((const uint16_t *)gauge_pictures_data)
@@ -4353,7 +4356,7 @@ extern const void *reset_vector_data;
 #define profile_texts_6_ADDRESS 0x7209u    /* 041209 */
 #define profile_texts_7_ADDRESS 0x724Cu    /* 04124C */
 #define profile_texts_8_ADDRESS 0x726Bu    /* 04126B */
-#define gauge_player_records_fill_ADDRESS 0x72F8u    /* 0412F8 */
+#define gauge_characters_fill_ADDRESS 0x72F2u    /* 0412F2 */
 #define gauge_player_columns_rest_ADDRESS 0x7316u    /* 041316 */
 #define gauge_pictures_rest_ADDRESS 0x732Eu    /* 04132E */
 #define gauge_pictures_rest_2_ADDRESS 0x7340u    /* 041340 */
@@ -12880,24 +12883,6 @@ struct behaviour_choice
 	uint8_t state;
 };
 
-struct gauge_player
-{
-	uint16_t status;
-	uint16_t score_tiles;
-	uint16_t score;
-	uint8_t unused_11;
-	uint8_t unused_10;
-	uint16_t gauge_tiles;
-	uint16_t health;
-	uint16_t continue_tiles;
-	uint16_t lives_tiles;
-	uint16_t lives;
-	uint16_t unused_04;
-	uint16_t counters;
-	uint8_t number;
-	uint8_t bit;
-};
-
 struct test_player
 {
 	uint8_t button;
@@ -15304,8 +15289,7 @@ struct coin_slot
 
 struct player_counters
 {
-	uint8_t unk_06;
-	uint8_t pad_01[0x2];
+	uint8_t pad_00[0x3];
 	uint8_t gauge_delay;
 	uint8_t gauge_step;
 	uint8_t frames;
@@ -15368,6 +15352,33 @@ struct demo
 	uint8_t players;
 };
 
+struct gauge_player
+{
+	uint16_t score;
+	uint16_t count_tiles;
+	uint16_t colours;
+	uint16_t other_character;
+	uint16_t character;
+	uint16_t status;
+	uint16_t score_tiles;
+	uint8_t unused_0a;
+	uint8_t unused_09;
+	uint16_t gauge_tiles;
+	uint16_t continue_tiles;
+	uint16_t lives_tiles;
+	uint16_t counters;
+	uint8_t number;
+};
+
+struct gauge_character
+{
+	uint8_t bit;
+	uint8_t number;
+	uint16_t score;
+	uint16_t health;
+	uint16_t lives;
+};
+
 #pragma pack(pop)
 
 _Static_assert(sizeof(struct animation_set) == 0x2, "struct animation_set has the size of the program ROM's records");
@@ -15384,7 +15395,6 @@ _Static_assert(sizeof(struct test_palette) == 0x22, "struct test_palette has the
 _Static_assert(sizeof(struct vector) == 0x3, "struct vector has the size of the program ROM's records");
 _Static_assert(sizeof(struct enemy_behaviour) == 0x58, "struct enemy_behaviour has the size of the program ROM's records");
 _Static_assert(sizeof(struct behaviour_choice) == 0x4, "struct behaviour_choice has the size of the program ROM's records");
-_Static_assert(sizeof(struct gauge_player) == 0x18, "struct gauge_player has the size of the program ROM's records");
 _Static_assert(sizeof(struct test_player) == 0x12, "struct test_player has the size of the program ROM's records");
 _Static_assert(sizeof(struct placement) == 0x8, "struct placement has the size of the program ROM's records");
 _Static_assert(sizeof(struct player_kind) == 0x4, "struct player_kind has the size of the program ROM's records");
@@ -15495,6 +15505,8 @@ _Static_assert(sizeof(struct story_object_start) == 0xA, "struct story_object_st
 _Static_assert(sizeof(struct camera_entry) == 0x4, "struct camera_entry has the size of the program ROM's records");
 _Static_assert(sizeof(struct camera_check) == 0x3, "struct camera_check has the size of the program ROM's records");
 _Static_assert(sizeof(struct demo) == 0x8, "struct demo has the size of the program ROM's records");
+_Static_assert(sizeof(struct gauge_player) == 0x19, "struct gauge_player has the size of the program ROM's records");
+_Static_assert(sizeof(struct gauge_character) == 0x8, "struct gauge_character has the size of the program ROM's records");
 
 #define ANIMATION_SET(address) ((const struct animation_set *)data_record((address), sizeof(struct animation_set)))
 #define SHADOW_SPRITE(address) ((const struct shadow_sprite *)data_record((address), sizeof(struct shadow_sprite)))
@@ -15510,7 +15522,6 @@ _Static_assert(sizeof(struct demo) == 0x8, "struct demo has the size of the prog
 #define VECTOR(address) ((const struct vector *)data_record((address), sizeof(struct vector)))
 #define ENEMY_BEHAVIOUR(address) ((const struct enemy_behaviour *)data_record((address), sizeof(struct enemy_behaviour)))
 #define BEHAVIOUR_CHOICE(address) ((const struct behaviour_choice *)data_record((address), sizeof(struct behaviour_choice)))
-#define GAUGE_PLAYER(address) ((const struct gauge_player *)data_record((address), sizeof(struct gauge_player)))
 #define TEST_PLAYER(address) ((const struct test_player *)data_record((address), sizeof(struct test_player)))
 #define PLACEMENT(address) ((const struct placement *)data_record((address), sizeof(struct placement)))
 #define PLAYER_KIND(address) ((const struct player_kind *)data_record((address), sizeof(struct player_kind)))
@@ -15702,6 +15713,8 @@ _Static_assert(sizeof(struct demo) == 0x8, "struct demo has the size of the prog
 #define BEHAVIOUR_ACTION_16(address) (*(const uint16_t *)data_record((address), 2))
 #define BEHAVIOUR_ACTION_32(address) (*(const uint32_t *)data_record((address), 4))
 #define DEMO(address) ((const struct demo *)data_record((address), sizeof(struct demo)))
+#define GAUGE_PLAYER(address) ((const struct gauge_player *)data_record((address), sizeof(struct gauge_player)))
+#define GAUGE_CHARACTER(address) ((const struct gauge_character *)data_record((address), sizeof(struct gauge_character)))
 
 /* the program ROM's tables of records, by name: name[i].field */
 #define bonus_1_players_ADDRESS 0x7BD0u    /* 021BD0 */
@@ -15995,6 +16008,9 @@ extern const void *profile_move_records_data;
 #define gauge_players_ADDRESS 0x7298u    /* 041298 */
 extern const void *gauge_players_data;
 #define gauge_players ((const struct gauge_player *)(gauge_players_data))
+#define gauge_characters_ADDRESS 0x72D2u    /* 0412D2 */
+extern const void *gauge_characters_data;
+#define gauge_characters ((const struct gauge_character *)(gauge_characters_data))
 #define gauge_step_tiles_ADDRESS 0x72FCu    /* 0412FC */
 extern const void *gauge_step_tiles_data;
 #define gauge_step_tiles ((const struct gauge_step *)(gauge_step_tiles_data))

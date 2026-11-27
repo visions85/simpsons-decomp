@@ -514,10 +514,10 @@ void gauges_draw(void)
 {
 	uint32_t past_99 = 0;
 	uint8_t a = 0, credits_bcd = 0, credits_shown = 0, player_index = 0;
-	uint16_t bcd_value = 0, counters = 0, d = 0, gauge_player = 0, ignored16 = 0, u = 0;
+	uint16_t bcd_value = 0, count_and_blank = 0, d = 0, gauge_player = 0, ignored16 = 0, lives = 0, tiles = 0;
 	uint8_t player_counter = 0;
-	uint8_t t2 = 0;
-	uint16_t t1 = 0, unused = 0, t3 = 0, credits_count = 0;
+	uint8_t t1 = 0;
+	uint16_t character = 0, other_character = 0, colours = 0, credits_count = 0;
 
 	if (gauges_shown == 0u)
 		return;
@@ -526,17 +526,17 @@ void gauges_draw(void)
 	{
 		player_counter = player_index;
 		gauge_player = gauge_player_records[(int8_t)((uint8_t)((uint32_t)player_index << 1)) / 2];
-		t1 = (((uint32_t)(GAUGE_PLAYER(gauge_player)->gauge_tiles & 0xFFu) << 8u) | GAUGE_PLAYER(gauge_player)->unused_10);
-		t2 = mem_read8(t1);
-		a = t2;
-		if ((int8_t)t2 < 0)
+		character = GAUGE_PLAYER(gauge_player)->character;
+		t1 = mem_read8(character);
+		a = t1;
+		if ((int8_t)t1 < 0)
 		{
-			unused = (((uint32_t)GAUGE_PLAYER(gauge_player)->unused_11 << 8u) | (GAUGE_PLAYER(gauge_player)->score >> 8u));
-			t3 = (((uint32_t)(GAUGE_PLAYER(gauge_player)->score & 0xFFu) << 8u) | (GAUGE_PLAYER(gauge_player)->score_tiles >> 8u));
-			a = mem_read8(t3 + (int8_t)mem_read8(unused));
+			other_character = GAUGE_PLAYER(gauge_player)->other_character;
+			colours = GAUGE_PLAYER(gauge_player)->colours;
+			a = mem_read8(colours + (int8_t)mem_read8(other_character));
 		}
-		counters = GAUGE_PLAYER(gauge_players_ADDRESS + (int8_t)((uint32_t)a << 1) + 0x30u)->counters;
-		gauge_player = gauge_draw_player(gauge_player, counters);
+		lives = GAUGE_CHARACTER(gauge_characters_ADDRESS + (int8_t)((uint32_t)a << 1) - 0x8u)->lives;
+		gauge_player = gauge_draw_player(gauge_player, lives);
 		player_index = player_counter + 1u;
 	} while (player_index != 2u);
 	if (separate_coin_slots != 0u)
@@ -552,9 +552,9 @@ void gauges_draw(void)
 	credits_bcd = (uint8_t)(bcd_value >> 8);
 	if (past_99)
 		credits_bcd = 0x99u;
-	u = 0x211Fu;
-	d = ((uint32_t)credits_bcd << 8) | 0xE0u;
-	gauge_print_seat_count(u, d);
+	tiles = 0x211Fu;
+	count_and_blank = ((uint32_t)credits_bcd << 8) | 0xE0u;
+	gauge_print_seat_count(tiles, count_and_blank);
 }
 
 /* Draws CONTINUE? and the continue's countdown */
@@ -603,24 +603,24 @@ void game_over_draw(void)
 void gauges_count_delays(void)
 {
 	uint8_t delay = 0, player_index = 0;
-	uint16_t y = 0;
+	uint16_t player_counters = 0;
 	uint8_t player_counter = 0;
 	uint8_t old_delay = 0;
-	uint16_t number = 0;
+	uint16_t counters = 0;
 
 	player_index = 0u;
 	player_counter = 0u;
 	do
 	{
-		number = (((uint32_t)GAUGE_PLAYER(gauge_player_records[(int8_t)((uint8_t)((uint32_t)player_index << 1)) / 2])->number << 8u) | (GAUGE_PLAYER(gauge_player_records[(int8_t)((uint8_t)((uint32_t)player_index << 1)) / 2])->counters >> 8u));
-		y = number;
-		old_delay = mem_read8(y + 3u);
+		counters = GAUGE_PLAYER(gauge_player_records[(int8_t)((uint8_t)((uint32_t)player_index << 1)) / 2])->counters;
+		player_counters = counters;
+		old_delay = PLAYER_COUNTERS(player_counters)->gauge_delay;
 		delay = old_delay;
 		if (old_delay != 0u)
 			delay--;
-		mem_write8(y + 3u, delay);
+		PLAYER_COUNTERS(player_counters)->gauge_delay = delay;
 		player_counter = player_counter + 1u;
 		player_index = player_counter;
 	} while (player_index != 2u);
-	leftover_y = y;
+	leftover_y = player_counters;
 }

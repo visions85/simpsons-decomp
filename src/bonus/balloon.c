@@ -1426,7 +1426,7 @@ void bonus_draw_timer(void)
 void bonus_1_put_players(uint16_t x)
 {
 	uint8_t a = 0, b = 0;
-	uint16_t d = 0, player_object = 0, y = 0;
+	uint16_t d = 0, part = 0, player_object = 0, y = 0;
 	uint8_t player_or_object_low = 0;
 	uint8_t t1 = 0, t2 = 0, t3 = 0, t4 = 0, player_in_game = 0, in_game = 0;
 	uint16_t flyer = 0;
@@ -1434,8 +1434,8 @@ void bonus_1_put_players(uint16_t x)
 	player_or_object_low = 0u;
 	do
 	{
-		d = (uint32_t)(uint8_t)(((uint32_t)player_or_object_low << 1) << 1) << 8;
-		y = bonus_1_place_part(d);
+		part = (uint32_t)(uint8_t)(((uint32_t)player_or_object_low << 1) << 1) << 8;
+		y = bonus_1_place_part(part);
 		t1 = mem_read8(y + 0x3Eu);
 		if ((int8_t)t1 >= 0)
 		{
@@ -1470,8 +1470,8 @@ void bonus_1_put_players(uint16_t x)
 		balloon_part = 0u;
 		do
 		{
-			d = (uint32_t)(uint8_t)((((uint32_t)balloon_player_number << 1) << 1) + balloon_part + 1u) << 8;
-			y = bonus_1_place_part(d);
+			part = (uint32_t)(uint8_t)((((uint32_t)balloon_player_number << 1) << 1) + balloon_part + 1u) << 8;
+			y = bonus_1_place_part(part);
 			player_in_game = OBJECT(player_object)->bonus_1.in_game;
 			if ((int8_t)player_in_game >= 0)
 			{
@@ -1543,23 +1543,23 @@ void bonus_1_show_part(uint16_t y, uint16_t d)
 }
 
 /* Places the object that bonus 1's table at 7CA0 names for A, at the x and z of its record and y B0. */
-uint16_t bonus_1_place_part(uint16_t d)
+uint16_t bonus_1_place_part(uint16_t part)
 {
-	uint8_t a = 0;
+	uint8_t doubled_part = 0;
 	uint16_t object = 0;
-	uint8_t stack = 0;
-	uint16_t t1 = 0, t2 = 0, kind = 0, t3 = 0;
+	uint8_t doubled_kept = 0;
+	uint16_t placement = 0, placement_x = 0, kind = 0, part_z = 0;
 
-	a = (uint32_t)(d >> 8) << 1;
-	stack = a;
-	t1 = bonus_placement_records_ADDRESS + 0x68u + (int8_t)(((uint32_t)a << 1) + stack);
-	object = PLACEMENT(t1)->object;
-	t2 = t1 + 2u;
-	kind = PLACEMENT(t2 - 0x2u)->kind;
+	doubled_part = (uint32_t)(part >> 8) << 1;
+	doubled_kept = doubled_part;
+	placement = bonus_placement_records_ADDRESS + 0x68u + (int8_t)(((uint32_t)doubled_part << 1) + doubled_kept);
+	object = PLACEMENT(placement)->object;
+	placement_x = placement + 2u;
+	kind = PLACEMENT(placement_x - 0x2u)->kind;
 	io_write16(object + 0xCu, kind);
 	io_write16(object + 0x11u, 0xB0u);
-	t3 = PLACEMENT(t2 - 0x2u)->x;
-	io_write16(object + 0x16u, t3);
+	part_z = PLACEMENT(placement_x - 0x2u)->x;
+	io_write16(object + 0x16u, part_z);
 	return object;
 }
 

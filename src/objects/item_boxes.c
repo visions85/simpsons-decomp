@@ -15,32 +15,32 @@
 uint16_t dropped_pickup_start(uint16_t object)
 {
 	uint32_t negative = 0;
-	uint8_t a = 0;
-	uint16_t d = 0, setup = 0, u = 0;
-	uint8_t parameter = 0, t2 = 0, attributes = 0, t3 = 0, parameter_2 = 0, parameter_3 = 0, state = 0;
-	uint16_t t1 = 0;
+	uint8_t floor_height = 0;
+	uint16_t floor_cell = 0, next_parameters = 0, record = 0, setup = 0;
+	uint8_t parameter = 0, next_type = 0, attributes = 0, record_attributes = 0, parameter_2 = 0, parameter_3 = 0, state = 0;
+	uint16_t kind_and_animation = 0;
 
 	setup = dropped_pickup_start_table_2_ADDRESS;
 	vector_object_setup(object, setup);
 	OBJECT(object)->flags = 0x88u;
 	parameter = OBJECT(object)->parameter;
-	u = 0x7F34u + (int8_t)(((uint32_t)parameter << 1) << 1);
-	t1 = DATA16(u);
-	OBJECT(object)->kind = (uint8_t)(t1 >> 8u);
-	OBJECT(object)->animation = (uint8_t)t1;
-	t2 = mem_read8(u + 2u);
-	OBJECT(object)->per_kind_3E = t2;
+	record = 0x7F34u + (int8_t)(((uint32_t)parameter << 1) << 1);
+	kind_and_animation = DATA16(record);
+	OBJECT(object)->kind = (uint8_t)(kind_and_animation >> 8u);
+	OBJECT(object)->animation = (uint8_t)kind_and_animation;
+	next_type = mem_read8(record + 2u);
+	OBJECT(object)->per_kind_3E = next_type;
 	attributes = OBJECT(object)->attributes;
-	t3 = mem_read8(u + 3u);
-	OBJECT(object)->attributes = (attributes & 0x30u) | t3;
+	record_attributes = mem_read8(record + 3u);
+	OBJECT(object)->attributes = (attributes & 0x30u) | record_attributes;
 	OBJECT(object)->z_speed = 0x600;
 	parameter_2 = OBJECT(object)->parameter;
 	if (parameter_2 != 0xEu)
 	{
-		d = 0u;
-		vector_floor_at_offset(object, &d, &negative);
-		a = (uint8_t)(d >> 8);
-		OBJECT(object)->floor_z = (OBJECT(object)->floor_z & 0xFF00u) | ((((a & 0xFu) << 1) << 1) << 1 & 0xFFu);
+		floor_cell = 0u;
+		vector_floor_at_offset(object, &floor_cell, &negative);
+		floor_height = (uint8_t)(floor_cell >> 8);
+		OBJECT(object)->floor_z = (OBJECT(object)->floor_z & 0xFF00u) | ((((floor_height & 0xFu) << 1) << 1) << 1 & 0xFFu);
 	}
 	else
 	{
@@ -48,12 +48,12 @@ uint16_t dropped_pickup_start(uint16_t object)
 		OBJECT(object)->attributes = 0x10u;
 		OBJECT(object)->x_speed = 0x400;
 	}
-	u = dropped_pickup_start_table_ADDRESS;
+	next_parameters = dropped_pickup_start_table_ADDRESS;
 	parameter_3 = OBJECT(object)->parameter;
 	OBJECT(object)->parameter = dropped_pickup_start_table[(int8_t)parameter_3];
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;
-	return u;
+	return next_parameters;
 }
 
 /* Falls; once down, sound 20 and it is the object of the type its record gave, from that type's first

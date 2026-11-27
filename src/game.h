@@ -181,7 +181,7 @@ void bonus_draw_timer(void);
 void bonus_1_put_players(uint16_t x);
 uint16_t bonus_put_placement(uint16_t default_object, uint16_t record_number);
 void bonus_1_show_part(uint16_t y, uint16_t d);
-uint16_t bonus_1_place_part(uint16_t d);
+uint16_t bonus_1_place_part(uint16_t part);
 void bonus_1_take_presses(void);
 uint16_t bonus_1_set_absent_rates(void);
 void bonus_1_absent_presses(void);
@@ -226,7 +226,7 @@ void bonus_results_type_text(uint16_t box);
 void bonus_results_print_number(uint16_t number);
 void bonus_first_player_in_game(uint16_t *p_first_player, uint32_t *p_no_player);
 void bonus_results_draw_box(uint16_t box_x, uint16_t y, uint16_t box);
-void bonus_add_score(uint16_t object, uint16_t d);
+void bonus_add_score(uint16_t object, uint16_t points);
 
 /* bonus/wake_up.c: bonus 2: wake up (the step after stage 6), yelling to fill a level */
 void bonus_2_start_music(void);
@@ -2800,8 +2800,8 @@ void cemetery_piece_bob(uint16_t object);
 
 /* objects/strongbox.c: the Japanese program's obstacle that takes hits and lets a pickup out (type D7) */
 void strongbox_remove(uint16_t object);
-uint16_t strongbox_start(uint16_t object, uint16_t u);
-void strongbox_raise_floor(uint16_t object, uint16_t d, uint16_t *p_u, uint32_t *p_left_caller);
+uint16_t strongbox_start(uint16_t object, uint16_t setup);
+void strongbox_raise_floor(uint16_t object, uint16_t raise_steps, uint16_t *p_floor_place, uint32_t *p_left_caller);
 uint16_t strongbox_restore_floor(uint16_t object);
 uint16_t strongbox_hit(uint16_t object, uint16_t u);
 uint16_t strongbox_shake_steps(uint16_t object);
@@ -2929,18 +2929,18 @@ void unused_player_play_character_sound(uint16_t object, uint16_t command);
 
 /* players/gauges.c: (the gauges' drawing) */
 void gauge_print_score(uint16_t gauge_player);
-uint16_t gauge_draw_player(uint16_t gauge_player, uint16_t player_counters);
-void gauge_draw_seat_choosing(uint16_t x, uint16_t d);
+uint16_t gauge_draw_player(uint16_t gauge_player, uint16_t lives);
+void gauge_draw_seat_choosing(uint16_t gauge, uint16_t status);
 void gauges_byte_to_bcd(uint16_t *p_bcd_powers, uint16_t *p_value, uint32_t *p_past_99);
-uint16_t gauge_draw_health(uint16_t gauge_player, uint16_t player_counters);
+uint16_t gauge_draw_health(uint16_t gauge_player, uint16_t u);
 void gauge_print_count(uint16_t gauge_player, uint16_t tiles, uint16_t count);
-void gauge_print_seat_count(uint16_t u, uint16_t d);
-void gauge_draw_player_picture(uint16_t gauge_player, uint16_t player_counters);
+void gauge_print_seat_count(uint16_t tiles, uint16_t count_and_blank);
+void gauge_draw_player_picture(uint16_t gauge_player, uint16_t u);
 void continue_draw_count(void);
 void continue_erase_count(void);
 void gauges_put_picture(uint16_t tiles, uint16_t picture, uint16_t blank);
 void gauge_draw_picture_mapped(uint16_t gauge_player, uint16_t d);
-void gauge_draw_picture_plain(uint16_t d);
+void gauge_draw_picture_plain(uint16_t plain_picture);
 void gauge_draw_picture(uint16_t gauge_player, uint16_t quarter_and_picture);
 
 /* players/motion.c: a player's motion against walls, floors, the screen's edges and the scroll, and helpers on its speeds and partner */
@@ -2965,9 +2965,9 @@ uint32_t player_find_entry_floor(uint16_t player);
 uint16_t update_players(void);
 void player_out(uint16_t player, uint16_t slot);
 void player_join(uint16_t player);
-uint16_t player_select(uint16_t player, uint16_t u);
+uint16_t player_select(uint16_t player, uint16_t slot);
 uint16_t player_cursor_bit(uint16_t player);
-uint16_t character_bit(uint16_t d);
+uint16_t character_bit(uint16_t character);
 void player_playing(uint16_t player, uint16_t slot);
 void player_continue_countdown(uint16_t player, uint16_t slot);
 void player_game_over(uint16_t player, uint16_t slot);
@@ -3034,7 +3034,7 @@ void player_team_move(uint16_t player);
 void player_stand(uint16_t y, uint16_t player);
 void player_walk(uint16_t velocities, uint16_t player, uint16_t joystick);
 void player_team_jump(uint16_t player);
-void player_team_jump_checks(uint16_t object, uint16_t *p_x, uint16_t *p_velocity, uint16_t *p_d, uint32_t *p_carry);
+void player_team_jump_checks(uint16_t object, uint16_t *p_x, uint16_t *p_velocity, uint16_t *p_pressed, uint32_t *p_carry);
 void player_team_start_fall(uint16_t player);
 void player_team_fall(uint16_t player);
 void player_throw_weapon_away(uint16_t kind, uint16_t player);
@@ -3147,7 +3147,7 @@ void ending_run(uint16_t u);
 void game_start_portraits(uint16_t u);
 void game_start_join_players(void);
 void game_start_run_portraits(void);
-void player_select_show_cursor(uint16_t x);
+void player_select_show_cursor(uint16_t seat_record);
 void portrait_run(uint16_t object, uint16_t test_player);
 void portrait_start(uint16_t object, uint16_t u);
 uint16_t portrait_animate(uint16_t object, uint16_t u);
@@ -3382,8 +3382,8 @@ void story_actor_remove_children(uint16_t *p_parent, uint16_t *p_d);
 uint16_t story_random_player(void);
 uint16_t story_first_player(void);
 void story_next_player(uint16_t *p_player, uint32_t *p_none_left);
-void story_print_count(uint16_t u, uint16_t d);
-void story_add_points(uint16_t x, uint16_t d);
+void story_print_count(uint16_t tiles, uint16_t count_and_colour);
+void story_add_points(uint16_t record, uint16_t points);
 
 /* scenes/story_scenes.c: the stages' story scenes and events, the story actors' types */
 uint16_t story_stage_1_end(uint16_t object_2);

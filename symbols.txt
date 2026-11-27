@@ -237,9 +237,9 @@ field behaviour_choice 02 behaviour u16 enemy_behaviour
 # ======== the players' gauges (bank 20) ========
 # a player's record for the gauges (040914 "LDX #$7294; ASLA; LDX A,X", by the player): the addresses of its
 # variables, read through ([#$12,X], [#$16,X], [#$02,X]), and places in the tile RAM
-struct gauge_player 18 rom
-041294  table  gauge_player_records[4]  u16 gauge_player
-041298  table  gauge_players[4]  gauge_player
+# (tools/port/japan_symbols.txt's struct instead) struct gauge_player 18 rom
+# (tools/port/japan_symbols.txt's line instead) 041294  table  gauge_player_records[4]  u16 gauge_player
+# (tools/port/japan_symbols.txt's line instead) 041298  table  gauge_players[4]  gauge_player
 # the two tiles, one above the other, of a gauge's step 1-8 (040AE6 "LDY #$72FC; ASLA; LEAY A,Y": 0 draws 8D)
 # (with its type, in the section of the program's data by name below: gauge_step_tiles)
 # the game's rank, direct page 61 (040D77, at most 1F): the sum of a base (040D9C "LDX #$7782; LDA <$14; LDA A,X",
@@ -2247,19 +2247,19 @@ field gauge_step 01 bottom u8
 #   12 49D4 + 8n: 040948 "LDD [#$12,X]" (the score, printed at 14 by 078F61); 16 49D7 + 8n: 040959 "LDA [#$16,X];
 #      CMPA #$02" (the player's status: 2 playing, 3 continue count, 4 game over at 07B9E6).
 # Replacement field lines:
-field gauge_player 00 bit u8
-field gauge_player 01 number u8
-field gauge_player 04 unused_04 u16
-field gauge_player 06 lives u16
-field gauge_player 08 lives_tiles u16
-field gauge_player 0A continue_tiles u16
-field gauge_player 0C health u16
-field gauge_player 0E gauge_tiles u16
-field gauge_player 10 unused_10 u8
-field gauge_player 11 unused_11 u8
-field gauge_player 12 score u16
-field gauge_player 14 score_tiles u16
-field gauge_player 16 status u16
+# (tools/port/japan_symbols.txt's struct instead) field gauge_player 00 bit u8
+# (tools/port/japan_symbols.txt's struct instead) field gauge_player 01 number u8
+# (tools/port/japan_symbols.txt's struct instead) field gauge_player 04 unused_04 u16
+# (tools/port/japan_symbols.txt's struct instead) field gauge_player 06 lives u16
+# (tools/port/japan_symbols.txt's struct instead) field gauge_player 08 lives_tiles u16
+# (tools/port/japan_symbols.txt's struct instead) field gauge_player 0A continue_tiles u16
+# (tools/port/japan_symbols.txt's struct instead) field gauge_player 0C health u16
+# (tools/port/japan_symbols.txt's struct instead) field gauge_player 0E gauge_tiles u16
+# (tools/port/japan_symbols.txt's struct instead) field gauge_player 10 unused_10 u8
+# (tools/port/japan_symbols.txt's struct instead) field gauge_player 11 unused_11 u8
+# (tools/port/japan_symbols.txt's struct instead) field gauge_player 12 score u16
+# (tools/port/japan_symbols.txt's struct instead) field gauge_player 14 score_tiles u16
+# (tools/port/japan_symbols.txt's struct instead) field gauge_player 16 status u16
 
 # the rank's base, read by 040D9C through X with its index from two paths, <$14 or 1: 040D9C "LDX #$7782", 040DA4 "LDA
 # <$14" / 040DA9 "LDA #$01", 040DAB "LDA A,X", 040DAD "ADDA <$61". The table is rank_base; the read through X
@@ -33927,7 +33927,7 @@ scoped global game_start_join_players 48F0 join_bit_or_slots u8
 # gauges_count_delays 0408EB "LDY #$02,X; LDA #$03,Y", gauge_draw_player 04099E "LDA [#$02,X]" (the continue's seconds):
 # a pointer to the player's player_counters (C "counters = GAUGE_PLAYER(...)->counters; ... mem_read8(counters)")
 # replaces: field gauge_player 02 counters u16
-field gauge_player 02 counters u16 player_counters
+# (tools/port/japan_symbols.txt's struct instead) field gauge_player 02 counters u16 player_counters
 # player 07: 07B4AD "LDA #$20; STA [#$07,X]" (seconds), 07B4EF "LDY #$07,X; INC #$01,Y" (frames), 07B51C "INC [#$07,X]"
 # (game over's frames), 07B27B / 07B4A8 / 07B528 "STD [#$07,X]" with D 0 (C "mem_write16(countdown, 0u)",
 # "mem_write8(countdown_2, 0x20u)")
@@ -36727,6 +36727,191 @@ local test_sum_tile_rom 05EC64 t1 watchdog_read
 # kind 1 (request_palette_effect_in_slot) reads the caller's palette job in U. Without this line U is a parameter of
 # every routine that leads here, the stages' steps and what they call among them
 unread request_absent_players_palettes u
+
+# ======== the gauges' records (bank 20): the Japanese program's own layout ========
+# Two seats' gauges (041294: their addresses, then the records, 19 bytes each) where the World program has four
+# players' (18 bytes): the seat's number, its counters, the tiles of its lives' count, of its continue's count and of
+# its health gauge, two bytes (13 23, 1F 2F), the tiles of its score, the address of its state, of the character its
+# cursor is on and of the other seat's, a table (72F3, 72F8), the tiles of its count on PLAYER SELECT and the address
+# of its score. The lives and the life are the character's, in records of their own (0412CA: their addresses, then
+# four of 8 bytes: the addresses of the lives, of the life and of a score, the character's number and its bit)
+struct gauge_player 19 rom
+field gauge_player 00 number u8
+field gauge_player 01 counters u16 player_counters
+field gauge_player 03 lives_tiles u16
+field gauge_player 05 continue_tiles u16
+field gauge_player 07 gauge_tiles u16
+field gauge_player 09 unused_09 u8
+field gauge_player 0A unused_0a u8
+field gauge_player 0B score_tiles u16
+field gauge_player 0D status u16
+field gauge_player 0F character u16
+field gauge_player 11 other_character u16
+field gauge_player 13 colours u16
+field gauge_player 15 count_tiles u16
+field gauge_player 17 score u16
+041294  table  gauge_player_records[2]  u16 gauge_player
+041298  table  gauge_players[2]  gauge_player
+struct gauge_character 08 rom
+field gauge_character 00 lives u16
+field gauge_character 02 health u16
+field gauge_character 04 score u16
+field gauge_character 06 number u8
+field gauge_character 07 bit u8
+0412CA  table  gauge_character_records[4]  u16 gauge_character
+0412D2  table  gauge_characters[4]  gauge_character
+
+# ======== locals of the Japanese program's own routines ========
+# (named from the C: tools/decompile.py --variables lists each local with the instruction that writes it; the two
+# floor routines of the strongbox have the names of the obstacle's, whose copies they are)
+param bonus_add_score d points
+local bonus_add_score 0213BE s3 points_low
+local bonus_add_score 0213BE s4 points_high
+local bonus_add_score 0213C7 s5 box_low
+local bonus_add_score 0213C7 s6 box_high
+local bonus_add_score 0213CB t2 box_offset
+local bonus_add_score 0213D3 a character
+local bonus_add_score 0213E5 a character
+local bonus_add_score 0213EE t1 seat_offset
+local bonus_add_score 0213F2 x score_place
+local bonus_add_score 0213F4 t4 score_before
+local bonus_add_score 0213F6 b score_high
+local bonus_add_score 0213F8 t5 low_sum
+local bonus_add_score 0213FB t1 low_digits
+local bonus_add_score 0213FE t4 high_sum
+param story_add_points x record
+param story_add_points d points
+local story_add_points 03E98B s3 points_low
+local story_add_points 03E98B s4 points_high
+local story_add_points 03E98D t5 score_before
+local story_add_points 03E990 b score_high
+local story_add_points 03E992 t5 low_sum
+local story_add_points 03E995 t1 low_digits
+local story_add_points 03E998 t4 high_sum
+param player_select u slot
+local player_select 07B3C7 u slot
+local player_select 07B3CA u kept_slot
+local player_select 07B350,07B38B,07B3D5 d cursor_bits
+local player_select 07B350,07B38B,07B3D5 b cursor_bit
+local player_select 07B353 s1 moving_bit
+local player_select 07B35F s1 moving_bit
+local player_select 07B366 s1 moving_bit
+local player_select 07B38E s1 moving_bit
+local player_select 07B39A s1 moving_bit
+local player_select 07B3A3 s1 moving_bit
+local player_select 07B3C5 s1 saved_slot_low
+local player_select 07B3C5 s2 saved_slot_high
+local player_select 07B3C2 t2 effect_number
+local player_select 07B3F6 t5 character_place
+local player_select 07B361 t2 character_before
+local player_select 07B332 a seconds_left
+local player_select 07B33F a pressed_now
+local player_select 07B35C a character
+local player_select 07B361 a character
+local player_select 07B368 a character
+local player_select 07B397 a character
+local player_select 07B39C a character
+local player_select 07B3A5 a character
+local player_select 07B3F3 a character
+param gauge_draw_seat_choosing x gauge
+param gauge_draw_seat_choosing d status
+local gauge_draw_seat_choosing 040A1E,040A22 a blank_flag
+local gauge_draw_seat_choosing 040A24 s1 blank_kept
+local gauge_draw_seat_choosing 040A2E d plain_picture
+local gauge_draw_seat_choosing 040A40 d count_and_blank
+local gauge_draw_seat_choosing 040A31,040A36 b blank_count
+local gauge_draw_seat_choosing 040A3A t5 count_tiles
+local gauge_draw_seat_choosing 040A3A u count_tiles
+local gauge_draw_seat_choosing 040A3D t5 count_address
+local gauge_draw_seat_choosing 040A49 t5 cursor_address
+param gauge_print_seat_count u tiles
+param gauge_print_seat_count d count_and_blank
+local gauge_print_seat_count 040BB4 a count
+local gauge_print_seat_count 040BBE a tens
+local gauge_print_seat_count 040BC1 a tens
+local gauge_print_seat_count 040BB4,040BC3 b colour
+local gauge_print_seat_count 040BB9 s1 count_kept
+local gauge_print_seat_count 040BBE t2 tens_digit
+local gauge_print_seat_count 040BC9 t1 tens_place
+local gauge_print_seat_count 040BDC t1 blank_place
+local gauge_print_seat_count 040BC9,040BDC u units_place
+local bonus_arrange_players 02127A x places
+local bonus_arrange_players 021285 t1 seats
+local bonus_arrange_players 021286 s5 second_seat_plays
+local bonus_arrange_players 0212B1 s5 characters_left
+local bonus_arrange_players 0212BD s5 characters_left
+local bonus_arrange_players 02128A a first_character
+local bonus_arrange_players 02129A a second_character
+local bonus_arrange_players 0212A6 a character
+local bonus_arrange_players 0212AC a character
+local bonus_arrange_players 0212B3 a free_character
+local bonus_arrange_players 0212BC a free_character
+local bonus_arrange_players 0212A5,0212C1,0212C5,0212C9 b place
+local bonus_arrange_players 0212AC t2 character_before
+local bonus_arrange_players 0212BD t3 left_before
+param player_select_show_cursor x seat_record
+local player_select_show_cursor 05EF6D t5 cursor_address
+local player_select_show_cursor 05EF81 t5 cursor_address_again
+local player_select_show_cursor 05EF72 t5 cursor_object
+local player_select_show_cursor 05EF72 u cursor_object object
+local player_select_show_cursor 05EF85 t4 cursor_x
+local player_team_jump_checks 03852B t3 partner_controls
+local player_team_jump_checks 03854F,038557 d pressed
+local food_scatter_start 02E270 t4 look_and_attack
+local food_scatter_start 02E27A t5 next_type_and_field
+local food_scatter_start 02E280 t5 record_x_speed
+local food_scatter_start 02E289 t1 random
+local food_scatter_start 02E289 a half_random
+local food_scatter_start 02E28F t5 record_z_speed
+local food_scatter_start 02E2B8 t4 random_y_speed
+local strongbox_start 031707 u setup
+local strongbox_start 031721 d x_low
+local strongbox_start 03172B d raise_steps
+local strongbox_start 031718 t5 y_before
+local strongbox_start 03171B t2 lowered_y
+local strongbox_start 031721 t5 x_now
+local dropped_pickup_start 0354D0 u record
+local dropped_pickup_start 035511 u next_parameters
+local dropped_pickup_start 0354D2 t4 kind_and_animation
+local dropped_pickup_start 0354D7 t3 next_type
+local dropped_pickup_start 0354E2 t3 record_attributes
+local dropped_pickup_start 035505,035506 d floor_cell
+local dropped_pickup_start 035506 a floor_height
+param bonus_1_place_part d part
+local bonus_1_place_part 0207E8 a doubled_part
+local bonus_1_place_part 0207E9 s3 doubled_kept
+local bonus_1_place_part 0207F0 t1 placement
+local bonus_1_place_part 0207F2 t1 placement_x
+local bonus_1_place_part 0207FD t4 part_z
+param story_print_count u tiles
+param story_print_count d count_and_colour
+local story_print_count 03E971 a count
+local story_print_count 03E976 a tens
+local story_print_count 03E971 s1 count_kept
+local story_print_count 03E976 t2 tens_digit
+param character_bit d character
+local character_bit 07B43B a shifts_left
+local character_bit 07B441 a shifts_left
+local character_bit 07B43B,07B440 b bit
+local character_bit 07B444 d bit_result
+param strongbox_raise_floor d raise_steps
+local strongbox_raise_floor 031735 d floor_cell
+local strongbox_raise_floor 031735 a old_cell
+local strongbox_raise_floor 03173D,0317A9,0317C2 a control
+local strongbox_raise_floor 03178D a raised_cell
+local strongbox_raise_floor 03175F,031767,03177A,031785,031798,03179E b column
+local strongbox_raise_floor 031735,031769,03179A u floor_place
+local strongbox_restore_floor 0317D4,031806 a control
+local strongbox_restore_floor 0317EC a old_cell
+local strongbox_restore_floor 0317E5,0317F2,0317F8 b column
+local strongbox_restore_floor 0317F4 u floor_place
+local strongbox_raise_floor 031772 t3 cell_below
+local strongbox_raise_floor 03177B t2 columns_to_check
+local strongbox_raise_floor 03178D t1 raise_height
+local strongbox_raise_floor 03179F t2 columns_to_raise
+local strongbox_restore_floor 0317F9 t2 columns_to_restore
+local strongbox_raise_floor 03174B s2 floor_row_high
+local strongbox_raise_floor 031738,03174B s1 cell_or_column
 
 # ======== lengths of tables of code, worked out by tools/port_world.py ========
 023602  data  code_table_023602  record=2 count=8 code=0    # (World 023683: 8 entries, none before it)

@@ -39,10 +39,10 @@ void item_taken(uint16_t object)
 
 uint16_t food_scatter_start(uint16_t object)
 {
-	uint8_t a = 0;
+	uint8_t half_random = 0;
 	uint16_t animation = 0, setup = 0;
-	uint8_t parameter = 0, t4 = 0, attributes = 0, state = 0;
-	uint16_t t1 = 0, t2 = 0, t3 = 0, t5 = 0, x_speed = 0, t6 = 0;
+	uint8_t parameter = 0, random = 0, attributes = 0, state = 0;
+	uint16_t look_and_attack = 0, next_type_and_field = 0, record_x_speed = 0, record_z_speed = 0, x_speed = 0, random_y_speed = 0;
 
 	setup = food_jump_out_setup_ADDRESS;
 	vector_object_setup(object, setup);
@@ -50,20 +50,20 @@ uint16_t food_scatter_start(uint16_t object)
 	OBJECT(object)->per_kind_44 = 0x80u;
 	parameter = OBJECT(object)->parameter;
 	animation = (((uint32_t)FOOD_MOVE(food_moves_ADDRESS + (uint8_t)(((parameter & 1u) + 2u) << 1) - 0x8u)->animation << 8u) | FOOD_MOVE(food_moves_ADDRESS + (uint8_t)(((parameter & 1u) + 2u) << 1) - 0x8u)->hit_kind);
-	t1 = mem_read16(animation);
-	OBJECT(object)->animation = (t1 >> 8) | 0x80u;
-	OBJECT(object)->attack = t1;
-	t2 = io_read16(animation + 2u);
-	OBJECT(object)->per_kind_3E = (uint8_t)(t2 >> 8u);
-	OBJECT(object)->per_kind_3F = (uint8_t)t2;
-	t3 = io_read16(animation + 4u);
-	OBJECT(object)->x_speed = t3;
-	t4 = random_number;
-	a = t4 >> 1;
-	if ((t4 & 1u) == 0u)
-		OBJECT(object)->x_speed = (OBJECT(object)->x_speed & 0xFF00u) | (a & 0xFFu);
-	t5 = io_read16(animation + 6u);
-	OBJECT(object)->z_speed = t5;
+	look_and_attack = mem_read16(animation);
+	OBJECT(object)->animation = (look_and_attack >> 8) | 0x80u;
+	OBJECT(object)->attack = look_and_attack;
+	next_type_and_field = io_read16(animation + 2u);
+	OBJECT(object)->per_kind_3E = (uint8_t)(next_type_and_field >> 8u);
+	OBJECT(object)->per_kind_3F = (uint8_t)next_type_and_field;
+	record_x_speed = io_read16(animation + 4u);
+	OBJECT(object)->x_speed = record_x_speed;
+	random = random_number;
+	half_random = random >> 1;
+	if ((random & 1u) == 0u)
+		OBJECT(object)->x_speed = (OBJECT(object)->x_speed & 0xFF00u) | (half_random & 0xFFu);
+	record_z_speed = io_read16(animation + 6u);
+	OBJECT(object)->z_speed = record_z_speed;
 	OBJECT(object)->zoom_x = 0x40u;
 	OBJECT(object)->zoom_y = 0x40u;
 	attributes = OBJECT(object)->attributes;
@@ -73,8 +73,8 @@ uint16_t food_scatter_start(uint16_t object)
 		x_speed = OBJECT(object)->x_speed;
 		OBJECT(object)->x_speed = 0u - x_speed;
 	}
-	t6 = food_jump_out_start_table[random_number & 7u];
-	OBJECT(object)->y_speed = t6;
+	random_y_speed = food_jump_out_start_table[random_number & 7u];
+	OBJECT(object)->y_speed = random_y_speed;
 	OBJECT(object)->per_kind_3C = 3u;
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;

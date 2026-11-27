@@ -18,7 +18,7 @@ void story_actor_run(uint16_t *p_object, uint16_t *p_object_2)
 	uint16_t object_2 = (uint16_t)*p_object_2;
 	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0, half_carry = 0;
 	uint8_t a = 0, actor_flags = 0, attributes = 0, b = 0, camera_wait_high = 0, camera_wait_low = 0, cell_value = 0, direction = 0, fill_high = 0, fill_low = 0, height_high = 0, kind = 0, margin = 0, press_bonus = 0, screen_x_high = 0, screen_x_low = 0, script_number = 0, target_dx = 0, x_wait_high = 0, x_wait_low = 0;
-	uint16_t awaited = 0, cell = 0, command = 0, d = 0, heading = 0, parent = 0, player_fields = 0, pressed_at = 0, script = 0, u = 0, x = 0, y = 0;
+	uint16_t awaited = 0, cell = 0, command = 0, count_and_colour = 0, d = 0, heading = 0, parent = 0, player_fields = 0, points = 0, pressed_at = 0, script = 0, u = 0, x = 0, y = 0;
 	uint8_t kept_low = 0, kept_high = 0, saved_script_number = 0, stack = 0, stack_5 = 0, stack_6 = 0;
 	uint8_t flags = 0, script_number_2 = 0, reach_width = 0, reach_margin = 0, reach_depth = 0, old_animation_flags = 0, walk_margin = 0, actor_kind = 0, margin_again = 0, margin_to_halve = 0, actor_walk_speed = 0, turn_flags = 0, old_attributes = 0, sound_flags = 0, target_dx_2 = 0, t1 = 0, t2 = 0, t3 = 0, t4 = 0, t5 = 0, t6 = 0, vitality = 0, t7 = 0, t8 = 0, vitality_2 = 0, vitality_3 = 0, vitality_4 = 0, target_dx_3 = 0, t10 = 0, t11 = 0, t13 = 0, halt_flags = 0, awaited_wait = 0, players_awaited = 0, players_signal = 0, press_flags = 0, player_number = 0, press_step = 0, press_frames = 0, press_wait_left = 0, old_press_flags = 0, awaited_height = 0, wait_left = 0, awaited_floor = 0;
 	uint16_t parent_2 = 0, walk_target = 0, negative_margin = 0, actor_x = 0, reach_centre = 0, centre_x = 0, reach_left = 0, target_x = 0, centre_x_again = 0, reach_right = 0, target_x_again = 0, actor_y = 0, reach_top = 0, target_y = 0, actor_y_again = 0, reach_bottom = 0, target_y_again = 0, script_at = 0, x_speed_now = 0, old_x_speed = 0, x_acceleration = 0, new_x_speed = 0, old_y_speed = 0, y_acceleration = 0, new_y_speed = 0, old_z_speed = 0, z_acceleration = 0, new_z_speed = 0, push_x = 0, push_y = 0, t9 = 0, t12 = 0, awaited_actor = 0, awaited_camera_x = 0, controls_offset = 0, pressed_controls = 0, actor_z = 0, awaited_x = 0, awaited_screen_x = 0, actor_x_now = 0, stop_x = 0, floor_wait_word = 0;
@@ -347,8 +347,8 @@ void story_actor_run(uint16_t *p_object, uint16_t *p_object_2)
 										carry = (uint8_t)(target_dx + 1u) < target_dx;
 										target_dx = konami_daa((uint8_t)(target_dx + 1u), half_carry, carry);
 										OBJECT(object)->target_dx = (OBJECT(object)->target_dx & 0xFFu) | ((target_dx & 0xFFu) << 8u);
-										d = ((uint32_t)target_dx << 8) | 0xF2u;
-										story_print_count(u, d);
+										count_and_colour = ((uint32_t)target_dx << 8) | 0xF2u;
+										story_print_count(u, count_and_colour);
 										x = actor_reach;
 										t10 = io_read8(x + 2u);
 										io_write8(x + 2u, t10 - 1u);
@@ -361,8 +361,8 @@ void story_actor_run(uint16_t *p_object, uint16_t *p_object_2)
 												t12 = mem_read8(((uint32_t)stack << 8) | saved_script_number) * 8u;
 												x = player_variables_ADDRESS + t12;
 											}
-											d = 1u;
-											story_add_points(x, d);
+											points = 1u;
+											story_add_points(x, points);
 										}
 										object = ((uint32_t)stack_6 << 8) | stack_5;
 										object_2 = ((uint32_t)stack << 8) | saved_script_number;
@@ -2016,53 +2016,53 @@ void story_next_player(uint16_t *p_player, uint32_t *p_none_left)
 
 /* Prints the BCD byte in A as two digits ending at the tile RAM's U in colour B, no digit for a leading
    0: the ending's count of the life left. */
-void story_print_count(uint16_t u, uint16_t d)
+void story_print_count(uint16_t tiles, uint16_t count_and_colour)
 {
-	uint8_t a = 0;
-	uint8_t stack = 0;
-	uint8_t t1 = 0;
+	uint8_t count = 0, tens = 0;
+	uint8_t count_kept = 0;
+	uint8_t tens_digit = 0;
 
-	a = (uint8_t)(d >> 8);
-	stack = a;
-	t1 = (((a >> 1) >> 1) >> 1) >> 1;
-	a = t1;
-	if (t1 != 0u)
+	count = (uint8_t)(count_and_colour >> 8);
+	count_kept = count;
+	tens_digit = (((count >> 1) >> 1) >> 1) >> 1;
+	tens = tens_digit;
+	if (tens_digit != 0u)
 	{
-		mem_write8(u - 1u, a);
-		mem_write8(u - 0x2001u, (uint8_t)d);
+		mem_write8(tiles - 1u, tens);
+		mem_write8(tiles - 0x2001u, (uint8_t)count_and_colour);
 	}
-	mem_write8(u, stack & 0xFu);
-	mem_write8(u - 0x2000u, (uint8_t)d);
+	mem_write8(tiles, count_kept & 0xFu);
+	mem_write8(tiles - 0x2000u, (uint8_t)count_and_colour);
 }
 
 /* Adds the BCD points in D to the score of the record at X (its field 04): the ending gives a point for
    each two of a character's life left, every fourth frame. */
-void story_add_points(uint16_t x, uint16_t d)
+void story_add_points(uint16_t record, uint16_t points)
 {
 	uint32_t carry = 0, half_carry = 0;
-	uint8_t a = 0, b = 0;
-	uint8_t stack = 0, stack_4 = 0;
-	uint8_t t3 = 0, t4 = 0, t6 = 0;
-	uint16_t t1 = 0, t2 = 0, t5 = 0;
+	uint8_t a = 0, score_high = 0;
+	uint8_t points_low = 0, points_high = 0;
+	uint8_t low_sum = 0, low_digits = 0, high_sum = 0;
+	uint16_t score_before = 0, t1 = 0, t2 = 0;
 
-	stack = (uint8_t)d;
-	stack_4 = d >> 8;
-	t1 = mem_read16(x + 4u);
-	a = (uint8_t)(t1 >> 8);
-	t2 = ((uint32_t)a << 8) | (uint8_t)t1;
-	b = a;
-	a = (uint8_t)t2;
-	t3 = a + stack;
-	half_carry = ((a ^ stack ^ t3) >> 4) & 1u;
-	carry = (uint8_t)(a + stack) < a;
-	a = t3;
-	t4 = konami_daa(a, half_carry, carry);
+	points_low = (uint8_t)points;
+	points_high = points >> 8;
+	score_before = mem_read16(record + 4u);
+	a = (uint8_t)(score_before >> 8);
+	t1 = ((uint32_t)a << 8) | (uint8_t)score_before;
+	score_high = a;
+	a = (uint8_t)t1;
+	low_sum = a + points_low;
+	half_carry = ((a ^ points_low ^ low_sum) >> 4) & 1u;
+	carry = (uint8_t)(a + points_low) < a;
+	a = low_sum;
+	low_digits = konami_daa(a, half_carry, carry);
 	carry = konami_daa_carry(a, half_carry, carry);
-	a = t4;
-	t5 = a | 0x1000u;
-	a = b;
-	t6 = a + stack_4 + carry;
-	half_carry = ((a ^ stack_4 ^ t6) >> 4) & 1u;
-	carry = konami_carry_add8(a, stack_4, carry);
-	mem_write16(x + 4u, (konami_daa(t6, half_carry, carry) << 8) | (uint8_t)t5);
+	a = low_digits;
+	t2 = a | 0x1000u;
+	a = score_high;
+	high_sum = a + points_high + carry;
+	half_carry = ((a ^ points_high ^ high_sum) >> 4) & 1u;
+	carry = konami_carry_add8(a, points_high, carry);
+	mem_write16(record + 4u, (konami_daa(high_sum, half_carry, carry) << 8) | (uint8_t)t2);
 }

@@ -800,13 +800,13 @@ void player_team_jump(uint16_t player)
 {
 	uint32_t carry = 0;
 	uint8_t animation_base = 0, animation_offset = 0, attack_state = 0, b = 0, owner_kind = 0;
-	uint16_t animation_offsets = 0, d = 0, player_z = 0, teammate = 0;
+	uint16_t animation_offsets = 0, player_z = 0, pressed = 0, teammate = 0;
 	uint8_t state_timer = 0, controls = 0, controls_2 = 0, state_timer_2 = 0, kind = 0, kind_2 = 0, team_move_number = 0, team_move_number_2 = 0, team_move_number_3 = 0, kind_3 = 0, animation_entry = 0;
 	uint16_t z_speed = 0, new_z_speed = 0, slowed_z_speed = 0, partner = 0, action = 0, z = 0, floor_z = 0;
 	uint32_t action_halfword = 0, action_halfword_2 = 0;
 
-	player_team_jump_checks(player, &teammate, &animation_offsets, &d, &carry);
-	b = (uint8_t)d;
+	player_team_jump_checks(player, &teammate, &animation_offsets, &pressed, &carry);
+	b = (uint8_t)pressed;
 	if (carry || (b & 0x10u) == 0u)
 	{
 		state_timer = OBJECT(player)->player.state_timer;
@@ -931,19 +931,19 @@ void player_team_jump(uint16_t player)
 
 /* The first lines of the World program's player_team_jump, a routine here that player_team_fall calls
    too. */
-void player_team_jump_checks(uint16_t object, uint16_t *p_x, uint16_t *p_velocity, uint16_t *p_d, uint32_t *p_carry)
+void player_team_jump_checks(uint16_t object, uint16_t *p_x, uint16_t *p_velocity, uint16_t *p_pressed, uint32_t *p_carry)
 {
 	uint32_t carry = *p_carry;
 	uint8_t a = 0, b = 0;
-	uint16_t d = 0, joystick = 0, velocity = 0, x = 0;
-	uint8_t controls = 0, t1 = 0, attack_started = 0, team_move_number = 0, controls_pressed = 0, partner_pressed = 0, blow_landed = 0;
+	uint16_t joystick = 0, pressed = 0, velocity = 0, x = 0;
+	uint8_t controls = 0, partner_controls = 0, attack_started = 0, team_move_number = 0, controls_pressed = 0, partner_pressed = 0, blow_landed = 0;
 	uint16_t partner = 0;
 
 	partner = OBJECT(object)->player.partner;
 	x = partner;
 	controls = OBJECT(object)->player.controls;
-	t1 = mem_read8(x + 0x2Eu);
-	joystick = (uint32_t)(controls | t1) << 8;
+	partner_controls = mem_read8(x + 0x2Eu);
+	joystick = (uint32_t)(controls | partner_controls) << 8;
 	player_steer(object, &velocity, &joystick);
 	a = (uint8_t)(joystick >> 8);
 	b = (uint8_t)joystick;
@@ -951,7 +951,7 @@ void player_team_jump_checks(uint16_t object, uint16_t *p_x, uint16_t *p_velocit
 	if (attack_started != 0u)
 	{
 		carry = 1u;
-		d = ((uint32_t)(uint8_t)~a << 8) | b;
+		pressed = ((uint32_t)(uint8_t)~a << 8) | b;
 	}
 	else
 	{
@@ -961,7 +961,7 @@ void player_team_jump_checks(uint16_t object, uint16_t *p_x, uint16_t *p_velocit
 			controls_pressed = OBJECT(object)->player.controls_pressed;
 			partner_pressed = mem_read8(x + 0x2Fu);
 			carry = 0u;
-			d = controls_pressed | partner_pressed;
+			pressed = controls_pressed | partner_pressed;
 		}
 		else
 		{
@@ -976,12 +976,12 @@ void player_team_jump_checks(uint16_t object, uint16_t *p_x, uint16_t *p_velocit
 			OBJECT(object)->damage = 4u;
 			OBJECT(object)->attack = 0x11u;
 			carry = 1u;
-			d = ((uint32_t)(uint8_t)~a << 8) | b;
+			pressed = ((uint32_t)(uint8_t)~a << 8) | b;
 		}
 	}
 	*p_x = x;
 	*p_velocity = velocity;
-	*p_d = d;
+	*p_pressed = pressed;
 	*p_carry = carry;
 }
 
@@ -1066,13 +1066,13 @@ void player_team_fall(uint16_t player)
 {
 	uint32_t at_floor = 0, below_floor = 0, compare_overflow = 0, carry = 0;
 	uint8_t animation_base = 0, animation_offset = 0, attack_state = 0, b = 0, owner_kind = 0, z_speed_high = 0, z_speed_low = 0;
-	uint16_t animation_offsets = 0, d = 0, player_z = 0, teammate = 0, z = 0;
+	uint16_t animation_offsets = 0, player_z = 0, pressed = 0, teammate = 0, z = 0;
 	uint8_t kind = 0, kind_2 = 0, kind_3 = 0, team_move_number = 0, team_move_number_2 = 0, team_move_number_3 = 0, kind_4 = 0, animation_entry = 0;
 	uint16_t floor_z = 0, z_speed = 0, bounce_z_speed = 0, bounce_up_speed = 0, z_speed_2 = 0, new_z_speed = 0, faster_z_speed = 0, partner = 0, action = 0, z_2 = 0, floor_z_2 = 0;
 	uint32_t action_halfword = 0, action_halfword_2 = 0;
 
-	player_team_jump_checks(player, &teammate, &animation_offsets, &d, &carry);
-	b = (uint8_t)d;
+	player_team_jump_checks(player, &teammate, &animation_offsets, &pressed, &carry);
+	b = (uint8_t)pressed;
 	if (carry || (b & 0x10u) == 0u)
 	{
 		player_next_height_against_floor(player, &at_floor, &below_floor, &compare_overflow);

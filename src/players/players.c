@@ -716,20 +716,20 @@ void player_join(uint16_t player)
    and at a button or the count's end takes the character: its sound and palette, its bits in
    players_playing and seats_playing, the seat in character_seats, its lives, and the seat's state 3
    (playing). */
-uint16_t player_select(uint16_t player, uint16_t u)
+uint16_t player_select(uint16_t player, uint16_t slot)
 {
 	bool L_07B33F = false, L_07B3B9 = false;
 	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0, half_carry = 0;
-	uint8_t a = 0, b = 0, new_lives = 0;
-	uint16_t coins = 0, command = 0, d = 0, player_counters = 0, request = 0, u_2 = 0;
-	uint8_t stack = 0, stack_2 = 0;
-	uint8_t frames = 0, frames_2 = 0, seconds = 0, bit = 0, lives_added = 0, lives_before = 0, t3 = 0;
-	uint16_t play_status = 0, countdown = 0, pressed = 0, credit_given = 0, t1 = 0, credit_given_2 = 0, play_status_2 = 0, state = 0, credit_given_3 = 0, t2 = 0, number = 0, credit_given_4 = 0, life = 0, object_life = 0, lives = 0, lives_2 = 0, lives_3 = 0, coins_left = 0, lives_4 = 0, pressed_2 = 0, credit_given_5 = 0, credit_given_6 = 0, credit_given_7 = 0, credit_given_8 = 0;
+	uint8_t character = 0, cursor_bit = 0, new_lives = 0, pressed_now = 0, seconds_left = 0;
+	uint16_t coins = 0, command = 0, cursor_bits = 0, kept_slot = 0, player_counters = 0, request = 0;
+	uint8_t moving_bit = 0, saved_slot_high = 0;
+	uint8_t frames = 0, frames_2 = 0, seconds = 0, bit = 0, lives_added = 0, lives_before = 0, character_before = 0;
+	uint16_t play_status = 0, countdown = 0, pressed = 0, credit_given = 0, effect_number = 0, credit_given_2 = 0, play_status_2 = 0, state = 0, credit_given_3 = 0, character_place = 0, number = 0, credit_given_4 = 0, life = 0, object_life = 0, lives = 0, lives_2 = 0, lives_3 = 0, coins_left = 0, lives_4 = 0, pressed_2 = 0, credit_given_5 = 0, credit_given_6 = 0, credit_given_7 = 0, credit_given_8 = 0;
 
 	play_status = PLAYER(player)->play_status;
 	mem_write8(play_status, 1u);
 	if (gauges_shown == 0u)
-		return u;
+		return slot;
 	for (;;)
 	{
 		if (L_07B33F || game_mode != 2u || game_step != 0u)
@@ -745,37 +745,37 @@ uint16_t player_select(uint16_t player, uint16_t u)
 			if (!L_07B33F && frames_2 == 0x3Cu)
 			{
 				seconds = PLAYER_COUNTERS(player_counters)->seconds;
-				a = seconds;
+				seconds_left = seconds;
 				L_07B3B9 = seconds == 0u;
 				if (!L_07B3B9)
 				{
-					half_carry = ((uint8_t)(a ^ 0x99u ^ (a - 0x67u)) >> 4) & 1u;
-					carry = (uint8_t)(a - 0x67u) < a;
-					PLAYER_COUNTERS(player_counters)->seconds = konami_daa((uint8_t)(a - 0x67u), half_carry, carry);
+					half_carry = ((uint8_t)(seconds_left ^ 0x99u ^ (seconds_left - 0x67u)) >> 4) & 1u;
+					carry = (uint8_t)(seconds_left - 0x67u) < seconds_left;
+					PLAYER_COUNTERS(player_counters)->seconds = konami_daa((uint8_t)(seconds_left - 0x67u), half_carry, carry);
 					PLAYER_COUNTERS(player_counters)->frames = 0u;
 				}
 			}
 			if (!L_07B3B9)
 			{
 				pressed = PLAYER(player + 0x1Bu)->pressed;
-				a = mem_read8(pressed);
+				pressed_now = mem_read8(pressed);
 			}
-			if (L_07B3B9 || (a & 0x30u) != 0u)
+			if (L_07B3B9 || (pressed_now & 0x30u) != 0u)
 			{
 				palette_request_kind = 2u;
 				credit_given = PLAYER(player + 0x1Bu)->credit_given;
-				t1 = mem_read8(credit_given) + 0x49u;
-				stack_2 = u >> 8;
-				stack = (uint8_t)u;
-				request = t1;
-				palette_request(u, request);
-				u_2 = ((uint32_t)stack_2 << 8) | stack;
+				effect_number = mem_read8(credit_given) + 0x49u;
+				saved_slot_high = slot >> 8;
+				moving_bit = (uint8_t)slot;
+				request = effect_number;
+				palette_request(slot, request);
+				kept_slot = ((uint32_t)saved_slot_high << 8) | moving_bit;
 				credit_given_2 = PLAYER(player + 0x1Bu)->credit_given;
 				command = 0x3F00u | (uint8_t)(0x18u + mem_read8(credit_given_2));
 				queue_sound(command, &zero, &negative, &overflow, &carry);
-				d = player_cursor_bit(player);
-				b = (uint8_t)d;
-				players_playing |= b;
+				cursor_bits = player_cursor_bit(player);
+				cursor_bit = (uint8_t)cursor_bits;
+				players_playing |= cursor_bit;
 				bit = PLAYER(player)->bit;
 				seats_playing |= bit;
 				play_status_2 = PLAYER(player)->play_status;
@@ -783,11 +783,11 @@ uint16_t player_select(uint16_t player, uint16_t u)
 				state = PLAYER(player)->state;
 				mem_write8(state, 3u);
 				credit_given_3 = PLAYER(player + 0x1Bu)->credit_given;
-				a = mem_read8(credit_given_3);
-				t2 = (((uint32_t)(PLAYER(player + 0x1Bu)->score & 0xFFu) << 8u) | PLAYER(player + 0x1Bu)->initial_1);
-				mem_write8(t2, a);
+				character = mem_read8(credit_given_3);
+				character_place = (((uint32_t)(PLAYER(player + 0x1Bu)->score & 0xFFu) << 8u) | PLAYER(player + 0x1Bu)->initial_1);
+				mem_write8(character_place, character);
 				number = (((uint32_t)PLAYER(player)->number << 8u) | (PLAYER(player)->life >> 8u));
-				mem_write8(character_seats_ADDRESS + (int8_t)a, mem_read8(number));
+				mem_write8(character_seats_ADDRESS + (int8_t)character, mem_read8(number));
 				credit_given_4 = PLAYER(player + 0x1Bu)->credit_given;
 				player = player_records[(int8_t)((uint8_t)((uint32_t)mem_read8(credit_given_4) << 1)) / 2];
 				life = PLAYER(player)->life;
@@ -799,11 +799,11 @@ uint16_t player_select(uint16_t player, uint16_t u)
 					lives = PLAYER(player)->lives;
 					lives_2 = PLAYER(player)->lives;
 					mem_write8(lives_2, mem_read8(lives) + lives_per_credit);
-					return u_2;
+					return kept_slot;
 				}
 				lives_3 = PLAYER(player)->lives;
 				new_lives = mem_read8(lives_3);
-				coins = mem_read16(u_2);
+				coins = mem_read16(kept_slot);
 				do
 				{
 					lives_added = lives_per_credit;
@@ -816,62 +816,62 @@ uint16_t player_select(uint16_t player, uint16_t u)
 				} while (coins_left != 0u);
 				lives_4 = PLAYER(player)->lives;
 				mem_write8(lives_4, new_lives);
-				mem_write16(u_2, 0u);
-				return u_2;
+				mem_write16(kept_slot, 0u);
+				return kept_slot;
 			}
-			if ((a & 1u) == 0u)
+			if ((pressed_now & 1u) == 0u)
 			{
 				pressed_2 = PLAYER(player + 0x1Bu)->pressed;
 				if ((mem_read8(pressed_2) & 2u) == 0u)
-					return u;
+					return slot;
 				command = 0x3901u;
 				queue_sound(command, &zero, &negative, &overflow, &carry);
-				d = player_cursor_bit(player);
-				b = (uint8_t)d;
-				stack = b;
-				characters_taken &= ~b;
+				cursor_bits = player_cursor_bit(player);
+				cursor_bit = (uint8_t)cursor_bits;
+				moving_bit = cursor_bit;
+				characters_taken &= ~cursor_bit;
 				credit_given_5 = PLAYER(player + 0x1Bu)->credit_given;
-				a = mem_read8(credit_given_5);
+				character = mem_read8(credit_given_5);
 				do
 				{
-					stack = (uint32_t)stack << 1;
-					a++;
-					if (a > 3u)
+					moving_bit = (uint32_t)moving_bit << 1;
+					character++;
+					if (character > 3u)
 					{
-						stack = 1u;
-						a = 0u;
+						moving_bit = 1u;
+						character = 0u;
 					}
-				} while ((stack & characters_taken) != 0u);
-				characters_taken |= stack;
+				} while ((moving_bit & characters_taken) != 0u);
+				characters_taken |= moving_bit;
 				credit_given_6 = PLAYER(player + 0x1Bu)->credit_given;
-				mem_write8(credit_given_6, a);
+				mem_write8(credit_given_6, character);
 			}
 			else
 			{
 				command = 0x3901u;
 				queue_sound(command, &zero, &negative, &overflow, &carry);
-				d = player_cursor_bit(player);
-				b = (uint8_t)d;
-				stack = b;
-				characters_taken &= ~b;
+				cursor_bits = player_cursor_bit(player);
+				cursor_bit = (uint8_t)cursor_bits;
+				moving_bit = cursor_bit;
+				characters_taken &= ~cursor_bit;
 				credit_given_7 = PLAYER(player + 0x1Bu)->credit_given;
-				a = mem_read8(credit_given_7);
+				character = mem_read8(credit_given_7);
 				do
 				{
-					stack = stack >> 1;
-					t3 = a - 1u;
-					a = t3;
-					if ((int8_t)t3 < 0)
+					moving_bit = moving_bit >> 1;
+					character_before = character - 1u;
+					character = character_before;
+					if ((int8_t)character_before < 0)
 					{
-						stack = 8u;
-						a = 3u;
+						moving_bit = 8u;
+						character = 3u;
 					}
-				} while ((stack & characters_taken) != 0u);
-				characters_taken |= stack;
+				} while ((moving_bit & characters_taken) != 0u);
+				characters_taken |= moving_bit;
 				credit_given_8 = PLAYER(player + 0x1Bu)->credit_given;
-				mem_write8(credit_given_8, a);
+				mem_write8(credit_given_8, character);
 			}
-			return u;
+			return slot;
 		}
 		L_07B33F = true;
 	}
@@ -882,29 +882,29 @@ uint16_t player_select(uint16_t player, uint16_t u)
 uint16_t player_cursor_bit(uint16_t player)
 {
 	uint8_t d = 0;
-	uint16_t d_2 = 0;
+	uint16_t character = 0;
 	uint16_t credit_given = 0;
 
 	credit_given = PLAYER(player + 0x1Bu)->credit_given;
-	d_2 = (d & 0xFFu) | ((uint32_t)mem_read8(credit_given) << 8);
-	return character_bit(d_2);
+	character = (d & 0xFFu) | ((uint32_t)mem_read8(credit_given) << 8);
+	return character_bit(character);
 }
 
 /* The bit of character A (1 shifted left A times). */
-uint16_t character_bit(uint16_t d)
+uint16_t character_bit(uint16_t character)
 {
-	uint8_t a = 0, b = 0;
-	uint16_t d_2 = 0;
+	uint8_t bit = 0, shifts_left = 0;
+	uint16_t bit_result = 0;
 
-	a = (uint8_t)(d >> 8);
-	b = 1u;
-	while (a != 0u)
+	shifts_left = (uint8_t)(character >> 8);
+	bit = 1u;
+	while (shifts_left != 0u)
 	{
-		b = (uint32_t)b << 1;
-		a--;
+		bit = (uint32_t)bit << 1;
+		shifts_left--;
 	}
-	d_2 = ((uint32_t)a << 8) | b;
-	return d_2;
+	bit_result = ((uint32_t)shifts_left << 8) | bit;
+	return bit_result;
 }
 
 /* A seat playing: when its character's lives run out the character is free again (characters_taken,

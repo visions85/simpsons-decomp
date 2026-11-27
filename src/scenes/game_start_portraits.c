@@ -60,7 +60,7 @@ void game_start_portraits(uint16_t u)
 void game_start_join_players(void)
 {
 	uint8_t a = 0;
-	uint16_t slot_credit = 0, x = 0, y = 0;
+	uint16_t seat_record = 0, slot_credit = 0, x = 0, y = 0;
 	uint8_t stack = 0;
 	uint8_t t1 = 0, t3 = 0, t6 = 0;
 	uint16_t t2 = 0, t4 = 0, t5 = 0;
@@ -68,8 +68,8 @@ void game_start_join_players(void)
 	stack = 0u;
 	do
 	{
-		x = game_start_join_players_table[(int8_t)((uint8_t)((uint32_t)stack << 1)) / 2];
-		player_select_show_cursor(x);
+		seat_record = game_start_join_players_table[(int8_t)((uint8_t)((uint32_t)stack << 1)) / 2];
+		player_select_show_cursor(seat_record);
 		stack = stack + 1u;
 	} while (stack != 2u);
 	slot_credit = OBJECT_ADDRESS(14);
@@ -129,21 +129,21 @@ void game_start_run_portraits(void)
 
 /* Shows a seat's cursor object under the portrait of the character it is on (the x by character from
    7E6F), unless the seat has none. */
-void player_select_show_cursor(uint16_t x)
+void player_select_show_cursor(uint16_t seat_record)
 {
-	uint16_t u = 0;
-	uint16_t t1 = 0, t2 = 0, t3 = 0, t4 = 0;
+	uint16_t cursor_object = 0;
+	uint16_t cursor_address = 0, t1 = 0, cursor_address_again = 0, cursor_x = 0;
 
-	t1 = mem_read16(x + 4u);
-	if ((int8_t)mem_read8(t1) >= 0)
+	cursor_address = mem_read16(seat_record + 4u);
+	if ((int8_t)mem_read8(cursor_address) >= 0)
 	{
-		t2 = mem_read16(x + 2u);
-		u = t2;
-		mem_write8(u, 0x80u);
-		mem_write8(u + 6u, 0x80u);
-		t3 = mem_read16(x + 4u);
-		t4 = player_select_show_cursor_table[(int8_t)((uint8_t)((uint32_t)mem_read8(t3) << 1)) / 2];
-		mem_write16(u + 0xCu, t4);
+		t1 = mem_read16(seat_record + 2u);
+		cursor_object = t1;
+		OBJECT(cursor_object)->flags = 0x80u;
+		OBJECT(cursor_object)->animation_flags = 0x80u;
+		cursor_address_again = mem_read16(seat_record + 4u);
+		cursor_x = player_select_show_cursor_table[(int8_t)((uint8_t)((uint32_t)mem_read8(cursor_address_again) << 1)) / 2];
+		OBJECT(cursor_object)->x = cursor_x;
 	}
 }
 
