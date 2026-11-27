@@ -909,7 +909,7 @@ uint16_t woman_in_apron_update(uint16_t object, uint8_t state)
 /* Runs a throwable that smashes when it lands. */
 uint16_t timed_throwable_update(uint16_t object, uint16_t list_1_handlers)
 {
-	uint16_t u = 0;
+	uint16_t states = 0;
 	uint8_t state = 0, state_2 = 0, state_3 = 0;
 	uint16_t t1 = 0;
 
@@ -919,12 +919,12 @@ uint16_t timed_throwable_update(uint16_t object, uint16_t list_1_handlers)
 		OBJECT(object)->flags = 0u;
 		return list_1_handlers;
 	}
-	u = timed_throwable_states_ADDRESS;
+	states = timed_throwable_states_ADDRESS;
 	state = OBJECT(object)->state;
 	switch ((int8_t)(uint8_t)((uint32_t)state << 1))
 	{
 	case 0:
-		u = throwable_start(object);
+		states = throwable_start(object);
 		break;
 	case 2:
 		timed_throwable_wait(object);
@@ -942,7 +942,7 @@ uint16_t timed_throwable_update(uint16_t object, uint16_t list_1_handlers)
 		throwable_hurt_enemies(object);
 		break;
 	case 12:
-		u = throwable_rebound(object);
+		states = throwable_rebound(object);
 		break;
 	case 14:
 		timed_throwable_fall(object);
@@ -960,7 +960,7 @@ uint16_t timed_throwable_update(uint16_t object, uint16_t list_1_handlers)
 		obstacle_smash_end(object);
 		break;
 	case 24:
-		u = moes_street_scenery_riser_start(object);
+		states = moes_street_scenery_riser_start(object);
 		break;
 	case 26:
 		moes_street_scenery_riser_wait_boss(object);
@@ -978,20 +978,20 @@ uint16_t timed_throwable_update(uint16_t object, uint16_t list_1_handlers)
 		moes_street_scenery_riser_idle();
 		break;
 	case -12:
-		u = obstacle_smashed_steps(object);
+		states = obstacle_smashed_steps(object);
 		break;
 	case -10:
-		u = obstacle_knocked_steps(object);
+		states = obstacle_knocked_steps(object);
 		break;
 	case -8:
-		u = heavy_obstacle_start(object);
+		states = heavy_obstacle_start(object);
 		break;
 	case -6:
 		heavy_obstacle_idle();
 		break;
 	case -4:
 	case -2:
-		u = heavy_obstacle_hit_steps(object);
+		states = heavy_obstacle_hit_steps(object);
 		break;
 	}
 	state_2 = OBJECT(object)->state;
@@ -1000,11 +1000,11 @@ uint16_t timed_throwable_update(uint16_t object, uint16_t list_1_handlers)
 		state_3 = OBJECT(object)->state;
 		if (state_3 > 2u)
 		{
-			u = object_take_special_hit(object, u);
+			states = object_take_special_hit(object, states);
 			throwable_check_hit(object);
 		}
 	}
-	return throwable_follow_floor(object, u);
+	return throwable_follow_floor(object, states);
 }
 
 /* Runs a cemetery obstacle that raises the floor and breaks when hit, some into food. */

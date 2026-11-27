@@ -1537,7 +1537,7 @@ void enemy_hurt_get_up(uint16_t object);
 
 /* enemies/knight.c: stage 6's knight (type F5) and its action 3C */
 uint16_t knight_lose_first_form(uint16_t object);
-uint16_t knight_fall(uint16_t object, uint16_t u);
+uint16_t knight_fall(uint16_t object, uint16_t target_player);
 void knight_get_up(uint16_t object);
 uint16_t knight_setup(uint16_t object);
 uint16_t knight_come_in(uint16_t object);
@@ -3034,7 +3034,7 @@ void player_team_move(uint16_t player);
 void player_stand(uint16_t y, uint16_t player);
 void player_walk(uint16_t velocities, uint16_t player, uint16_t joystick);
 void player_team_jump(uint16_t player);
-void player_team_jump_checks(uint16_t object, uint16_t *p_x, uint16_t *p_y, uint16_t *p_d, uint32_t *p_carry);
+void player_team_jump_checks(uint16_t object, uint16_t *p_x, uint16_t *p_velocity, uint16_t *p_d, uint32_t *p_carry);
 void player_team_start_fall(uint16_t player);
 void player_team_fall(uint16_t player);
 void player_throw_weapon_away(uint16_t kind, uint16_t player);
@@ -3054,7 +3054,7 @@ void player_start_attack(uint16_t kind, uint16_t player);
 void player_choose_attack(uint16_t player);
 void player_plain_attack(uint16_t player);
 void player_start_move(uint16_t move_hit, uint16_t player, uint16_t d);
-uint16_t player_start_jump_attack(uint16_t z, uint16_t y, uint16_t player);
+uint16_t player_start_jump_attack(uint16_t z, uint16_t move_hit, uint16_t player);
 void player_set_move_with_hit(uint16_t move_hit, uint16_t player, uint16_t d);
 void player_set_move_on_floor(uint16_t y, uint16_t player, uint16_t d);
 void player_set_air_move(uint16_t move_hit, uint16_t player, uint16_t move_and_animation);

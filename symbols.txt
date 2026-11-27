@@ -34830,7 +34830,7 @@ local name_entry_draw_picture 022464 s10 column_number
 local name_entry_draw_picture 022467 sF picture_number
 # 0224AA "STA #$05,S": the column entry's column (name_entry_column.column), added to every block's tile place at
 # 022489 "LDB #$05,S; LEAU B,U"
-local name_entry_draw_picture 02247B s11 column_tiles
+#? (World 0224AA: no match) local name_entry_draw_picture 0224AA s11 column_tiles
 # 0224AD "STB #$03,S": the column entry's palette, ORed into each block's colour at 02249A "ORA #$03,S"
 #? (World 0224AD: no match) local name_entry_draw_picture 0224AD s13 column_palette
 # 022490 "LDA ,X+; STA #$01,S": the block's width, the columns of each row (0224A6 "LDA #$01,S; STA #$04,S") and the
@@ -36041,7 +36041,7 @@ local continue_draw_count 040C23 s1 seconds_bcd
 # 040C63 "PUSHS A" (bit 7: blank), 040C73 "LDA #$04,S; BMI"
 local gauges_put_picture 040C63 s1 blank_flag
 # 040CE9 "ANDA #$7F", 040BD8 "STA #$06,S", 040BE1 "LDA #$06,S; ASLA; LDD A,X" (gauge_player_columns)
-local gauge_draw_picture 040CEB s10 quarter_number
+#? (World 040BD8: no match) local gauge_draw_picture 040BD8 s10 quarter_number
 # done: src/players/gauges.c
 
 # ---- src/players/motion.c ----
@@ -36686,6 +36686,41 @@ comment high_scores_print_entries The high score table: prints five entries, num
 07DB78  func  enemy_knocked_back_start
 07DAD8  func  enemy_knocked_forward_start
 07CD14  func  enemy_react_knocked_down
+
+# ======== locals of the World program carried by hand ========
+# (their instructions are in another routine here, in another register, or at other lines: tools/port_world.py
+# lines up only what is the same but for its numbers)
+# clear_enemy_objects' and clear_list_1_objects' loop, a routine of its own
+local clear_objects_from 0790E8,0790F8 x object_place
+local clear_objects_from 0790F2 t5 kept_sprites
+local clear_objects_from 0790F8 t1 cleared_word
+local clear_objects_from 0790FA t2 words_left
+local clear_objects_from 079104 t2 objects_left
+local clear_objects_from 0790F7 a blank_high
+local clear_objects_from 0790F7 d blank_low
+local clear_objects_from 0790F5 s10001 saved_sprites_high
+local clear_objects_from 0790F5 s10002 saved_sprites_low
+# player_team_jump's and player_team_fall's first lines, a routine of their own
+local player_team_jump_checks 03852E d joystick
+local player_team_jump_checks 03852E y velocity
+local player_team_jump_checks 038553 t3 partner_pressed
+# the smash's hit box, put out by the step after it
+local obstacle_smash_blast 02C219 y box
+# the wait for the sound CPU's answer counts in Y
+local ask_sound_cpu_check 0789B0,0789B3 y wait_left
+local ask_sound_cpu_check 0789B3 t2 wait_still_left
+local timed_throwable_update 02C1D3 u states
+local knight_fall 030BE1 u target_player object
+local player_start_jump_attack 038960 y move_hit
+# the watchdog's reads, at other lines of the same loops
+local boot 078435 t1 watchdog_read_8
+local test_ram_words 0788CB t1 watchdog_read
+local test_ram_words 0788D7 t1 watchdog_read_2
+local test_ram_words 0788EC t1 watchdog_read_3
+local test_ram_bytes 078911 t1 watchdog_read
+local test_ram_bytes 07891D t1 watchdog_read_2
+local test_ram_bytes 078930 t1 watchdog_read_3
+local test_sum_tile_rom 05EC64 t1 watchdog_read
 
 # ======== lengths of tables of code, worked out by tools/port_world.py ========
 023602  data  code_table_023602  record=2 count=8 code=0    # (World 023683: 8 entries, none before it)

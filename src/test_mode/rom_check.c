@@ -246,7 +246,7 @@ void test_sum_tile_rom(uint16_t *p_sum, uint16_t *p_d)
 	uint8_t control = 0, output = 0, rom_byte = 0;
 	uint16_t bytes_left = 0, d = 0, rom_place = 0;
 	uint8_t saved_output = 0;
-	uint8_t t1 = 0, pages_to_go = 0;
+	uint8_t watchdog_read = 0, pages_to_go = 0;
 	uint16_t remaining_bytes = 0;
 
 	disable_irq();
@@ -272,7 +272,7 @@ void test_sum_tile_rom(uint16_t *p_sum, uint16_t *p_d)
 			remaining_bytes = bytes_left - 1u;
 			bytes_left = remaining_bytes;
 		} while (remaining_bytes != 0u);
-		t1 = io_read8(watchdog_port);
+		watchdog_read = io_read8(watchdog_port);
 		output = board_output & ~8u;
 		board_output = output;
 		io_write8(board_output_register, output);

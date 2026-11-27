@@ -50,7 +50,7 @@ uint16_t knight_lose_first_form(uint16_t object)
 
 /* Pulls the beaten knight down; when it lands, puts in what it leaves behind (4D40 type 09) and plays
    animation 88. */
-uint16_t knight_fall(uint16_t object, uint16_t u)
+uint16_t knight_fall(uint16_t object, uint16_t target_player)
 {
 	uint32_t landed = 0;
 	uint16_t ignored16 = 0, ignored16_2 = 0, ignored16_3 = 0;
@@ -61,19 +61,19 @@ uint16_t knight_fall(uint16_t object, uint16_t u)
 	OBJECT(object)->y_speed = 0;
 	landed = vector_apply_gravity(object);
 	if (landed == 0u)
-		return u;
+		return target_player;
 	leftover_y = knight_fall_child_ADDRESS;
 	vector_spawn_child(object, &ignored16, &ignored16_2, &ignored16_3, &landed);
 	target = OBJECT(object)->target;
-	u = target;
-	vector_enemy_leave_side(object, u);
+	target_player = target;
+	vector_enemy_leave_side(object, target_player);
 	carried = OBJECT(object)->carried;
 	if (carried == 0u)
 	{
 		OBJECT(object)->animation = 0x88u;
 		action_step = OBJECT(object)->action_step;
 		OBJECT(object)->action_step = action_step + 1u;
-		return u;
+		return target_player;
 	}
 	OBJECT(object)->state = 4u;
 	OBJECT(object)->action = 0u;
@@ -82,7 +82,7 @@ uint16_t knight_fall(uint16_t object, uint16_t u)
 	OBJECT(object)->knight.first_form = 0u;
 	fighting_kind = OBJECT(object)->knight.fighting_kind;
 	OBJECT(object)->kind = fighting_kind;
-	return u;
+	return target_player;
 }
 
 /* When that animation ends, the knight takes its fighting kind (field 50) with one vitality point and

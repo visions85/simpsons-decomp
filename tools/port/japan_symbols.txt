@@ -475,3 +475,38 @@ comment high_scores_print_entries The high score table: prints five entries, num
 07DB78  func  enemy_knocked_back_start
 07DAD8  func  enemy_knocked_forward_start
 07CD14  func  enemy_react_knocked_down
+
+# ======== locals of the World program carried by hand ========
+# (their instructions are in another routine here, in another register, or at other lines: tools/port_world.py
+# lines up only what is the same but for its numbers)
+# clear_enemy_objects' and clear_list_1_objects' loop, a routine of its own
+local clear_objects_from 0790E8,0790F8 x object_place
+local clear_objects_from 0790F2 t5 kept_sprites
+local clear_objects_from 0790F8 t1 cleared_word
+local clear_objects_from 0790FA t2 words_left
+local clear_objects_from 079104 t2 objects_left
+local clear_objects_from 0790F7 a blank_high
+local clear_objects_from 0790F7 d blank_low
+local clear_objects_from 0790F5 s10001 saved_sprites_high
+local clear_objects_from 0790F5 s10002 saved_sprites_low
+# player_team_jump's and player_team_fall's first lines, a routine of their own
+local player_team_jump_checks 03852E d joystick
+local player_team_jump_checks 03852E y velocity
+local player_team_jump_checks 038553 t3 partner_pressed
+# the smash's hit box, put out by the step after it
+local obstacle_smash_blast 02C219 y box
+# the wait for the sound CPU's answer counts in Y
+local ask_sound_cpu_check 0789B0,0789B3 y wait_left
+local ask_sound_cpu_check 0789B3 t2 wait_still_left
+local timed_throwable_update 02C1D3 u states
+local knight_fall 030BE1 u target_player object
+local player_start_jump_attack 038960 y move_hit
+# the watchdog's reads, at other lines of the same loops
+local boot 078435 t1 watchdog_read_8
+local test_ram_words 0788CB t1 watchdog_read
+local test_ram_words 0788D7 t1 watchdog_read_2
+local test_ram_words 0788EC t1 watchdog_read_3
+local test_ram_bytes 078911 t1 watchdog_read
+local test_ram_bytes 07891D t1 watchdog_read_2
+local test_ram_bytes 078930 t1 watchdog_read_3
+local test_sum_tile_rom 05EC64 t1 watchdog_read

@@ -931,22 +931,22 @@ void player_team_jump(uint16_t player)
 
 /* The first lines of the World program's player_team_jump, a routine here that player_team_fall calls
    too. */
-void player_team_jump_checks(uint16_t object, uint16_t *p_x, uint16_t *p_y, uint16_t *p_d, uint32_t *p_carry)
+void player_team_jump_checks(uint16_t object, uint16_t *p_x, uint16_t *p_velocity, uint16_t *p_d, uint32_t *p_carry)
 {
 	uint32_t carry = *p_carry;
 	uint8_t a = 0, b = 0;
-	uint16_t d = 0, x = 0, y = 0;
-	uint8_t controls = 0, t1 = 0, attack_started = 0, team_move_number = 0, controls_pressed = 0, t2 = 0, blow_landed = 0;
+	uint16_t d = 0, joystick = 0, velocity = 0, x = 0;
+	uint8_t controls = 0, t1 = 0, attack_started = 0, team_move_number = 0, controls_pressed = 0, partner_pressed = 0, blow_landed = 0;
 	uint16_t partner = 0;
 
 	partner = OBJECT(object)->player.partner;
 	x = partner;
 	controls = OBJECT(object)->player.controls;
 	t1 = mem_read8(x + 0x2Eu);
-	d = (uint32_t)(controls | t1) << 8;
-	player_steer(object, &y, &d);
-	a = (uint8_t)(d >> 8);
-	b = (uint8_t)d;
+	joystick = (uint32_t)(controls | t1) << 8;
+	player_steer(object, &velocity, &joystick);
+	a = (uint8_t)(joystick >> 8);
+	b = (uint8_t)joystick;
 	attack_started = OBJECT(object)->player.attack_started;
 	if (attack_started != 0u)
 	{
@@ -959,17 +959,17 @@ void player_team_jump_checks(uint16_t object, uint16_t *p_x, uint16_t *p_y, uint
 		if ((int8_t)team_move_number >= 2)
 		{
 			controls_pressed = OBJECT(object)->player.controls_pressed;
-			t2 = mem_read8(x + 0x2Fu);
+			partner_pressed = mem_read8(x + 0x2Fu);
 			carry = 0u;
-			d = controls_pressed | t2;
+			d = controls_pressed | partner_pressed;
 		}
 		else
 		{
 			blow_landed = OBJECT(object)->player.blow_landed;
 			if (blow_landed != 0u)
 			{
-				y = hit_spark_height_ADDRESS;
-				y = player_show_hit_spark(y, object);
+				velocity = hit_spark_height_ADDRESS;
+				velocity = player_show_hit_spark(velocity, object);
 			}
 			a = 4u;
 			b = 0x11u;
@@ -980,7 +980,7 @@ void player_team_jump_checks(uint16_t object, uint16_t *p_x, uint16_t *p_y, uint
 		}
 	}
 	*p_x = x;
-	*p_y = y;
+	*p_velocity = velocity;
 	*p_d = d;
 	*p_carry = carry;
 }
@@ -1713,7 +1713,7 @@ void player_start_move(uint16_t move_hit, uint16_t player, uint16_t d)
 
 /* Sets up a jump attack by its height above the floor: its hit, gravity, up and x speeds and box, with
    the player's shout. */
-uint16_t player_start_jump_attack(uint16_t z, uint16_t y, uint16_t player)
+uint16_t player_start_jump_attack(uint16_t z, uint16_t move_hit, uint16_t player)
 {
 	uint16_t command = 0, cursor = 0;
 	uint16_t player_z = 0;
@@ -1734,7 +1734,7 @@ uint16_t player_start_jump_attack(uint16_t z, uint16_t y, uint16_t player)
 		cursor += 0xAu;
 	t2 = (uint8_t)OBJECT(player)->player.held;
 	if (t2 == 0u)
-		y = mem_read16(cursor);
+		move_hit = mem_read16(cursor);
 	gravity_address = cursor + 2u;
 	gravity = mem_read16(gravity_address);
 	OBJECT(player)->player.attack_gravity = gravity;
@@ -1750,7 +1750,7 @@ uint16_t player_start_jump_attack(uint16_t z, uint16_t y, uint16_t player)
 	OBJECT(player)->box_width = 8u;
 	OBJECT(player)->box_depth = 4u;
 	OBJECT(player)->box_dx = 8;
-	return y;
+	return move_hit;
 }
 
 /* Keeps the move's hit (Y) and sets the move. */

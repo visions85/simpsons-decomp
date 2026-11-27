@@ -895,6 +895,9 @@ def align_locals(world, japan, matcher, wanted, their_start, same_place):
             after = next((matcher.mapping[p][0] for p in body[at + 1:] if p in matcher.mapping), None)
             if not (before < there and (after is None or there < after or region_of(after) != region_of(there))):
                 continue
+            if any(a.reg == "S" and a.disp != b.disp for a, b in zip(world.instructions[place].operands,
+                                                                       japan.instructions[there].operands)):
+                continue                                # (another place on the stack: not known to be the same slot)
             if world.instructions[place].target is not None or japan.instructions[there].target is not None:
                 targets = target_places(place, world.instructions[place])
                 their_targets = target_places(there, japan.instructions[there])
