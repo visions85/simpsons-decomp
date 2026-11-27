@@ -134,7 +134,7 @@ uint16_t enemy_check_hit(uint16_t object, uint16_t object_2)
 		enemy_react_knocked_down(object);
 		return reaction_handlers;
 	case 8:
-		sub_07CD26(object);
+		enemy_react_knocked_far(object);
 		return reaction_handlers;
 	}
 	unreachable();
@@ -220,7 +220,9 @@ void enemy_react_knocked_down(uint16_t object)
 	OBJECT(object)->action_step = 0u;
 }
 
-void sub_07CD26(uint16_t object)
+/* The fifth hit reaction (hits of kind 15): the enemy's state 0D or 0E by its field 33,
+   enemy_knocked_far_forward or enemy_knocked_far_back. */
+void enemy_react_knocked_far(uint16_t object)
 {
 	uint8_t action = 0;
 	uint8_t hit_from_behind = 0;

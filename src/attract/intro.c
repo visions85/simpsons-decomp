@@ -155,7 +155,7 @@ void attract_opening(uint16_t u, uint16_t d)
 			break;
 		case -18:
 			d |= (uint32_t)phase_offset << 8;
-			sub_040A1E(x, d);
+			gauge_draw_seat_choosing(x, d);
 			return;
 		case -16:
 			continue;
@@ -422,7 +422,7 @@ void attract_opening_end(uint16_t u, uint16_t d)
 			break;
 		case -22:
 			d |= (uint32_t)phase_offset << 8;
-			sub_040A1E(x, d);
+			gauge_draw_seat_choosing(x, d);
 			return;
 		case -20:
 			attract_opening(u, d);
@@ -678,7 +678,7 @@ void attract_bart(uint16_t u, uint16_t d)
 			break;
 		case -28:
 			d |= (uint32_t)phase_offset << 8;
-			sub_040A1E(x, d);
+			gauge_draw_seat_choosing(x, d);
 			return;
 		case -26:
 			attract_opening(u, d);
@@ -948,7 +948,7 @@ void attract_homer(uint16_t u, uint16_t d)
 			break;
 		case -40:
 			d |= (uint32_t)phase_offset << 8;
-			sub_040A1E(x, d);
+			gauge_draw_seat_choosing(x, d);
 			return;
 		case -38:
 			attract_opening(u, d);
@@ -1203,7 +1203,7 @@ void attract_lisa(uint16_t u, uint16_t d)
 			break;
 		case -52:
 			d |= (uint32_t)phase_offset << 8;
-			sub_040A1E(x, d);
+			gauge_draw_seat_choosing(x, d);
 			return;
 		case -50:
 			attract_opening(u, d);
@@ -1496,7 +1496,7 @@ void attract_marge(uint16_t u, uint16_t d)
 			break;
 		case -64:
 			d |= (uint32_t)phase_offset << 8;
-			sub_040A1E(x, d);
+			gauge_draw_seat_choosing(x, d);
 			return;
 		case -62:
 			attract_opening(u, d);
@@ -1861,7 +1861,7 @@ void attract_leap(uint16_t u, uint16_t d)
 			break;
 		case -78:
 			d |= (uint32_t)phase_offset << 8;
-			sub_040A1E(x, d);
+			gauge_draw_seat_choosing(x, d);
 			return;
 		case -76:
 			attract_opening(u, d);
@@ -2124,7 +2124,7 @@ void attract_last_screen(uint16_t u, uint16_t d)
 			break;
 		case -88:
 			d |= (uint32_t)phase_offset << 8;
-			sub_040A1E(x, d);
+			gauge_draw_seat_choosing(x, d);
 			return;
 		case -86:
 			attract_opening(u, d);
@@ -2352,7 +2352,7 @@ void attract_profile_move(uint16_t object, uint16_t move_number)
 		return;
 	case -92:
 		move_number |= b;
-		sub_040A1E(object, move_number);
+		gauge_draw_seat_choosing(object, move_number);
 		return;
 	case -90:
 		d = b;

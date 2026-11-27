@@ -149,7 +149,7 @@ As of 27-11-2026:
       `sound_cpu.c`, under `SIMPSONS_JAPAN`)
 - [x] The static analysis finds all the Japanese code the scenarios run without traces (43,097 places), no jump or
       call left unfollowed
-- [x] Both Japanese programs decompiled to structured C by upstream's decompilers (3,738 functions of the 053248's,
+- [x] Both Japanese programs decompiled to structured C by upstream's decompilers (3,735 functions of the 053248's,
       736 of the Z80's, no goto), and the game built from it (`simpsons`, `simpsons_game_headless`)
 - [x] Control scripts of the Japanese game's own (`tools/make_scenarios.py`, `tests/controls/`; upstream's, the World
       game's, are `upstream/main:tests/controls`): the attract mode's whole round, the EEPROM's reset, the eight pages
@@ -161,7 +161,7 @@ As of 27-11-2026:
       and the static analysis finding all the code they run (44,623 places) without traces. Upstream's 25 World
       scripts compared the same too, before these replaced them
 - [x] The World routines the Japanese program changed too much to match placed by reading the two side by side,
-      and the Japanese program's own routines named and described (`tools/port/japan_symbols.txt`, some 150
+      and the Japanese program's own routines named and described (`tools/port/japan_symbols.txt`, some 170
       routines): PLAYER SELECT and the seats, the controls, the stages' shared setup, the bonus games' timer, sign
       and places, the fifth hit reaction, the big digits, the gauges' count, the eight object types of its own (the
       item boxes, the packages, the strongbox, the bomb), the name entry's Maggies, the ending's count, the
@@ -170,11 +170,11 @@ As of 27-11-2026:
       the same in state, picture and sound after it
 - [ ] The rest of the names: of the World program's 3,626 functions 3,322 are the same in the Japanese one,
       instruction for instruction, 9 more but for a value, 212 changed and 83 not matched by their first instruction
-      (placed by their body, their neighbours or by hand). 294 lines of `symbols.txt` and 76 of `sound_symbols.txt`
+      (placed by their body, their neighbours or by hand). 293 lines of `symbols.txt` and 76 of `sound_symbols.txt`
       are still held back (`#? `), nearly all the locals of changed functions (their lines name instructions that
-      moved), with 20 and 45 lines about them. 24 functions of `src/` have no name yet (`sub_0xxxxx`): entries of
-      tables that are no routine's start in the listing (the Maggies' steps, the strongbox's shaking, the fifth hit
-      reaction's steps and a dozen not read yet). `src/sound/unused_effects.c` waits for its `file` line
+      moved), with 18 and 45 lines about them. No function of `src/` is left without a name (`sub_0xxxxx`): the
+      entries of tables that are no routine's start in the listing have theirs too. `src/sound/unused_effects.c`
+      waits for its `file` line
 - [ ] The comments of `symbols.txt` are the World program's: the places they quote are moved where matched, the CPU
       addresses in their quotes are not
 - [ ] The 212 changed functions read one by one against the World's (what each change does)

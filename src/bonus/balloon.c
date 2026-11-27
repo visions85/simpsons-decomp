@@ -60,7 +60,7 @@ uint16_t bonus_2_contest(uint16_t u)
 	case 4:
 		return bonus_2_intro_try();
 	case 6:
-		return sub_020AC1();
+		return bonus_2_set_up();
 	case 8:
 		return bonus_2_countdown();
 	case 10:
@@ -246,7 +246,7 @@ uint16_t bonus_2_intro(uint16_t u)
 	case 4:
 		return bonus_2_intro_try();
 	case 6:
-		return sub_020AC1();
+		return bonus_2_set_up();
 	case 8:
 		return bonus_2_countdown();
 	case 10:
@@ -280,7 +280,7 @@ void speech_balloon_update(uint8_t state, uint16_t *p_object, uint16_t *p_u)
 		break;
 	case 4:
 		z = (state & 0xFFu) | ((uint32_t)a << 8);
-		sub_020071(z, &object, &u);
+		bonus_1_intro_place_parts(z, &object, &u);
 		break;
 	}
 	*p_object = object;
@@ -342,11 +342,12 @@ uint16_t bonus_1_intro_set_up(void)
 	OBJECT(balloon)->x = 0x9Cu;
 	OBJECT(balloon)->y = 0xE8u;
 	z = 0x28u;
-	sub_020071(z, &balloon, &u);
+	bonus_1_intro_place_parts(z, &balloon, &u);
 	return u;
 }
 
-void sub_020071(uint16_t z, uint16_t *p_balloon, uint16_t *p_placed_part)
+/* bonus_1_intro_set_up from its first part's height (D) on, entered on its own in the Japanese program. */
+void bonus_1_intro_place_parts(uint16_t z, uint16_t *p_balloon, uint16_t *p_placed_part)
 {
 	uint16_t balloon = (uint16_t)*p_balloon;
 	uint16_t placed_part = 0;

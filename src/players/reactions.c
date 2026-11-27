@@ -219,7 +219,7 @@ void player_take_touches(uint16_t kind, uint16_t player)
 	case -12:
 	case -10:
 	case -8:
-		sub_039402(x, player);
+		player_eat_food_on_button(x, player);
 		return;
 	}
 }
@@ -383,7 +383,8 @@ void player_pick_up_weapon(uint16_t player)
 	player_check_motion(player);
 }
 
-void sub_039402(uint16_t x, uint16_t object)
+/* Eats when the attack button is pressed (its partner's, in a team): then player_eat_food. */
+void player_eat_food_on_button(uint16_t x, uint16_t object)
 {
 	uint8_t a = 0;
 	uint8_t teamed = 0, t1 = 0, controls_pressed = 0;

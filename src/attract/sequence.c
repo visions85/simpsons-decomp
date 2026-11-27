@@ -246,7 +246,7 @@ void attract_opening_scene(uint16_t u, uint8_t d)
 			warning_end(u);
 			return;
 		case 36:
-			sub_079E8D();
+			coin_title_clear();
 			return;
 		case 38:
 			coin_title_draw();
@@ -552,7 +552,7 @@ void attract_title(uint16_t u, uint8_t d)
 			warning_end(u);
 			return;
 		case 28:
-			sub_079E8D();
+			coin_title_clear();
 			return;
 		case 30:
 			coin_title_draw();

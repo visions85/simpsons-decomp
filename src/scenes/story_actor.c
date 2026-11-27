@@ -785,7 +785,7 @@ void story_actor_next_operation(uint16_t script, uint16_t *p_object, uint16_t *p
 			story_actor_stop(script, &object, &operations);
 			break;
 		case 76:
-			sub_03E7C8(script, &object, &operations);
+			story_actor_mark(script, &object, &operations);
 			break;
 		}
 	}
@@ -1711,7 +1711,8 @@ void story_actor_stop(uint16_t script, uint16_t *p_object, uint16_t *p_operation
 	story_actor_continue(script, p_object, p_operations);
 }
 
-void sub_03E7C8(uint16_t script, uint16_t *p_object, uint16_t *p_operations)
+/* An operation of the Japanese program's own: the actor's field 2C set to 1, then the next operation. */
+void story_actor_mark(uint16_t script, uint16_t *p_object, uint16_t *p_operations)
 {
 	uint16_t object = (uint16_t)*p_object;
 	uint16_t operations = (uint16_t)*p_operations;

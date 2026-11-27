@@ -85,7 +85,7 @@ void attract_coin_title(uint16_t u, uint8_t d)
 		switch ((int8_t)(uint8_t)((uint32_t)mode_phase << 1))
 		{
 		case 0:
-			sub_079E8D();
+			coin_title_clear();
 			return;
 		case 2:
 			coin_title_draw();
@@ -172,7 +172,9 @@ void attract_coin_title(uint16_t u, uint8_t d)
 	coin_title_blink();
 }
 
-void sub_079E8D(void)
+/* The coin title's first step here, before coin_title_start: job 0 queued (as high_scores_start does)
+   unless direct page 5D is set. */
+void coin_title_clear(void)
 {
 	if (layer_clear_pending != 0u)
 	{

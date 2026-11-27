@@ -603,7 +603,7 @@ uint16_t carried_obstacle_break_steps(uint16_t object)
 		obstacle_fall_and_break(object);
 		return action_handlers;
 	case 12:
-		return sub_02C61D(object);
+		return carried_obstacle_open(object);
 	}
 	unreachable();
 }
@@ -654,7 +654,7 @@ uint16_t carried_obstacle_drop_steps(uint16_t object)
 		obstacle_break_end(object);
 		return action_handlers;
 	case 8:
-		return sub_02C61D(object);
+		return carried_obstacle_open(object);
 	}
 	unreachable();
 }
@@ -691,7 +691,7 @@ uint16_t carried_obstacle_open_steps(uint16_t object)
 		obstacle_fall_and_break(object);
 		return u;
 	case 2:
-		return sub_02C61D(object);
+		return carried_obstacle_open(object);
 	case -8:
 	case -2:
 	case 4:
@@ -705,7 +705,7 @@ uint16_t carried_obstacle_open_steps(uint16_t object)
 	unreachable();
 }
 
-uint16_t sub_02C61D(uint16_t object)
+uint16_t carried_obstacle_open(uint16_t object)
 {
 	uint32_t carry = 0;
 	uint16_t ignored16 = 0, ignored16_2 = 0, u = 0;
@@ -714,7 +714,7 @@ uint16_t sub_02C61D(uint16_t object)
 	OBJECT(object)->x_speed = 0;
 	OBJECT(object)->z_speed = 0;
 	OBJECT(object)->animation = 0x80u;
-	leftover_y = carried_obstacle_open_steps_table_2_ADDRESS;
+	leftover_y = carried_obstacle_open_table_ADDRESS;
 	vector_spawn_child(object, &ignored16, &u, &ignored16_2, &carry);
 	action = OBJECT(object)->action;
 	OBJECT(object)->action = action + 1u;

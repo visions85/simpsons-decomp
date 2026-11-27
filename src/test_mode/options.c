@@ -92,7 +92,7 @@ void test_options_page(uint16_t d)
 		test_sound_replay(&ignored16, &carry);
 		return;
 	case test_options_page_steps_ADDRESS:
-		sub_05E2FD(&ignored16, &carry);
+		test_options_open(&ignored16, &carry);
 		return;
 	case test_choose_setting_steps_ADDRESS:
 		setting = (uint16_t)leftover_y;
@@ -173,54 +173,34 @@ void test_print_coinage_at(uint16_t tiles, uint16_t setting)
 	test_print_plural(tiles, count);
 }
 
-void sub_05E2FD(uint16_t *p_d, uint32_t *p_line_chosen)
-{
-	uint32_t line_chosen = *p_line_chosen;
-	uint32_t setting_off = 0;
-	uint16_t d = 0, ignored16 = 0, ignored16_2 = 0, setting = 0, tiles = 0;
-
-	setting = 0x5A60u;
-	test_read_setting(&ignored16, &setting, &ignored16_2, &setting_off);
-	if (setting_off == 0u)
-		test_options_open(&d, &line_chosen);
-	else
-	{
-		tiles = 0x219Fu;
-		scratch_f0(0) = 0u;
-		test_print_coinage(tiles);
-		tiles = 0x21DFu;
-		scratch_f0(0)++;
-		test_print_coinage(tiles);
-		sub_05E32B(&d, &line_chosen);
-	}
-	*p_d = d;
-	*p_line_chosen = line_chosen;
-}
-
 /* Prints the options page with every setting's value */
 void test_options_open(uint16_t *p_d, uint32_t *p_line_chosen)
 {
 	uint32_t line_chosen = *p_line_chosen;
-	uint16_t d = 0, setting = 0, tiles = 0;
-
-	tiles = 0x219Fu;
-	test_coinage_line = 0u;
-	test_print_coinage(tiles);
-	tiles = 0x21DFu;
-	setting = 0x5A5Au;
-	test_print_coinage_at(tiles, setting);
-	*p_d = d;
-	sub_05E32B(p_d, &line_chosen);
-	*p_line_chosen = line_chosen;
-}
-
-void sub_05E32B(uint16_t *p_d, uint32_t *p_line_chosen)
-{
-	uint32_t line_chosen = *p_line_chosen;
 	uint32_t setting_off = 0;
 	uint8_t b = 0, colour = 0, players_digit = 0, print_colour = 0, setting_byte = 0;
-	uint16_t count = 0, d = 0, ignored16 = 0, setting = 0, text = 0, tile_and_colour = 0, tiles = 0, value = 0, x = 0;
+	uint16_t count = 0, d = 0, ignored16 = 0, ignored16_2 = 0, setting = 0, text = 0, tile_and_colour = 0, tiles = 0, value = 0, x = 0;
 
+	setting = 0x5A60u;
+	test_read_setting(&ignored16, &setting, &ignored16_2, &setting_off);
+	if (setting_off == 0u)
+	{
+		tiles = 0x219Fu;
+		test_coinage_line = 0u;
+		test_print_coinage(tiles);
+		tiles = 0x21DFu;
+		setting = 0x5A5Au;
+		test_print_coinage_at(tiles, setting);
+	}
+	else
+	{
+		tiles = 0x219Fu;
+		test_coinage_line = 0u;
+		test_print_coinage(tiles);
+		tiles = 0x21DFu;
+		test_coinage_line++;
+		test_print_coinage(tiles);
+	}
 	setting = 0x5A5Du;
 	test_read_setting(&ignored16, &setting, &value, &setting_off);
 	setting_byte = (uint8_t)value;
@@ -495,7 +475,7 @@ void test_choose_setting(uint16_t setting, uint16_t *p_d, uint32_t *p_setting_ch
 		test_sound_replay(&d, &setting_chosen);
 		break;
 	case test_options_page_steps_ADDRESS:
-		sub_05E2FD(&d, &setting_chosen);
+		test_options_open(&d, &setting_chosen);
 		break;
 	case test_choose_setting_steps_ADDRESS:
 		test_choose_setting_open(page_steps, setting, &d, &setting_chosen);
@@ -654,7 +634,7 @@ void test_factory_setting_page(uint16_t d)
 		test_sound_replay(&ignored16, &carry);
 		return;
 	case test_options_page_steps_ADDRESS:
-		sub_05E2FD(&ignored16, &carry);
+		test_options_open(&ignored16, &carry);
 		return;
 	case test_choose_setting_steps_ADDRESS:
 		setting = (uint16_t)leftover_y;

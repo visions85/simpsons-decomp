@@ -38,7 +38,7 @@ void step_stage_6(uint16_t u)
 		stage_6_exit();
 		return;
 	case 14:
-		sub_07A978(u);
+		stage_6_before_closing_scene(u);
 		return;
 	case 16:
 		stage_6_closing_scene(u);
@@ -457,7 +457,9 @@ void stage_6_exit(void)
 	stage_scroll(u);
 }
 
-void sub_07A978(uint16_t u)
+/* A step more of stage 6 before its closing scene: the same frame's work with the absent players'
+   palettes asked for; the next step once direct page 72 is clear. */
+void stage_6_before_closing_scene(uint16_t u)
 {
 	scene_running = 1u;
 	window_bank = 0x1Fu;

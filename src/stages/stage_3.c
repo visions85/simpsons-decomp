@@ -139,7 +139,7 @@ void step_stage_3_forest(uint16_t u)
 			stage_6_exit();
 			return;
 		case 80:
-			sub_07A978(u);
+			stage_6_before_closing_scene(u);
 			return;
 		case 82:
 			stage_6_closing_scene(u);
@@ -632,7 +632,7 @@ void step_stage_3_cemetery(uint16_t u)
 			stage_6_exit();
 			return;
 		case 62:
-			sub_07A978(u);
+			stage_6_before_closing_scene(u);
 			return;
 		case 64:
 			stage_6_closing_scene(u);

@@ -376,7 +376,7 @@ uint16_t clear_child_objects(void)
 
 	object_place = OBJECT_ADDRESS(8);
 	cleared_objects_left = 6u;
-	return sub_0790E2(object_place);
+	return clear_objects_from(object_place);
 }
 
 /* Runs the enemy's shared hit reaction by field action; then, for the actions under 0A, stops it at the
@@ -1180,7 +1180,7 @@ uint16_t enemy_take_special_hit_or_fall(uint16_t object, uint16_t object_2)
 		enemy_react_knocked_down(object);
 		return u;
 	case 8:
-		sub_07CD26(object);
+		enemy_react_knocked_far(object);
 		return u;
 	}
 	unreachable();

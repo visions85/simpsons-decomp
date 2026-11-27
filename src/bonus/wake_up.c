@@ -100,18 +100,13 @@ uint16_t bonus_2_intro_try(void)
 	return player;
 }
 
-uint16_t sub_020AC1(void)
-{
-	bonus_arrange_players();
-	return bonus_2_set_up();
-}
-
 /* Bonus 2's contest: puts the four players, shows READY and sets the timer to 10 seconds. */
 uint16_t bonus_2_set_up(void)
 {
 	uint32_t carry = 0;
 	uint16_t ignored16 = 0, player_object = 0;
 
+	bonus_arrange_players();
 	player_object = OBJECT_ADDRESS(0);
 	bonus_2_player_number = 0u;
 	bonus_2_player_bits = players_playing;

@@ -278,7 +278,7 @@ void step_stage_7(uint16_t u)
 		stage_6_exit();
 		return;
 	case -18:
-		sub_07A978(u);
+		stage_6_before_closing_scene(u);
 		return;
 	case -16:
 		stage_6_closing_scene(u);

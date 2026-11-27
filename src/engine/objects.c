@@ -49,7 +49,7 @@ void clear_enemy_objects(void)
 
 	object_place = OBJECT_ADDRESS(14);
 	cleared_objects_left = 8u;
-	sub_0790E2(object_place);
+	clear_objects_from(object_place);
 }
 
 /* Clears the 10 objects of list 1 (5280), all but the ones lending their sprites, keeping their sprite
@@ -60,10 +60,12 @@ void clear_list_1_objects(void)
 
 	object_place = OBJECT_ADDRESS(22);
 	cleared_objects_left = 0xAu;
-	sub_0790E2(object_place);
+	clear_objects_from(object_place);
 }
 
-uint16_t sub_0790E2(uint16_t object_place)
+/* Clears the objects from X, as many as direct page E8 says, but for those of type 1: what
+   clear_enemy_objects and clear_list_1_objects share here. */
+uint16_t clear_objects_from(uint16_t object_place)
 {
 	uint8_t clear_value = 0, clear_value_high = 0;
 	uint8_t saved_sprites_high = 0, saved_sprites_low = 0;
@@ -92,8 +94,8 @@ uint16_t sub_0790E2(uint16_t object_place)
 		}
 		else
 			object_place += 0x60u;
-		objects_left_was = unk_48E8;
-		unk_48E8 = objects_left_was - 1u;
+		objects_left_was = cleared_words_left;
+		cleared_words_left = objects_left_was - 1u;
 	} while (objects_left_was != 1u);
 	return object_place;
 }

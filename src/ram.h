@@ -3686,7 +3686,7 @@ extern const void *reset_vector_data;
 #define carried_obstacle_break_actions_ADDRESS 0x7C8Bu    /* 02DC8B */
 #define carried_obstacle_drop_actions_ADDRESS 0x7C8Fu    /* 02DC8F */
 #define carried_obstacle_open_steps_table_ADDRESS 0x7C95u    /* 02DC95 */
-#define carried_obstacle_open_steps_table_2_ADDRESS 0x7C9Bu    /* 02DC9B */
+#define carried_obstacle_open_table_ADDRESS 0x7C9Bu    /* 02DC9B */
 #define throwable_states_ADDRESS 0x7CA7u    /* 02DCA7 */
 #define throwable_stop_actions_ADDRESS 0x7CB7u    /* 02DCB7 */
 #define throwable_setup_ADDRESS 0x7CBBu    /* 02DCBB */

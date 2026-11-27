@@ -578,7 +578,7 @@ void enemy_knocked_far_forward_start(uint16_t object)
 	OBJECT(object)->x_speed = 0x400;
 	t1 = ((random_number & 2u) << 8) + 0x500u;
 	OBJECT(object)->z_speed = t1;
-	sub_07DAEF(object);
+	enemy_knocked_far_forward_launch(object);
 }
 
 /* An enemy's state 0D, the fifth hit reaction's (hits of kind 15) one way: its steps by B, then the hit
@@ -697,10 +697,10 @@ void enemy_knocked_forward_start(uint16_t object)
 	if ((uint16_t)(z - floor_z) < 0x20u)
 		OBJECT(object)->z_speed = 0x200;
 	OBJECT(object)->x_speed = 0x200;
-	sub_07DAEF(object);
+	enemy_knocked_far_forward_launch(object);
 }
 
-void sub_07DAEF(uint16_t object)
+void enemy_knocked_far_forward_launch(uint16_t object)
 {
 	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;
@@ -897,7 +897,7 @@ void enemy_knocked_far_back_start(uint16_t object)
 	OBJECT(object)->x_speed = -0x400;
 	t1 = ((random_number & 2u) << 8) + 0x500u;
 	OBJECT(object)->z_speed = t1;
-	sub_07DB8F(object);
+	enemy_knocked_far_back_launch(object);
 }
 
 /* An enemy's state 0E, the fifth hit reaction's the other way: its steps by B, then the hit box. */
@@ -1014,10 +1014,10 @@ void enemy_knocked_back_start(uint16_t object)
 	if ((uint16_t)(z - floor_z) < 0x20u)
 		OBJECT(object)->z_speed = 0x200;
 	OBJECT(object)->x_speed = -0x200;
-	sub_07DB8F(object);
+	enemy_knocked_far_back_launch(object);
 }
 
-void sub_07DB8F(uint16_t object)
+void enemy_knocked_far_back_launch(uint16_t object)
 {
 	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0;

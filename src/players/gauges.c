@@ -64,7 +64,7 @@ uint16_t gauge_draw_player(uint16_t gauge_player, uint16_t player_counters)
 	if (mem_read8(t1) == 2u)
 	{
 		d = (uint8_t)frame_count;
-		sub_040A1E(gauge_player, d);
+		gauge_draw_seat_choosing(gauge_player, d);
 		return gauge_player;
 	}
 	gauge_print_score(gauge_player);
@@ -131,7 +131,9 @@ uint16_t gauge_draw_player(uint16_t gauge_player, uint16_t player_counters)
 	return gauge_player;
 }
 
-void sub_040A1E(uint16_t x, uint16_t d)
+/* The end of gauge_draw_player for a seat that is choosing: its picture (blank by B's bits 4 and 5), its
+   count (gauge_print_seat_count) and the picture of the character its cursor is on. */
+void gauge_draw_seat_choosing(uint16_t x, uint16_t d)
 {
 	uint8_t a = 0, b = 0;
 	uint16_t d_2 = 0, quarter_and_picture = 0, u = 0;

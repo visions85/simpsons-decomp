@@ -213,16 +213,16 @@ uint16_t strongbox_shake_steps(uint16_t object)
 		strongbox_stand();
 		return u;
 	case 2:
-		sub_031839(object);
+		strongbox_shake_back(object);
 		return u;
 	case 4:
-		sub_031848(object);
+		strongbox_shake_up(object);
 		return u;
 	}
 	unreachable();
 }
 
-void sub_031839(uint16_t object)
+void strongbox_shake_back(uint16_t object)
 {
 	uint8_t action = 0;
 	uint16_t floor_z = 0;
@@ -239,7 +239,7 @@ void strongbox_stand(void)
 {
 }
 
-void sub_031848(uint16_t object)
+void strongbox_shake_up(uint16_t object)
 {
 	uint8_t action = 0;
 	uint16_t z = 0;

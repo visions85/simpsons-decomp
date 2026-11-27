@@ -73,7 +73,7 @@ void test_music_page(uint16_t d)
 		test_sound_replay(&ignored16, &carry);
 		return;
 	case test_options_page_steps_ADDRESS:
-		sub_05E2FD(&ignored16, &carry);
+		test_options_open(&ignored16, &carry);
 		return;
 	case test_choose_setting_steps_ADDRESS:
 		setting = (uint16_t)leftover_y;
@@ -266,7 +266,7 @@ void test_sound_page(uint16_t d)
 		test_sound_replay(&ignored16, &carry);
 		return;
 	case test_options_page_steps_ADDRESS:
-		sub_05E2FD(&ignored16, &carry);
+		test_options_open(&ignored16, &carry);
 		return;
 	case test_choose_setting_steps_ADDRESS:
 		setting = (uint16_t)leftover_y;

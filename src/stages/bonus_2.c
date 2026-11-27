@@ -315,7 +315,7 @@ void step_bonus_2(uint16_t u)
 		stage_6_exit();
 		return;
 	case -6:
-		sub_07A978(u);
+		stage_6_before_closing_scene(u);
 		return;
 	case -4:
 		stage_6_closing_scene(u);

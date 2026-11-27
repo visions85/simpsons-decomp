@@ -49,7 +49,7 @@ void attract_demo(uint16_t u, uint8_t d)
 			warning_end(u);
 			return;
 		case 20:
-			sub_079E8D();
+			coin_title_clear();
 			return;
 		case 22:
 			coin_title_draw();

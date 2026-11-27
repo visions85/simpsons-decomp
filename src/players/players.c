@@ -481,7 +481,7 @@ void player_run(uint16_t record, uint16_t controls, uint16_t player, uint16_t bi
 		player_team_move(player);
 		return;
 	case 102:
-		sub_0384F9(player);
+		player_team_jump(player);
 		return;
 	case 104:
 		player_team_fall(player);

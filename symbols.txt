@@ -6038,7 +6038,7 @@ comment bonus_2_move_player Bonus 2: adds an amount to a field of a player's obj
 comment bonus_2_intro_try Bonus 2's introduction: the shown player reacts to the first player's presses while the hints blink.
 # 020AC4: 020B0C for each player, 49D3/49DB/49E3/49EB cleared, 020C14, "LDY #$0464; STY $1840" (state 4, 100 frames),
 # 020E8E READY, "LDA #$10; STA <$7A" (10 seconds)
-020AC4  func  bonus_2_set_up
+# (tools/port/japan_symbols.txt's line instead) 020AC4  func  bonus_2_set_up
 comment bonus_2_set_up Bonus 2's contest: puts the four players, shows READY and sets the timer to 10 seconds.
 # 020B0C: kind 0A + player (portrait) animation 88, +60 animation 91 (the meter), +840 kind 0E animation 88 (in the
 # game) or C5 (absent: "LSR <$F1; BCS")
@@ -14160,9 +14160,9 @@ param player_start_throw u player object.player
 comment player_start_swing_6 Starts swinging weapon 6, with its sound (6A).
 param player_start_swing_6 u player object.player
 # kind 7: 038807 "LDA #$3C; STA #$31,U", "TFR B,A; ADDA #$04; ADDB #$B0", "LDY #$0813" (its hit), "LBRA $6985"
-#? (World 038822: no place in the Japanese program, tools/port/japan_symbols.txt) 038822  func  player_start_swing
-#? (player_start_swing held back) comment player_start_swing Starts swinging its weapon (6 or 7): the state and animation by its kind, hit 0813.
-#? (player_start_swing held back) param player_start_swing u player object.player
+# (tools/port/japan_symbols.txt's line instead) 038807  func  player_start_swing
+comment player_start_swing Starts swinging its weapon (6 or 7): the state and animation by its kind, hit 0813.
+param player_start_swing u player object.player
 # kind 8: 038834 "TST #$60,U; LBNE" (the second sprite free), "LDB #$3C; STB #$31,U", "LDD #$08B4" (state 08,
 # animation B4)
 038834  func  player_start_throw_weapon_8
@@ -17211,7 +17211,7 @@ comment test_print_plural Prints an S unless the count was 1
 comment test_print_coinage Prints the coin setting as n COIN(S) n CREDIT(S), the continue's with the extra coins
 # 05E319: coinage at 219F and 21DF, players (5A5D), difficulty (5A5C, words from 7935), attract sound (5A5E), flip
 # (5A5F), output (5A61), page 8
-05E319  func  test_options_open
+# (tools/port/japan_symbols.txt's line instead) 05E319  func  test_options_open
 comment test_options_open Prints the options page with every setting's value
 # 05E3A5 "LDU #$7B68" (OFF) / "LDU #$7B65" (ON)
 05E3A5  func  test_print_off_on
@@ -36336,7 +36336,9 @@ comment bonus_draw_timer Draws the bonuses' timer: its two bytes (seconds and hu
 026F82  func  stage_3_title_ready_screen
 # objects
 033749  func  rabbit_beaten
-038525  func  player_team_jump
+0384F9  func  player_team_jump
+038525  func  player_team_jump_checks
+comment player_team_jump_checks The first lines of the World program's player_team_jump, a routine here that player_team_fall calls too.
 # the test mode's I/O page is always the same one (no row of start buttons to leave out)
 05E180  func  test_io_check_open
 # the controls
@@ -36606,12 +36608,44 @@ comment palette_clear_and_flash The white flash's end, which reset_for_game call
 079D52  func  high_scores_start
 079E10  func  warning_start
 03E7CF  func  story_actor_continue
-# (player_start_swing_6 goes on into the swing here, with no entry of its own for it; the attract's warning has no
-# step to skip it; the two routines before player_team_move are gone)
-# drop player_start_swing
+# (the attract's warning has no step to skip it; the two routines before player_team_move are gone)
 # drop warning_skip
 # drop player_next_state_at_animation_end
 # drop player_land_at_animation_end
+# ---- entries of tables that are no routine's start in the listing ----
+# (World routines with a line or a call more before them here, and the Japanese program's own steps)
+020AC1  func  bonus_2_set_up
+020071  func  bonus_1_intro_place_parts
+comment bonus_1_intro_place_parts bonus_1_intro_set_up from its first part's height (D) on, entered on its own in the Japanese program.
+03880E  func  player_start_swing
+038AEA  func  player_throw_turn
+comment player_throw_turn The end the two throws of a carried thing share here: the player turned left or right by its stick, then the throw.
+039402  func  player_eat_food_on_button
+comment player_eat_food_on_button Eats when the attack button is pressed (its partner's, in a team): then player_eat_food.
+040A1E  func  gauge_draw_seat_choosing
+comment gauge_draw_seat_choosing The end of gauge_draw_player for a seat that is choosing: its picture (blank by B's bits 4 and 5), its count (gauge_print_seat_count) and the picture of the character its cursor is on.
+05E2FD  func  test_options_open
+0790E2  func  clear_objects_from
+comment clear_objects_from Clears the objects from X, as many as direct page E8 says, but for those of type 1: what clear_enemy_objects and clear_list_1_objects share here.
+079E8D  func  coin_title_clear
+comment coin_title_clear The coin title's first step here, before coin_title_start: job 0 queued (as high_scores_start does) unless direct page 5D is set.
+07A978  func  stage_6_before_closing_scene
+comment stage_6_before_closing_scene A step more of stage 6 before its closing scene: the same frame's work with the absent players' palettes asked for; the next step once direct page 72 is clear.
+07B680  func  game_phase_check_choosing
+comment game_phase_check_choosing A sixth entry of game_phase_checks: with a seat on PLAYER SELECT (its state 2), direct page 79 cleared and the step's part set to 1.
+07CD26  func  enemy_react_knocked_far
+comment enemy_react_knocked_far The fifth hit reaction (hits of kind 15): the enemy's state 0D or 0E by its field 33, enemy_knocked_far_forward or enemy_knocked_far_back.
+07DAEF  func  enemy_knocked_far_forward_launch
+07DB8F  func  enemy_knocked_far_back_launch
+03E7C8  func  story_actor_mark
+comment story_actor_mark An operation of the Japanese program's own: the actor's field 2C set to 1, then the next operation.
+022244  func  name_entry_maggie_walk
+022258  func  name_entry_maggie_turn
+022278  func  name_entry_maggie_look
+022291  func  name_entry_maggie_rest
+02C61D  func  carried_obstacle_open
+031839  func  strongbox_shake_back
+031848  func  strongbox_shake_up
 
 # ======== lengths of tables of code, worked out by tools/port_world.py ========
 023602  data  code_table_023602  record=2 count=8 code=0    # (World 023683: 8 entries, none before it)

@@ -39,7 +39,7 @@ uint16_t game_phase_check(uint16_t u)
 	case 4:
 		return continue_screen(u);
 	case 10:
-		sub_07B680();
+		game_phase_check_choosing();
 		return u;
 	case -14:
 		player_out(player, u);
@@ -246,7 +246,9 @@ uint16_t continue_screen(uint16_t countdown_address)
 	return countdown_address;
 }
 
-void sub_07B680(void)
+/* A sixth entry of game_phase_checks: with a seat on PLAYER SELECT (its state 2), direct page 79 cleared
+   and the step's part set to 1. */
+void game_phase_check_choosing(void)
 {
 	if (marge_play_status == 2u || homer_play_status == 2u)
 	{

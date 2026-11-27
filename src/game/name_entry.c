@@ -39,13 +39,13 @@ uint32_t name_entry(void)
 		name_entry_linger(&ignored16, &done);
 		return done;
 	case 6:
-		return sub_022244(object, done);
+		return name_entry_maggie_walk(object, done);
 	case 8:
-		return sub_022258(object, done);
+		return name_entry_maggie_turn(object, done);
 	case 10:
-		return sub_022278(object, done);
+		return name_entry_maggie_look(object, done);
 	case 12:
-		return sub_022291(object, done);
+		return name_entry_maggie_rest(object, done);
 	}
 	unreachable();
 }
@@ -322,16 +322,16 @@ uint16_t name_entry_maggie_steps(uint16_t object)
 	switch ((int8_t)(uint8_t)((uint32_t)type << 1))
 	{
 	case 0:
-		sub_022244(object, carry);
+		name_entry_maggie_walk(object, carry);
 		return object;
 	case 2:
-		sub_022258(object, carry);
+		name_entry_maggie_turn(object, carry);
 		return object;
 	case 4:
-		sub_022278(object, carry);
+		name_entry_maggie_look(object, carry);
 		return object;
 	case 6:
-		sub_022291(object, carry);
+		name_entry_maggie_rest(object, carry);
 		return object;
 	case -6:
 		name_entry_set_up(&x, &carry);
@@ -346,7 +346,7 @@ uint16_t name_entry_maggie_steps(uint16_t object)
 	unreachable();
 }
 
-uint32_t sub_022244(uint16_t object, uint32_t carry)
+uint32_t name_entry_maggie_walk(uint16_t object, uint32_t carry)
 {
 	uint8_t t1 = 0, type = 0;
 
@@ -363,7 +363,7 @@ uint32_t sub_022244(uint16_t object, uint32_t carry)
 	return carry;
 }
 
-uint32_t sub_022258(uint16_t object, uint32_t carry)
+uint32_t name_entry_maggie_turn(uint16_t object, uint32_t carry)
 {
 	uint32_t zero = 0, negative = 0, overflow = 0;
 	uint16_t command = 0;
@@ -386,7 +386,7 @@ uint32_t sub_022258(uint16_t object, uint32_t carry)
 	return carry;
 }
 
-uint32_t sub_022278(uint16_t object, uint32_t carry)
+uint32_t name_entry_maggie_look(uint16_t object, uint32_t carry)
 {
 	uint8_t animation_flags = 0, t1 = 0, type = 0;
 
@@ -404,7 +404,7 @@ uint32_t sub_022278(uint16_t object, uint32_t carry)
 	return carry;
 }
 
-uint32_t sub_022291(uint16_t object, uint32_t carry)
+uint32_t name_entry_maggie_rest(uint16_t object, uint32_t carry)
 {
 	uint8_t action = 0;
 
@@ -802,7 +802,7 @@ void name_entry_phase(uint16_t u)
 		stage_6_exit();
 		return;
 	case -76:
-		sub_07A978(u);
+		stage_6_before_closing_scene(u);
 		return;
 	case -74:
 		stage_6_closing_scene(u);

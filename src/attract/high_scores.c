@@ -364,7 +364,7 @@ void attract_high_scores(uint16_t u, uint8_t d)
 			warning_end(u);
 			return;
 		case 16:
-			sub_079E8D();
+			coin_title_clear();
 			return;
 		case 18:
 			coin_title_draw();

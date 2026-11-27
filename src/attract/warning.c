@@ -31,7 +31,7 @@ void attract_warning(uint16_t u, uint8_t d)
 			warning_end(u);
 			return;
 		case 8:
-			sub_079E8D();
+			coin_title_clear();
 			return;
 		case 10:
 			coin_title_draw();
