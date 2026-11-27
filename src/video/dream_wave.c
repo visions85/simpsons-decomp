@@ -252,7 +252,7 @@ void stage_8_end_run_family(uint16_t *p_object, uint16_t *p_steps)
 	uint16_t steps = (uint16_t)*p_steps;
 	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0, ignored16 = 0, ignored16_2 = 0, layer_and_columns = 0, object = 0, record_number = 0, request = 0, scroll_x = 0, scroll_y = 0;
-	uint8_t stack = 0;
+	uint8_t actors_to_run = 0;
 	uint8_t old_scene_state = 0, state = 0, actors_left = 0;
 	uint16_t family_wait = 0;
 
@@ -294,7 +294,7 @@ void stage_8_end_run_family(uint16_t *p_object, uint16_t *p_steps)
 	else
 	{
 		object = OBJECT_ADDRESS(8);
-		stack = 0x18u;
+		actors_to_run = 0x18u;
 		do
 		{
 			if ((int8_t)OBJECT(object)->flags < 0)
@@ -371,8 +371,8 @@ void stage_8_end_run_family(uint16_t *p_object, uint16_t *p_steps)
 				}
 			}
 			object += 0x60u;
-			actors_left = stack;
-			stack = actors_left - 1u;
+			actors_left = actors_to_run;
+			actors_to_run = actors_left - 1u;
 		} while (actors_left != 1u);
 	}
 	*p_object = object;

@@ -3002,7 +3002,7 @@ comment vector_stop_at_screen_edges Jumps to the routine that stops the object's
 # 078E51 (in this file)
 0780C0  func  vector_print_game_text
 comment vector_print_game_text Jumps to print_game_text.
-# 0790D0 (in this file)
+# 0790E2 (in this file)
 0780C3  func  vector_clear_list_1_objects
 comment vector_clear_list_1_objects Jumps to clear_list_1_objects.
 # 07CEBD, folded here: 07CEBD "LDD #$0F,X; BEQ" (not moving: nothing), the sign of the x speed into bit 6 of field
@@ -3417,8 +3417,8 @@ comment clear_objects Clears the 33 objects, giving each its 8 sprites' place in
 # 079597 "LDD #$59,X" kept
 0790C6  func  clear_enemy_objects
 comment clear_enemy_objects Clears the 8 objects of list 0, the enemies (4F80), all but the ones lending their sprites, keeping their sprite slots.
-# 0790D0 "LDX #$5280; LDA #$0A", the same
-0790D0  func  clear_list_1_objects
+# 0790E2 "LDX #$5280; LDA #$0A", the same
+# (tools/port/japan_symbols.txt's line instead) 0790E2  func  clear_list_1_objects
 comment clear_list_1_objects Clears the 10 objects of list 1 (5280), all but the ones lending their sprites, keeping their sprite slots.
 
 # ======== the variables (system/reset) ========
@@ -3989,9 +3989,9 @@ comment demo_play A frame of the attract's demo: the recorded inputs become the 
 # 079D49 "LDX #$E68B; LDA <$02; ASLA; JMP [A,X]": A212, A240, A28C, A29B
 079D49  func  attract_high_scores
 comment attract_high_scores The attract's high score step, by mode_phase
-# 079D49 "LDD #$0000; LBSR $97B7" (the layers' clear queued), 079D56 background colour 0, 079D5F "LDD #$FFF0; STD <$BE;
+# 079D52 "LDD #$0000; LBSR $97B7" (the layers' clear queued), 079D56 background colour 0, 079D5F "LDD #$FFF0; STD <$BE;
 # STD <$CE", 079D68 "LDD #$0F01" (palette sets), 079D73 "LDA #$40; STA <$09"
-# (tools/port/japan_symbols.txt's line instead) 079D49  func  high_scores_start
+# (tools/port/japan_symbols.txt's line instead) 079D52  func  high_scores_start
 comment high_scores_start Starts the high score screen: queues the tile layers' clear, sets the background colour, the scroll and the palettes
 # 079D7C "LDA <$5D; BNE" (the clear not done yet), 079D81 "LDA #$02; STA <$75; CLR <$76; LBSR $C931" (map scene 02's
 # tile banks), 079D8E-079DB7 the K053251's colour bases (1FB9/1FBA, its registers 9 and 10: 3F 36, then 13 2C) around 079D9F/079DA6 "LBSR $C4A3"
@@ -4011,12 +4011,12 @@ comment high_scores_close Ends the high score screen: the background colour, the
 079E07  func  attract_warning
 comment attract_warning The attract's export warning step, by mode_phase
 # 07A2D6 "BRA $A32E": the step's first phase goes straight to its end, over the phase that starts the warning
-# (079E07, which nothing reaches)
+# (079E10, which nothing reaches)
 #? (World 07A2D6: no place in the Japanese program, tools/port/japan_symbols.txt) 07A2D6  func  warning_skip
 #? (warning_skip held back) comment warning_skip Skips the export warning: the step ends at once and the attract starts over
-# 079E07 "LDD #$0F07" (palette sets), 079E1B "CLRD; LBSR $97B7" (the layers' clear queued), "INC <$02": the warning's
+# 079E10 "LDD #$0F07" (palette sets), 079E1B "CLRD; LBSR $97B7" (the layers' clear queued), "INC <$02": the warning's
 # first phase, which warning_skip took the place of
-# (tools/port/japan_symbols.txt's line instead) 079E07  func  warning_start
+# (tools/port/japan_symbols.txt's line instead) 079E10  func  warning_start
 comment warning_start Unused: would start the export warning, with its palettes and the tile layers' clear
 # 079E23 "LDA <$5D; BNE", 079E28 "CLRA; CLRB; LBSR $9311" (game text 00, the logo's tiles), 079E2D "LDA #$80; LDB
 # #$0D" (text 0D "WARNING"), 079E34 "LDB #$0E" (text 0E "THIS GAME IS FOR USE ONLY IN ASIA..."), 079E3F "LDD #$6D6B"
@@ -4041,7 +4041,7 @@ comment attract_restart Starts the attract over from its first step, the charact
 079E84  func  attract_coin_title
 comment attract_coin_title The attract's step after a coin that gave no credit yet: the title with INSERT COIN, by mode_phase
 # 079E92 "CLRD; LBSR $97B7; INC <$02"
-079E92  func  coin_title_start
+# (tools/port/japan_symbols.txt's line instead) 079E92  func  coin_title_start
 comment coin_title_start Queues the tile layers' clear for the title after a coin
 # 079E9A "LDA <$5D; BNE", 07A364 "LBSR $9692" (the scores), "CLR $1C80", 07A36B "LDD #$0000; LBSR $97D3" (the sound
 # stopped), 07A371 "LBSR $955F" (the objects), 07A374 "LBSR $9F58" (the title screen's drawing), 079EE1 "LDD #$FF80;
@@ -5206,7 +5206,7 @@ comment enemy_react_to_hit Picks the reaction to a hit of kind 11 or 12: with no
 07CD02  func  enemy_react_sent_flying
 comment enemy_react_sent_flying Starts the hit reaction of being sent flying, forward or backward by which way the hit pushes it.
 # 07CD14 "LDA #$33,X; BEQ; LDA #$02" / "LDA #$03", 07CD1F "STA #$28,X; CLR #$29,X"
-07CD14  func  enemy_react_knocked_down
+# (tools/port/japan_symbols.txt's line instead) 07CD14  func  enemy_react_knocked_down
 comment enemy_react_knocked_down Starts the hit reaction of being knocked down, forward or backward by which way the hit pushes it.
 # from the vector 078099, enemy_remove_off_screen and 07DF69: 07CD5D "LDA #$27,X; ORA #$80; STA #$27,X" (07B6C6-07B6E5
 # gives its score), into 07CD65
@@ -5631,9 +5631,9 @@ comment enemy_flinch_kind_11_start The hit sound, stopped, the flinch animation 
 # reaction 2: 07DAB4 "LDU #$F254; ASLB; JSR [B,U]; LBRA $85BA"
 07DAB4  func  enemy_knocked_forward
 comment enemy_knocked_forward Reaction 2: knocked down forward, flying the way it faces; on landing it dies or lies to get up.
-# 07DAD8 the hit sound, 07DE3B "LDA #$8E; STA #$05,X", 07DE40 "LDD #$0200; STD #$0F,X; CLRW #$14,X", 07DAD8 "LDD
+# 07DAEF the hit sound, 07DE3B "LDA #$8E; STA #$05,X", 07DE40 "LDD #$0200; STD #$0F,X; CLRW #$14,X", 07DAD8 "LDD
 # #$16,X; SUBD #$5C,X; CMPD #$0020; BCC; LDD #$0200; STD #$19,X", 07DAFD "BITA #$40; BEQ; NEGW #$0F,X"
-07DAD8  func  enemy_knocked_forward_start
+# (tools/port/japan_symbols.txt's line instead) 07DAEF  func  enemy_knocked_forward_start
 comment enemy_knocked_forward_start The hit sound, the knocked-down animation, 2 pixels a frame the way it faces, thrown up when near its floor.
 # 07DB0B "LDD #$19,X; SUBD #$0020; STD #$19,X; LBSR $8662; BCC" (landed: stop and 07DB1F), 07DB37 "LDD #$0F,X; BNE"
 # (stopped in the air: 07DB41 "LDA #$85" / "LDA #$95", 07DB4D "LDD #$0600; STD #$28,X")
@@ -5645,9 +5645,9 @@ comment enemy_die_or_get_up With no life left, dies; otherwise lies 32 frames an
 # reaction 3: 07DB54 "LDU #$F258; ASLB; JSR [B,U]; LBRA $85BA"
 07DB54  func  enemy_knocked_back
 comment enemy_knocked_back Reaction 3: knocked down backward; on landing it lies on its back, then dies or gets up.
-# 07DB78 the hit sound, "LDA #$8C; STA #$05,X", 07DB94 "LDD #$FE00; STD #$0F,X" (negated when it faces left), thrown up
+# 07DB8F the hit sound, "LDA #$8C; STA #$05,X", 07DB94 "LDD #$FE00; STD #$0F,X" (negated when it faces left), thrown up
 # when near its floor
-07DB78  func  enemy_knocked_back_start
+# (tools/port/japan_symbols.txt's line instead) 07DB8F  func  enemy_knocked_back_start
 comment enemy_knocked_back_start The hit sound, the knocked-back animation, 2 pixels a frame backward, thrown up when near its floor.
 # 07DBAB gravity, 07DBB4 "LBSR $8662; BCC", 07DBBF "LDA #$8D; STA #$05,X", 07DBC4 "LDA #$1B,X; BNE" (07DBC9 "LDD
 # #$0500; STD #$28,X") / 07DBD0 "LDA #$04; STA #$3B,X; INC #$29,X"; stopped in the air: 84/96 and reaction 6
@@ -6036,9 +6036,9 @@ comment bonus_2_move_player Bonus 2: adds an amount to a field of a player's obj
 # 020A92: 02097E hints, the title, 020C63 on player 0 with <$42> (the first player's presses)
 020A92  func  bonus_2_intro_try
 comment bonus_2_intro_try Bonus 2's introduction: the shown player reacts to the first player's presses while the hints blink.
-# 020AC4: 020B0C for each player, 49D3/49DB/49E3/49EB cleared, 020C14, "LDY #$0464; STY $1840" (state 4, 100 frames),
+# 020AC1: 020B0C for each player, 49D3/49DB/49E3/49EB cleared, 020C14, "LDY #$0464; STY $1840" (state 4, 100 frames),
 # 020E8E READY, "LDA #$10; STA <$7A" (10 seconds)
-# (tools/port/japan_symbols.txt's line instead) 020AC4  func  bonus_2_set_up
+# (tools/port/japan_symbols.txt's line instead) 020AC1  func  bonus_2_set_up
 comment bonus_2_set_up Bonus 2's contest: puts the four players, shows READY and sets the timer to 10 seconds.
 # 020B0C: kind 0A + player (portrait) animation 88, +60 animation 91 (the meter), +840 kind 0E animation 88 (in the
 # game) or C5 (absent: "LSR <$F1; BCS")
@@ -6112,7 +6112,7 @@ comment bonus_2_place_meter Bonus 2: places a player's level meter beside its po
 #? (unreached_bonus_clear_sign held back) comment unreached_bonus_clear_sign Unreached: would take the sign of unused_bonus_2_put_sign off.
 
 # the bonuses' READY and GO signs, the results' ranking and the players' portraits row, both bonuses' (020E8E from
-# 02013F / 020AC4, 020F00 from 020219 / 020BB8, 021204 from 020000 / 020BFF)
+# 02013F / 020AC1, 020F00 from 020219 / 020BB8, 021204 from 020000 / 020BFF)
 020E8E  file  bonus/results    # the bonuses' READY and GO signs, the ranking of the results and the portraits row
 # 020E8E: 5580 kind 0E animation 86 at E8/11C, field 01-02 = A0 frames, "LDD #$3F32; LBSR $8680"
 020E8E  func  bonus_show_ready
@@ -6403,7 +6403,7 @@ scoped object bonus_2 31 reaction_time u8
 # 020E1E "LDA #$3F,U; CMPA #$0F; BEQ; INC #$3F,U" (frames without a press), 020DEB "CLR #$3F,U"
 scoped object bonus_2 3F quiet_frames u8
 # (field 2F, the presses, 020C66 "STA #$2F,U", is left out: 020C6F "LDA #$056F,U" reads the result box's 2F through the
-# same pointer.) The functions that get the player's object in U (020C14 "LDU #$4A40; ... BSR $6C8E", 020AC4 "LDU
+# same pointer.) The functions that get the player's object in U (020C14 "LDU #$4A40; ... BSR $6C8E", 020AC1 "LDU
 # #$4A40; ... LBSR $6B37")
 param bonus_2_player u player object.bonus_2
 param bonus_2_wait_start u player object.bonus_2
@@ -14091,18 +14091,18 @@ param player_stand u player object.player
 comment player_walk Walks the player by its joystick: its x and y speeds from the velocities Y points at, its facing (and its partner's), the scroll request, and the walking animation, or the team's when teamed up.
 param player_walk u player object.player
 param player_walk y velocities velocity
-# state 33: 038510 "LDA #$2E,U; ORA #$2E,X; LBSR $788B" (both joysticks), "TST #$3C,U" / "CMPA #$02" (team attack in
+# state 33: 0384F9 "LDA #$2E,U; ORA #$2E,X; LBSR $788B" (both joysticks), "TST #$3C,U" / "CMPA #$02" (team attack in
 # the air for moves 2-3: 0386D0), "INC #$31,U; SUBD #$0040" (gravity), "BITA #$20" (jump held) "CMPA #$03" (3 frames)
-# (tools/port/japan_symbols.txt's line instead) 038510  func  player_team_jump
+# (tools/port/japan_symbols.txt's line instead) 0384F9  func  player_team_jump
 comment player_team_jump A team going up in its jump, steered by both joysticks; the jump goes higher while either holds jump; moves 2 and 3 can attack in the air.
 param player_team_jump u player object.player
 # 038558 "LDA #$34; STA #$30,U; LDB #$F4; LBRA $71EB" (animation F4 by move and character)
 038558  func  player_team_start_fall
 comment player_team_start_fall Starts the team's fall (state 34) with its falling animation.
 param player_team_start_fall u player object.player
-# state 34: 038558 like 038510, "LBSR $7B38; BLE" (landed), "SUBD #$0040 ... #$0080" (falls faster, to FD00), 038584
+# state 34: 038562 like 0384F9, "LBSR $7B38; BLE" (landed), "SUBD #$0040 ... #$0080" (falls faster, to FD00), 038584
 # both on the floor, "TST #$04,U; BEQ $65BF" (Marge leading: 0385A7 "ASRDI #$01; NEGD", a bounce while it is big)
-# (tools/port/japan_symbols.txt's line instead) 038558  func  player_team_fall
+# (tools/port/japan_symbols.txt's line instead) 038562  func  player_team_fall
 comment player_team_fall A team falling: lands both on the floor, back to moving together; a team Marge leads bounces first.
 param player_team_fall u player object.player
 # state 2B (set at 0385E9 after 0385E2 "LDA #$0A; LBSR $7C2F": the weapon thrown as the second sprite, kind 40,
@@ -14155,12 +14155,12 @@ param player_start_throw_kind_4 u player object.player
 0387FB  func  player_start_throw
 comment player_start_throw Starts throwing what it carries: the state its kind gives (04 or 05) with animation B0 plus the kind less 4.
 param player_start_throw u player object.player
-# kind 6: 038807 "LDD #$6A00; LBSR $8680" (sound 6A), then 038807
+# kind 6: 038807 "LDD #$6A00; LBSR $8680" (sound 6A), then 03880E
 038807  func  player_start_swing_6
 comment player_start_swing_6 Starts swinging weapon 6, with its sound (6A).
 param player_start_swing_6 u player object.player
-# kind 7: 038807 "LDA #$3C; STA #$31,U", "TFR B,A; ADDA #$04; ADDB #$B0", "LDY #$0813" (its hit), "LBRA $6985"
-# (tools/port/japan_symbols.txt's line instead) 038807  func  player_start_swing
+# kind 7: 03880E "LDA #$3C; STA #$31,U", "TFR B,A; ADDA #$04; ADDB #$B0", "LDY #$0813" (its hit), "LBRA $6985"
+# (tools/port/japan_symbols.txt's line instead) 03880E  func  player_start_swing
 # (tools/port/japan_symbols.txt's comment instead) comment player_start_swing Starts swinging its weapon (6 or 7): the state and animation by its kind, hit 0813.
 param player_start_swing u player object.player
 # kind 8: 038834 "TST #$60,U; LBNE" (the second sprite free), "LDB #$3C; STB #$31,U", "LDD #$08B4" (state 08,
@@ -14287,13 +14287,13 @@ param player_attack_3 u player object.player
 038B6E  func  player_attack_finish
 comment player_attack_finish The combo's last move (0C, animation B8).
 param player_attack_finish u player object.player
-# 038B71 "ANDB #$7F; CMPB #$40; BLT $6BA9" (on the floor), "CMPB #$7B; BEQ" else 038B71
+# 038B71 "ANDB #$7F; CMPB #$40; BLT $6BA9" (on the floor), "CMPB #$7B; BEQ" else 038B7E
 038B71  func  player_attack_move
 comment player_attack_move Runs an attack move, on the floor or as a jump attack by its animation.
 param player_attack_move u player object.player
-# 038B71 "TST #$4E,U", "TST #$2A,U" (spark), "LEAX #$1E,X; CMPX #$16,U" (30 above the floor), "LDA <$16; ANDA #$07"
+# 038B7E "TST #$4E,U", "TST #$2A,U" (spark), "LEAX #$1E,X; CMPX #$16,U" (30 above the floor), "LDA <$16; ANDA #$07"
 # (every 8 frames) "LDX #$42,U; STX #$1C,U", 038BAD "SUBD #$53,U" (its gravity), landed: "STA #$06,U; CLR #$4E,U"
-# (tools/port/japan_symbols.txt's line instead) 038B71  func  player_jump_attack
+# (tools/port/japan_symbols.txt's line instead) 038B7E  func  player_jump_attack
 comment player_jump_attack A jump attack: falls with its gravity, hitting every 8 frames while 30 above the floor, until it lands.
 param player_jump_attack u player object.player
 # 038BC7 "TST #$2A,U" (spark), "LDA #$06,U; ANDA #$02" (the hit frame) "LDX #$42,U; STX #$1C,U", 038BE3
@@ -14816,7 +14816,7 @@ scoped object player 49 object_hit u16 object
 # 03960A "LDX #$4B,U; STA #$58,X", 038E63 "LDX #$4B,U" (the enemy holding it)
 # 0388D2 "LDB #$4D,U; ... INCB; STB #$4D,U" (object_1c_move_steps)
 scoped object player 4D combo_step u8
-# 038870 "STA #$4E,U", 038B71 "TST #$4E,U", 038BC1 "CLR #$4E,U"
+# 038870 "STA #$4E,U", 038B7E "TST #$4E,U", 038BC1 "CLR #$4E,U"
 scoped object player 4E jump_attack u8
 # 03827E "LDA #$4F,U; CMPA #$0E; INC #$4F,U", 0383AF "CLR #$4F,U" (a new direction)
 scoped object player 4F frames_since_press u8
@@ -15133,8 +15133,8 @@ param stage_8_boss_defeat_blast x boss
 03A77A  func  stage_8_boss_defeat_wait
 comment stage_8_boss_defeat_wait Lies beaten until its timer runs out, then sends sound FD and goes on.
 param stage_8_boss_defeat_wait x boss
-# state 1C: 03A77A "LBSR $61DE; BCC" (blinked out), "CLR <$A7; CLR <$A8", "LDA #$01; STA <$7D", "INC <$04"
-# (tools/port/japan_symbols.txt's line instead) 03A77A  func  stage_8_boss_vanish
+# state 1C: 03A793 "LBSR $61DE; BCC" (blinked out), "CLR <$A7; CLR <$A8", "LDA #$01; STA <$7D", "INC <$04"
+# (tools/port/japan_symbols.txt's line instead) 03A793  func  stage_8_boss_vanish
 comment stage_8_boss_vanish Blinks out; then frees the scroll, says a boss is beaten (direct page 7D) and moves the step on (07ADD2 then plays the story before the robot).
 param stage_8_boss_vanish x boss
 
@@ -16425,8 +16425,8 @@ comment stage_3_boss_knocked Knocked away; walks on landing, or lies beaten
 # state 19 (03D4E9): state 14 (hex) wait 3C
 03D4E9  func  stage_3_boss_down
 comment stage_3_boss_down Lies beaten, then blinks out
-# state 20 (03D4E9 "LBSR $62B5"): with its partner gone, sound 6000, 1852's 2A, "STA <$7D", "INC <$04"
-# (tools/port/japan_symbols.txt's line instead) 03D4E9  func  stage_3_boss_defeated
+# state 20 (03D4F6 "LBSR $62B5"): with its partner gone, sound 6000, 1852's 2A, "STA <$7D", "INC <$04"
+# (tools/port/japan_symbols.txt's line instead) 03D4F6  func  stage_3_boss_defeated
 comment stage_3_boss_defeated Blinks out; the last of the two marks the bosses beaten and moves the stage on
 # 03D52C "LBSR $6021": animation 80 (alone) or 8B (carrying) state 10 (hex) wait 28
 03D52C  func  stage_3_boss_taunt
@@ -20734,21 +20734,21 @@ scoped object dreamland_boss_chain_head 47 holder_attributes u8
 # 0202DB; bonus_1_put_players 0206E8, 020770; bonus_1_take_presses 020804, 020823; bonus_1_absent_presses 02087C,
 # 0208A5; bonus_mark_players_in_game 0208E9, 0208FC; bonus_1_blow 020454/02046F "PULLS X"; bonus_1_fall 020628 "PULLS X"
 local bonus_1_intro_set_up 020033,0200A1 x balloon object.bonus_1
-#? (World 0201DF: no match) local bonus_1_blow_until_done 0201B6,0201DF x balloon object.bonus_1
+local bonus_1_blow_until_done 0201B6,0201ED x balloon object.bonus_1
 local bonus_1_results 02021E,02026F x balloon object.bonus_1
 local bonus_1_top_up_balloons 020285,0202DB x balloon object.bonus_1
-#? (World 020770: no match) local bonus_1_put_players 02072E,020770 x balloon object.bonus_1
+local bonus_1_put_players 0206E8 x balloon object.bonus_1
 local bonus_1_take_presses 020804,020823 x balloon object.bonus_1
 local bonus_1_absent_presses 02087C,0208A5 x balloon object.bonus_1
-#? (World 0208E9 0208FC: no match) local bonus_mark_players_in_game 0208E9,0208FC x balloon object.bonus_1
+local bonus_mark_players_in_game 020903 x balloon object.bonus_1
 local bonus_1_blow 020454,02046F x balloon object.bonus_1
 local bonus_1_fall 020628 x balloon object.bonus_1
 # the results' boxes (4F80 + C0 n): bonus_reward_winners 0209FA "LDX #$4F80", 020A23; bonus_results_animate 020FA4,
 # 020FCF; bonus_results_count_points 021028 "LDU #$4F80", 021067; bonus_results_place_next 0210E5 "LDU #$4F80", 021162
 #? (World 0209FA 020A23: no match) local bonus_reward_winners 0209FA,020A23 x box object.bonus_results
 local bonus_results_animate 020FA4,020FCF u box object.bonus_results
-#? (World 021028 021067: no match) local bonus_results_count_points 021028,021067 u box object.bonus_results
-#? (World 0210E5 021162: no match) local bonus_results_place_next 0210E5,021162 u box object.bonus_results
+local bonus_results_count_points 020FE9,021033 u box object.bonus_results
+local bonus_results_place_next 02110E,0211A6 u box object.bonus_results
 
 # ======== the story actors (5640) ========
 # its 11 child actors' places (story_actor_put_in 03E4E4 "LEAX #$43,X; LDD ,X; BNE; STU ,X", 03E4F2 "DEC <$F0" from
@@ -20882,7 +20882,7 @@ local bear_change 03CD0B,03CD16 a wait
 local bear_change 03CD25 a zoom
 # the bear's x (03CDB9 "LDY #$0C,X"): near the screen's sides it turns to face inward (03CDBC "CMPY #$0058", 03CDC6
 # "CMPY #$0162")
-#? (World 03CDB9: no match) local bear_think 03CDB9 y bear_x
+local bear_think 03CDBB y bear_x
 # animation 82 or 83 by whether it faces the one that hit it (03CDF0 "LDA #$09,X; EORA #$09,U"; 03CDFC "LDA #$82",
 # 03CE03 "LDA #$83")
 local bear_check_hit 03CDFC,03CE03 a flinch_animation
@@ -22127,7 +22127,7 @@ local woman_in_apron_update 02D8FB d home_distance
 local teacup_goon_ride_update 02E9DF u by_players
 # the bytes the unused routine prints, each in A with B clear (034032 ... 03405D "LBSR $85A8": unused_vector_print_hex_byte, which
 # goes on to print_hex_byte at X)
-#? (World 03404C 034057: no match) local unused_show_debug_values 03402C,034038,03404C,034057,034068,034073 d value
+local unused_show_debug_values 034032,03403E,034052,03405D d value
 # done: additions
 
 # ---- more additions ----
@@ -22422,7 +22422,7 @@ local krusty_balloon_check_over_target 026C19 d slot_list
 # 026992 "LDU #$2B,X; LDD #$0C,X; CMPD #$0C,U": its target (field 2B)
 local krusty_balloon_aim 026992 u target_player object
 # 0269A6 "LDB #$C0" / 0269AA "LDB #$40": the offset beside the target it aims at (direction_to_offset's B)
-#? (World 0269A6 0269AA: no match) local krusty_balloon_aim 0269A6,0269AA b side_offset
+local krusty_balloon_aim 02699D,0269A1 b side_offset
 # 0269A3 "LBSR $8671; STA #$2D,X": the direction to the place beside the target (direction, field 2D)
 local krusty_balloon_aim 0269A3 d aim_direction
 # 0269A9 "LBSR $861D; STA #$2E,X": the direction straight to the target
@@ -24318,13 +24318,13 @@ local gauge_draw_picture 040D41 b colour
 # 040D27 "LDU ,X; LEAU B,U", 040D5B "STA ,U+", 040D67 "LEAU A,U": the tile address drawn at
 local gauge_draw_picture 040D27,040D5B,040D67 u tile
 # 040D20 "LDX B,X" (gauge_pictures), then "LDA ,X+": the picture's pieces read in turn
-#? (World 040C22: no match) local gauge_draw_picture 040BF4,040C07,040C22,040C37 x cursor
+local gauge_draw_picture 040D20,040D33,040D4D,040D6E x cursor
 # gauge_draw_player: A of D the player's number (gauges_draw: "LDA ,S; ... LBSR gauge_draw_player")
 param gauge_draw_player d player_number
 # 0409AF "LDD [#$06,X]" (the lives), 0409F8 "LDB #$FF" past FF: the lives shown, less one
-#? (World 0409AF: no match) local gauge_draw_player 0409AF,0409B7 b lives_shown
+local gauge_draw_player 0409F8 b lives_shown
 # 04099B "LDU #$0A,X" (continue_tiles) / 0409AC "LDU #$08,X" (lives_tiles): where the count is printed
-#? (World 04099B 0409AC: no match) local gauge_draw_player 04099B,0409AC,0409BA u tiles
+local gauge_draw_player 0409DC,0409F0,0409FB u tiles
 # gauges_byte_to_bcd: "B in BCD in A (carry set past 99)"
 param gauges_byte_to_bcd d value
 local gauges_byte_to_bcd 040A5A,040A5F,040A61 a bcd
@@ -24592,7 +24592,7 @@ local blank_absent_player 02542F,025441,02544F x place
 #? (World 05EDBE 05EDD7: no match) local game_start_join_players 05EDBE,05EDD7 x controls
 #? (World 05EDC1 05EDDD: no match) local game_start_join_players 05EDC1,05EDDD a count
 # 05EEF1 "LDX #$4817", 05EDFC "LEAX #$08,X": each coin slot's credits (4817 + 8 x slot)
-#? (World 05EDFC: no match) local game_start_join_players 05EDE1,05EDFC x slot_credit
+local game_start_join_players 05EEF1 x slot_credit
 # 05EDE4 "LDU ,X++" (a portrait area's tiles), 05EDF2 "STB #$-2000,U; LEAU #$01,U", "ANDA #$07; ORA #$28" (kept in 2800-2FFF)
 local game_start_draw_portraits 05EDE4,05EDF6,05EE03,05EE0A,05EE17 u tile
 # 05EF45 "LDX #$4F80", 05EEB8 "LDU #$7F14 ...; LDU A,U" (test_player_records), 05EF59 "BSR $6ED1", 05EF5B "LEAX
@@ -24603,7 +24603,7 @@ param portrait_run u test_player test_player
 # 05EFA6 "LDD #$02,U; STA #$04,X; ORB #$80; STB #$05,X": the record's kind and animation
 local portrait_start 05EFA6 d kind_and_animation
 # 05F005 "LDA #$29,X; CMPA #$16" (the portrait's frame), 05EF7E "PULLS A; ... STA #$05,X"
-#? (World 05EF7E: no match) local portrait_come_alive 05EF4C,05EF7E a frame
+local portrait_come_alive 05F005 a frame
 # done: scenes/game_start_portraits.c
 
 # ---- scenes/high_scores.c (the name entry and the high score table) ----
@@ -24633,22 +24633,22 @@ local name_entry_set_up 022073,022126 x entry
 # 022134 "LDX #$3852; LDA #$41; STA ,X+; LDD #$4040; STD ,X++": each player's initials, A then blanks
 local name_entry_set_up 022134,022143 x initials
 # 022085 "LDU ,Y" (the player's sprites), then print_sprite_letter's and name_entry_print_tall_letter's
-#? (World 02210B 02213A 02215E 022184 02219C: no match) local name_entry_set_up 022085,0220C5,0220DD,0220F8,02210B,02213A,02215E,022184,02219C u sprite
+local name_entry_set_up 022085,0220DA,0220F2,022111 u sprite
 # 022111 "LDY <$FC" (name_entry_player, saved at 02207C "STY <$FC"), 022114 "LDD #$14,Y" (its place_x)
 #? (World 022111: no match) local name_entry_set_up 022111 y name_entry_player name_entry_player
 # 022199 "LDD $385E; ADDD #$0001; STD $385E; CMPD #$0700": the name entry's timer
-#? (World 022216 022230: no match) local name_entry_type_initials 022216,022230 a timer_high
-#? (World 022216 022230: no match) local name_entry_type_initials 022216,022230 b timer_low
+local name_entry_type_initials 02219F,0221B9 a timer_high
+local name_entry_type_initials 02219F,0221B9 b timer_low
 local name_entry_linger 0222AC d timer
 # 0221BB "LDX #$3842; LDA #$80; LDB #$04; ANDA ,X; LEAX #$04,X; DECB": whether every entry is done (bit 7)
 local name_entry_type_initials 0221BE,0221C2 a all_done
-#? (World 02225A: no match) local name_entry_type_initials 02225A,022261 b count
+local name_entry_type_initials 0221C0,0221C7 b count
 local name_entry_type_initials 0221BB,0221C4,0221CD,0221F1,0221FC x entry
 # 0222C5 "LDX #$3860", 0222DC "LDA ,X" (a player of the ranking), 0222F7 "LEAX #$02,X"
 local name_entry_save 0222C5,0222F7 x ranked
 #? (World 0222DC: no match) local name_entry_save 0222DC a player
 # 022307 "LDU #$3860", 022323 "LEAY #$02,U": the ranking sorted by swapping each player with a better one after it
-#? (World 022358: no match) local name_entry_rank_players 022309,022358 u ranked
+local name_entry_rank_players 022307 u ranked
 #? (World 022323 02234B: no match) local name_entry_rank_players 022323,02234B y other
 #? (World 022343: no match) local name_entry_rank_players 022343 a player
 # name_entry_type_initials hands its entry (3842 + 4 x player); 02234F "LDA #$03,X" (the initial being typed),
@@ -25261,7 +25261,7 @@ param print_big_text d colour
 local print_big_text 0781C8,078EDD a attribute
 local print_big_text 078EE1 b character
 local print_big_text 078EF7,078EFE,078F06 b tile
-#? (World 0793CB: no match) local print_big_text 07939D,0793CB x place
+local print_big_text 078EDF x place
 local erase_big_text 078F17,078F40 x place
 local erase_big_text 078F19 b character
 # done: video/text.c
@@ -25404,8 +25404,8 @@ local firq_handler 078CDE a control
 local firq_handler 078CEE a sprite_control
 # test_mode_start clears the test mode's variables 5900-59EF (079193 "LDX #$5900; LEAY ,X; CLR ,X+; LDU #$00EF; BMOVE
 # Y,X,U": each byte copied from the one before)
-#? (World 079196: no match) local test_mode_start 079196,07919D y clear_from
-#? (World 079198: no match) local test_mode_start 079198,07919D x clear_to
+local test_mode_start 078CB1,078CB8 y clear_from
+local test_mode_start 078CB3,078CB8 x clear_to
 local test_mode_start 078CB5,078CB8 u count
 # done: system/interrupts.c
 
@@ -25439,7 +25439,7 @@ local end_game 07B18C,07B1A1 b players_left
 
 # ---- game/continue.c ----
 # whether any player still plays (07B539 "LDA $49F0; CMPA #$02" ... 07B8D2 "LDA $49F3")
-#? (World 07B8D2: no match) local check_players_out 07B8BA,07B8C2,07B8CA,07B8D2 a play_status
+local check_players_out 07B539,07B541,07B680 a play_status
 # continue_screen: the seconds counted down in BCD (07B5A1/07B5C3 "ADDA #$99; DAA"; 07B5EA/07B611 "LDA $4A1C"), each
 # player's variables (07B5D4/07B61A "LDY #$49D0", 07B5F9/07B63D "LEAY #$08,Y"; byte 7 its state: 07B5D8 "LDB #$07,Y;
 # CMPB #$03"), the player's number in the loops (07B5D7/07B61D "CLRA", 07B5F7/07B63B "PULLS A", 07B5FC/07B640
@@ -25500,7 +25500,7 @@ local boot 0782A3,0782A8,0782AE,0782B3,0782BE,0782C3,0782C9,0782CE,0782DA,0782DF
 local boot 0782A5,0782A8,0782B0,0782B3,0782C0,0782C3,0782CB,0782CE,0782DC,0782DF,0782ED,0782F0 u count
 # the board's control byte (078829 "ANDA #$FC", 078467 "ANDA #$FC", 078479 "ORA #$04"; "STA <$0F; STA $1FC2") and the
 # K053246's (078489 "ORA #$10; STA <$55; STA $1FA5")
-#? (World 078829: no match) local boot 078829,078983,078995 a control
+local boot 078467,078479 a control
 local boot 078489 a sprite_control
 # the EEPROM's screen flip setting (078373 "LDA #$6F", 078381 "LBSR $6012" eeprom_read_byte, 078384 "TSTB; BNE";
 # 07838D "LDA #$01; STA $1E80")
@@ -25548,23 +25548,23 @@ local draw_boot_pattern 0785E7,0785F4 u tile_pair
 # not read back (0788FB "LDB #$03"), else 0 (0788F9 "CLRB")
 local test_ram_words 0788B5,0788F0 x pattern
 local test_ram_words 0788C0,0788C4,0788DF,0788E3 u word_place
-#? (World 078DE5: no match) local test_ram_words 078DD8,078DE5,078DF8,078E06 d words_left
-#? (World 078DEA: no match) local test_ram_words 078DEA,078DF1 d wait_left
+local test_ram_words 0788BE,0788DD,0788E7 d words_left
+local test_ram_words 0788C6 d wait_left
 local test_ram_words 0788F9,0788FB d bad
 # test_ram_bytes: the same a byte at a time (0788FE "LDA #$FF", 078934 "SUBA #$55"; 078906/078E3F "LDU $5D00", 07890A
 # "STA ,U++", 078927 "CMPA ,U++"; 078904/078E3D "TFR Y,X", 078E2C/07892B "LEAX #$-01,X"; 078E31 "LDX #$1000", 078E38
 # "LEAX #$-01,X"), B 3 when bad (07893B/07893E "RTS")
 local test_ram_bytes 0788FE,078934 a pattern
-#? (World 078E3F: no match) local test_ram_bytes 078E21,078E25,078E3F,078E47 u byte_place
-#? (World 078E2C 078E3D: no match) local test_ram_bytes 078E1F,078E2C,078E3D,078E4B x bytes_left
-#? (World 078E31 078E38: no match) local test_ram_bytes 078E31,078E38 x wait_left
+local test_ram_bytes 078906,07890A,078923,078927 u byte_place
+local test_ram_bytes 078904,07890C,078921,07892B x bytes_left
+local test_ram_bytes 078915,078918 x wait_left
 local test_ram_bytes 07893B,07893E d bad
 # ram_rom_check: each test's B, 3 bad or 0 (078627 "LBSR $8DCF" ... 07868F "LBSR $8E19", 0786A2 "LBSR $600C"
 # eeprom_verify; "STB <$..."), and each sum's (07872D "CLRB", 078730 "LDB #$03" ...; 07882B/078841 "CLRB", 078830/078846
 # "LDB #$03" for the Z80's answer's bits); the Z80's ROM sum (078822 "LBSR $8ED2; STD <$FA") and its answers (078804,
 # 078828, 07883E "LBSR $8EB0; TSTA" / "BITA #$02" / "BITA #$01"); the last wait (078853 "CLRA", 078854 "CLRB", 078855
 # "SUBD #$0001")
-#? (World 078B84: no match) local ram_rom_check 078B35,078B48,078B55,078B66,078B73,078B84,078B9B,078BAE,078BC1 b check_result
+local ram_rom_check 078627,07863A,078647,078658,078665,07867C,07868F,0786A2 b check_result
 local ram_rom_check 07872D,078730,078775,078778,0787B4,0787B7,0787F3,0787F6,07882B,078830,078841,078846 b check_result
 local ram_rom_check 078804,078828,07883E a answer_bits
 local ram_rom_check 078822 a sum_high
@@ -25633,12 +25633,12 @@ local eeprom_send_unlock 05EA0B a signal
 # the address's 7 bits and the data's 8 sent from the top (05E967 "LDB $5A00", 05E95D "ASLB"; 05E98E "LDB $5A01",
 # 05E982 "ASLB"), each a value of the lines with the data bit (05E965/05E98C "LDA ,X+", 05E96F/05E996 "ORA #$80") and
 # the clock's (05E978/05E99E "ORA ,X+")
-#? (World 05E95E: no match) local eeprom_send_address 05E941,05E954,05E95E x signals
-#? (World 05E95E: no match) local eeprom_send_address 05E941,05E94B,05E95E a signal
-#? (World 05E95D: no match) local eeprom_send_address 05E943,05E95D b address_bits
-#? (World 05E983: no match) local eeprom_send_data 05E968,05E97A,05E983 x signals
-#? (World 05E983: no match) local eeprom_send_data 05E968,05E972,05E983 a signal
-#? (World 05E982: no match) local eeprom_send_data 05E96A,05E982 b data_bits
+local eeprom_send_address 05E965,05E978,05E982 x signals
+local eeprom_send_address 05E965,05E96F,05E982 a signal
+local eeprom_send_address 05E967,05E981 b address_bits
+local eeprom_send_data 05E98C,05E99E,05E9A7 x signals
+local eeprom_send_data 05E98C,05E996,05E9A7 a signal
+local eeprom_send_data 05E98E,05E9A6 b data_bits
 # the 8 bits received (05E9CF "LDX #$7D23", 05E9D2 "LDB #$08", 05EA00 "DECB"; 05E9C6 "LDA $1F81; ANDA #$10", 05E9F2
 # "LDA #$01": the bit read)
 local eeprom_receive_data 05E9CF,05E9D8,05E9E1 x signals
@@ -25841,12 +25841,12 @@ local direction_to_beside 07C9EC,07C9F4 d direction
 
 # ---- engine/objects.c ----
 # the objects cleared a word at a time (0790A6 "LDX #$4A40", 0790B2 "STD ,X++"; 0790C6 "LDX #$4F80", 07958D "LEAX
-# #$60,X", 07959D "STD ,X++"; 0790D0/0795BD/0795CD; 0790DA/0790E8/0790F8), each given its sprites' place (0790A9 "LDU
+# #$60,X", 07959D "STD ,X++"; 0790E2/0795BD/0795CD; 0790DA/0790E8/0790F8), each given its sprites' place (0790A9 "LDU
 # #$2000", 0790BC "LEAU #$0080,U"; 0790B9 "STU #$-07,X")
 local clear_objects 0790A6,0790B2 x object_place
 local clear_objects 0790A9,0790BC u sprite_place
-#? (World 07958D 07959D: no match) local clear_enemy_objects 07957F,07958D,07959D x object_place
-#? (World 0795BD 0795CD: no match) local clear_list_1_objects 0795AF,0795BD,0795CD x object_place
+local clear_enemy_objects 0790C6 x object_place
+local clear_list_1_objects 0790E2 x object_place
 local clear_child_objects 0790DA,0790E8,0790F8 x object_place
 # done: engine/objects.c
 
@@ -26076,12 +26076,12 @@ local test_color_check_draw_ramp 05E162,05E16A x tiles
 # 4 ports (05E1AB "LDB #$04", 05E1E1 "DBJNZ") of 6 bits (05E1A1 "LDB #$06", 05E1AE "DBJNZ"), each bit's 0 or 1 (05E1A5
 # "CLRB", 05E1A9 "INCB"; 05E1C8/05E1D6 "CLRB", 05E1CE/05E1DB "INCB"), the tile RAM's place (05E188 "LDX #$22CC", 05E1B5
 # "LEAX #$09,X", 05E1C9/05E1D3 "LEAX #$40,X", 05E1DF "PULLS B,X")
-#? (World 05E1D4: no match) local test_io_check_run 05E1A5,05E1B3,05E1D4 y port
+local test_io_check_run 05E185,05E19A y port
 local test_io_check_run 05E19A,05E1A6 a port_bits
-#? (World 05E1AB: no match) local test_io_check_run 05E1AB,05E1FF b ports_left
+local test_io_check_run 05E18B,05E1E1 b ports_left
 local test_io_check_run 05E1A1,05E1AE b bits_left
 local test_io_check_run 05E1A5,05E1A9,05E1C8,05E1CE,05E1D6,05E1DB b bit
-#? (World 05E1B5 05E1C9: no match) local test_io_check_run 05E1A8,05E1B5,05E1C9,05E1EC,05E1FD x tiles
+local test_io_check_run 05E188,05E19C,05E1B6,05E1D3,05E1DF x tiles
 param test_io_check_draw_bit x tiles
 param test_io_check_draw_bit d bit
 local test_io_check_draw_bit 05E1E6,05E1EC b bit_tile
@@ -26231,8 +26231,8 @@ local bonus_1_rise 0205CC d height
 # bonus_1_results: each player's wait before its flight, its place times 15 (020221 "LDU #$48F0", 020265 "LDA #$0F",
 # 020249 "LDB ,U+", 02024B "MUL", 02024C "STB ,Y") at 18E4 (020224 "LDY #$18E4", 020257 "PULLS Y", 02026C "LEAY
 # #$01,Y"); the player (020275 "LDA ,S; CMPA #$04")
-#? (World 020249: no match) local bonus_1_results 02020F,020249 u places
-#? (World 02024B: no match) local bonus_1_results 02024B b wait
+local bonus_1_results 020221 u places
+local bonus_1_results 020267 b wait
 local bonus_1_results 020224,020257,02026C y wait_place
 local bonus_1_results 020275 a player_number
 # bonus_1_fly_away: the waits (020302 "LDU #$18E4", 020311 "PULLS U", 02031B "LEAU #$01,U"), the balloons gone
@@ -26254,7 +26254,7 @@ param bonus_put_placement x default_object object
 local bonus_put_placement 020796,02079D y placed object
 # bonus_1_put_players: the player's number (020731 "CLRA", 020776 "INCA; CMPA #$04"; 020786 "LDA <$F0"), the part's
 # field 33 + 2n (02076E "ADDB #$33")
-#? (World 020731 020776: no match) local bonus_1_put_players 020731,020776,0207BF a player_number
+local bonus_1_put_players 0206E8,020786 a player_number
 local bonus_1_put_players 02076E b part_field
 # bonus_1_press_sound: the players' records (0208C0 "LDX #$7BC8", 0208CC "LEAX #$02,X"; 0208C3 "LDU ,X"), their
 # presses (0208BD "CLRA", 0208CA "ORA [,U]", 0208DA "ANDA #$3F"), the frames since the last sound (0208DE "LDA
@@ -26267,7 +26267,7 @@ local bonus_1_press_sound 0208D1 b player_number
 # each player's bit in players_playing (0208EC "LDA #$01", 0208FB "ASLA"), 4 players (0208EE / 02092B "LDB #$04",
 # 020900 / 020939 "DECB")
 #? (World 0208EC 0208FB: no match) local bonus_mark_players_in_game 0208EC,0208FB a player_bit
-#? (World 0208EE 020900: no match) local bonus_mark_players_in_game 0208EE,020900 b players_left
+local bonus_mark_players_in_game 02090C b players_left
 local bonus_1_zoom_players 02092B,020939 b players_left
 # bonus_pan_up: list 2's first object, the backdrop (02094E / 020962 "LDX #$4D40"); the scroll y's low byte (02095A
 # "ADDD #$0003")
@@ -26295,12 +26295,12 @@ local bonus_title_show 020A04 d voice
 # text (021172 "LDY #$7DBC", 021177 "LDY #$7DCF", 021180 "LDY #$7DE3"); the players placed so far (02116F "LDA
 # $1845", 021178 "ADDA #$01", 02117C "LDA #$05")
 param bonus_results_place_next x sign_kind
-#? (World 0210E8 021166: no match) local bonus_results_place_next 0210E8,021157,021166 x box_x
+local bonus_results_place_next 021199 x box_x
 local bonus_results_place_next 0210D9,0210FA a players_left
 local bonus_results_place_next 0210E2 b result
 local bonus_results_place_next 021113 b look
 local bonus_results_place_next 021172,021177,021180 y box_text
-#? (World 02116F 021178 02117C: no match) local bonus_results_place_next 02116F,021178,02117C a placed
+local bonus_results_place_next 0211B0,0211B9,0211BD a placed
 # bonus_results_draw_box: X the box's x, B the player's look (3 in the game: 021371 "LDA #$B2", 02137A "LDA #$F2" the
 # colour); the tiles from bonus_result_box_tiles (0212D6 "LDY #$7DF1"), 7 rows, 4 for an absent player (0212C8 "LDB #$07",
 # 021399 "LDB #$04"; 02139D/0213B0 "LDB ,S", 0213A8/0213B9 "DBJNZ"), 8 tiles a row (0213A1/0213B2 "LDU #$0008"; 0213A4
@@ -26309,20 +26309,20 @@ local bonus_results_place_next 021172,021177,021180 y box_text
 param bonus_results_draw_box x box_x
 param bonus_results_draw_box d look
 local bonus_results_draw_box 021371,02137A,02138F a colour
-#? (World 0212C8: no match) local bonus_results_draw_box 0212C8,0212D0 b rows
+local bonus_results_draw_box 021399 b rows
 local bonus_results_draw_box 02139D,0213A8,0213B0,0213B9 b rows_left
 local bonus_results_draw_box 0213A1,0213A4,0213B2,0213B5 u count
 local bonus_results_draw_box 02138D,0213A4,0213A5,0213AC,0213B5,0213B6 x tiles
 local bonus_results_draw_box 0213BB x box_x
 # bonus_show_player_portraits: the players in the game, a bit each (02118F "LDA <$50", 021203 "LSRA"), the look given
 # (0211E8 "LDA #$02", 0211A7 "LDA #$01", 0211FC "LDA #$03") and the one it had (021194 "LDB #$2F,U", 021222 "DECB")
-#? (World 02118F 021203: no match) local bonus_show_player_portraits 02118F,021203 a player_bits
-#? (World 0211A7: no match) local bonus_show_player_portraits 0211A0,0211A7,0211BC a look
-#? (World 021194: no match) local bonus_show_player_portraits 021194,0211E0 b old_look
+local bonus_show_player_portraits 021297 a player_bits
+local bonus_show_player_portraits 0211E8,0211FC a look
+local bonus_show_player_portraits 0211D9,021222 b old_look
 # bonus_results_animate: the sign's hop (020FBC "LDA #$47,U"; 020FC4 "LDX #$7D9C", 020FC7 "LDA A,X")
 local bonus_results_animate 020FBC a hop
 # bonus_results_count_points: the players whose points are all counted (021076 "LDB <$F1; CMPB #$04")
-#? (World 021076: no match) local bonus_results_count_points 021076 b players_done
+local bonus_results_count_points 021044 b players_done
 # bonus_results_type_text: the text's byte (0212E9 "LDA ,Y+"; '$' a move: 021306 "LDD ,Y++", '%' the points: 021315
 # "LDA <$F0")
 local bonus_results_type_text 0212E9 a character
@@ -26332,10 +26332,10 @@ local bonus_results_type_text 021315 a points
 # #$01", 021335 "INCB") and tens (02133B "CLRB", 021340 "SUBA #$0A", 021342 "INCB"), each digit at the place after
 # 48F8 (021262 "LEAY #$01,Y", 021278/021345 "STB ,Y+")
 param bonus_results_print_number d number
-#? (World 02126D: no match) local bonus_results_print_number 02125F,02126D,021275,02127F a number_left
-#? (World 02126F: no match) local bonus_results_print_number 02126F,021277 b hundreds
+local bonus_results_print_number 021320,02132B,021333,021340 a number_left
+local bonus_results_print_number 02132D,021335 b hundreds
 local bonus_results_print_number 02133B,021342 b tens
-#? (World 021262 021278: no match) local bonus_results_print_number 021262,021278,021284 y place
+local bonus_results_print_number 021345 y place
 # bonus_first_player_in_game: the players in the game, a bit each (021352 "LDB <$50", 02135D "LSRB"), the number in A
 # (02136E "RTS"; negative when there is none)
 local bonus_first_player_in_game 021352,02135D b player_bits
@@ -26351,8 +26351,8 @@ param bonus_2_move_player x amount
 param bonus_2_move_player d field_offset
 # the first player's number (020A32 "LBSR $728C" bonus_first_player_in_game, 020A35 "BMI": none)
 local bonus_2_intro_set_up 020A32 a player_number
-# the players' objects (020AC4 "LDU #$4A40", 020AD3 "LEAU #$00C0,U")
-local bonus_2_set_up 020AC4,020AD3 u player_object object
+# the players' objects (020AC1 "LDU #$4A40", 020AD3 "LEAU #$00C0,U")
+local bonus_2_set_up 020AC1,020AD3 u player_object object
 # each player's variables (020C21 "LDX #$49D0" ... 020C5D "LDX #$49E8"), handed to bonus_2_player with A its controls
 # and B its bit (020C1C "LDA <$42", 020C1F "LDB #$01" ...)
 local bonus_2_all_players 020C21,020C35,020C49,020C5D x player_vars
@@ -26360,7 +26360,7 @@ param bonus_2_player x player_vars
 param bonus_2_player d controls_and_bit
 # the portrait's x (020E43 "LDX #$00A8" while one shows how, 020E7D "PULLS X" bonus_2_player_x) and the meter's
 # (020E67 "LEAX A,X; STX #$6C,U")
-#? (World 020E7D: no match) local bonus_2_portrait_x 020E6E,020E7D x portrait_x
+local bonus_2_portrait_x 020E43 x portrait_x
 local bonus_2_place_meter 020E67 x meter_x
 # the sign's animation, another for an absent player (020B5E "LDA #$88", 020B65 "LDA #$C5")
 local bonus_2_put_player 020B5E,020B65 a sign_animation
@@ -26661,7 +26661,7 @@ local bonus_timer_tick 020681 t2 old_seconds
 # Y), kept in the balloon's fields 33/35/37 (02076A-020770 "LDB <$F1; ASLB; ADDB #$33; STY B,X"); 020790 "LDA #$3E,X"
 # (a player out of the game puts the spare part instead)
 #? (World 02078E 02079E: no match) local bonus_1_put_players 02078E,02079E y placed_part object
-#? (World 020790: no match) local bonus_1_put_players 020790 t3 player_in_game
+local bonus_1_put_players 020751 t3 player_in_game
 # bonus_put_placement: the placement's record (020794 "LDU A,U", bonus_placements), read through U (020796 "LDY ,U++"
 # the object, 0207A7 "LDD ,U++" kind and animation, 0207AE "LDD ,U++" x, 0207BE "LDD ,U++" z: FFFF leaves either as
 # it is, 0207B0 / 0207C0 "CMPD #$FFFF")
@@ -26732,7 +26732,7 @@ local bonus_1_top_up_balloons 0202B1 x balloon object.bonus_1
 # bonus_1_put_players / bonus_1_set_absent_rates: symbols.txt's player_object lines again with the family (the balloon:
 # 020790 "LDA #$3E,X" in_game, 02077C "CLR [#$33,X]" its flyer; 020847 "LDA #$3E,X", 02085E "CLR #$42,X", 020866 "STA #$42,X" its
 # press_rate)
-#? (World 0207A1: no match) local bonus_1_put_players 02077B,0207A1,0207B8 x player_object object.bonus_1
+local bonus_1_put_players 02073C,02077F x player_object object.bonus_1
 local bonus_1_set_absent_rates 020844 x player_object object.bonus_1
 # done: bonus/balloon.c
 
@@ -26787,14 +26787,14 @@ local bonus_results_place_next 02111D t1 result_to_place
 local bonus_results_place_next 02116A t1 current_place
 local bonus_results_place_next 0211A0 t1 old_boxes_placed
 #? (World 021169: no match) local bonus_results_place_next 021169 t2 boxes_left_before
-#? (World 02116F: no match) local bonus_results_place_next 02116F t1 boxes_placed
-#? (World 021184: no match) local bonus_results_place_next 021184 t1 old_place
+local bonus_results_place_next 0211B0 t1 boxes_placed
+local bonus_results_place_next 0211C5 t1 old_place
 # bonus_show_player_portraits: the portraits, the result boxes' objects 4F80 + C0 n (02118C "LDU #$4F80", 021204 "LEAU
 # #$00C0,U"), read by bonus_results' fields (021194 "LDB #$2F,U": its look, bonus_results' 2F); 021222 "DECB" the look
 # counted down; 021228 "TST $1842" (the results not running); each at bonus_draw_x + 48 x player (0211C9 "LDA <$F1; LDB
 # #$48; MUL", 021212 "ADDD <$F8; STD #$0C,U"), bonus_draw_y (021218 "LDD <$FA; STD #$11,U")
-#? (World 02118C 021204: no match) local bonus_show_player_portraits 02118C,021204 u portrait object.bonus_results
-#? (World 021194: no match) local bonus_show_player_portraits 021194 t3 current_look
+local bonus_show_player_portraits 0211CF u portrait object.bonus_results
+local bonus_show_player_portraits 0211D9 t3 current_look
 local bonus_show_player_portraits 021222 t1 look_before
 local bonus_show_player_portraits 021228 t1 results_state
 local bonus_show_player_portraits 021211 t1 portrait_offset
@@ -26826,7 +26826,7 @@ local bonus_results_draw_box 021382 t3 subtracted_scroll
 local bonus_results_draw_box 021382 t5 screen_x
 local bonus_results_draw_box 021386 t2 tile_column
 #? (World 0212BF: no match) local bonus_results_draw_box 0212BF t2 first_tile
-#? (World 0212D6: no match) local bonus_results_draw_box 0212D6,0212DE y box_tiles
+local bonus_results_draw_box 0213A4 y box_tiles
 local bonus_results_draw_box 0213A8 t1 tile_rows_before
 local bonus_results_draw_box 0213B9 t1 colour_rows_before
 # done: bonus/results.c
@@ -27053,7 +27053,7 @@ local attract 07995A t4 slot_2_credit_count
 #? (World 079E5A: no match) local attract 079E5A t4 slot_3_credit_count
 #? (World 079E5F: no match) local attract 079E5F t4 slot_4_credit_count
 local attract 079943 t4 credit_count
-#? (World 079E5A 079E5F: no match) local attract 079E46,079E50,079E55,079E5A,079E5F a credits_high
+local attract 079943,079955,07995A a credits_high
 # attract_opening_run: the opening's step doubled, the offset bank 20's dispatcher jumps by (04001E "ASLA", then "JMP
 # [A,X]"); attract_profile_move_out and _pause take it as the move's number
 local attract_opening_run 04001E a step_offset
@@ -27193,7 +27193,7 @@ local test_menu_page 05E042 x page_steps
 # "LBSR $660A"), the print's colour (05E090 "LDB #$00")
 local test_menu_open 05E060 t1 palette_record test_palette
 local test_menu_open 05E066 t1 palettes_to_go
-#? (World 05E07E: no match) local test_menu_open 05E07E,05E086 a menu_text_number
+local test_menu_open 05E081 a menu_text_number
 local test_menu_open 05E090 b print_colour
 local test_menu_open 05E081 d start_buttons_word
 # test_menu_update: player 1's port (05E530 "LDA $1F90"), its up and down bits (05E534 "ANDA #$0C"), the cursor moved
@@ -27437,7 +27437,7 @@ local draw_boot_pattern 0785FF t1 rows_left_was
 local check_work_ram 078609 d test_result
 # ram_rom_check: what each check gives back, B its result (078627 ... 07868F "LBSR $8DCF" / "LBSR $8E19", 0786A2
 # "LBSR $600C" eeprom_verify, then "STB $5D04" ...; 078822 the Z80's ROM sum)
-#? (World 078B84: no match) local ram_rom_check 078B35,078B48,078B55,078B66,078B73,078B84,078B9B,078BAE,078BC1,078D41 d check_word
+local ram_rom_check 078627,07863A,078647,078658,078665,07867C,07868F,0786A2,078822 d check_word
 local ram_rom_check 0786AC t1 watchdog_read
 local ram_rom_check 07885A t1 watchdog_read_2
 # the sums of each chip's banks against the ones kept (078724 / 07876C / 0787AB / 0787EA "LDD <$FA; CMPD")
@@ -27471,9 +27471,9 @@ local test_ram_words 0788C6 t1 wait_left_was
 # the wait still left after each step (078E2C / 07892B / 078E38 "LEAX #$-01,X")
 local test_ram_bytes 07890A t1 written_byte_place
 local test_ram_bytes 078927 t1 checked_byte_place
-#? (World 078E2C: no match) local test_ram_bytes 078E2C t2 bytes_still_left
+local test_ram_bytes 07890C t2 bytes_still_left
 local test_ram_bytes 07892B t2 bytes_still_left_2
-#? (World 078E38: no match) local test_ram_bytes 078E38 t2 wait_still_left
+local test_ram_bytes 078918 t2 wait_still_left
 #? (World 078E28: no match) local test_ram_bytes 078E28 t1 watchdog_read
 #? (World 078E34: no match) local test_ram_bytes 078E34 t1 watchdog_read_2
 #? (World 078E43: no match) local test_ram_bytes 078E43 t1 watchdog_read_3
@@ -27522,9 +27522,9 @@ local unused_eeprom_send_ones 05EA0B t1 signal_place
 # the address's and the data's bits: the clock's signal (05E978 / 05E99E "ORA ,X+; STA $1FC2"), the next bit's
 # (05E95E / 05E983 "LDA ,X+; CMPA #$FF")
 local eeprom_send_address 05E978 t1 clock_place
-#? (World 05E95E: no match) local eeprom_send_address 05E95E t1 signal_place
+local eeprom_send_address 05E982 t1 signal_place
 local eeprom_send_data 05E99E t1 clock_place
-#? (World 05E983: no match) local eeprom_send_data 05E983 t1 signal_place
+local eeprom_send_data 05E9A7 t1 signal_place
 # eeprom_wait_ready: 1F81's bit 5, the EEPROM ready (05E9BC "LDA $1F81; ANDA #$20; BEQ")
 local eeprom_wait_ready 05E9BC t1 status_port
 # eeprom_receive_data: the two signals of each bit (05E9D8 / 05E9E1 "LDA ,X+; STA $1FC2"), 1F81's bit 4, the data line
@@ -27532,7 +27532,7 @@ local eeprom_wait_ready 05E9BC t1 status_port
 # (05EA00 "DECB")
 local eeprom_receive_data 05E9D8 t1 signal_place
 local eeprom_receive_data 05E9E1 t1 clock_place
-#? (World 05E9C6: no match) local eeprom_receive_data 05E9C6 t1 status_port
+local eeprom_receive_data 05E9EA t1 status_port
 local eeprom_receive_data 05E9EE t2 data_line
 local eeprom_receive_data 05E9F4 t1 read_bits
 local eeprom_receive_data 05E9F4 t2 read_bits_shifted
@@ -27586,10 +27586,10 @@ local irq_handler 078A8A t2 mode_before_firq
 local irq_handler 078B5B t1 test_inputs
 # the coin slots' bits and coin_inserted's / add_coin's answers (078B0E "LDA #$01; LBSR $91D8", 078B19 "LDA #$02",
 # 07901D "LDA #$04", 07902A "LDA #$08"; 078B16 ... "LBSR $91F7")
-#? (World 07901F 07902C: no match) local irq_handler 079000,07900D,07901F,07902C d coin_bit
+local irq_handler 078B0E,078B1B d coin_bit
 # the coin slots' records handed to add_coin (078B13 "LDU #$4817", 078B20 "LDU #$481F", 079024 "LDU #$4827", 079031
 # "LDU #$482F")
-#? (World 079024 079031: no match) local irq_handler 079005,079012,079024,079031 u slot coin_slot
+local irq_handler 078B13,078B20 u slot coin_slot
 # the sound queue's command sent to the Z80 (078B82 "LDD ,X++", 078B84 "STD $1FC6", 078B88 "TST $1FC4")
 local irq_handler 078B82 t1 sound_slot_place
 local irq_handler 078B82 t4 sound_command
@@ -27597,7 +27597,7 @@ local irq_handler 078B88 t1 sound_irq_read
 local irq_handler 078BB5 t1 watchdog_read
 # the players' controls (078C39 "LDX #$4840", 078C43 "LDX #$4844", 0790A7 "LDX #$4848", 0790B0 "LDX #$484C"; 078C3D
 # "LBSR $9248")
-#? (World 0790A7 0790B0: no match) local irq_handler 079095,07909E,0790A7,0790B0 x controls player_input
+local irq_handler 078C39,078C43 x controls player_input
 # the K052109's x scrolls of layers A and B: the layer's x (078BB9 "LDD <$BE", 078BE0 "LDD <$CE"), less 5A (078BBC /
 # 078BE3 "SUBD #$005A"), the bytes swapped for the chip (078BC1 / 078BE8 "EXG A,B"; "STD $1A00" / "STD $3A00")
 local irq_handler 078BB9 t4 layer_a_x
@@ -27890,7 +27890,7 @@ local clear_object_sprites 0793B5 t5 lender_sprites
 # animate_object: the object draw_object hands back in X (0795E6-0796FD keep it: 0796E2 "PUSHS X", 0796EE "PULLS X"),
 # whose frame's time counts down (0793DC "DEC #$08,X"); the animation flags (0793C0 "LDA #$06,X; BMI", 0793C5 "ANDA
 # #$40")
-#? (World 0798EA: no match) local animate_object 0798D8,0798DB,0798EA x object object
+local animate_object 0793D6,0793D9 x object object
 local animate_object 0793DC t3 frame_time_was
 local animate_object 0793C0 a animation_flags_now
 # move_objects: the camera's move since the last frame as the objects' shift, the other way in x (0793F7 "LDB <$AD;
@@ -28477,7 +28477,7 @@ local bear_change 03CD0B t1 wait_left
 # #$16,X", 07C74E "COMA"), whose A is then compared as the wait (03CD19 "CMPA #$28")
 local bear_change 03CD16 d child_z
 # bear_think: its x, compared with the screen's sides (03CDB9 "LDY #$0C,X; CMPY #$0058")
-#? (World 03CDB9: no match) local bear_think 03CDB9 t5 x_now
+local bear_think 03CDBB t5 x_now
 # bear_check_hit: the health limits by players (03CDE7 "LDY #$7E67; LBSR $6260"), then the flinch's state and wait
 # (03CDF9, 03CE00 "LDY #$0B00")
 local bear_check_hit 03CDE7 y health_limits
@@ -29077,7 +29077,7 @@ local football_player_run 03C54F,03C579,03C619 b place_low
 # football_player_charge: what clearing 184A reads, the line's count (03C734 "CLR $184A")
 local football_player_charge 03C734 t1 old_line_pieces
 # football_player_defeated: what clearing the stage's flag 1850 reads (03C78E "CLR $1850")
-#? (World 03C78E: no match) local football_player_defeated 03C78E t1 old_stage_flag
+local football_player_defeated 03C791 t1 old_stage_flag
 # football_player_check_hit: the health limits by players (03C7AF "LDY #$7DB9; LBSR $6260"), then the x speed it is
 # knocked away with (03C7E9, 03C80C "LDY #$0400; LBSR $6078": stage_boss_knock_away's x speed); its z one higher
 # (03C7EF "INC #$17,X")
@@ -29522,7 +29522,7 @@ local heavy_obstacle_start 02C1B8 t2 moved_y
 # 02C1C0 "LBSR $6C4A": obstacle_raise_floor hands back the floor map's place in U (02CE1B "LEAU B,U")
 local heavy_obstacle_start 02C1C0 u floor_place
 # 02C21A "LDY #$7AD8; LBSR $85B4": the smashed hit box handed to vector_set_hit_box (Y as it came otherwise)
-#? (World 02C21A: no match) local timed_throwable_fall 02C21A y box
+local timed_throwable_fall 02C26F y box
 # 02C587 "CLRA; LDB <$F1; ANDB #$0F; ASLDI #$03; CMPD #$16,X; BCC": the floor ahead's height (8 per step)
 local carried_obstacle_check_floor 02C58D t2 height_ahead
 # 02CCF5 "CLRA; LDB <$F1; ANDB #$0F; ASLDI #$03; CMPD #$16,X; BCC"
@@ -31049,8 +31049,8 @@ local player_out 07B242,07B24D d credits_word
 # 07B263 "LDD <$37" (the shared credits), 07B266 "SUBD #$0001", 07B45B "LDA <$3B" (each slot its credits), 07B460
 # "LDD #$00,U" (the slot's own), 07B41E / 07B465 "LDB [#$04,X]" the lives, 07B424 / 07B46B "ADDB <$5A" a credit's
 # lives each coin (FF at most), 07B42B / 07B472 "LEAY #$-01,Y" the coins left; 07B285 "LDD [#$09,X]" the last score
-#? (World 07B77D: no match) local player_join 07B77D t2 start_pressed
-#? (World 07B75E: no match) local player_join 07B75E t2 start_pressed
+local player_join 07B275 t2 start_pressed
+local player_join 07B25E t2 start_pressed
 local player_join 07B256 t4 shared_credits
 local player_join 07B263 t4 shared_credits
 local player_join 07B266 t2 credits_left
@@ -31099,12 +31099,12 @@ local gauges_count_delays 0408F9 t3 old_delay
 # "LDB #$01; LBSR $6BCE" (picture 1 in its quarter), 0409AF "LDD [#$06,X]" (its lives), 0409FB "BSR $69CF" (in BCD:
 # A back, 0409FF "LDA #$99" past 99), 0409C6 "BSR $69F2" (gauge_draw_health hands back the gauge record in X),
 # 0409C8 "LDA #$01,X" (its quarter)
-#? (World 040970: no match) local gauge_draw_player 040970 a player_status
+local gauge_draw_player 0409B1 a player_status
 #? (World 04096D: no match) local gauge_draw_player 04096D d quarter_and_picture
 #? (World 0409AF: no match) local gauge_draw_player 0409AF t8 lives_count
 local gauge_draw_player 0409FB d bcd_value
 local gauge_draw_player 0409FB,0409FF a lives_bcd
-#? (World 0409C6: no match) local gauge_draw_player 0409C6 x gauge_player gauge_player
+local gauge_draw_player 040A09 x gauge_player gauge_player
 #? (World 0409C8: no match) local gauge_draw_player 0409C8 t3 quarter
 # gauges_byte_to_bcd: 040A5F "ADDA ,U" (the BCD value of the bit: bcd_bit_values), 040A61 "DAA", 040A6B "DEC ,S;
 # BNE" (the bits left)
@@ -31116,13 +31116,13 @@ local gauges_byte_to_bcd 040A6B t2 bits_before
 # "STA #$02,U", 040ABB "STB #$03,U"); 040A3C "LDU #$0E,X" the gauge's first tile in the K052109's RAM, 040B3B
 # "LEAU #$01,U" the next
 local gauge_draw_health 040A74 u gauge_counters player_counters
-#? (World 040A3C: no match) local gauge_draw_health 040A3C,040A9E u gauge_tile
+local gauge_draw_health 040AC1,040B3B u gauge_tile
 # 0409F5 "LDA #$1F", 0409F7 "LDB [#$0C,X]" (the player's health), 040A7B "MUL", 040A84 "DIV X,B" (by 28), 040A89
 # "INCB": the step the health makes; 040A96 "CLRB" / 040A99 "LDB #$01" / 040A9D "LDB #$02" (up, down, there)
-#? (World 0409F5: no match) local gauge_draw_health 0409F5 a gauge_scale
+local gauge_draw_health 040A74 a gauge_scale
 #? (World 0409F7: no match) local gauge_draw_health 0409F7 t6 health_value
 local gauge_draw_health 040A7B t1 scaled_health
-#? (World 0409F7: no match) local gauge_draw_health 0409F7,040A0A b target_step
+local gauge_draw_health 040A89 b target_step
 local gauge_draw_health 040A96,040A99,040A9D b step_change
 # 040A8F "CMPB #$02,U", 040A9F "LDA #$02,U" (the shown step), 040AA2 "TST #$03,U" (its delay); 040AB0 "INCA" /
 # 040AB5 "DECA" one step toward it, then 8 steps each of the gauge's 4 tiles (040B36 "SUBA #$08", 040B3A "CLRA")
@@ -31130,7 +31130,7 @@ local gauge_draw_health 040A8F t3 shown_step
 local gauge_draw_health 040A9F t3 shown_step
 local gauge_draw_health 040AA2 t3 step_delay
 local gauge_draw_health 040A9F,040AB0,040AB5,040B00,040B1A,040B34,040B36,040B3A a gauge_steps
-#? (World 040A3C: no match) local gauge_draw_health 040A3C t5 first_tile
+local gauge_draw_health 040AC1 t5 first_tile
 # 040AEF "LDA ,Y+" (the step's tiles: gauge_step_tiles), 040B36 "SUBA #$08", 040B3E "DEC ,S; BNE" (the tiles left)
 local gauge_draw_health 040AEF t1 step_record
 local gauge_draw_health 040B36 t1 steps_before
@@ -31139,7 +31139,7 @@ local gauge_draw_health 040B3E t2 tiles_before
 # attribute), 040B75 / 040B9C "ORA #$01,S" (with the player's colour), 040B80 "LDB ,Y+" (its top tile); 040B9A,
 # 040BA7 the units'
 local gauge_print_count 040B6B t2 tens_nibble
-#? (World 040AC5: no match) local gauge_print_count 040AC1,040AC5 a tens_index
+local gauge_print_count 040B6B a tens_index
 local gauge_print_count 040B75,040B9C a digit_attribute
 local gauge_print_count 040B73 t1 tens_record
 local gauge_print_count 040B80 t1 tens_cursor
@@ -31167,12 +31167,12 @@ local gauges_put_picture 040C9F t3 rows_before
 # (its colour with the player's; 040C11 "CLRA" blank), 040C22 "LDA ,X+", 040D5B "STA ,U+" (each tile), 040D5D /
 # 040D69 "DEC" (columns, rows left), 040D6E "LDA ,X+; BEQ" (0: another part follows)
 local gauge_draw_picture 040CE1 a quarter_byte
-#? (World 040C11: no match) local gauge_draw_picture 040C09,040C11 a part_colour
+local gauge_draw_picture 040D35 a part_colour
 local gauge_draw_picture 040D22 t1 part
 local gauge_draw_picture 040D29 t1 columns_address
 local gauge_draw_picture 040D2E t1 rows_address
 local gauge_draw_picture 040D33 t1 colour_address
-#? (World 040C22: no match) local gauge_draw_picture 040C22 t1 source
+local gauge_draw_picture 040D4D t1 source
 local gauge_draw_picture 040D5B t1 tile_place
 local gauge_draw_picture 040D5D t3 columns_before
 local gauge_draw_picture 040D69 t3 rows_before
@@ -31373,9 +31373,9 @@ local player_second_sprite_balloon 03EE78 t5 speaker_y
 # lines typed "object" above
 local player_team_move 038292,03924E x teammate object.player
 local player_walk 0383DE,038435,03924E x teammate object.player
-#? (World 038510: no match) local player_team_jump 038510,039205 x teammate object.player
+local player_team_jump 0384F9,03924E x teammate object.player
 local player_team_start_fall 03924E x teammate object.player
-local player_team_fall 038558,03924E x teammate object.player
+local player_team_fall 038562,03924E x teammate object.player
 local player_attack_end 038CBD,03924E x teammate object.player
 local player_team_ready 0391B6,03924E x teammate object.player
 local player_team_together 03924E x teammate object.player
@@ -31531,7 +31531,7 @@ local player_start_throw_kind_4 0387F8 d move_and_animation
 # 038820 "PULLS B" (the use's index), 03883F "LDD #$08B4", 0388FE "LDD #$0BB7", 03892D "LDD #$0CB8", 038917 "LDD
 # #$09B5", 038922 "LDD #$0AB6", 0388EC (the move record's state and animation): a move's state and animation for
 # player_start_move / player_set_move_on_floor
-#? (World 038820: no match) local player_start_swing_6 038820 d use_index
+local player_start_swing_6 038816 d use_index
 local player_start_throw_weapon_8 03883F d move_and_animation
 local player_start_attack 0388FE,03892D d move_and_animation
 local player_plain_attack 038917,038922 d move_and_animation
@@ -31569,7 +31569,7 @@ local player_heave_heavy_object 038A71 x held_object object
 local player_work_heavy_object 0391A3 x held_object object
 # 03914B "INC $184D" (one more player worked it), 0391AD "LBSR $7B5C" (player_face_heavy_object hands back the x left
 # of it)
-#? (World 03914B: no match) local player_work_heavy_object 03914B t1 heavy_workers
+local player_work_heavy_object 03917C t1 heavy_workers
 local player_work_heavy_object 0391AD y left_of_held
 # 038A82 / 038A9F "TST $0031": an absolute address in the K052109's RAM (one of the errors of the original noted in
 # symbols.txt: the field 31 meant)
@@ -31834,7 +31834,7 @@ local title_scroll_layers 079B9A t2 new_layer_a_x_low
 local title_scroll_layers 079BA8 t4 layer_b_x_low
 local title_scroll_layers 079BAB t1 old_layer_b_x_low
 # 07A367 "CLR $1C80": the read a CLR of memory makes first (the K052109's scroll control), unused
-#? (World 07A367: no match) local coin_title_draw 07A367 t1 discarded_read
+local coin_title_draw 079EA2 t1 discarded_read
 # done: attract/title.c
 
 # ---- attract/warning.c ----
@@ -31989,7 +31989,7 @@ local name_entry_set_up 022194 t1 old_entry_phase
 local name_entry_type_initials 022210 t1 old_entry_phase
 # 022199 "LDD $385E; ADDD #$0001; STD $385E" (the name entry's frames: 0700 its end), 0222A5 likewise
 local name_entry_type_initials 022199 t3 entry_time
-#? (World 022216: no match) local name_entry_type_initials 022216 t2 new_entry_time
+local name_entry_type_initials 02219F t2 new_entry_time
 local name_entry_linger 0222A5 t3 entry_time
 # 02221E "LDD #$0C,X; CMPD #$0180" (each Maggie's x: back to 30 past 180), 022231 "DEC <$F0"
 local name_entry_type_initials 02221E t5 maggie_x
@@ -32001,7 +32001,7 @@ local name_entry_type_initials 0221E8 t4 player_text_x
 local name_entry_type_initials 0221F6 t2 next_player_text_x
 # 0222D4 "LDA #$01,X; BMI" (the player's place in name_entry_rank_players' list, FF none), 0222F1 "LDA #$01,X; LBSR
 # $86A1" (vector_insert_high_score's place)
-#? (World 0222D4: no match) local name_entry_save 0222D4 t3 ranked_place
+local name_entry_save 0222D3 t3 ranked_place
 local name_entry_save 0222F1 t3 insert_place
 # 0222DE "LDY #$06,U" (the player's initials), 0222E1 "LDD ,Y++; STD <$F0" (two), 0222E6 "LDA ,Y; STA <$F2" (the third)
 local name_entry_save 0222E1 t1 initials_at
@@ -33114,7 +33114,7 @@ local stage_3_forest_end_phase 07A511,07A512 d cleared_steps
 # done: stages/stage_4.c
 # done: stages/stage_5.c
 # 07AE03 "CLR $1C80", 07A9E0 "CLR $1C80": the read a CLR of memory makes first, unused
-#? (World 07AE03: no match) local stage_6_setup 07AE03 t1 discarded_read
+local stage_6_setup 07A8C6 t1 discarded_read
 local stage_6_end_phase 07A9E0 t1 discarded_read
 # done: stages/stage_6.c
 # done: stages/stage_7.c
@@ -33153,7 +33153,7 @@ local stage_3_title_show 026FA7,026FAE,026FB3 d layer_then_picture
 local stage_5_title_show 027047,02704E,027053 d layer_then_picture
 # 02710D "LDX #$4D40; LDD #$0C,X; CMPD #$00E0" (the first picture's x), 02711F "DEC <$06; BNE" (step_countdown)
 local stage_7_title_second_picture 027110 t5 picture_x
-#? (World 02711F: no match) local stage_7_title_second_picture 02711F t2 picture_wait
+local stage_7_title_second_picture 027128 t2 picture_wait
 # 0271A5 "LDU #$7E81; CLRB; EXG A,B; ASLB; ROLA" x3, 0271B1 "LEAU D,U" (the placement's offset, A x 8, in two halves),
 # 0271B3 "LDY ,U++" (its object), 0271BA "LDD ,U++" (kind and animation), 0271C1 "LDD ,U++; STD #$0C,Y" (x), as struct
 # placement (stage_title_placements)
@@ -34779,8 +34779,8 @@ flag title_card_put_picture cy shifted_bit
 # demo_start 07A0EA "PUSHS U": U the player's record (079C30 "LDU A,U" from player_records[demo_player]), kept over
 # 079C41-079C4D (U then walks the demo's inputs) and taken back at 079C50 "PULLS U" (the C: "record = ((uint32_t)
 # stack_2 << 8) | stack;", then the record's lives). s2 its high byte, s1 its low byte
-#? (World 07A0EA: no match) local demo_start 07A0EA s2 saved_player_high
-#? (World 07A0EA: no match) local demo_start 07A0EA s1 saved_player_low
+local demo_start 079C3F s2 saved_player_high
+local demo_start 079C3F s1 saved_player_low
 # done: src/attract/demo.c
 
 # ---- src/engine/directions.c ----
@@ -34813,8 +34813,8 @@ local game_start_draw_portraits 05EDF9,05EE01,05EE0D,05EE15 s1 tile_low
 # name_entry_type_initials 022228 "PUSHS D" (the name entry's timer, 022199 "LDD $385E", over the sound at 02222D,
 # 022230 "PULLS D") and 0221EB "PUSHS D" (the text's x, 0221E8 "LDD <$F8", over name_entry_edit_initials, 0221F4
 # "PULLS D; ADDD #$0048"): a word kept over a call; s10001 (the C's `stack`) its high byte, s10002 its low byte
-#? (World 022228: no match) local name_entry_type_initials 022228,022285 s10001 kept_word_high
-#? (World 022228: no match) local name_entry_type_initials 022228,022285 s10002 kept_word_low
+local name_entry_type_initials 0221B1,0221EB s10001 kept_word_high
+local name_entry_type_initials 0221B1,0221EB s10002 kept_word_low
 # name_entry_edit_initials 0223D0 "PUSHS U" (the letter's sprite, over 0223D4 "LDU <$FC; LDB #$18,U": the player's
 # colour, back at 0223DC "PULLS U") and 0223FE "PUSHS X" (the entry, over 022400 "LDX #$759E": the cursor's zooms,
 # back at 02240F "PULLS X"): a pointer kept while U or X reads something else; s2 its high byte, s1 its low byte
@@ -34830,7 +34830,7 @@ local name_entry_draw_picture 022464 s10 column_number
 local name_entry_draw_picture 022467 sF picture_number
 # 0224AA "STA #$05,S": the column entry's column (name_entry_column.column), added to every block's tile place at
 # 022489 "LDB #$05,S; LEAU B,U"
-#? (World 0224AA: no match) local name_entry_draw_picture 0224AA s11 column_tiles
+local name_entry_draw_picture 02247B s11 column_tiles
 # 0224AD "STB #$03,S": the column entry's palette, ORed into each block's colour at 02249A "ORA #$03,S"
 #? (World 0224AD: no match) local name_entry_draw_picture 0224AD s13 column_palette
 # 022490 "LDA ,X+; STA #$01,S": the block's width, the columns of each row (0224A6 "LDA #$01,S; STA #$04,S") and the
@@ -34947,7 +34947,7 @@ local test_io_check_run 05E19F s3 ports_remaining
 # s4: 05E1A3 "PUSHS B" (the bits still to show, 05E1A1 "LDB #$06", 05E1AC "PULLS B; DBJNZ"), 05E1CC "PUSHS Y" (the
 # next port's place, low byte, over test_read_setting) and 05E1D6 "PUSHS B" (the start buttons setting it read, 05E1EF
 # "PULLS B; TSTB"); s5: the port place's high byte
-#? (World 05E1CC 05E1D6: no match) local test_io_check_run 05E1BC,05E1CC,05E1D6 s4 kept_byte
+local test_io_check_run 05E1A3 s4 kept_byte
 #? (World 05E1CC: no match) local test_io_check_run 05E1CC s5 saved_port_high
 # done: src/test_mode/checks.c
 
@@ -35153,7 +35153,7 @@ local portrait_blink_now_and_then 05F01A s2 object_as_number
 
 # ---- src/scenes/high_scores.c ----
 # name_entry_save 0222D0 "LDA #$04; PUSHS A", 022300 "DEC ,S; BNE": the players' entries still to save
-#? (World 0222D2 022300: no match) local name_entry_save 0222D2,022300 s1 entries_to_save
+local name_entry_save 0222C9 s1 entries_to_save
 # print_sprite_letter 022717 "PUSHS X; PUSHS B": B the colour, over the letter's sprite code, back at 022728 "PULLS B"
 # for put_sprite
 local print_sprite_letter 022719 s3 saved_colour
@@ -35184,7 +35184,7 @@ local stage_7_end_take_off 024A70 s1 saved_record
 # stage_8_start_run_players 024D24 "LDA #$04; PUSHS A", 024D3B "DEC ,S; BNE": the players' objects still to run
 local stage_8_start_run_players 024D26,024D3B s1 players_to_run
 # stage_8_end_run_family 0251D2 "LDA #$07; PUSHS A", 0257EC "DEC ,S; BNE": the family's objects still to run
-#? (World 0251D4: no match) local stage_8_end_run_family 0251D4,0251E2 s1 actors_to_run
+local stage_8_end_run_family 0257DA,0257EC s1 actors_to_run
 # done: src/scenes/stage_8_scenes.c
 
 # ---- src/scenes/stage_ends.c ----
@@ -35600,10 +35600,10 @@ local gauges_put_picture 040C83 t3 copy_columns_before
 # 040CE3 "LEAS #$-10,S", 040CE6 "STA #$00,S" (the player, bit 7 for blank), 040C0C "LDB #$00,S; BPL"
 local gauge_draw_picture 040CE6 s16 quarter_and_blank
 # 040BDB "STB #$07,S", 040D1C "LDB #$07,S; ASLB; LDX B,X" (gauge_pictures)
-#? (World 040BDB: no match) local gauge_draw_picture 040BDB sF picture_number
+local gauge_draw_picture 040CEE sF picture_number
 # 040BDE "LDX #$730E; LDA #$06,S; ASLA; LDD A,X" (gauge_player_columns), 040BE7 "STA #$05,S" (the column),
 # 040D24 "LDB #$05,S; LEAU B,U"
-#? (World 040BE7: no match) local gauge_draw_picture 040BE7 s11 quarter_column
+local gauge_draw_picture 040D04 s11 quarter_column
 # 040BEA "STB #$03,S" (the colour), 040D35 "ORA #$03,S"
 #? (World 040BEA: no match) local gauge_draw_picture 040BEA s13 quarter_colour
 # 040D29 "LDA ,X+; STA #$01,S" (the part's width), 040D3B "LDA #$01,S; STA #$04,S", 040D64 "SUBA #$01,S"
@@ -35657,7 +35657,7 @@ local player_run 03819A t5 scan_x
 # 03819D "ADDD #$0010; STD #$0C,U": the next x to scan
 local player_run 03819D t2 next_scan_x
 # 07B75C "LDA [,X]" (the player's pressed buttons), 07B75E "ANDA #$B0; LBEQ": the start buttons pressed
-#? (World 07B75E: no match) local player_join 07B75E t2 start_buttons
+local player_join 07B25E t2 start_buttons
 # 07B263 "LDD <$37; SUBD #$0001; STD <$37" (credits)
 local player_join 07B263 t4 credits_before
 # done: src/players/players.c
@@ -35743,7 +35743,7 @@ local player_set_animation 039313 t2 facing_left_bit
 # (C "stack = bonus_player; ... record = stack;")
 local bonus_1_intro_show_how 0200D7 s2 saved_bonus_player
 # 0201B9 "LDA #$04; PUSHS A", 0201E3 "DEC ,S; BNE": the balloons still to set (4 down)
-#? (World 0201E3: no match) local bonus_1_blow_until_done 0201BB,0201E3 s1 balloon_count
+local bonus_1_blow_until_done 0201BA s1 balloon_count
 # 020227 "CLRA; PUSHS A", 020273 "INC ,S", 020275 "LDA ,S; CMPA #$04": the player being handled (0 up to 4)
 local bonus_1_results 020228,020273 s1 player_counter
 # 020288 "CLRA; PUSHS A", 0202DF "INC ,S; LDA ,S; CMPA #$04"
@@ -35768,7 +35768,7 @@ local bonus_1_any_balloon_full 020650,02065E s1 balloon_count
 #? (World 02068D 0206C2: no match) local unused_bonus_draw_timer_digits 02068D,0206C2 s3 digit_count
 # 020731 "CLRA", 020732 "PUSHS A" (the player number, first loop); 020795 "PUSHS X" (the player's object, its low byte
 # here): the slot holds the player number, then the object's low byte
-#? (World 020732 020795: no match) local bonus_1_put_players 020732,020795 s1 player_or_object_low
+local bonus_1_put_players 0206E9 s1 player_or_object_low
 # 020807 "CLRA; PUSHS A", 020827 "INC ,S; LDA ,S; CMPA #$04"
 local bonus_1_take_presses 020808,020827 s1 player_counter
 # 020839 "CLRB", 02083A "PUSHS D" (B at 1,S), 020870 "INC #$01,S; LDA #$01,S; CMPA #$04", 020854 "ADDA ,S" (the rate)
@@ -36032,7 +36032,7 @@ local gauges_count_delays 0408E6,040902 s1 player_counter
 local gauges_byte_to_bcd 040A51 s1 saved_tiles_low
 # 040A7C "PUSHS X" (the gauge player, low byte) ... 040A8A "PULLS X"; 040A3F "LDB #$04; PUSHS B", 040B3E "DEC ,S; BNE":
 # the slot holds the player's low byte, then the tiles still to draw
-#? (World 040A41: no match) local gauge_draw_health 0409FD,040A41,040AA1 s1 player_low_or_tiles_left
+local gauge_draw_health 040A7C,040B3E s1 player_low_or_tiles_left
 # 040B46 "LEAS #$-10,S", 040B49 "STA #$00,S" (the count, BCD), 040B68 "LDA #$00,S; ANDA #$F0" (tens), 040B8F "LDA #$00,S;
 # ANDA #$0F" (units)
 local gauge_print_count 040B49 s10 bcd_count
@@ -36041,7 +36041,7 @@ local continue_draw_count 040C23 s1 seconds_bcd
 # 040C63 "PUSHS A" (bit 7: blank), 040C73 "LDA #$04,S; BMI"
 local gauges_put_picture 040C63 s1 blank_flag
 # 040CE9 "ANDA #$7F", 040BD8 "STA #$06,S", 040BE1 "LDA #$06,S; ASLA; LDD A,X" (gauge_player_columns)
-#? (World 040BD8: no match) local gauge_draw_picture 040BD8 s10 quarter_number
+local gauge_draw_picture 040CEB s10 quarter_number
 # done: src/players/gauges.c
 
 # ---- src/players/motion.c ----
@@ -36140,7 +36140,7 @@ local burns_robot_aim_at_target 03B2C7,03B2D4 x object object.burns_robot
 local add_rom_bytes 078955 t4 sum_before
 local add_rom_bytes 078958 t1 byte_place
 local add_rom_bytes 078958 t2 rom_byte
-#? (World 078E7A: no match) local add_rom_bytes 078E7A t1 watchdog_read
+local add_rom_bytes 078967 t1 watchdog_read
 
 # ======== the screen's edges an object's x is checked against ========
 # The board shows objects with x 0040-017F; the code puts objects in, takes them away, stops them or keeps them in a
@@ -36679,6 +36679,13 @@ comment hat_goon_throw_wait Action 06, step 2: after its 10 frames catches its h
 comment gauge_print_score Prints a seat's score in its gauge, two zeros after it; blanks for no score.
 comment gauge_draw_health Moves the health gauge one step toward the character's life and draws its four tiles: up to three bars one over the other, each in its colour.
 comment high_scores_print_entries The high score table: prints five entries, numbered from the given place: place, initials, score with two zeros after it and the player's little animated face.
+# ---- World routines the match moves onto the Japanese program's own routines once those have names (their bodies
+# or the line before them matched there): kept at their own starts ----
+0790D0  func  clear_list_1_objects
+079E92  func  coin_title_start
+07DB78  func  enemy_knocked_back_start
+07DAD8  func  enemy_knocked_forward_start
+07CD14  func  enemy_react_knocked_down
 
 # ======== lengths of tables of code, worked out by tools/port_world.py ========
 023602  data  code_table_023602  record=2 count=8 code=0    # (World 023683: 8 entries, none before it)

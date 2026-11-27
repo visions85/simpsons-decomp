@@ -219,36 +219,36 @@ void name_entry_set_up(uint16_t *p_object, uint32_t *p_carry)
 void name_entry_type_initials(uint16_t *p_entry, uint32_t *p_done)
 {
 	uint32_t done = *p_done;
-	uint8_t a = 0, all_done = 0, b = 0;
+	uint8_t all_done = 0, count = 0, timer_high = 0, timer_low = 0;
 	uint16_t command = 0, entry = 0, name_entry_player = 0;
-	uint8_t stack = 0, stack_10002 = 0;
+	uint8_t kept_word_high = 0, kept_word_low = 0;
 	uint8_t entries_left = 0, old_entry_phase = 0;
-	uint16_t t1 = 0, t2 = 0, player_text_x = 0, next_player_text_x = 0;
+	uint16_t t1 = 0, new_entry_time = 0, player_text_x = 0, next_player_text_x = 0;
 
 	name_entry_run_maggies();
 	t1 = io_read16(name_entry_time);
-	t2 = t1 + 1u;
-	a = (uint8_t)(t2 >> 8);
-	b = (uint8_t)t2;
-	io_write16(name_entry_time, ((uint32_t)a << 8) | b);
-	if ((uint16_t)(((uint32_t)a << 8) | b) == 0x700u)
+	new_entry_time = t1 + 1u;
+	timer_high = (uint8_t)(new_entry_time >> 8);
+	timer_low = (uint8_t)new_entry_time;
+	io_write16(name_entry_time, ((uint32_t)timer_high << 8) | timer_low);
+	if ((uint16_t)(((uint32_t)timer_high << 8) | timer_low) == 0x700u)
 		name_entry_save(&entry, &done);
 	else
 	{
-		if ((uint16_t)(((uint32_t)a << 8) | b) == 0x6C0u)
+		if ((uint16_t)(((uint32_t)timer_high << 8) | timer_low) == 0x6C0u)
 		{
 			command = 0xFD00u;
 			vector_queue_sound_always(command);
 		}
 		entry = name_entry_records;
 		all_done = 0x80u;
-		b = 2u;
+		count = 2u;
 		do
 		{
 			all_done &= mem_read8(entry);
 			entry += 4u;
-			entries_left = b;
-			b = entries_left - 1u;
+			entries_left = count;
+			count = entries_left - 1u;
 		} while (entries_left != 1u);
 		if ((int8_t)all_done < 0)
 		{
@@ -267,11 +267,11 @@ void name_entry_type_initials(uint16_t *p_entry, uint32_t *p_done)
 			{
 				name_entry_player = name_entry_player_records[(int8_t)((uint8_t)((uint32_t)entry_player << 1)) / 2];
 				player_text_x = sprite_text_x;
-				stack = player_text_x >> 8;
-				stack_10002 = player_text_x;
+				kept_word_high = player_text_x >> 8;
+				kept_word_low = player_text_x;
 				if ((int8_t)mem_read8(entry) >= 0)
 					entry = name_entry_edit_initials(entry, name_entry_player);
-				next_player_text_x = (((uint32_t)stack << 8) | stack_10002) + 0x70u;
+				next_player_text_x = (((uint32_t)kept_word_high << 8) | kept_word_low) + 0x70u;
 				sprite_text_x = next_player_text_x;
 				entry += 4u;
 				entry_player++;
@@ -452,17 +452,17 @@ void name_entry_save(uint16_t *p_ranked, uint32_t *p_done)
 	uint32_t done = *p_done;
 	uint8_t score_low = 0, third_initial = 0;
 	uint16_t name_entry_player = 0, place = 0, ranked = 0;
-	uint8_t stack = 0;
-	uint8_t t1 = 0, insert_place = 0;
+	uint8_t entries_to_save = 0;
+	uint8_t ranked_place = 0, insert_place = 0;
 	uint16_t sprites = 0, initials = 0, initials_at = 0, first_initials = 0, score = 0, player_score = 0;
 
 	ranked = name_entry_ranking;
-	stack = 0u;
+	entries_to_save = 0u;
 	do
 	{
 		name_entry_player = name_entry_player_records[(int8_t)((uint8_t)((uint32_t)mem_read8(ranked) << 1)) / 2];
-		t1 = mem_read8(ranked + 1u);
-		if ((int8_t)t1 >= 0)
+		ranked_place = mem_read8(ranked + 1u);
+		if ((int8_t)ranked_place >= 0)
 		{
 			sprites = NAME_ENTRY_PLAYER(name_entry_player + 0x19u)->sprites;
 			new_high_score_player = mem_read8(sprites);
@@ -481,8 +481,8 @@ void name_entry_save(uint16_t *p_ranked, uint32_t *p_done)
 			vector_insert_high_score(place);
 		}
 		ranked += 2u;
-		stack = stack + 1u;
-	} while (stack != 2u);
+		entries_to_save = entries_to_save + 1u;
+	} while (entries_to_save != 2u);
 	done = 1u;
 	*p_ranked = ranked;
 	*p_done = done;
@@ -491,15 +491,15 @@ void name_entry_save(uint16_t *p_ranked, uint32_t *p_done)
 /* The name entry: orders the two seats by their scores (49D4, 49DC), best first. */
 void name_entry_rank_players(void)
 {
-	uint16_t u = 0;
+	uint16_t ranked = 0;
 
-	u = name_entry_ranking;
+	ranked = name_entry_ranking;
 	io_write8(name_entry_ranking, 0u);
 	io_write8(0x3862u, 1u);
 	if (marge_score < homer_score)
 	{
-		io_write8(u, 1u);
-		mem_write8(u + 2u, 0u);
+		io_write8(ranked, 1u);
+		mem_write8(ranked + 2u, 0u);
 	}
 }
 

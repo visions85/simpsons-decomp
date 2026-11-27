@@ -115,8 +115,8 @@ uint16_t animate_object(uint16_t object)
 		if (frame_time == 0u)
 			return draw_object(object, sprites);
 		object = draw_object(object, sprites);
-		frame_time_was = mem_read8(object + 8u);
-		mem_write8(object + 8u, frame_time_was - 1u);
+		frame_time_was = OBJECT(object)->frame_time;
+		OBJECT(object)->frame_time = frame_time_was - 1u;
 		return object;
 	}
 	if ((animation_flags_now & 0x40u) != 0u)
@@ -144,8 +144,8 @@ uint16_t animate_object(uint16_t object)
 	if (frame_time == 0u)
 		return draw_object(object, sprites);
 	object = draw_object(object, sprites);
-	frame_time_was = mem_read8(object + 8u);
-	mem_write8(object + 8u, frame_time_was - 1u);
+	frame_time_was = OBJECT(object)->frame_time;
+	OBJECT(object)->frame_time = frame_time_was - 1u;
 	return object;
 }
 

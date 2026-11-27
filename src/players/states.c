@@ -800,12 +800,12 @@ void player_team_jump(uint16_t player)
 {
 	uint32_t carry = 0;
 	uint8_t animation_base = 0, animation_offset = 0, attack_state = 0, b = 0, owner_kind = 0;
-	uint16_t animation_offsets = 0, d = 0, player_z = 0, teammate = 0, x = 0;
-	uint8_t state_timer = 0, controls = 0, t1 = 0, state_timer_2 = 0, kind = 0, kind_2 = 0, team_move_number = 0, team_move_number_2 = 0, team_move_number_3 = 0, kind_3 = 0, animation_entry = 0;
+	uint16_t animation_offsets = 0, d = 0, player_z = 0, teammate = 0;
+	uint8_t state_timer = 0, controls = 0, controls_2 = 0, state_timer_2 = 0, kind = 0, kind_2 = 0, team_move_number = 0, team_move_number_2 = 0, team_move_number_3 = 0, kind_3 = 0, animation_entry = 0;
 	uint16_t z_speed = 0, new_z_speed = 0, slowed_z_speed = 0, partner = 0, action = 0, z = 0, floor_z = 0;
 	uint32_t action_halfword = 0, action_halfword_2 = 0;
 
-	player_team_jump_checks(player, &x, &animation_offsets, &d, &carry);
+	player_team_jump_checks(player, &teammate, &animation_offsets, &d, &carry);
 	b = (uint8_t)d;
 	if (carry || (b & 0x10u) == 0u)
 	{
@@ -821,8 +821,8 @@ void player_team_jump(uint16_t player)
 			return;
 		}
 		controls = OBJECT(player)->player.controls;
-		t1 = mem_read8(x + 0x2Eu);
-		if (((controls | t1) & 0x20u) == 0u)
+		controls_2 = OBJECT(teammate)->player.controls;
+		if (((controls | controls_2) & 0x20u) == 0u)
 		{
 			state_timer_2 = OBJECT(player)->player.state_timer;
 			if ((int8_t)state_timer_2 > 3)
@@ -1066,12 +1066,12 @@ void player_team_fall(uint16_t player)
 {
 	uint32_t at_floor = 0, below_floor = 0, compare_overflow = 0, carry = 0;
 	uint8_t animation_base = 0, animation_offset = 0, attack_state = 0, b = 0, owner_kind = 0, z_speed_high = 0, z_speed_low = 0;
-	uint16_t animation_offsets = 0, d = 0, player_z = 0, teammate = 0, x = 0, y = 0;
+	uint16_t animation_offsets = 0, d = 0, player_z = 0, teammate = 0, z = 0;
 	uint8_t kind = 0, kind_2 = 0, kind_3 = 0, team_move_number = 0, team_move_number_2 = 0, team_move_number_3 = 0, kind_4 = 0, animation_entry = 0;
-	uint16_t floor_z = 0, z_speed = 0, bounce_z_speed = 0, bounce_up_speed = 0, z_speed_2 = 0, new_z_speed = 0, faster_z_speed = 0, partner = 0, action = 0, z = 0, floor_z_2 = 0;
+	uint16_t floor_z = 0, z_speed = 0, bounce_z_speed = 0, bounce_up_speed = 0, z_speed_2 = 0, new_z_speed = 0, faster_z_speed = 0, partner = 0, action = 0, z_2 = 0, floor_z_2 = 0;
 	uint32_t action_halfword = 0, action_halfword_2 = 0;
 
-	player_team_jump_checks(player, &x, &animation_offsets, &d, &carry);
+	player_team_jump_checks(player, &teammate, &animation_offsets, &d, &carry);
 	b = (uint8_t)d;
 	if (carry || (b & 0x10u) == 0u)
 	{
@@ -1081,11 +1081,11 @@ void player_team_fall(uint16_t player)
 			OBJECT(player)->x_speed = 0;
 			OBJECT(player)->y_speed = 0;
 			floor_z = OBJECT(player)->floor_z;
-			y = floor_z;
-			OBJECT(player)->z = y;
-			mem_write16(x + 0x16u, y);
+			z = floor_z;
+			OBJECT(player)->z = z;
+			OBJECT(teammate)->z = z;
 			OBJECT(player)->z_fraction = 0u;
-			mem_write8(x + 0x18u, 0u);
+			OBJECT(teammate)->z_fraction = 0u;
 			kind = OBJECT(player)->kind;
 			if (kind == 0u)
 			{
@@ -1098,7 +1098,7 @@ void player_team_fall(uint16_t player)
 					bounce_up_speed = 0u - (((uint32_t)z_speed_high << 8) | z_speed_low);
 					z_speed_high = (uint8_t)(bounce_up_speed >> 8);
 					OBJECT(player)->z_speed = ((uint32_t)z_speed_high << 8) | (uint8_t)bounce_up_speed;
-					OBJECT(player)->z = y + (int8_t)(0u - z_speed_high);
+					OBJECT(player)->z = z + (int8_t)(0u - z_speed_high);
 					player_team_start_fall(player);
 					return;
 				}
@@ -1166,8 +1166,8 @@ void player_team_fall(uint16_t player)
 		OBJECT(player)->player.attack_started = attack_state;
 		OBJECT(player)->damage = 0xCu;
 		OBJECT(player)->attack = 0x13u;
-		z = OBJECT(player)->z;
-		player_z = z;
+		z_2 = OBJECT(player)->z;
+		player_z = z_2;
 		floor_z_2 = OBJECT(player)->floor_z;
 		if ((int16_t)floor_z_2 < (int16_t)player_z)
 		{
@@ -3402,7 +3402,7 @@ void player_work_heavy_object(uint16_t kind, uint16_t player)
 {
 	uint8_t a = 0, first_animation = 0;
 	uint16_t held_object = 0, left_of_held = 0;
-	uint8_t controls = 0, heavy_object_presses = 0, controls_pressed = 0, heavy_object_presses_2 = 0, controls_pressed_2 = 0, heavy_object_presses_3 = 0, t1 = 0, t2 = 0, t3 = 0;
+	uint8_t controls = 0, heavy_object_presses = 0, controls_pressed = 0, heavy_object_presses_2 = 0, controls_pressed_2 = 0, heavy_object_presses_3 = 0, heavy_workers = 0, t1 = 0, t2 = 0;
 	uint16_t held = 0, held_2 = 0;
 
 	controls = OBJECT(player)->player.controls;
@@ -3445,17 +3445,17 @@ void player_work_heavy_object(uint16_t kind, uint16_t player)
 		heavy_object_presses_3 = OBJECT(player)->player.heavy_object_presses;
 		OBJECT(player)->player.heavy_object_presses = heavy_object_presses_3 + 1u;
 	}
-	t1 = io_read8(heavy_object_workers);
-	io_write8(heavy_object_workers, t1 + 1u);
+	heavy_workers = io_read8(heavy_object_workers);
+	io_write8(heavy_object_workers, heavy_workers + 1u);
 	held_2 = OBJECT(player)->player.held;
-	t2 = mem_read8(held_2 + 4u);
-	if (t2 != 5u)
+	t1 = mem_read8(held_2 + 4u);
+	if (t1 != 5u)
 	{
 		player_take_touches(kind, player);
 		return;
 	}
-	t3 = io_read8(heavy_object_workers);
-	io_write8(heavy_object_workers, t3 + 1u);
+	t2 = io_read8(heavy_object_workers);
+	io_write8(heavy_object_workers, t2 + 1u);
 	player_take_touches(kind, player);
 }
 

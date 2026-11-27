@@ -359,14 +359,14 @@ void step_stage_6(uint16_t u)
    its stage entry and the step's scene */
 void stage_6_setup(void)
 {
-	uint8_t t1 = 0;
+	uint8_t discarded_read = 0;
 
 	stage_setup_start();
 	window_bank = 0x13u;
 	set_lines(window_bank);
 	stage_record_entry = stage_6_setup_value;
 	set_step_scene();
-	t1 = io_read8(tile_chip_scroll_control);
+	discarded_read = io_read8(tile_chip_scroll_control);
 	io_write8(tile_chip_scroll_control, 0u);
 	step_phase++;
 }

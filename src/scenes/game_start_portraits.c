@@ -61,7 +61,7 @@ uint16_t game_start_portraits(uint16_t u)
 uint16_t game_start_join_players(void)
 {
 	uint8_t a = 0;
-	uint16_t object = 0, x = 0, y = 0;
+	uint16_t slot_credit = 0, x = 0, y = 0;
 	uint8_t stack = 0;
 	uint8_t t1 = 0, t3 = 0, t6 = 0;
 	uint16_t t2 = 0, t4 = 0, t5 = 0;
@@ -73,12 +73,12 @@ uint16_t game_start_join_players(void)
 		player_select_show_cursor(x);
 		stack = stack + 1u;
 	} while (stack != 2u);
-	object = OBJECT_ADDRESS(14);
+	slot_credit = OBJECT_ADDRESS(14);
 	join_bit_or_slots = 4u;
 	do
 	{
-		OBJECT(object)->type = 0;
-		object += 0xC0u;
+		OBJECT(slot_credit)->type = 0;
+		slot_credit += 0xC0u;
 		t1 = join_bit_or_slots;
 		join_bit_or_slots = t1 - 1u;
 	} while (t1 != 1u);
@@ -242,7 +242,7 @@ uint16_t portrait_animate(uint16_t object, uint16_t u)
 /* A frame every other frame up to 16, then the shadow shown and the idle animation's turn. */
 void portrait_first_frames(uint16_t object)
 {
-	uint8_t a = 0;
+	uint8_t frame = 0;
 	uint8_t t1 = 0, portrait_frame = 0, portrait_frame_2 = 0, state = 0;
 
 	t1 = OBJECT(object)->portrait.frame_wait;
@@ -253,14 +253,14 @@ void portrait_first_frames(uint16_t object)
 	portrait_frame = OBJECT(object)->portrait.portrait_frame;
 	OBJECT(object)->portrait.portrait_frame = portrait_frame + 1u;
 	portrait_frame_2 = OBJECT(object)->portrait.portrait_frame;
-	a = portrait_frame_2;
-	if (a == 0x16u)
+	frame = portrait_frame_2;
+	if (frame == 0x16u)
 	{
 		OBJECT(object + 0x60u)->flags = 0x80u;
 		state = OBJECT(object)->state;
 		OBJECT(object)->state = state + 1u;
 	}
-	OBJECT(object)->animation = a | 0x80u;
+	OBJECT(object)->animation = frame | 0x80u;
 }
 
 /* Now and then (at random) plays its idle animation */

@@ -202,13 +202,13 @@ void coin_title_draw(void)
 	uint8_t a = 0, b = 0;
 	uint16_t command = 0, d = 0, ignored16 = 0, place = 0, text_number = 0, u = 0;
 	uint8_t stack = 0;
-	uint8_t t1 = 0;
-	uint16_t t2 = 0;
+	uint8_t discarded_read = 0;
+	uint16_t t1 = 0;
 
 	if (layer_clear_pending != 0u)
 		return;
 	reset_for_game();
-	t1 = io_read8(tile_chip_scroll_control);
+	discarded_read = io_read8(tile_chip_scroll_control);
 	io_write8(tile_chip_scroll_control, 0u);
 	command = 0u;
 	queue_sound(command, &zero, &negative, &overflow, &past_99);
@@ -222,9 +222,9 @@ void coin_title_draw(void)
 	}
 	text_number = 0x14u;
 	print_game_text(text_number);
-	t2 = credits;
-	b = (uint8_t)t2;
-	if ((uint16_t)(((uint32_t)(t2 >> 8) << 8) | b) > 0xFFu)
+	t1 = credits;
+	b = (uint8_t)t1;
+	if ((uint16_t)(((uint32_t)(t1 >> 8) << 8) | b) > 0xFFu)
 		b = 0xFFu;
 	stack = b;
 	window_bank = 0x20u;

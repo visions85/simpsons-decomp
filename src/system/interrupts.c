@@ -19,7 +19,7 @@ void irq_handler(void)
 {
 	uint32_t zero = 0, negative = 0, overflow = 0, coin_dropped = 0;
 	uint8_t control = 0, output = 0, scroll_x_high = 0, sprite_control = 0;
-	uint16_t coin_bit = 0, command = 0, controls = 0, d = 0, port = 0, queue_place = 0, request = 0, u = 0;
+	uint16_t coin_bit = 0, command = 0, controls = 0, d = 0, port = 0, queue_place = 0, request = 0, slot = 0, u = 0;
 	uint8_t saved_board_control = 0;
 	uint8_t coin_port = 0, t1 = 0, t2 = 0, mode_before_firq = 0, test_inputs = 0, sound_irq_read = 0, watchdog_read = 0;
 	uint16_t t3 = 0, t4 = 0, sound_slot_place = 0, sound_command = 0, t5 = 0, t6 = 0, layer_a_x = 0, layer_a_chip_x = 0, layer_a_x_swapped = 0, layer_b_x = 0, layer_b_chip_x = 0, layer_b_x_swapped = 0, kept_layer_a_x = 0, kept_layer_a_y = 0, kept_layer_b_x = 0, kept_layer_b_y = 0, camera_x_low = 0, camera_y_low = 0, cemetery_scroll_low = 0;
@@ -92,15 +92,15 @@ void irq_handler(void)
 		coin_dropped = coin_inserted(coin_bit);
 		if (coin_dropped)
 		{
-			u = slot_credits_ADDRESS;
-			add_coin(u);
+			slot = slot_credits_ADDRESS;
+			add_coin(slot);
 		}
 		coin_bit = 0x200u;
 		coin_dropped = coin_inserted(coin_bit);
 		if (coin_dropped)
 		{
-			u = slot_2_credits_ADDRESS;
-			add_coin(u);
+			slot = slot_2_credits_ADDRESS;
+			add_coin(slot);
 		}
 		if ((~(coin_inputs | coin_inputs_last) & coin_inputs_before & 0x10u) != 0u)
 		{
@@ -126,7 +126,7 @@ void irq_handler(void)
 		{
 			palette_request_kind = 3u;
 			request = 0u;
-			palette_request(u, request);
+			palette_request(slot, request);
 			in_attract = 0u;
 			game_mode = 0u;
 			mode_step = 0u;
@@ -269,19 +269,19 @@ void test_mode(uint16_t u, uint8_t d)
    variables at 5900-59EF. */
 void test_mode_start(void)
 {
-	uint16_t count = 0, x = 0, y = 0;
+	uint16_t clear_from = 0, clear_to = 0, count = 0;
 
 	clear_tile_layers();
 	reset_for_game();
-	y = test_mode_variables_ADDRESS;
-	x = 0x5901u;
+	clear_from = test_mode_variables_ADDRESS;
+	clear_to = 0x5901u;
 	test_mode_variables = 0u;
 	count = 0xEFu;
 	while (count != 0u)
 	{
-		mem_write8(x, mem_read8(y));
-		y++;
-		x++;
+		mem_write8(clear_to, mem_read8(clear_from));
+		clear_from++;
+		clear_to++;
 		count--;
 	}
 	mode_step++;

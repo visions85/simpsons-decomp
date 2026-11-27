@@ -1287,7 +1287,7 @@ void vector_set_scroll_y(uint16_t scroll_y)
 uint16_t print_big_text(uint16_t text, uint16_t colour)
 {
 	uint8_t attribute = 0, character = 0;
-	uint16_t d = 0, x = 0;
+	uint16_t d = 0, place = 0;
 	uint16_t place_source = 0, character_source = 0;
 
 	attribute = (uint8_t)(colour >> 8);
@@ -1296,7 +1296,7 @@ uint16_t print_big_text(uint16_t text, uint16_t colour)
 	{
 		place_source = text;
 		text = place_source + 2u;
-		x = mem_read16(place_source);
+		place = mem_read16(place_source);
 		for (;;)
 		{
 			character_source = text;
@@ -1307,8 +1307,8 @@ uint16_t print_big_text(uint16_t text, uint16_t colour)
 			if (character == 0x2Fu)
 				break;
 			d = ((uint32_t)attribute << 8) | character;
-			print_big_digit(x, d);
-			x += 2u;
+			print_big_digit(place, d);
+			place += 2u;
 		}
 	}
 	unreachable();

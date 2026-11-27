@@ -1229,7 +1229,7 @@ uint16_t stage_7_title_second_picture(void)
 {
 	uint8_t z_low = 0;
 	uint16_t object = 0, object_2 = 0, record_number = 0;
-	uint8_t t1 = 0;
+	uint8_t picture_wait = 0;
 	uint16_t picture_x = 0, z = 0;
 
 	OBJECT(OBJECT_ADDRESS(9))->animation_flags |= 0x40u;
@@ -1246,9 +1246,9 @@ uint16_t stage_7_title_second_picture(void)
 		z_low = 0u;
 		OBJECT(object)->z_speed = 0;
 	}
-	t1 = unused_mode_byte;
-	unused_mode_byte = t1 - 1u;
-	if (t1 != 1u)
+	picture_wait = unused_mode_byte;
+	unused_mode_byte = picture_wait - 1u;
+	if (picture_wait != 1u)
 		return title_card_count_frames();
 	record_number = (z_low & 0xFFu) | 0x700u;
 	object_2 = title_card_put_picture(record_number);

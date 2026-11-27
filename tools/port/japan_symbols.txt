@@ -468,3 +468,10 @@ comment hat_goon_throw_wait Action 06, step 2: after its 10 frames catches its h
 comment gauge_print_score Prints a seat's score in its gauge, two zeros after it; blanks for no score.
 comment gauge_draw_health Moves the health gauge one step toward the character's life and draws its four tiles: up to three bars one over the other, each in its colour.
 comment high_scores_print_entries The high score table: prints five entries, numbered from the given place: place, initials, score with two zeros after it and the player's little animated face.
+# ---- World routines the match moves onto the Japanese program's own routines once those have names (their bodies
+# or the line before them matched there): kept at their own starts ----
+0790D0  func  clear_list_1_objects
+079E92  func  coin_title_start
+07DB78  func  enemy_knocked_back_start
+07DAD8  func  enemy_knocked_forward_start
+07CD14  func  enemy_react_knocked_down

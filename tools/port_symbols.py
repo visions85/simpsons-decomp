@@ -110,6 +110,12 @@ def main():
         if added:
             own_lines += ["", "# ======== lengths of tables of code, worked out by tools/port_world.py ========"] + added
 
+    local_places, local_path = {}, ROOT / "build" / "port" / "local_places.txt"
+    if not arguments.sound and local_path.exists():
+        for line in local_path.read_text(encoding="ascii").splitlines():
+            if line and not line.startswith("#"):
+                local_places[line.split()[0]] = line.split()[1]
+
     lines = world_path.read_text(encoding="utf-8").splitlines()
     # (upstream's own header, up to its first blank line, gives way to this one)
     start = next(k for k, line in enumerate(lines) if not line.startswith("#"))
@@ -129,6 +135,21 @@ def main():
             out.append(f"#? (World {parts[0]}: no place in the Japanese program, tools/port/japan_symbols.txt) {line}")
             counts["held back"] += 1
             continue
+        if unmatched and len(parts) >= 4 and parts[0] == "local" and local_places:
+            # a local named by the instructions that write it: an instruction the match left out has its Japanese one
+            # where port_world.py lined it up inside the function (the same but for its numbers); one that has none
+            # is left out of the line when others of the line have theirs (the Japanese routine has no such line)
+            tokens = parts[2].split(",")
+            theirs = [places.get(token) or local_places.get(token) for token in tokens]
+            if any(theirs) and all(PLACE.fullmatch(token) for token in tokens):
+                counts["locals lined up"] += sum(1 for token, there in zip(tokens, theirs)
+                                                 if there and token not in places)
+                counts["locals' places left out"] += sum(1 for there in theirs if not there)
+                field = ",".join(dict.fromkeys(there for there in theirs if there))
+                head, _, tail = body.partition(parts[2])
+                out.append(head + field + tail + (hash_ + comment if hash_ else ""))
+                counts["moved"] += 1
+                continue
         if unmatched and body.strip():
             out.append(f"#? (World {' '.join(unmatched)}: no match) {line}")
             counts["held back"] += 1
@@ -172,6 +193,10 @@ def main():
     out.append("")
     out.extend(own_lines)
     Path(arguments.out).write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n")
+    left_out = counts["locals' places left out"]
+    if counts["locals lined up"] or left_out:
+        print(f"locals: {counts['locals lined up']} instructions the match left out lined up inside their functions, "
+              f"{left_out} left out of their lines (no such instruction here)")
     print(f"{arguments.out}: {counts['moved']} lines moved to the Japanese places, {counts['held back']} held back "
           f"('#? '), {counts['held back with them']} lines about them too, {counts['replaced']} replaced by tools/port/japan_symbols.txt's")
 

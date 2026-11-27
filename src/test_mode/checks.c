@@ -507,53 +507,53 @@ uint32_t test_io_check_open(uint16_t tiles)
 void test_io_check_run(uint16_t *p_d, uint32_t *p_line_chosen)
 {
 	uint32_t line_chosen = *p_line_chosen;
-	uint8_t a = 0, b = 0, bit = 0, bit_2 = 0, bits_left = 0, port_bits = 0;
-	uint16_t d = 0, x = 0, y = 0;
-	uint8_t ports_remaining = 0, stack = 0;
+	uint8_t a = 0, b = 0, bit = 0, bit_2 = 0, bits_left = 0, port_bits = 0, ports_left = 0;
+	uint16_t d = 0, port = 0, tiles = 0;
+	uint8_t ports_remaining = 0, kept_byte = 0;
 	uint16_t row_place_high = 0;
 	uint8_t bits_before_shift = 0, bits_to_go = 0, t1 = 0, coin_bits_before_shift = 0, ports_to_go = 0;
 	uint16_t port_place = 0;
 
-	y = player_1_input_port;
-	x = 0x22C9u;
-	b = 2u;
+	port = player_1_input_port;
+	tiles = 0x22C9u;
+	ports_left = 2u;
 	a = coin_inputs;
 	test_coin_bits = a;
 	scratch_f0(2) = (((a >> 1) >> 1) >> 1) >> 1;
 	do
 	{
-		port_place = y;
-		y = port_place + 1u;
+		port_place = port;
+		port = port_place + 1u;
 		port_bits = mem_read8(port_place);
-		x += 0x12u;
-		row_place_high = x;
-		ports_remaining = b;
+		tiles += 0x12u;
+		row_place_high = tiles;
+		ports_remaining = ports_left;
 		bits_left = 6u;
 		do
 		{
-			stack = bits_left;
+			kept_byte = bits_left;
 			bit = 0u;
 			bits_before_shift = port_bits;
 			port_bits = bits_before_shift >> 1;
 			if ((bits_before_shift & 1u) == 0u)
 				bit++;
 			bit_2 = bit;
-			x = test_io_check_draw_bit(x, bit_2);
-			bits_to_go = stack;
+			tiles = test_io_check_draw_bit(tiles, bit_2);
+			bits_to_go = kept_byte;
 			bits_left = bits_to_go - 1u;
 		} while (bits_to_go != 1u);
 		if (ports_remaining != 2u)
-			x += 0x80u;
+			tiles += 0x80u;
 		else
 		{
-			x += 0x40u;
+			tiles += 0x40u;
 			b = 0u;
 			t1 = scratch_f0(2);
 			scratch_f0(2) = t1 >> 1;
 			if (t1 & 1u)
 				b++;
 			bit_2 = b;
-			x = test_io_check_draw_bit(x, bit_2);
+			tiles = test_io_check_draw_bit(tiles, bit_2);
 		}
 		bit = 0u;
 		coin_bits_before_shift = test_coin_bits;
@@ -561,17 +561,17 @@ void test_io_check_run(uint16_t *p_d, uint32_t *p_line_chosen)
 		if (coin_bits_before_shift & 1u)
 			bit++;
 		bit_2 = bit;
-		x = test_io_check_draw_bit(x, bit_2);
+		tiles = test_io_check_draw_bit(tiles, bit_2);
 		bit = 0u;
 		if (((port_bits >> 1) & 1u) == 0u)
 			bit++;
 		bit_2 = bit;
-		test_io_check_draw_bit(x, bit_2);
-		x = row_place_high;
+		test_io_check_draw_bit(tiles, bit_2);
+		tiles = row_place_high;
 		ports_to_go = ports_remaining;
-		b = ports_to_go - 1u;
+		ports_left = ports_to_go - 1u;
 	} while (ports_to_go != 1u);
-	d = b;
+	d = ports_left;
 	*p_d = d;
 	test_menu_update(p_d, &line_chosen);
 	*p_line_chosen = line_chosen;

@@ -2113,7 +2113,7 @@ void krusty_balloon_set_hit_box(uint16_t object, uint16_t box_number)
 /* Takes the direction toward its target into fields 2D and 2E. */
 void krusty_balloon_aim(uint16_t object)
 {
-	uint8_t b = 0;
+	uint8_t side_offset = 0;
 	uint16_t aim_direction = 0, direction = 0, target_player = 0;
 	uint16_t target = 0, own_x = 0, target_x = 0;
 
@@ -2122,14 +2122,14 @@ void krusty_balloon_aim(uint16_t object)
 	own_x = OBJECT(object)->x;
 	target_x = OBJECT(target_player)->x;
 	if ((int16_t)target_x < (int16_t)own_x)
-		b = 0x50u;
+		side_offset = 0x50u;
 	else
-		b = 0xB0u;
-	aim_direction = b;
+		side_offset = 0xB0u;
+	aim_direction = side_offset;
 	aim_direction = vector_direction_to_offset(object, target_player, aim_direction);
-	OBJECT(object)->krusty_balloon.direction = ((aim_direction & ~0xFFu) | b) >> 8;
+	OBJECT(object)->krusty_balloon.direction = ((aim_direction & ~0xFFu) | side_offset) >> 8;
 	direction = vector_direction_to(object, target_player);
-	OBJECT(object)->target_dy = (OBJECT(object)->target_dy & 0xFFu) | (((direction | b) >> 8 & 0xFFu) << 8u);
+	OBJECT(object)->target_dy = (OBJECT(object)->target_dy & 0xFFu) | (((direction | side_offset) >> 8 & 0xFFu) << 8u);
 }
 
 /* Keeps its target (field 2B) for 40 frames, then takes the one the search gives; without one in play

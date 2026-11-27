@@ -537,10 +537,10 @@ uint16_t bonus_1_blow_until_done(void)
 {
 	uint32_t contest_over = 0;
 	uint8_t a = 0, animation = 0;
-	uint16_t blower = 0, middle_part = 0, object = 0, u = 0;
-	uint8_t stack = 0;
-	uint8_t per_kind_3E = 0, state_number = 0, old_step = 0;
-	uint16_t sign_x = 0, t1 = 0, per_kind_37 = 0, per_kind = 0, t2 = 0, parameter = 0, size_over_minimum = 0;
+	uint16_t balloon = 0, blower = 0, middle_part = 0, u = 0;
+	uint8_t balloon_count = 0;
+	uint8_t in_game = 0, state_number = 0, old_step = 0;
+	uint16_t sign_x = 0, t1 = 0, blower_2 = 0, middle_part_2 = 0, t2 = 0, size = 0, size_over_minimum = 0;
 
 	bonus_show_go();
 	contest_over = bonus_1_any_balloon_full();
@@ -559,29 +559,29 @@ uint16_t bonus_1_blow_until_done(void)
 			return u;
 		}
 	}
-	object = OBJECT_ADDRESS(0);
-	stack = 0u;
+	balloon = OBJECT_ADDRESS(0);
+	balloon_count = 0u;
 	do
 	{
-		per_kind_37 = (((uint32_t)OBJECT(object)->per_kind_37 << 8u) | (OBJECT(object)->target >> 8u));
-		blower = per_kind_37;
+		blower_2 = OBJECT(balloon)->bonus_1.blower;
+		blower = blower_2;
 		animation = 0x81u;
-		per_kind_3E = OBJECT(object)->per_kind_3E;
-		if ((int8_t)per_kind_3E < 0)
+		in_game = OBJECT(balloon)->bonus_1.in_game;
+		if ((int8_t)in_game < 0)
 			animation = 0xA9u;
 		OBJECT(blower)->animation = animation;
-		per_kind = (((uint32_t)OBJECT(object)->per_kind_35 << 8u) | OBJECT(object)->target_direction);
-		middle_part = per_kind;
+		middle_part_2 = OBJECT(balloon)->bonus_1.middle_part;
+		middle_part = middle_part_2;
 		OBJECT(middle_part)->animation = 0x81u;
-		a = io_read8(players_stop_request + (int8_t)stack);
+		a = io_read8(players_stop_request + (int8_t)balloon_count);
 		t2 = a * 0xC0u;
 		u = OBJECT_ADDRESS(0) + t2;
-		parameter = (((uint32_t)OBJECT(object)->parameter << 8u) | OBJECT(object)->blocked);
-		size_over_minimum = parameter - 0xA0u;
+		size = OBJECT(balloon)->bonus_1.size;
+		size_over_minimum = size - 0xA0u;
 		mem_write8(u + 1u, size_over_minimum >> 2);
-		object += 0xC0u;
-		stack = stack + 1u;
-	} while (stack != 4u);
+		balloon += 0xC0u;
+		balloon_count = balloon_count + 1u;
+	} while (balloon_count != 4u);
 	state_number = io_read8(scene_state);
 	io_write8(scene_state, state_number + 1u);
 	old_step = io_read8(scene_substate);
@@ -632,21 +632,21 @@ void bonus_1_finish_music(void)
 
 /* Bonus 1's end: shows the results; when they are done, marks the players whose balloon is too small and
    gives each a wait before its flight by its place. */
-uint16_t bonus_1_results(uint16_t object)
+uint16_t bonus_1_results(uint16_t box)
 {
 	uint32_t results_done = 0;
 	uint8_t a = 0, animation = 0;
-	uint16_t balloon = 0, blower = 0, middle_part_object = 0, wait_place = 0;
+	uint16_t balloon = 0, blower = 0, middle_part_object = 0, places = 0, wait_place = 0;
 	uint8_t player_counter = 0;
 	uint16_t saved_wait_place = 0;
 	uint8_t too_small = 0, in_game = 0, step_number = 0;
 	uint16_t size = 0, blower_2 = 0, middle_part = 0;
 
-	bonus_results(&object, &results_done);
+	bonus_results(&box, &results_done);
 	if (results_done == 0u)
-		return object;
+		return box;
 	balloon = OBJECT_ADDRESS(0);
-	object = results_places_ADDRESS;
+	places = results_places_ADDRESS;
 	wait_place = scene_palette_effect;
 	player_counter = 0u;
 	do
@@ -681,7 +681,7 @@ uint16_t bonus_1_results(uint16_t object)
 	} while (player_counter != 4u);
 	step_number = io_read8(scene_substate);
 	io_write8(scene_substate, step_number + 1u);
-	return object;
+	return places;
 }
 
 /* Bonus 1's end: the balloons too small blow up by themselves until big enough to fly, then a sound
@@ -1422,15 +1422,15 @@ void bonus_draw_timer(void)
 void bonus_1_put_players(uint16_t x)
 {
 	uint8_t a = 0, b = 0;
-	uint16_t d = 0, object = 0, y = 0;
-	uint8_t stack = 0;
-	uint8_t t1 = 0, t2 = 0, t3 = 0, t4 = 0, per_kind_3E = 0, per_kind_3E_2 = 0;
-	uint16_t hit_from_behind = 0;
+	uint16_t d = 0, player_object = 0, y = 0;
+	uint8_t player_or_object_low = 0;
+	uint8_t t1 = 0, t2 = 0, t3 = 0, t4 = 0, player_in_game = 0, in_game = 0;
+	uint16_t flyer = 0;
 
-	stack = 0u;
+	player_or_object_low = 0u;
 	do
 	{
-		d = (uint32_t)(uint8_t)(((uint32_t)stack << 1) << 1) << 8;
+		d = (uint32_t)(uint8_t)(((uint32_t)player_or_object_low << 1) << 1) << 8;
 		y = bonus_1_place_part(d);
 		t1 = mem_read8(y + 0x3Eu);
 		if ((int8_t)t1 >= 0)
@@ -1457,9 +1457,9 @@ void bonus_1_put_players(uint16_t x)
 		mem_write8(y + 0xBu, b);
 		mem_write8(y + 0x2Bu, 0xB0u);
 		x = y + 0xC0u;
-		stack = stack + 1u;
-	} while (stack != 4u);
-	object = OBJECT_ADDRESS(0);
+		player_or_object_low = player_or_object_low + 1u;
+	} while (player_or_object_low != 4u);
+	player_object = OBJECT_ADDRESS(0);
 	balloon_player_number = 0u;
 	do
 	{
@@ -1468,11 +1468,11 @@ void bonus_1_put_players(uint16_t x)
 		{
 			d = (uint32_t)(uint8_t)((((uint32_t)balloon_player_number << 1) << 1) + balloon_part + 1u) << 8;
 			y = bonus_1_place_part(d);
-			per_kind_3E = OBJECT(object)->per_kind_3E;
-			if ((int8_t)per_kind_3E >= 0)
+			player_in_game = OBJECT(player_object)->bonus_1.in_game;
+			if ((int8_t)player_in_game >= 0)
 			{
-				per_kind_3E_2 = OBJECT(object)->per_kind_3E;
-				d = (uint32_t)(uint8_t)((((balloon_part + 1u) << 1) << 1) + per_kind_3E_2) << 8;
+				in_game = OBJECT(player_object)->bonus_1.in_game;
+				d = (uint32_t)(uint8_t)((((balloon_part + 1u) << 1) << 1) + in_game) << 8;
 				bonus_1_show_part(y, d);
 			}
 			else
@@ -1480,12 +1480,12 @@ void bonus_1_put_players(uint16_t x)
 				d = (uint32_t)(uint8_t)(0x11u + balloon_part) << 8;
 				bonus_1_show_part(y, d);
 			}
-			mem_write16(object + (int8_t)(((uint32_t)balloon_part << 1) + 0x33u), y);
+			mem_write16(player_object + (int8_t)(((uint32_t)balloon_part << 1) + 0x33u), y);
 			balloon_part++;
 		} while (balloon_part != 3u);
-		hit_from_behind = (((uint32_t)OBJECT(object)->hit_from_behind << 8u) | OBJECT(object)->per_kind_34);
-		mem_write8(hit_from_behind, 0u);
-		object += 0xC0u;
+		flyer = OBJECT(player_object)->bonus_1.flyer;
+		mem_write8(flyer, 0u);
+		player_object += 0xC0u;
 		balloon_player_number++;
 	} while (balloon_player_number != 4u);
 }
@@ -1698,31 +1698,31 @@ uint16_t bonus_1_press_sound(void)
 
 /* The bonuses: marks each character's bonus object with the seat that plays it (seat_characters), FF for
    a character no one plays. */
-void bonus_mark_players_in_game(uint16_t *p_object, uint16_t *p_u)
+void bonus_mark_players_in_game(uint16_t *p_balloon, uint16_t *p_u)
 {
 	uint8_t a = 0;
-	uint16_t object = 0, u = 0;
+	uint16_t balloon = 0, u = 0;
 	uint8_t t1 = 0;
 
 	OBJECT(OBJECT_ADDRESS(0))->per_kind_3E = 0xFFu;
 	OBJECT(OBJECT_ADDRESS(2))->per_kind_3E = 0xFFu;
 	OBJECT(OBJECT_ADDRESS(4))->per_kind_3E = 0xFFu;
 	OBJECT(OBJECT_ADDRESS(6))->per_kind_3E = 0xFFu;
-	object = OBJECT_ADDRESS(2);
+	balloon = OBJECT_ADDRESS(2);
 	u = seat_characters_ADDRESS;
 	a = seats_playing;
 	unk_48F6 = (unk_48F6 & 0xFF00u) | 0x2u;
 	do
 	{
 		if ((a & 1u) != 0u)
-			OBJECT(object)->per_kind_3E = mem_read8(u);
+			OBJECT(balloon)->per_kind_3E = mem_read8(u);
 		a = a >> 1;
 		u++;
-		object += 0xC0u;
+		balloon += 0xC0u;
 		t1 = (uint8_t)unk_48F6;
 		unk_48F6 = (unk_48F6 & 0xFF00u) | (t1 - 1u & 0xFFu);
 	} while (t1 != 1u);
-	*p_object = object;
+	*p_balloon = balloon;
 	*p_u = u;
 }
 

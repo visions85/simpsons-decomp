@@ -178,7 +178,7 @@ As of 27-11-2026:
       the same in state, picture and sound after it
 - [ ] The rest of the names: of the World program's 3,626 functions 3,322 are the same in the Japanese one,
       instruction for instruction, 9 more but for a value, 212 changed and 83 not matched by their first instruction
-      (placed by their body, their neighbours or by hand). 293 lines of `symbols.txt` and 76 of `sound_symbols.txt`
+      (placed by their body, their neighbours or by hand). 182 lines of `symbols.txt` and 76 of `sound_symbols.txt`
       are still held back (`#? `), nearly all the locals of changed functions (their lines name instructions that
       moved), with 18 and 45 lines about them. No function of `src/` is left without a name (`sub_0xxxxx`): the
       entries of tables that are no routine's start in the listing have theirs too. `src/sound/unused_effects.c`

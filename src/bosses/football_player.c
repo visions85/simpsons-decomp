@@ -1060,13 +1060,13 @@ void football_player_defeated(uint16_t object)
 {
 	uint32_t gone = 0;
 	uint16_t command = 0, d = 0;
-	uint8_t t1 = 0;
+	uint8_t old_stage_flag = 0;
 
 	d = 0x700u;
 	gone = stage_boss_blink_out(object, d);
 	if (gone == 0u)
 		return;
-	t1 = io_read8(0x1850u);
+	old_stage_flag = io_read8(0x1850u);
 	io_write8(0x1850u, 0u);
 	command = 0x9600u;
 	vector_queue_sound_unless_attract(command);

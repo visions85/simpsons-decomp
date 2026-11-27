@@ -1157,10 +1157,10 @@ uint16_t bear_move(uint16_t object, uint16_t object_2)
 uint16_t bear_think(uint16_t object, uint16_t object_2)
 {
 	uint32_t zero = 0, negative = 0, overflow = 0, player_down = 0;
-	uint16_t animation_number = 0, command = 0, state_wait = 0, y = 0;
+	uint16_t animation_number = 0, bear_x = 0, command = 0, state_wait = 0;
 	uint8_t time_off_by_players = 0;
 	uint8_t charge_timer = 0;
-	uint16_t t1 = 0;
+	uint16_t x_now = 0;
 
 	OBJECT(object)->flags |= 0xC0u;
 	time_off_by_players = ((((uint32_t)player_count << 1) << 1) << 1) << 1;
@@ -1176,11 +1176,11 @@ uint16_t bear_think(uint16_t object, uint16_t object_2)
 	}
 	command = 0x7400u;
 	vector_queue_sound(command, &zero, &negative, &overflow, &player_down);
-	t1 = OBJECT(object)->x;
-	y = t1;
-	if ((int16_t)y >= 0x58)
+	x_now = OBJECT(object)->x;
+	bear_x = x_now;
+	if ((int16_t)bear_x >= 0x58)
 	{
-		if ((int16_t)y > 0x162)
+		if ((int16_t)bear_x > 0x162)
 			OBJECT(object)->attributes = 0x40u;
 	}
 	else

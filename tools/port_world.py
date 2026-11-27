@@ -856,6 +856,55 @@ def functions_between(world, japan, matcher, place):
     return found
 
 
+def loose_shape(instruction):
+    """An instruction less its numbers: what it does and with which registers, any value, address or offset"""
+    return (instruction.mnemonic, instruction.condition,
+            tuple((operand.mode, operand.kind, operand.reg, operand.accumulator, operand.indirect, operand.registers,
+                   operand.source, operand.destination, operand.size) for operand in instruction.operands))
+
+
+def align_locals(world, japan, matcher, wanted, their_start, same_place):
+    """The Japanese instructions of World instructions the match left out, for the lines of symbols.txt that name a
+    local by the instruction that writes it: an instruction of a changed function that is the same but for its
+    numbers (LDX #$4A40, LDX #$4B00 here) is lined up with its Japanese one inside the function. 'wanted':
+    {World function: its unmatched places}; 'their_start': World function -> Japanese function. A pair has to lie
+    between the Japanese places of the matched instructions around it, and to be alike but for the numbers; a call
+    or a branch has to go to the same routine ('same_place': a World place's Japanese one).
+    Returns {World place: Japanese place}"""
+    spans, japan_places = function_spans(world), sorted(japan.instructions)
+    found = {}
+    for function, places in wanted.items():
+        theirs = their_start(function)
+        body = spans.get(function, [])
+        if theirs is None or not body:
+            continue
+        first = bisect.bisect_left(japan_places, theirs)
+        window = [p for p in japan_places[first:first + 2 * len(body) + 40] if region_of(p) == region_of(theirs)]
+        ours = [loose_shape(world.instructions[p]) for p in body]
+        others = [loose_shape(japan.instructions[p]) for p in window]
+        pairs = {}
+        for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, ours, others, autojunk=False).get_opcodes():
+            if tag == "equal":
+                pairs.update((body[i1 + k], window[j1 + k]) for k in range(i2 - i1))
+        for place in places:
+            there = pairs.get(place)
+            if there is None or there in matcher.taken:
+                continue
+            at = body.index(place)
+            before = next((matcher.mapping[p][0] for p in reversed(body[:at]) if p in matcher.mapping), theirs - 1)
+            after = next((matcher.mapping[p][0] for p in body[at + 1:] if p in matcher.mapping), None)
+            if not (before < there and (after is None or there < after or region_of(after) != region_of(there))):
+                continue
+            if world.instructions[place].target is not None or japan.instructions[there].target is not None:
+                targets = target_places(place, world.instructions[place])
+                their_targets = target_places(there, japan.instructions[there])
+                if len(targets) != len(their_targets) or any(
+                        a is None or same_place(a) != b for a, b in zip(targets, their_targets)):
+                    continue                            # (a call of another routine: not the same value handed back)
+            found[place] = there
+    return found
+
+
 def function_spans(world):
     """{function start: [its instructions' places]}: the instructions from a function's start to the next's"""
     starts = sorted(world.functions)
@@ -1019,6 +1068,33 @@ def main():
                 continue
             theirs, how = placer.place(place)
             file.write(f"{place:06X} {theirs:06X} {how}\n" if theirs is not None else f"{place:06X} ------ none\n")
+
+    # the locals' instructions the match left out: lined up inside their functions (local_places.txt, which
+    # tools/port_symbols.py reads for "local" lines only)
+    world_by_name = {symbol.name: place for place, symbol in world.symbols.items()}
+    japan_by_name = {symbol.name: theirs for theirs, symbol in new_symbols.items()}
+    wanted = defaultdict(list)
+    for line in world_symbols(arguments.world_symbols).read_text(encoding="utf-8").splitlines():
+        parts = line.split("#", 1)[0].split()
+        if len(parts) >= 4 and parts[0] == "local" and parts[1] in world_by_name:
+            for token in parts[2].split(","):
+                if re.fullmatch(r"[0-9A-F]{6}", token) and placer.place(int(token, 16))[0] is None \
+                        and int(token, 16) in world.instructions:
+                    wanted[world_by_name[parts[1]]].append(int(token, 16))
+    def same_place(place):
+        if place in world.symbols and world.symbols[place].name in japan_by_name:
+            return japan_by_name[world.symbols[place].name]
+        return placer.place(place)[0] if place in matcher.mapping else None
+
+    lined_up = align_locals(world, japan, matcher, wanted,
+                            lambda function: japan_by_name.get(world.symbols[function].name), same_place)
+    with open(out / "local_places.txt", "w", encoding="ascii", newline="\n") as file:
+        file.write("# World instructions the match left out that locals are named by -> the Japanese instruction "
+                   "that is the same but for its numbers (tools/port_world.py)\n")
+        for place in sorted(lined_up):
+            file.write(f"{place:06X} {lined_up[place]:06X}\n")
+    print(f"locals' instructions lined up inside their functions: {len(lined_up)} of "
+          f"{sum(len(places) for places in wanted.values())}")
 
     # tables of code read without a length: the World analysis reads them both ways from their address, up to the
     # first entry that is none. Where it found no entry before a table's address and the Japanese analysis does (the

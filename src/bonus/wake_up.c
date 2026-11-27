@@ -732,14 +732,14 @@ void bonus_2_not_full(uint16_t *p_d, uint32_t *p_level_full)
 uint16_t bonus_2_portrait_x(void)
 {
 	uint8_t a = 0, b = 0;
-	uint16_t d = 0, x = 0;
+	uint16_t d = 0, portrait_x = 0, x = 0;
 	uint8_t bonus_state = 0;
 
 	bonus_state = io_read8(bonus_2_state);
 	if (bonus_state == 2u)
 	{
-		x = 0xA8u;
-		return x;
+		portrait_x = 0xA8u;
+		return portrait_x;
 	}
 	d = (uint32_t)bonus_2_player_number << 8;
 	d = bonus_place_x(d);
