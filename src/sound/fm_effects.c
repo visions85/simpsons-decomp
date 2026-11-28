@@ -18,7 +18,7 @@ void fm_effect_02(uint16_t channel)
 
 	z80_block(39);
 	CHANNEL(channel)->count = 0x30u;
-	handler = 0x1177u;
+	handler = fm_effect_02_delay_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -56,7 +56,7 @@ void fm_effect_01(uint16_t channel)
 	z80_block(58);
 	CHANNEL(channel)->count = 0x2Au;
 	CHANNEL(channel)->timer = 0x20u;
-	handler = 0x119Eu;
+	handler = fm_effect_01_retrigger_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -97,7 +97,7 @@ void fm_effect_01_retrigger(uint16_t channel)
 	z80_block(58);
 	CHANNEL(channel)->count = 0x2Au;
 	CHANNEL(channel)->timer = 0x20u;
-	handler = 0x11C7u;
+	handler = fm_effect_01_pitch_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -159,7 +159,7 @@ void fm_effect_04(uint16_t channel)
 
 	z80_block(39);
 	CHANNEL(channel)->count = 0x10u;
-	handler = 0x1216u;
+	handler = fm_effect_04_delay_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -197,7 +197,7 @@ void fm_effect_03(uint16_t channel)
 	CHANNEL(channel)->count = 0x10u;
 	CHANNEL(channel)->timer = 0x20u;
 	CHANNEL(channel)->rounds = 0u;
-	handler = 0x1241u;
+	handler = fm_effect_03_pitch_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -258,7 +258,7 @@ void fm_effect_06(uint16_t channel)
 	set_volume(channel, volume);
 	z80_block(39);
 	CHANNEL(channel)->count = 0x70u;
-	handler = 0x1297u;
+	handler = fm_effect_06_delay_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -314,7 +314,7 @@ void fm_effect_05_retrigger(uint16_t channel)
 	key_on(channel);
 	z80_block(39);
 	CHANNEL(channel)->timer = 0x80u;
-	handler = 0x12C5u;
+	handler = fm_effect_05_slide_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -377,7 +377,7 @@ void fm_effect_07(uint16_t channel)
 	key_on(channel);
 	z80_block(68);
 	CHANNEL(channel)->fm_effect_07.passes = 0x400u;
-	handler = 0x1338u;
+	handler = fm_effect_07_slide_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -409,7 +409,7 @@ void fm_effect_09(uint16_t channel)
 
 	z80_block(39);
 	CHANNEL(channel)->fm_effect_09.timer = 0xCu;
-	handler = 0x1391u;
+	handler = fm_effect_09_delay_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -441,7 +441,7 @@ void fm_effect_08(uint16_t channel)
 	z80_block(87);
 	CHANNEL(channel)->fm_effect_08.next_pitch = fm_effect_08_pitches_ADDRESS;
 	CHANNEL(channel)->fm_effect_08.timer = 1u;
-	handler = 0x13AEu;
+	handler = fm_effect_08_retrigger_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -475,7 +475,7 @@ void fm_effect_08_retrigger(uint16_t channel)
 	{
 		z80_block(39);
 		CHANNEL(channel)->fm_effect_08.timer = 0u;
-		handler = 0x13E0u;
+		handler = fm_effect_08_hold_ADDRESS;
 		set_channel_handler(handler, channel);
 		return;
 	}
@@ -510,7 +510,7 @@ void fm_effect_0d(uint16_t channel)
 
 	z80_block(39);
 	CHANNEL(channel)->count = 0x10u;
-	handler = 0x140Au;
+	handler = fm_effect_0d_delay_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -548,7 +548,7 @@ void fm_effect_0c(uint16_t channel)
 	z80_block(58);
 	CHANNEL(channel)->count = 3u;
 	CHANNEL(channel)->timer = 0x18u;
-	handler = 0x1431u;
+	handler = fm_effect_0c_retrigger_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -571,7 +571,7 @@ void fm_effect_0c_retrigger(uint16_t channel)
 	step = SOUND_BANK_FE00;
 	fm_effect_0c_move_pitch(step, channel);
 	z80_block(20);
-	handler = 0x1441u;
+	handler = fm_effect_0c_retrigger_2_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -597,7 +597,7 @@ void fm_effect_0c_retrigger_2(uint16_t channel)
 	{
 		z80_block(39);
 		CHANNEL(channel)->timer = 0u;
-		handler = 0x1461u;
+		handler = fm_effect_0c_hold_ADDRESS;
 		set_channel_handler(handler, channel);
 		return;
 	}
@@ -605,7 +605,7 @@ void fm_effect_0c_retrigger_2(uint16_t channel)
 	step = 0x80u;
 	fm_effect_0c_move_pitch(step, channel);
 	z80_block(20);
-	handler = 0x1431u;
+	handler = fm_effect_0c_retrigger_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -660,7 +660,7 @@ void fm_effect_0e(uint16_t channel)
 	z80_block(58);
 	CHANNEL(channel)->count = 8u;
 	CHANNEL(channel)->timer = 0x30u;
-	handler = 0x14BEu;
+	handler = fm_effect_0e_pitch_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -681,7 +681,7 @@ void fm_effect_0e_pitch(uint16_t channel)
 	}
 	z80_block(39);
 	CHANNEL(channel)->timer = 0x60u;
-	handler = 0x14CFu;
+	handler = fm_effect_0e_pitch_2_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -715,7 +715,7 @@ void fm_effect_0e_round(uint16_t channel)
 	set_pitch(pitch, channel);
 	z80_block(39);
 	CHANNEL(channel)->timer = 0x40u;
-	handler = 0x14F3u;
+	handler = fm_effect_0e_pitch_3_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -791,7 +791,7 @@ void fm_effect_0f(uint16_t channel)
 	z80_block(58);
 	CHANNEL(channel)->count = 8u;
 	CHANNEL(channel)->timer = 0x40u;
-	handler = 0x155Eu;
+	handler = fm_effect_0f_slide_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -853,7 +853,7 @@ void fm_effect_10(uint16_t channel)
 	z80_block(58);
 	CHANNEL(channel)->count = 8u;
 	CHANNEL(channel)->timer = 0x40u;
-	handler = 0x15DBu;
+	handler = fm_effect_10_slide_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -914,7 +914,7 @@ void fm_effect_11(uint16_t channel)
 	key_on(channel);
 	z80_block(68);
 	CHANNEL(channel)->fm_effect_11.passes = 0x200u;
-	handler = 0x1659u;
+	handler = fm_effect_11_pitch_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -977,7 +977,7 @@ void fm_effect_12(uint16_t channel)
 	key_on(channel);
 	z80_block(58);
 	CHANNEL(channel)->fm_effect_12.passes = 0x300u;
-	handler = 0x16C9u;
+	handler = fm_effect_12_delay_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -1000,7 +1000,7 @@ void fm_effect_12_delay(uint16_t channel)
 	}
 	z80_block(58);
 	CHANNEL(channel)->fm_effect_12.passes = 0x1A0u;
-	handler = 0x16E7u;
+	handler = fm_effect_12_slide_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -1051,7 +1051,7 @@ void fm_effect_13(uint16_t channel)
 	key_on(channel);
 	z80_block(58);
 	CHANNEL(channel)->fm_effect_13.passes = 0x100u;
-	handler = 0x1755u;
+	handler = fm_effect_13_slide_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -1095,7 +1095,7 @@ void fm_effect_13_slide(uint16_t channel)
 	}
 	z80_block(58);
 	CHANNEL(channel)->fm_effect_13.passes = 0x140u;
-	handler = 0x179Bu;
+	handler = fm_effect_13_hold_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -1113,7 +1113,7 @@ void fm_effect_13_hold(uint16_t channel)
 		CHANNEL(channel)->fm_effect_13.passes = 0xC0u;
 		key_off(channel);
 		z80_block(20);
-		handler = 0x17D2u;
+		handler = fm_effect_13_fall_ADDRESS;
 		set_channel_handler(handler, channel);
 		return;
 	}
@@ -1179,7 +1179,7 @@ void fm_effect_14(uint16_t channel)
 	key_on(channel);
 	z80_block(58);
 	CHANNEL(channel)->fm_effect_14.passes = 0x200u;
-	handler = 0x1843u;
+	handler = fm_effect_14_slide_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -1225,7 +1225,7 @@ void fm_effect_14_slide(uint16_t channel)
 	key_off(channel);
 	z80_block(58);
 	CHANNEL(channel)->fm_effect_14.passes = 0xA00u;
-	handler = 0x188Au;
+	handler = fm_effect_14_hold_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -1272,7 +1272,7 @@ void fm_effect_15(uint16_t channel)
 	key_on(channel);
 	z80_block(58);
 	CHANNEL(channel)->fm_effect_15.passes = 0x300u;
-	handler = 0x18FFu;
+	handler = fm_effect_15_note_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -1303,7 +1303,7 @@ void fm_effect_15_note(uint16_t channel)
 	key_on(channel);
 	z80_block(39);
 	CHANNEL(channel)->fm_effect_15.timer = 0xB0u;
-	handler = 0x1931u;
+	handler = fm_effect_15_slide_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -1348,7 +1348,7 @@ void fm_effect_17(uint16_t channel)
 	set_volume(channel, volume);
 	z80_block(39);
 	CHANNEL(channel)->count = 0x2Cu;
-	handler = 0x197Du;
+	handler = fm_effect_17_delay_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -1386,7 +1386,7 @@ void fm_effect_16(uint16_t channel)
 	CHANNEL(channel)->count = 0xBu;
 	CHANNEL(channel)->timer = 0x30u;
 	CHANNEL(channel)->rounds = 0u;
-	handler = 0x19A8u;
+	handler = fm_effect_16_pitch_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -1451,7 +1451,7 @@ void fm_effect_18(uint16_t channel)
 	key_on(channel);
 	z80_block(39);
 	CHANNEL(channel)->count = 0x70u;
-	handler = 0x1A0Bu;
+	handler = fm_effect_18_slide_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -1510,7 +1510,7 @@ void fm_effect_19_retrigger(uint16_t channel)
 	key_on(channel);
 	z80_block(39);
 	CHANNEL(channel)->timer = 0x40u;
-	handler = 0x1A6Fu;
+	handler = fm_effect_19_slide_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -1583,7 +1583,7 @@ void fm_effect_1a_retrigger(uint16_t channel)
 	key_on(channel);
 	z80_block(39);
 	CHANNEL(channel)->timer = 0u;
-	handler = 0x1AE1u;
+	handler = fm_effect_1a_slide_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -1641,7 +1641,7 @@ void fm_effect_1b(uint16_t channel)
 	key_on(channel);
 	z80_block(39);
 	CHANNEL(channel)->timer = 0x40u;
-	handler = 0x1B44u;
+	handler = fm_effect_1b_pitch_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -1663,7 +1663,7 @@ void fm_effect_1b_pitch(uint16_t channel)
 	}
 	z80_block(39);
 	CHANNEL(channel)->timer = 0xE0u;
-	handler = 0x1B55u;
+	handler = fm_effect_1b_pitch_2_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -1730,7 +1730,7 @@ void fm_effect_1c(uint16_t channel)
 	z80_block(58);
 	CHANNEL(channel)->count = 4u;
 	CHANNEL(channel)->timer = 0x30u;
-	handler = 0x1BBAu;
+	handler = fm_effect_1c_pitch_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -1751,7 +1751,7 @@ void fm_effect_1c_pitch(uint16_t channel)
 	}
 	z80_block(39);
 	CHANNEL(channel)->timer = 0x40u;
-	handler = 0x1BCBu;
+	handler = fm_effect_1c_pitch_2_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -1785,7 +1785,7 @@ void fm_effect_1c_round(uint16_t channel)
 	set_pitch(pitch, channel);
 	z80_block(39);
 	CHANNEL(channel)->timer = 0x40u;
-	handler = 0x1BEFu;
+	handler = fm_effect_1c_pitch_3_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -1860,7 +1860,7 @@ void fm_effect_1d(uint16_t channel)
 	key_on(channel);
 	z80_block(39);
 	CHANNEL(channel)->timer = 0x30u;
-	handler = 0x1C56u;
+	handler = fm_effect_1d_pitch_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -1896,7 +1896,7 @@ void fm_effect_1d_pitch_2(uint16_t channel)
 	set_pitch(pitch, channel);
 	z80_block(39);
 	CHANNEL(channel)->timer = 0x20u;
-	handler = 0x1C77u;
+	handler = fm_effect_1d_pitch_3_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -1971,7 +1971,7 @@ void fm_effect_1e(uint16_t channel)
 	key_on(channel);
 	z80_block(39);
 	CHANNEL(channel)->count = 0x80u;
-	handler = 0x1CDEu;
+	handler = fm_effect_1e_slide_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -2017,7 +2017,7 @@ void fm_effect_1f(uint16_t channel)
 	key_on(channel);
 	z80_block(39);
 	CHANNEL(channel)->fm_effect_1f.passes_low = 0x40u;
-	handler = 0x1D34u;
+	handler = fm_effect_1f_retrigger_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -2044,7 +2044,7 @@ void fm_effect_1f_retrigger(uint16_t channel)
 	key_on(channel);
 	z80_block(68);
 	CHANNEL(channel)->fm_effect_1f.passes = 0x200u;
-	handler = 0x1D53u;
+	handler = fm_effect_1f_end_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -2084,7 +2084,7 @@ void fm_effect_20(uint16_t channel)
 	key_on(channel);
 	z80_block(39);
 	CHANNEL(channel)->count = 0x30u;
-	handler = 0x1D9Eu;
+	handler = fm_effect_20_pitch_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -2105,7 +2105,7 @@ void fm_effect_20_pitch(uint16_t channel)
 	}
 	z80_block(39);
 	CHANNEL(channel)->count = 0x40u;
-	handler = 0x1DAFu;
+	handler = fm_effect_20_pitch_2_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -2168,7 +2168,7 @@ void fm_effect_21(uint16_t channel)
 	key_on(channel);
 	z80_block(68);
 	CHANNEL(channel)->fm_effect_21.passes = 0x180u;
-	handler = 0x1E0Fu;
+	handler = fm_effect_21_end_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -2210,7 +2210,7 @@ void fm_effect_22(uint16_t channel)
 	z80_block(58);
 	CHANNEL(channel)->fm_effect_22.timer = 0x18u;
 	CHANNEL(channel)->fm_effect_22.count = 0xAu;
-	handler = 0x1E5Eu;
+	handler = fm_effect_22_slide_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -2275,7 +2275,7 @@ void fm_effect_23_retrigger(uint16_t channel)
 	key_on(channel);
 	z80_block(39);
 	CHANNEL(channel)->timer = 0x80u;
-	handler = 0x1EC5u;
+	handler = fm_effect_23_slide_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -2335,7 +2335,7 @@ void fm_effect_24(uint16_t channel)
 	z80_block(58);
 	CHANNEL(channel)->fm_effect_24.timer = 0x20u;
 	CHANNEL(channel)->fm_effect_24.count = 8u;
-	handler = 0x1F2Cu;
+	handler = fm_effect_24_retrigger_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -2363,7 +2363,7 @@ void fm_effect_24_retrigger(uint16_t channel)
 	{
 		z80_block(39);
 		CHANNEL(channel)->fm_effect_24.timer = 0u;
-		handler = 0x1F5Du;
+		handler = fm_effect_24_hold_ADDRESS;
 		set_channel_handler(handler, channel);
 		return;
 	}
@@ -2401,7 +2401,7 @@ void fm_effect_25(uint16_t channel)
 
 	z80_block(39);
 	CHANNEL(channel)->fm_effect_25.timer = 8u;
-	handler = 0x1F87u;
+	handler = fm_effect_25_note_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -2432,7 +2432,7 @@ void fm_effect_25_note(uint16_t channel)
 	z80_block(58);
 	CHANNEL(channel)->fm_effect_25.timer = 0x20u;
 	CHANNEL(channel)->fm_effect_25.count = 8u;
-	handler = 0x1FAEu;
+	handler = fm_effect_25_retrigger_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -2460,7 +2460,7 @@ void fm_effect_25_retrigger(uint16_t channel)
 	{
 		z80_block(39);
 		CHANNEL(channel)->fm_effect_25.timer = 0u;
-		handler = 0x1FDFu;
+		handler = fm_effect_25_hold_ADDRESS;
 		set_channel_handler(handler, channel);
 		return;
 	}
@@ -2518,7 +2518,7 @@ void fm_effect_26_transpose(uint16_t channel)
 	CHANNEL(channel)->timer = 0x30u;
 	pitch = CHANNEL(channel)->pitch - 0xB00u;
 	CHANNEL(channel)->pitch = pitch;
-	handler = 0x2032u;
+	handler = fm_effect_26_slide_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -2541,7 +2541,7 @@ void fm_effect_26_slide(uint16_t channel)
 	CHANNEL(channel)->timer = 0x30u;
 	pitch = CHANNEL(channel)->pitch + 0x100u;
 	CHANNEL(channel)->pitch = pitch;
-	handler = 0x2050u;
+	handler = fm_effect_26_pitch_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -2607,7 +2607,7 @@ void fm_effect_27(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x20B0u;
+	handler = fm_effect_27_retrigger_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -2636,7 +2636,7 @@ void fm_effect_27_retrigger(uint16_t channel)
 	{
 		z80_block(39);
 		CHANNEL(channel)->count = 0x80u;
-		handler = 0x20E1u;
+		handler = fm_effect_27_hold_ADDRESS;
 		set_channel_handler(handler, channel);
 		return;
 	}
@@ -2682,7 +2682,7 @@ void fm_effect_28(uint16_t channel)
 	z80_block(58);
 	CHANNEL(channel)->count = 0x10u;
 	CHANNEL(channel)->timer = 0x20u;
-	handler = 0x2124u;
+	handler = fm_effect_28_slide_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -2743,7 +2743,7 @@ void fm_effect_29(uint16_t channel)
 	key_on(channel);
 	z80_block(39);
 	CHANNEL(channel)->timer = 0x30u;
-	handler = 0x2199u;
+	handler = fm_effect_29_pitch_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -2774,7 +2774,7 @@ void fm_effect_29_setup(uint16_t channel)
 
 	z80_block(39);
 	CHANNEL(channel)->timer = 0x40u;
-	handler = 0x21AEu;
+	handler = fm_effect_29_slide_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -2834,7 +2834,7 @@ void fm_effect_2b(uint16_t channel)
 
 	z80_block(39);
 	CHANNEL(channel)->count = 0x30u;
-	handler = 0x2205u;
+	handler = fm_effect_2b_delay_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -2872,7 +2872,7 @@ void fm_effect_2a(uint16_t channel)
 	z80_block(58);
 	CHANNEL(channel)->count = 3u;
 	CHANNEL(channel)->timer = 0x18u;
-	handler = 0x222Cu;
+	handler = fm_effect_2a_retrigger_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -2895,7 +2895,7 @@ void fm_effect_2a_retrigger(uint16_t channel)
 	step = 0x180u;
 	fm_effect_2a_move_pitch(step, channel);
 	z80_block(20);
-	handler = 0x223Cu;
+	handler = fm_effect_2a_retrigger_2_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -2921,7 +2921,7 @@ void fm_effect_2a_retrigger_2(uint16_t channel)
 	{
 		z80_block(39);
 		CHANNEL(channel)->timer = 0u;
-		handler = 0x225Cu;
+		handler = fm_effect_2a_hold_ADDRESS;
 		set_channel_handler(handler, channel);
 		return;
 	}
@@ -2929,7 +2929,7 @@ void fm_effect_2a_retrigger_2(uint16_t channel)
 	step = 0xFF80u;
 	fm_effect_2a_move_pitch(step, channel);
 	z80_block(20);
-	handler = 0x222Cu;
+	handler = fm_effect_2a_retrigger_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -2993,7 +2993,7 @@ void fm_effect_2c_retrigger(uint16_t channel)
 	z80_block(58);
 	CHANNEL(channel)->count = 4u;
 	CHANNEL(channel)->timer = 0x30u;
-	handler = 0x22BDu;
+	handler = fm_effect_2c_step_up_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -3025,7 +3025,7 @@ void fm_effect_2c_step_up(uint16_t channel)
 	z80_block(58);
 	CHANNEL(channel)->count = 2u;
 	CHANNEL(channel)->timer = 1u;
-	handler = 0x22DEu;
+	handler = fm_effect_2c_step_down_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -3109,7 +3109,7 @@ void fm_effect_2d(uint16_t channel)
 
 	z80_block(39);
 	CHANNEL(channel)->count = 0x20u;
-	handler = 0x2341u;
+	handler = fm_effect_2d_note_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -3149,7 +3149,7 @@ void fm_effect_2d_retrigger(uint16_t channel)
 	z80_block(58);
 	CHANNEL(channel)->count = 4u;
 	CHANNEL(channel)->timer = 0x30u;
-	handler = 0x236Cu;
+	handler = fm_effect_2d_step_up_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -3181,7 +3181,7 @@ void fm_effect_2d_step_up(uint16_t channel)
 	z80_block(58);
 	CHANNEL(channel)->count = 2u;
 	CHANNEL(channel)->timer = 1u;
-	handler = 0x238Du;
+	handler = fm_effect_2d_step_down_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -3265,7 +3265,7 @@ void fm_effect_2e(uint16_t channel)
 
 	z80_block(39);
 	CHANNEL(channel)->count = 0x40u;
-	handler = 0x23F0u;
+	handler = fm_effect_2e_note_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -3305,7 +3305,7 @@ void fm_effect_2e_retrigger(uint16_t channel)
 	z80_block(58);
 	CHANNEL(channel)->count = 4u;
 	CHANNEL(channel)->timer = 0x30u;
-	handler = 0x241Bu;
+	handler = fm_effect_2e_step_up_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -3337,7 +3337,7 @@ void fm_effect_2e_step_up(uint16_t channel)
 	z80_block(58);
 	CHANNEL(channel)->count = 2u;
 	CHANNEL(channel)->timer = 1u;
-	handler = 0x243Cu;
+	handler = fm_effect_2e_step_down_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -3442,7 +3442,7 @@ void fm_effect_2f_retrigger(uint16_t channel)
 	key_on(channel);
 	z80_block(39);
 	CHANNEL(channel)->timer = 0x40u;
-	handler = 0x24BCu;
+	handler = fm_effect_2f_slide_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -3496,7 +3496,7 @@ void fm_effect_32(uint16_t channel)
 
 	z80_block(39);
 	CHANNEL(channel)->count = 0x20u;
-	handler = 0x2515u;
+	handler = fm_effect_32_delay_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -3523,7 +3523,7 @@ void fm_effect_31(uint16_t channel)
 
 	z80_block(39);
 	CHANNEL(channel)->count = 0x50u;
-	handler = 0x2523u;
+	handler = fm_effect_31_delay_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -3570,7 +3570,7 @@ void fm_effect_30_retrigger(uint16_t channel)
 	z80_block(58);
 	CHANNEL(channel)->count = 8u;
 	CHANNEL(channel)->timer = 0x30u;
-	handler = 0x254Eu;
+	handler = fm_effect_30_retrigger_2_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -3644,7 +3644,7 @@ void fm_effect_33_retrigger(uint16_t channel)
 	z80_block(58);
 	CHANNEL(channel)->count = 8u;
 	CHANNEL(channel)->timer = 0x30u;
-	handler = 0x25BEu;
+	handler = fm_effect_33_retrigger_2_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -3725,7 +3725,7 @@ void fm_effect_34_retrigger(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x262Eu;
+	handler = fm_effect_34_slide_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -3779,7 +3779,7 @@ void fm_effect_35(uint16_t channel)
 
 	z80_block(39);
 	CHANNEL(channel)->count = 0x20u;
-	handler = 0x267Au;
+	handler = fm_effect_35_note_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -3826,7 +3826,7 @@ void fm_effect_35_retrigger(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x26A5u;
+	handler = fm_effect_35_slide_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -3898,7 +3898,7 @@ void fm_effect_36_retrigger(uint16_t channel)
 	key_on(channel);
 	z80_block(39);
 	CHANNEL(channel)->timer = 0x80u;
-	handler = 0x270Au;
+	handler = fm_effect_36_slide_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -3960,7 +3960,7 @@ void fm_effect_37_retrigger(uint16_t channel)
 	z80_block(58);
 	CHANNEL(channel)->count = 0xCu;
 	CHANNEL(channel)->timer = 0x40u;
-	handler = 0x276Au;
+	handler = fm_effect_37_slide_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -4032,7 +4032,7 @@ void fm_effect_38_retrigger(uint16_t channel)
 	key_on(channel);
 	z80_block(39);
 	CHANNEL(channel)->timer = 0x40u;
-	handler = 0x27D4u;
+	handler = fm_effect_38_slide_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -4091,7 +4091,7 @@ void fm_effect_3a(uint16_t channel)
 	set_volume(channel, volume);
 	z80_block(39);
 	CHANNEL(channel)->count = 0x70u;
-	handler = 0x2835u;
+	handler = fm_effect_3a_wait_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -4147,7 +4147,7 @@ void fm_effect_39_retrigger(uint16_t channel)
 	key_on(channel);
 	z80_block(39);
 	CHANNEL(channel)->timer = 0x80u;
-	handler = 0x2863u;
+	handler = fm_effect_39_warble_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -4222,7 +4222,7 @@ void fm_effect_3b_retrigger(uint16_t channel)
 	z80_block(58);
 	CHANNEL(channel)->count = 4u;
 	CHANNEL(channel)->timer = 0x20u;
-	handler = 0x28D9u;
+	handler = fm_effect_3b_step_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -4296,7 +4296,7 @@ void fm_effect_3c_retrigger(uint16_t channel)
 	z80_block(58);
 	CHANNEL(channel)->count = 4u;
 	CHANNEL(channel)->timer = 0x20u;
-	handler = 0x294Bu;
+	handler = fm_effect_3c_step_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 

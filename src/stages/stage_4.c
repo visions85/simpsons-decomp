@@ -413,7 +413,7 @@ void stage_4_setup(void)
 	stage_setup_start();
 	window_bank = 0x13u;
 	set_lines(window_bank);
-	stage_record_entry = stage_4_setup_value;
+	stage_record_entry = stage_slots[5].record;
 	set_step_scene();
 	step_phase++;
 }

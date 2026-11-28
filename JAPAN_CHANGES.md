@@ -206,6 +206,51 @@ The Japanese program is a later build of the same source, tidied:
 - `ram_rom_check`: tests 1800 to 1BFF and 3800 to 3FFF (World: 1840 on, E0 words each, then 3C00).
 - `test_colour_row`, `unused_eeprom_send_ones` (a call of `eeprom_delay` more).
 
+## Tables with other values
+
+Every table `symbols.txt` names in both programs with as many entries, byte for byte (273 of them, the tables of
+addresses left out, which differ where their data moved): 217 are the same. The others, the World values first:
+
+- `barney_animations`: 80 86 90 91 75 ED 75 ED is 80 86 90 91 76 1F 76 1F
+- `burns_robot_quick_attack_chances_forms_0_to_3`: 20 30 50 60 is 80 C0 FF FF
+- `bystanders`: A8 10 7B D3 B5 92 7B D6 is A8 10 7B 91 B5 92 7B 94
+- `fat_goon_strike_waits_by_players`: 04 04 02 01 01 is 04 04 03 03 02
+- `food_hit_kinds`: FA FA FA FA FA FA FA 00 00 FA 00 00 00 00 00 00 is F9 FA FA FA F9 FB FC 00 00 FA F9 F9 00 00 00 00
+- `football_player_attack_delays_by_players`: 1C 14 10 0E is 14 0A 04 01
+- `goon_setup`: 80 01 F1 3C 08 01 is 80 01 F0 FA 08 01
+- `goon_strike_waits_by_players`: 04 04 02 01 01 is 04 04 03 03 02
+- `kind_a1_attack_delays_by_players`: 08 08 06 03 01 is 08 08 06 04 04
+- `krusty_balloon_hit_limits_by_players`: 05 05 05 05 is 03 03 03 03
+- `krustyland_doors`: 30 10 7D D0 10 14 7D D7 C0 18 7D E0 is 30 10 7D 87 10 14 7D 8E C0 18 7D 97
+- `object_1a_path_starts`: 7D D9 34 30 7E 80 54 20 7F 35 20 30 is 7D 1E 34 30 7D C5 54 20 7E 7A 20 30
+- `pickup_vitality`: 1C 0C 08 04 is 10 0C 08 04
+- `player_throw_heights`: 28 28 20 20 is 28 28 20 16
+- `random_pose_figures`: 0F 10 7F B9 95 20 7F BD 01 20 7F C1 is 0F 10 7F 77 95 20 7F 7B 01 20 7F 7F
+- `robot_actions_after_hit`: 2A 25 23 25 28 25 24 25 is 2A 25 23 39 28 25 24 39
+- `robot_status_after_hit`: C4 C0 C0 C0 C4 C0 C0 C0 is C4 C0 C0 C4 C4 C0 C0 C4
+- `screen_shake_steps`: 03 00 FD 00 FD 00 03 00 FD 00 03 00 03 00 FD 00 is 02 00 FE 00 FE 00 02 00 FE 00 02 00 02 00 FE 00
+- `shovel_goon_close_strike_waits_by_players`: 04 04 02 01 01 is 04 04 03 02 02
+- `shovel_goon_far_strike_waits_by_players`: 08 08 04 02 02 is 08 08 06 04 04
+- `stage_3_boss_follow_up_chances_by_players`: 01 10 80 C0 is 01 40 80 C0
+- `stage_3_boss_slow_attack_chances_by_players`: 10 0A 02 is 0E 06 02
+- `stage_7_boss_quick_attack_chances_by_players`: 10 20 40 60 is 80 90 A0 A0
+- `stage_8_boss_invulnerable_times_by_players`: 01 14 1C 1E is 01 10 12 16
+- `stage_8_boss_run_skip_attack_chances_by_players`: 26 E0 F0 F8 is 1C E0 F0 F8
+- `wrestler_guard_chances_by_players`: 40 60 80 C0 is 10 10 30 40
+- `wrestler_quick_attack_chances_by_players`: 08 18 30 40 is 60 70 A0 A0
+- `wrestler_speeds_by_rank`: 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 is 20 20 20 20 20 22 24 26 28 2A 2C 2E 30 32 34 36
+- Longer ones, by the bytes that differ: `bonus_placement_records` (196 of 224), `bonus_results_hop_speeds` (1 of 32), `burns_robot_boxes` (3 of 80), `cemetery_obstacle_food` (16 of 64), `enemy_banks` (36 of 134), `food_moves` (1 of 32), `goon_behaviour` (4 of 88), `hit_animations` (52 of 64), `knight_entrances` (15 of 64), `krusty_balloon_hit_boxes` (3 of 48), `krustyland_door_releases` (3 of 47), `layers` (6 of 36), `marge_cloud_state_starts` (2 of 30), `name_entry_picture_blocks` (160 of 188), `name_entry_players` (77 of 100), `object_16_kinds` (6 of 24), `object_18_behaviours` (5 of 20), `object_1a_leap_heights` (1 of 18), `object_1a_levels` (18 of 20), `object_1a_sines` (29 of 93), `object_list_1_banks` (4 of 68), `obstacle_heights` (1 of 28), `player_state_classes` (1 of 72), `scene_routines` (6 of 48), `stage_7_boss_hit_boxes` (15 of 40), `stage_8_boss_state_starts` (2 of 62), `team_move_box_widths` (42 of 47), `unused_goon_waits_by_rank` (12 of 32).
+
+A record that holds an address of its bank differs where that data moved, not in what it says (`bystanders`,
+`krustyland_doors`, `object_18_behaviours`, `object_1a_path_starts`, `random_pose_figures`, `barney_animations`,
+`goon_setup`). The tables by the number of players or by the rank are the game's difficulty: the Japanese
+program's goons wait longer between strikes from two players on, its bosses attack and
+guard by other chances, and the wrestler gets faster with the rank (the World one's speed is the same at every
+rank). `pickup_vitality`'s first entry is 10 (World: 1C); `football_player_attack_delays_by_players` and
+`stage_3_boss_slow_attack_chances_by_players` are at the same places with other values. The tables whose number
+of entries differs are in `tools/port/japan_symbols.txt` (the gauges', the texts', `score_additions`, `stage_records`,
+`wrestler_jump_chances_by_players`, four bytes by the number of players where the World program has 16 by rank).
+
 ## The sound program (Z80)
 
 The two drivers lined up instruction by instruction (`tools/port_sound.py`): 6,865 of the World driver's 6,949
@@ -219,7 +264,12 @@ RAM is the same.
   them (3C to 3E, 39 to 3D, 40 to 3F).
 - The check of the sample ROMs' sums (93AB, A5A5) clears its bit when a sum is right; the World one only sets it
   when it is wrong.
-- Its data (the songs, the patches, the samples' tables) were not compared, beyond the tables the code names.
+- Its data, byte for byte: of the six banks of music (16 KB each, from 10000 of the sound ROM), four are the same
+  (the second, third, fourth and sixth), the fifth differs in two bytes (21542: 3F is 3D; 2158D: 45 is 44), and
+  the first is 86 bytes shorter: the same bytes in the same order but for some 190 places, where runs of notes
+  the World data writes out are a repeat here (`F4 04` ... `F5`, the driver's commands for it) and the addresses
+  after them moved. The samples (the K053260's ROMs) are the same files. Whether the first bank's songs sound the
+  same was not checked.
 
 ## Values the match does not see
 

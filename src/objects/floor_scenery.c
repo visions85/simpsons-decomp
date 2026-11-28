@@ -453,7 +453,7 @@ uint16_t platform_scenery_launch(uint16_t object)
 	OBJECT(object)->flags = 0x80u;
 	leftover_y = platform_scenery_launch_box_ADDRESS;
 	vector_set_hit_box(object);
-	leftover_y = platform_scenery_launch_table_ADDRESS;
+	leftover_y = platform_scenery_launch_child_object_ADDRESS;
 	vector_spawn_child(object, &ignored16, &u, &ignored16_2, &carry);
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;

@@ -1684,9 +1684,9 @@ void stage_8_boss_defeat_blast(uint16_t boss)
 	}
 	if ((animation_bits & 2u) == 0u)
 	{
-		leftover_y = stage_8_boss_defeat_blast_table_ADDRESS;
+		leftover_y = stage_8_boss_defeat_blast_child_object_ADDRESS;
 		if ((int8_t)random_number < 0)
-			leftover_y = stage_8_boss_defeat_blast_table_2_ADDRESS;
+			leftover_y = stage_8_boss_defeat_blast_child_object_2_ADDRESS;
 		vector_spawn_child(boss, &ignored16, &ignored16_2, &ignored16_3, &carry);
 		return;
 	}
@@ -1695,9 +1695,9 @@ void stage_8_boss_defeat_blast(uint16_t boss)
 	OBJECT(boss)->damage = 0u;
 	OBJECT(boss)->attack = 5u;
 	OBJECT(boss)->flags = 0xC0u;
-	leftover_y = stage_8_boss_defeat_blast_table_ADDRESS;
+	leftover_y = stage_8_boss_defeat_blast_child_object_ADDRESS;
 	if ((int8_t)random_number < 0)
-		leftover_y = stage_8_boss_defeat_blast_table_2_ADDRESS;
+		leftover_y = stage_8_boss_defeat_blast_child_object_2_ADDRESS;
 	vector_spawn_child(boss, &ignored16, &ignored16_2, &ignored16_3, &carry);
 }
 

@@ -1719,8 +1719,8 @@ void wrestler_approach(uint16_t object, uint16_t *p_object_2, uint32_t *p_carry)
 			return;
 		}
 	}
-	chance_table = wrestler_jump_chances_by_rank_ADDRESS;
-	a = wrestler_jump_chances_by_rank[(int8_t)((uint8_t)(player_count - 1u))];
+	chance_table = wrestler_jump_chances_by_players_ADDRESS;
+	a = wrestler_jump_chances_by_players[(int8_t)((uint8_t)(player_count - 1u))];
 	attack_roll = random_number * 2u;
 	if (a <= attack_roll)
 	{

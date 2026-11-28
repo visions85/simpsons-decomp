@@ -30,7 +30,7 @@ uint16_t strongbox_start(uint16_t object, uint16_t setup)
 	action = OBJECT(object)->action;
 	if (action == 0u)
 	{
-		setup = strongbox_start_table_ADDRESS;
+		setup = strongbox_start_object_setup_ADDRESS;
 		vector_object_setup(object, setup);
 		OBJECT(object)->shadow_player = 0x40u;
 		OBJECT(object)->action = 0x40u;
@@ -270,9 +270,9 @@ uint16_t strongbox_burst(uint16_t object)
 	OBJECT(object)->y_speed = -0x100;
 	OBJECT(object)->z_speed = 0x600;
 	OBJECT(object)->flags = 0x80u;
-	leftover_y = strongbox_burst_table_ADDRESS;
+	leftover_y = strongbox_burst_box_ADDRESS;
 	vector_set_hit_box(object);
-	leftover_y = strongbox_burst_table_2_ADDRESS;
+	leftover_y = strongbox_burst_child_object_ADDRESS;
 	vector_spawn_child(object, &ignored16, &u, &ignored16_2, &carry);
 	state = OBJECT(object)->state;
 	OBJECT(object)->state = state + 1u;
@@ -1325,7 +1325,7 @@ uint16_t robot_scrap_update(uint16_t object, uint8_t state)
 	uint8_t state_3 = 0, state_4 = 0;
 
 	state_2 = (uint8_t)state;
-	states = ninja_vanish_end_table_ADDRESS;
+	states = 0x7A48u;
 	switch ((int8_t)(uint8_t)((uint32_t)state_2 << 1))
 	{
 	case 0:

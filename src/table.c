@@ -45,13 +45,13 @@ const void *bonus_2_shake_x_offsets_data;
 const void *bonus_2_squash_zooms_x_data;
 const void *bonus_2_squash_zooms_y_data;
 const void *bonus_2_level_object_x_moves_data;
-const void *bonus_2_level_object_offsets_data;
+const void *bonus_2_unread_bytes_data;
 const void *bonus_results_hop_speeds_data;
 const void *wrestler_beaten_health_by_players_data;
 const void *wrestler_gauge_piece_health_by_players_data;
 const void *wrestler_animations_data;
 const void *wrestler_hit_boxes_data;
-const void *wrestler_jump_chances_by_rank_data;
+const void *wrestler_jump_chances_by_players_data;
 const void *wrestler_quick_attack_chances_by_players_data;
 const void *wrestler_guard_chances_by_players_data;
 const void *wrestler_speeds_by_rank_data;
@@ -76,15 +76,7 @@ const void *object_12_placements_data;
 const void *absent_player_blanks_data;
 const void *wave_cosines_data;
 const void *game_texts_data;
-const void *stage_1_setup_value_data;
-const void *stage_2_setup_value_data;
-const void *stage_3_forest_setup_value_data;
-const void *stage_3_cemetery_setup_value_data;
-const void *stage_4_setup_value_data;
-const void *stage_5_setup_value_data;
-const void *stage_7_setup_value_data;
-const void *stage_8_setup_value_data;
-const void *stage_6_setup_value_data;
+const void *stage_slots_data;
 const void *screen_shake_steps_data;
 const void *screen_shake_lengths_data;
 const void *stage_3_part_2_layer_offsets_data;
@@ -257,11 +249,11 @@ const void *burns_robot_hit_boxes_data;
 const void *burns_robot_walk_speeds_data;
 const void *object_1d_parts_data;
 const void *scripted_object_scripts_data;
-const void *rom_03DDA5_data;
+const void *football_player_attack_delays_by_players_data;
 const void *football_player_speed_ranges_by_rank_data;
-const void *bear_walk_table_data;
+const void *bear_attack_delays_by_players_data;
 const void *bear_charge_speeds_by_rank_data;
-const void *rom_03DF35_data;
+const void *stage_3_boss_slow_attack_chances_by_players_data;
 const void *stage_3_boss_follow_up_chances_by_players_data;
 const void *story_scripts_data;
 const void *player_overhead_heights_data;
@@ -290,7 +282,7 @@ const void *eeprom_wait_signal_data;
 const void *graphics_rom_sums_data;
 const void *graphics_rom_result_places_data;
 const void *sprite_rom_read_banks_data;
-const void *game_start_draw_portraits_table_data;
+const void *test_player_records_data;
 const void *game_start_join_players_table_data;
 const void *player_select_show_cursor_table_data;
 const void *palette_request_handlers_data;
@@ -348,13 +340,13 @@ const game_table game_tables[] =
 	{ "bonus_2_squash_zooms_x", 0x021D35u, &bonus_2_squash_zooms_x_data, 1 },
 	{ "bonus_2_squash_zooms_y", 0x021D3Du, &bonus_2_squash_zooms_y_data, 1 },
 	{ "bonus_2_level_object_x_moves", 0x021D45u, &bonus_2_level_object_x_moves_data, 1 },
-	{ "bonus_2_level_object_offsets", 0x021D51u, &bonus_2_level_object_offsets_data, 2 },
+	{ "bonus_2_unread_bytes", 0x021D51u, &bonus_2_unread_bytes_data, 1 },
 	{ "bonus_results_hop_speeds", 0x021D8Au, &bonus_results_hop_speeds_data, 1 },
 	{ "wrestler_beaten_health_by_players", 0x021E89u, &wrestler_beaten_health_by_players_data, 1 },
 	{ "wrestler_gauge_piece_health_by_players", 0x021E8Du, &wrestler_gauge_piece_health_by_players_data, 1 },
 	{ "wrestler_animations", 0x021E91u, &wrestler_animations_data, 2 },
 	{ "wrestler_hit_boxes", 0x021EB1u, &wrestler_hit_boxes_data, 8 },
-	{ "wrestler_jump_chances_by_rank", 0x021ED1u, &wrestler_jump_chances_by_rank_data, 1 },
+	{ "wrestler_jump_chances_by_players", 0x021ED1u, &wrestler_jump_chances_by_players_data, 1 },
 	{ "wrestler_quick_attack_chances_by_players", 0x021ED5u, &wrestler_quick_attack_chances_by_players_data, 1 },
 	{ "wrestler_guard_chances_by_players", 0x021ED9u, &wrestler_guard_chances_by_players_data, 1 },
 	{ "wrestler_speeds_by_rank", 0x021EDDu, &wrestler_speeds_by_rank_data, 1 },
@@ -379,15 +371,7 @@ const game_table game_tables[] =
 	{ "absent_player_blanks", 0x0259F1u, &absent_player_blanks_data, 2 },
 	{ "wave_cosines", 0x025A1Bu, &wave_cosines_data, 1 },
 	{ "game_texts", 0x025A5Bu, &game_texts_data, 2 },
-	{ "stage_1_setup_value", 0x02600Cu, &stage_1_setup_value_data, 2 },
-	{ "stage_2_setup_value", 0x02600Fu, &stage_2_setup_value_data, 2 },
-	{ "stage_3_forest_setup_value", 0x026015u, &stage_3_forest_setup_value_data, 2 },
-	{ "stage_3_cemetery_setup_value", 0x026018u, &stage_3_cemetery_setup_value_data, 2 },
-	{ "stage_4_setup_value", 0x02601Bu, &stage_4_setup_value_data, 2 },
-	{ "stage_5_setup_value", 0x02601Eu, &stage_5_setup_value_data, 2 },
-	{ "stage_7_setup_value", 0x026021u, &stage_7_setup_value_data, 2 },
-	{ "stage_8_setup_value", 0x026024u, &stage_8_setup_value_data, 2 },
-	{ "stage_6_setup_value", 0x026027u, &stage_6_setup_value_data, 2 },
+	{ "stage_slots", 0x02600Cu, &stage_slots_data, 3 },
 	{ "screen_shake_steps", 0x027A04u, &screen_shake_steps_data, 2 },
 	{ "screen_shake_lengths", 0x027A14u, &screen_shake_lengths_data, 1 },
 	{ "stage_3_part_2_layer_offsets", 0x027A5Fu, &stage_3_part_2_layer_offsets_data, 4 },
@@ -560,11 +544,11 @@ const game_table game_tables[] =
 	{ "burns_robot_walk_speeds", 0x03BD07u, &burns_robot_walk_speeds_data, 2 },
 	{ "object_1d_parts", 0x03BD51u, &object_1d_parts_data, 8 },
 	{ "scripted_object_scripts", 0x03D8C8u, &scripted_object_scripts_data, 2 },
-	{ "rom_03DDA5", 0x03DDA5u, &rom_03DDA5_data, 1 },
+	{ "football_player_attack_delays_by_players", 0x03DDA6u, &football_player_attack_delays_by_players_data, 1 },
 	{ "football_player_speed_ranges_by_rank", 0x03DDAAu, &football_player_speed_ranges_by_rank_data, 1 },
-	{ "bear_walk_table", 0x03DE63u, &bear_walk_table_data, 1 },
+	{ "bear_attack_delays_by_players", 0x03DE64u, &bear_attack_delays_by_players_data, 1 },
 	{ "bear_charge_speeds_by_rank", 0x03DE80u, &bear_charge_speeds_by_rank_data, 2 },
-	{ "rom_03DF35", 0x03DF35u, &rom_03DF35_data, 1 },
+	{ "stage_3_boss_slow_attack_chances_by_players", 0x03DF36u, &stage_3_boss_slow_attack_chances_by_players_data, 1 },
 	{ "stage_3_boss_follow_up_chances_by_players", 0x03DF39u, &stage_3_boss_follow_up_chances_by_players_data, 1 },
 	{ "story_scripts", 0x03F09Du, &story_scripts_data, 2 },
 	{ "player_overhead_heights", 0x03FEA2u, &player_overhead_heights_data, 1 },
@@ -593,7 +577,7 @@ const game_table game_tables[] =
 	{ "graphics_rom_sums", 0x05FDD9u, &graphics_rom_sums_data, 2 },
 	{ "graphics_rom_result_places", 0x05FDE5u, &graphics_rom_result_places_data, 2 },
 	{ "sprite_rom_read_banks", 0x05FDF1u, &sprite_rom_read_banks_data, 1 },
-	{ "game_start_draw_portraits_table", 0x05FE0Bu, &game_start_draw_portraits_table_data, 2 },
+	{ "test_player_records", 0x05FE0Bu, &test_player_records_data, 2 },
 	{ "game_start_join_players_table", 0x05FE5Bu, &game_start_join_players_table_data, 2 },
 	{ "player_select_show_cursor_table", 0x05FE6Fu, &player_select_show_cursor_table_data, 2 },
 	{ "palette_request_handlers", 0x07B747u, &palette_request_handlers_data, 2 },
@@ -640,4 +624,4 @@ const game_table game_tables[] =
 	{ "reset_vector", 0x07FFFEu, &reset_vector_data, 2 },
 };
 
-const size_t game_table_count = 298;
+const size_t game_table_count = 290;

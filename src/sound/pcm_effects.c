@@ -27,7 +27,7 @@ void pcm_effect_3f_00(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x2F66u;
+	handler = pcm_effect_3f_00_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -64,7 +64,7 @@ void pcm_effect_3f_01(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x2F84u;
+	handler = pcm_effect_3f_01_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -101,7 +101,7 @@ void pcm_effect_3f_02(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x2FA2u;
+	handler = pcm_effect_3f_02_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -138,7 +138,7 @@ void pcm_effect_3f_03(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x2FC0u;
+	handler = pcm_effect_3f_03_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -175,7 +175,7 @@ void pcm_effect_3f_04(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x2FDEu;
+	handler = pcm_effect_3f_04_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -212,7 +212,7 @@ void pcm_effect_3f_05(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x2FFCu;
+	handler = pcm_effect_3f_05_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -249,7 +249,7 @@ void pcm_effect_3f_06(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x301Au;
+	handler = pcm_effect_3f_06_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -286,7 +286,7 @@ void pcm_effect_3f_07(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3038u;
+	handler = pcm_effect_3f_07_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -323,7 +323,7 @@ void pcm_effect_3f_08(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3056u;
+	handler = pcm_effect_3f_08_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -360,7 +360,7 @@ void pcm_effect_3f_09(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3074u;
+	handler = pcm_effect_3f_09_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -397,7 +397,7 @@ void pcm_effect_3f_0a(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3092u;
+	handler = pcm_effect_3f_0a_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -434,7 +434,7 @@ void pcm_effect_3f_0b(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x30B0u;
+	handler = pcm_effect_3f_0b_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -471,7 +471,7 @@ void pcm_effect_3f_0c(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x30CEu;
+	handler = pcm_effect_3f_0c_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -508,7 +508,7 @@ void pcm_effect_3f_0d(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x30ECu;
+	handler = pcm_effect_3f_0d_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -545,7 +545,7 @@ void pcm_effect_3f_0e(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x310Au;
+	handler = pcm_effect_3f_0e_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -582,7 +582,7 @@ void pcm_effect_3f_0f(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3128u;
+	handler = pcm_effect_3f_0f_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -619,7 +619,7 @@ void pcm_effect_3f_10(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3146u;
+	handler = pcm_effect_3f_10_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -656,7 +656,7 @@ void pcm_effect_3f_11(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3164u;
+	handler = pcm_effect_3f_11_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -693,7 +693,7 @@ void pcm_effect_3f_12(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3182u;
+	handler = pcm_effect_3f_12_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -730,7 +730,7 @@ void pcm_effect_3f_13(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x31A0u;
+	handler = pcm_effect_3f_13_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -767,7 +767,7 @@ void pcm_effect_3f_14(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x31BEu;
+	handler = pcm_effect_3f_14_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -804,7 +804,7 @@ void pcm_effect_3f_15(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x31DCu;
+	handler = pcm_effect_3f_15_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -841,7 +841,7 @@ void pcm_effect_3f_16(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x31FAu;
+	handler = pcm_effect_3f_16_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -878,7 +878,7 @@ void pcm_effect_3f_17(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3218u;
+	handler = pcm_effect_3f_17_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -915,7 +915,7 @@ void pcm_effect_3f_18(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3236u;
+	handler = pcm_effect_3f_18_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -952,7 +952,7 @@ void pcm_effect_3f_19(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3254u;
+	handler = pcm_effect_3f_19_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -989,7 +989,7 @@ void pcm_effect_3f_1a(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3272u;
+	handler = pcm_effect_3f_1a_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -1026,7 +1026,7 @@ void pcm_effect_3f_1b(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3290u;
+	handler = pcm_effect_3f_1b_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -1063,7 +1063,7 @@ void pcm_effect_3f_1c(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x32AEu;
+	handler = pcm_effect_3f_1c_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -1100,7 +1100,7 @@ void pcm_effect_3f_1d(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x32CCu;
+	handler = pcm_effect_3f_1d_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -1137,7 +1137,7 @@ void pcm_effect_3f_1e(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x32EAu;
+	handler = pcm_effect_3f_1e_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -1174,7 +1174,7 @@ void pcm_effect_3f_1f(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3308u;
+	handler = pcm_effect_3f_1f_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -1211,7 +1211,7 @@ void pcm_effect_3f_20(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3326u;
+	handler = pcm_effect_3f_20_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -1248,7 +1248,7 @@ void pcm_effect_3f_21(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3344u;
+	handler = pcm_effect_3f_21_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -1285,7 +1285,7 @@ void pcm_effect_3f_22(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3362u;
+	handler = pcm_effect_3f_22_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -1322,7 +1322,7 @@ void pcm_effect_3f_23(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3380u;
+	handler = pcm_effect_3f_23_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -1359,7 +1359,7 @@ void pcm_effect_3f_24(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x339Eu;
+	handler = pcm_effect_3f_24_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -1396,7 +1396,7 @@ void pcm_effect_3f_25(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x33BCu;
+	handler = pcm_effect_3f_25_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -1433,7 +1433,7 @@ void pcm_effect_3f_26(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x33DAu;
+	handler = pcm_effect_3f_26_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -1470,7 +1470,7 @@ void pcm_effect_3f_27(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x33F8u;
+	handler = pcm_effect_3f_27_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -1507,7 +1507,7 @@ void pcm_effect_3f_28(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3416u;
+	handler = pcm_effect_3f_28_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -1544,7 +1544,7 @@ void pcm_effect_3f_29(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3434u;
+	handler = pcm_effect_3f_29_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -1581,7 +1581,7 @@ void pcm_effect_3f_2a(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3452u;
+	handler = pcm_effect_3f_2a_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -1618,7 +1618,7 @@ void pcm_effect_3f_2b(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3470u;
+	handler = pcm_effect_3f_2b_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -1658,7 +1658,7 @@ void pcm_effect_3f_2c(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3494u;
+	handler = pcm_effect_3f_2c_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -1698,7 +1698,7 @@ void pcm_effect_3f_2d(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x34B8u;
+	handler = pcm_effect_3f_2d_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -1738,7 +1738,7 @@ void pcm_effect_3f_2e(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x34DCu;
+	handler = pcm_effect_3f_2e_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -1786,7 +1786,7 @@ void pcm_effect_3f_30(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3503u;
+	handler = pcm_effect_3f_30_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -1826,7 +1826,7 @@ void pcm_effect_3f_31(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3527u;
+	handler = pcm_effect_3f_31_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -1866,7 +1866,7 @@ void pcm_effect_3f_32(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x354Bu;
+	handler = pcm_effect_3f_32_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -1906,7 +1906,7 @@ void pcm_effect_3f_33(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x356Fu;
+	handler = pcm_effect_3f_33_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -1946,7 +1946,7 @@ void pcm_effect_3f_34(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3593u;
+	handler = pcm_effect_3f_34_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -1986,7 +1986,7 @@ void pcm_effect_3f_35(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x35B7u;
+	handler = pcm_effect_3f_35_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -2026,7 +2026,7 @@ void pcm_effect_3f_36(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x35DBu;
+	handler = pcm_effect_3f_36_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -2066,7 +2066,7 @@ void pcm_effect_3f_37(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x35FFu;
+	handler = pcm_effect_3f_37_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -2103,7 +2103,7 @@ void pcm_effect_3f_38(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x361Du;
+	handler = pcm_effect_3f_38_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -2157,7 +2157,7 @@ void pcm_effect_3f_39(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3647u;
+	handler = pcm_effect_3f_39_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -2194,7 +2194,7 @@ void pcm_effect_3f_3a(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3665u;
+	handler = pcm_effect_3f_3a_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -2231,7 +2231,7 @@ void pcm_effect_3f_3b(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3683u;
+	handler = pcm_effect_3f_3b_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -2316,7 +2316,7 @@ void pcm_effect_42_setup(uint16_t notes, uint16_t channel)
 	z80_block(96);
 	CHANNEL(channel)->pcm_effect_42.notes = notes;
 	CHANNEL(channel)->pcm_effect_42.passes = 1u;
-	handler = 0x37F7u;
+	handler = pcm_effect_42_next_note_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -2363,7 +2363,7 @@ void pcm_effect_42_next_note(uint16_t channel)
 	CHANNEL(channel)->pcm_effect_42.notes = notes;
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3829u;
+	handler = pcm_effect_42_rest_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -2393,7 +2393,7 @@ void pcm_effect_42_rest(uint16_t channel)
 	CHANNEL(channel)->pcm_effect_42.notes = notes;
 	key_off(channel);
 	z80_block(20);
-	handler = 0x37F7u;
+	handler = pcm_effect_42_next_note_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -2429,7 +2429,7 @@ void pcm_effect_43(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3873u;
+	handler = pcm_effect_43_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -2466,7 +2466,7 @@ void pcm_effect_44(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3891u;
+	handler = pcm_effect_44_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -2503,7 +2503,7 @@ void pcm_effect_45(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x38AFu;
+	handler = pcm_effect_45_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -2541,7 +2541,7 @@ void pcm_effect_46(uint16_t channel)
 	key_on(channel);
 	z80_block(39);
 	CHANNEL(channel)->count = 4u;
-	handler = 0x38D1u;
+	handler = pcm_effect_46_retrigger_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -2590,7 +2590,7 @@ void pcm_effect_47(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x38F8u;
+	handler = pcm_effect_47_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -2627,7 +2627,7 @@ void pcm_effect_48(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3916u;
+	handler = pcm_effect_48_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -2664,7 +2664,7 @@ void pcm_effect_49(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3934u;
+	handler = pcm_effect_49_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -2701,7 +2701,7 @@ void pcm_effect_4a(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3952u;
+	handler = pcm_effect_4a_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -2738,7 +2738,7 @@ void pcm_effect_4b(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3970u;
+	handler = pcm_effect_4b_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -2775,7 +2775,7 @@ void pcm_effect_4c(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x398Eu;
+	handler = pcm_effect_4c_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -2812,7 +2812,7 @@ void pcm_effect_4d(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x39ACu;
+	handler = pcm_effect_4d_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -2849,7 +2849,7 @@ void pcm_effect_4e(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x39CAu;
+	handler = pcm_effect_4e_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -2886,7 +2886,7 @@ void pcm_effect_4f(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x39E8u;
+	handler = pcm_effect_4f_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -2931,7 +2931,7 @@ void pcm_effect_50(uint16_t channel)
 	key_on(channel);
 	z80_block(39);
 	CHANNEL(channel)->timer = 1u;
-	handler = 0x3A18u;
+	handler = pcm_effect_50_fade_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -2963,7 +2963,7 @@ void pcm_effect_50_fade(uint16_t channel)
 		return;
 	}
 	z80_block(20);
-	handler = 0x3A34u;
+	handler = pcm_effect_50_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -3003,7 +3003,7 @@ void pcm_effect_51(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3A58u;
+	handler = pcm_effect_51_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -3044,7 +3044,7 @@ void pcm_effect_52(uint16_t channel)
 	key_on(channel);
 	z80_block(39);
 	CHANNEL(channel)->count = 0x70u;
-	handler = 0x3A80u;
+	handler = pcm_effect_52_delay_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -3067,7 +3067,7 @@ void pcm_effect_52_delay(uint16_t channel)
 	key_off(channel);
 	z80_block(39);
 	CHANNEL(channel)->count = 0u;
-	handler = 0x3A91u;
+	handler = pcm_effect_52_hold_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -3104,7 +3104,7 @@ void pcm_effect_53(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3AAFu;
+	handler = pcm_effect_53_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -3143,7 +3143,7 @@ void pcm_effect_54(uint16_t channel)
 	key_on(channel);
 	z80_block(39);
 	CHANNEL(channel)->pcm_effect_54.timer = 0x90u;
-	handler = 0x3AD4u;
+	handler = pcm_effect_54_modulate_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -3175,7 +3175,7 @@ void pcm_effect_54_modulate(uint16_t channel)
 		return;
 	}
 	z80_block(20);
-	handler = 0x3AF1u;
+	handler = pcm_effect_54_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -3215,7 +3215,7 @@ void pcm_effect_55(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3B15u;
+	handler = pcm_effect_55_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -3258,7 +3258,7 @@ void pcm_effect_56(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3B3Eu;
+	handler = pcm_effect_56_retrigger_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -3289,7 +3289,7 @@ void pcm_effect_56_retrigger(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3B58u;
+	handler = pcm_effect_56_retrigger_2_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -3319,7 +3319,7 @@ void pcm_effect_56_retrigger_2(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3B72u;
+	handler = pcm_effect_56_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -3360,7 +3360,7 @@ void pcm_effect_57(uint16_t channel)
 	key_on(channel);
 	z80_block(68);
 	CHANNEL(channel)->pcm_effect_57.passes = 0x200u;
-	handler = 0x3BA2u;
+	handler = pcm_effect_57_retrigger_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -3391,7 +3391,7 @@ void pcm_effect_57_retrigger(uint16_t channel)
 	key_off(channel);
 	z80_block(68);
 	CHANNEL(channel)->pcm_effect_57.passes = 0x280u;
-	handler = 0x3BC4u;
+	handler = pcm_effect_57_note_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -3423,7 +3423,7 @@ void pcm_effect_57_note(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3BE2u;
+	handler = pcm_effect_57_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -3480,7 +3480,7 @@ void pcm_effect_58(uint16_t channel)
 	key_on(channel);
 	z80_block(39);
 	CHANNEL(channel)->count = 5u;
-	handler = 0x3C1Au;
+	handler = pcm_effect_58_retrigger_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -3529,7 +3529,7 @@ void pcm_effect_59(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3C41u;
+	handler = pcm_effect_59_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -3566,7 +3566,7 @@ void pcm_effect_5a(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3C5Fu;
+	handler = pcm_effect_5a_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -3606,7 +3606,7 @@ void pcm_effect_5b(uint16_t channel)
 	z80_block(17);
 	key_off(channel);
 	z80_block(20);
-	handler = 0x3C80u;
+	handler = pcm_effect_5b_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -3647,7 +3647,7 @@ void pcm_effect_5c(uint16_t channel)
 	key_on(channel);
 	z80_block(39);
 	CHANNEL(channel)->count = 0x40u;
-	handler = 0x3CA8u;
+	handler = pcm_effect_5c_delay_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -3670,7 +3670,7 @@ void pcm_effect_5c_delay(uint16_t channel)
 	key_off(channel);
 	z80_block(39);
 	CHANNEL(channel)->count = 0u;
-	handler = 0x3CB9u;
+	handler = pcm_effect_5c_hold_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -3708,7 +3708,7 @@ void pcm_effect_5d(uint16_t channel)
 	key_on(channel);
 	z80_block(39);
 	CHANNEL(channel)->count = 0x80u;
-	handler = 0x3CDBu;
+	handler = pcm_effect_5d_delay_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -3731,7 +3731,7 @@ void pcm_effect_5d_delay(uint16_t channel)
 	key_off(channel);
 	z80_block(39);
 	CHANNEL(channel)->count = 0u;
-	handler = 0x3CECu;
+	handler = pcm_effect_5d_hold_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -3768,7 +3768,7 @@ void pcm_effect_5e(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3D0Au;
+	handler = pcm_effect_5e_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -3805,7 +3805,7 @@ void pcm_effect_5f(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3D28u;
+	handler = pcm_effect_5f_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -3842,7 +3842,7 @@ void pcm_effect_60(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3D46u;
+	handler = pcm_effect_60_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -3879,7 +3879,7 @@ void pcm_effect_61(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3D64u;
+	handler = pcm_effect_61_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -3916,7 +3916,7 @@ void pcm_effect_62(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3D82u;
+	handler = pcm_effect_62_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -3953,7 +3953,7 @@ void pcm_effect_63(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3DA0u;
+	handler = pcm_effect_63_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -3990,7 +3990,7 @@ void pcm_effect_64(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3DBEu;
+	handler = pcm_effect_64_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -4027,7 +4027,7 @@ void pcm_effect_65(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3DDCu;
+	handler = pcm_effect_65_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -4064,7 +4064,7 @@ void pcm_effect_66(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3DFAu;
+	handler = pcm_effect_66_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -4101,7 +4101,7 @@ void pcm_effect_67(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3E18u;
+	handler = pcm_effect_67_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -4138,7 +4138,7 @@ void pcm_effect_68(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3E36u;
+	handler = pcm_effect_68_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -4175,7 +4175,7 @@ void pcm_effect_69(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3E54u;
+	handler = pcm_effect_69_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -4212,7 +4212,7 @@ void pcm_effect_6a(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3E72u;
+	handler = pcm_effect_6a_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -4249,7 +4249,7 @@ void pcm_effect_6b(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3E90u;
+	handler = pcm_effect_6b_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -4286,7 +4286,7 @@ void pcm_effect_6c(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3EAEu;
+	handler = pcm_effect_6c_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -4323,7 +4323,7 @@ void pcm_effect_6d(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3ECCu;
+	handler = pcm_effect_6d_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -4360,7 +4360,7 @@ void pcm_effect_6e(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3EEAu;
+	handler = pcm_effect_6e_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -4397,7 +4397,7 @@ void pcm_effect_6f(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3F08u;
+	handler = pcm_effect_6f_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -4434,7 +4434,7 @@ void pcm_effect_70(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3F26u;
+	handler = pcm_effect_70_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -4471,7 +4471,7 @@ void pcm_effect_71(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3F44u;
+	handler = pcm_effect_71_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -4508,7 +4508,7 @@ void pcm_effect_72(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3F62u;
+	handler = pcm_effect_72_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -4545,7 +4545,7 @@ void pcm_effect_73(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3F80u;
+	handler = pcm_effect_73_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -4582,7 +4582,7 @@ void pcm_effect_74(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3F9Eu;
+	handler = pcm_effect_74_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -4619,7 +4619,7 @@ void pcm_effect_75(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3FBCu;
+	handler = pcm_effect_75_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -4656,7 +4656,7 @@ void pcm_effect_76(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x3FDAu;
+	handler = pcm_effect_76_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -4694,7 +4694,7 @@ void pcm_effect_77(uint16_t channel)
 	key_on(channel);
 	z80_block(39);
 	CHANNEL(channel)->count = 0x80u;
-	handler = 0x3FFCu;
+	handler = pcm_effect_77_delay_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -4717,7 +4717,7 @@ void pcm_effect_77_delay(uint16_t channel)
 	key_off(channel);
 	z80_block(39);
 	CHANNEL(channel)->count = 0u;
-	handler = 0x400Du;
+	handler = pcm_effect_77_hold_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -4762,7 +4762,7 @@ void pcm_effect_79(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x402Eu;
+	handler = pcm_effect_79_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -4804,7 +4804,7 @@ void pcm_effect_7a(uint16_t channel)
 	key_on(channel);
 	z80_block(39);
 	CHANNEL(channel)->timer = 1u;
-	handler = 0x4058u;
+	handler = pcm_effect_7a_fade_in_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -4840,7 +4840,7 @@ void pcm_effect_7a_fade_in(uint16_t channel)
 	}
 	z80_block(68);
 	CHANNEL(channel)->pcm_effect_7a.passes = 0xA00u;
-	handler = 0x4080u;
+	handler = pcm_effect_7a_delay_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -4866,7 +4866,7 @@ void pcm_effect_7a_delay(uint16_t channel)
 	}
 	z80_block(58);
 	CHANNEL(channel)->pcm_effect_7a.passes = 0x100u;
-	handler = 0x40A1u;
+	handler = pcm_effect_7a_fade_out_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -4937,7 +4937,7 @@ void pcm_effect_7b(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x40DFu;
+	handler = pcm_effect_7b_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -4979,7 +4979,7 @@ void pcm_effect_7c(uint16_t channel)
 	key_on(channel);
 	z80_block(39);
 	CHANNEL(channel)->timer = 1u;
-	handler = 0x4109u;
+	handler = pcm_effect_7c_fade_in_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -5015,7 +5015,7 @@ void pcm_effect_7c_fade_in(uint16_t channel)
 	}
 	z80_block(68);
 	CHANNEL(channel)->pcm_effect_7c.passes = 0x1100u;
-	handler = 0x4131u;
+	handler = pcm_effect_7c_delay_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -5041,7 +5041,7 @@ void pcm_effect_7c_delay(uint16_t channel)
 	}
 	z80_block(58);
 	CHANNEL(channel)->pcm_effect_7c.passes = 0x100u;
-	handler = 0x4152u;
+	handler = pcm_effect_7c_fade_out_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -5112,7 +5112,7 @@ void pcm_effect_7d(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x4190u;
+	handler = pcm_effect_7d_wait_sample_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -5150,7 +5150,7 @@ void pcm_effect_7e(uint16_t channel)
 	key_on(channel);
 	z80_block(68);
 	CHANNEL(channel)->pcm_effect_7e.passes = 0x600u;
-	handler = 0x41B7u;
+	handler = pcm_effect_7e_delay_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -5176,7 +5176,7 @@ void pcm_effect_7e_delay(uint16_t channel)
 	}
 	z80_block(58);
 	CHANNEL(channel)->pcm_effect_7e.passes = 0x100u;
-	handler = 0x41D8u;
+	handler = pcm_effect_7e_fade_out_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -5245,7 +5245,7 @@ void pcm_effect_7f(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x4222u;
+	handler = pcm_effect_7f_retrigger_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 

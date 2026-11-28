@@ -6744,7 +6744,7 @@ uint16_t fat_goon_walk_up_strike_update(uint16_t object, uint8_t step)
 	uint16_t steps = 0;
 
 	step_2 = (uint8_t)step;
-	steps = fat_goon_bump_end_table_ADDRESS;
+	steps = 0x7950u;
 	switch ((int8_t)(uint8_t)((uint32_t)step_2 << 1))
 	{
 	case 0:
@@ -6810,7 +6810,7 @@ uint16_t fat_goon_body_slam_update(uint16_t object, uint8_t step)
 	uint16_t steps = 0;
 
 	step_2 = (uint8_t)step;
-	steps = fat_goon_strike_end_table_ADDRESS;
+	steps = 0x795Cu;
 	switch ((int8_t)(uint8_t)((uint32_t)step_2 << 1))
 	{
 	case 0:
@@ -6876,7 +6876,7 @@ uint16_t fat_goon_strike_update(uint16_t object, uint8_t step)
 	uint16_t steps = 0;
 
 	step_2 = (uint8_t)step;
-	steps = fat_goon_body_slam_end_table_ADDRESS;
+	steps = 0x796Au;
 	switch ((int8_t)(uint8_t)((uint32_t)step_2 << 1))
 	{
 	case 0:
@@ -7377,7 +7377,7 @@ uint16_t fat_goon_bump_update(uint16_t object, uint8_t step)
 	uint16_t steps = 0;
 
 	step_2 = (uint8_t)step;
-	steps = fat_goon_back_off_end_table_ADDRESS;
+	steps = 0x7948u;
 	switch ((int8_t)(uint8_t)((uint32_t)step_2 << 1))
 	{
 	case 0:
@@ -8620,7 +8620,7 @@ uint16_t fat_goon_back_off_update(uint16_t object, uint8_t step)
 	uint16_t steps = 0;
 
 	step_2 = (uint8_t)step;
-	steps = descent_balloon_fly_away_table_ADDRESS;
+	steps = 0x7944u;
 	switch ((int8_t)(uint8_t)((uint32_t)step_2 << 1))
 	{
 	case 0:

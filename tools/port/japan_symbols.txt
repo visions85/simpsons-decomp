@@ -1130,3 +1130,74 @@ local portrait_first_frames 05EFF8 t3 left_before
 local check_sample_rom_1f 0789E3 s1 kept_a
 local check_sample_rom_1d 0789F8 s1 kept_a
 local demo_play 079D05 t2 left_before
+
+# ======== data the walk did not reach (tools/coverage.py: no byte of the program left unknown) ========
+# ---- World tables with more entries here, or at places the match did not find ----
+# two texts more (13 and 14: PRESS START and CREDIT), a text and a word more in the test mode, the pictures of the
+# seats' gauges, the digits of the seat's count, nine more scores, a fourteenth list of timed spawns
+025A5B  table  game_texts[21]  u16
+05F5C2  table  test_mode_texts[25]  u16
+05F95E  table  test_mode_words[56]  u16
+041318  table  gauge_pictures[20]  u16
+041879  table  big_digits[20]  big_digit
+07E3CD  table  score_additions[11]  score_addition
+02B9FF  table  object_15_spawn_lists[14]  u16 timed_spawn
+04130E  table  gauge_player_columns[5]  gauge_column
+027A7F  table  stage_records[473]  u8
+02BD85  table  krustyland_door_releases[47]  u8
+036455  table  door_spawns_end[1]  u8
+# (other values than the World program's: 14 0A 04 01 for 1C 14 10 0E, and 0E 06 02 for 10 0A 02)
+03DDA6  table  football_player_attack_delays_by_players[4]  u8
+03DF36  table  stage_3_boss_slow_attack_chances_by_players[3]  u8
+02351E  table  player_score_addresses[2]  u16
+05FE0B  table  test_player_records[4]  u16 test_player
+05FE13  table  test_players[4]  test_player
+# ---- the thrown-out pickup's records (dropped_pickup_start, by its field 30): the kind and animation it shows, the
+# type it becomes and its attributes ----
+struct dropped_pickup 04 rom
+field dropped_pickup 00 kind u8
+field dropped_pickup 01 animation u8
+field dropped_pickup 02 next_type u8
+field dropped_pickup 03 attributes u8
+035F34  table  dropped_pickups[17]  dropped_pickup
+# ---- what nothing reads: a jump table's slot, pointers and bytes left between tables, the ends of routines the
+# World program has (a return, a few instructions) ----
+0780D8  table  vector_to_dead_dispatch[1]  vector
+04EA08  table  unread_pointers_bank_27[6]  u16
+021D59  table  bonus_2_level_object_offsets[6]  xz_offset
+021D51  table  bonus_2_unread_bytes[8]  u8
+021D65  table  bonus_2_unread_bytes_2[6]  u8
+021D74  table  unused_bonus_sign_text[5]  u8
+02BED6  table  floor_blocker_shape_3_unread[13]  u8
+020E86  table  unused_bonus_second_sign_code[4]  u8
+02134A  table  unreached_after_bonus_results_print_number[4]  u8
+05E1D3  table  unreached_after_test_io_check_run[3]  u8
+05EF8B  table  unreached_after_player_select_show_cursor[13]  u8
+026F26  table  unreached_return_before_stage_2_title_card[1]  u8
+02968B  table  unreached_return_before_kid_in_sunglasses_stop[1]  u8
+02A229  table  unreached_return_before_fat_goon_drop_fall[1]  u8
+034C6C  table  unreached_return_before_dreamland_boss_defeat[1]  u8
+03A937  table  unreached_return_before_stage_8_boss_throw_bombs[1]  u8
+03EB57  table  unreached_return_after_story_add_points[1]  u8
+07D544  table  unreached_return_before_enemy_line_up_near_target[1]  u8
+03C61E  table  football_player_run_unread_byte[1]  u8
+# the wrestler's chance of a jump is by the number of players here (four bytes; the World program's is by rank, 16)
+drop wrestler_jump_chances_by_rank
+021ED1  table  wrestler_jump_chances_by_players[4]  u8
+# ---- the last World tables without a place ----
+# the stages' slots are where the World program has them (their addresses moved by 4)
+02600C  table  stage_slots[10]  stage_slot
+# what the Japanese program does not have: the jump tables' spare slots it uses (the rising scenery's, the big
+# digit's vector, bank 1A's first two), bank 1A's unused data (its own objects are there), and four tables it works
+# out or does without (the bonus players' x, the name entry's columns, the robot's shot times, the credit's picture)
+drop stage_7_objects_jump_table_spare_slot
+drop fixed_jump_table_spare_slot_3
+drop dreamland_jump_table_spare_slots
+drop unused_dreamland_spawn_list
+drop unused_blank_lines_text
+drop unused_tfvo_text
+drop unused_spawn_tail
+drop bonus_2_player_x
+drop name_entry_columns
+drop burns_robot_shot_times
+drop credit_picture

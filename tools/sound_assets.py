@@ -23,7 +23,21 @@ import asset_formats  # noqa: E402  (the core's WAV reader and writer)
 
 CLOCK = 3579545
 RECORD = 8
-TABLE = 0x28E9                  # the driver's sample table (sound_symbols.txt: samples)
+
+
+def table_place():
+    """The driver's sample table, where sound_symbols.txt has it (its 'samples' line: 28E9 in the World driver, 2983
+    in simpsons2pj's)"""
+    symbols = Path(__file__).resolve().parent.parent / "sound_symbols.txt"
+    if symbols.exists():
+        for line in symbols.read_text(encoding="utf-8").splitlines():
+            parts = line.split()
+            if len(parts) >= 3 and parts[1] == "data" and parts[2] == "samples":
+                return int(parts[0], 16)
+    return 0x28E9
+
+
+TABLE = table_place()
 COUNT = 163
 KADPCM_STEPS = (0, 1, 2, 4, 8, 16, 32, 64, -128, -64, -32, -16, -8, -4, -2, -1)
 STEP_OF = {step & 0xFF: nibble for nibble, step in enumerate(KADPCM_STEPS)}

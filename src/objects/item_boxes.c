@@ -20,18 +20,18 @@ uint16_t dropped_pickup_start(uint16_t object)
 	uint8_t parameter = 0, next_type = 0, attributes = 0, record_attributes = 0, parameter_2 = 0, parameter_3 = 0, state = 0;
 	uint16_t kind_and_animation = 0;
 
-	setup = dropped_pickup_start_table_2_ADDRESS;
+	setup = dropped_pickup_start_object_setup_ADDRESS;
 	vector_object_setup(object, setup);
 	OBJECT(object)->flags = 0x88u;
 	parameter = OBJECT(object)->parameter;
-	record = 0x7F34u + (int8_t)(((uint32_t)parameter << 1) << 1);
-	kind_and_animation = DATA16(record);
+	record = dropped_pickups_ADDRESS + (int8_t)(((uint32_t)parameter << 1) << 1);
+	kind_and_animation = (((uint32_t)DROPPED_PICKUP(record)->kind << 8u) | DROPPED_PICKUP(record)->animation);
 	OBJECT(object)->kind = (uint8_t)(kind_and_animation >> 8u);
 	OBJECT(object)->animation = (uint8_t)kind_and_animation;
-	next_type = mem_read8(record + 2u);
+	next_type = DROPPED_PICKUP(record)->next_type;
 	OBJECT(object)->per_kind_3E = next_type;
 	attributes = OBJECT(object)->attributes;
-	record_attributes = mem_read8(record + 3u);
+	record_attributes = DROPPED_PICKUP(record)->attributes;
 	OBJECT(object)->attributes = (attributes & 0x30u) | record_attributes;
 	OBJECT(object)->z_speed = 0x600;
 	parameter_2 = OBJECT(object)->parameter;
@@ -84,7 +84,7 @@ uint16_t item_box_start(uint16_t object)
 	uint16_t setup = 0, u = 0;
 	uint8_t parameter = 0, state = 0;
 
-	setup = dropped_pickup_start_table_2_ADDRESS;
+	setup = dropped_pickup_start_object_setup_ADDRESS;
 	vector_object_setup(object, setup);
 	OBJECT(object)->attributes = 0x10u;
 	u = item_box_start_table_ADDRESS;
@@ -156,7 +156,7 @@ uint16_t item_box_break(uint16_t object)
 	}
 	command = 0x1C00u;
 	vector_queue_sound(command, &zero, &negative, &overflow, &slot_found);
-	leftover_y = item_box_break_table_ADDRESS;
+	leftover_y = item_box_break_child_object_ADDRESS;
 	vector_spawn_child(object, &ignored16, &object_2, &ignored16_2, &slot_found);
 	if (slot_found)
 	{
@@ -184,7 +184,7 @@ uint16_t item_stack_start(uint16_t object)
 	uint16_t setup = 0;
 	uint8_t state = 0;
 
-	setup = dropped_pickup_start_table_2_ADDRESS;
+	setup = dropped_pickup_start_object_setup_ADDRESS;
 	vector_object_setup(object, setup);
 	OBJECT(object)->flags = 0x40u;
 	OBJECT(object)->attributes = 0x10u;
@@ -242,9 +242,9 @@ uint16_t item_stack_break_in_two(uint16_t object)
 	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0, ignored16 = 0, ignored16_2 = 0, ignored16_3 = 0, u = 0;
 
-	leftover_y = item_stack_break_in_two_table_ADDRESS;
+	leftover_y = item_stack_break_in_two_child_object_ADDRESS;
 	vector_spawn_child(object, &ignored16, &ignored16_2, &ignored16_3, &carry);
-	leftover_y = item_stack_break_in_two_table_2_ADDRESS;
+	leftover_y = item_stack_break_in_two_child_object_2_ADDRESS;
 	vector_spawn_child(object, &ignored16, &u, &ignored16_3, &carry);
 	command = 0x1C00u;
 	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
@@ -258,9 +258,9 @@ uint16_t item_stack_break_in_two_more(uint16_t object)
 	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0, ignored16 = 0, ignored16_2 = 0, ignored16_3 = 0, u = 0;
 
-	leftover_y = item_stack_break_in_two_more_table_ADDRESS;
+	leftover_y = item_stack_break_in_two_more_child_object_ADDRESS;
 	vector_spawn_child(object, &ignored16, &ignored16_2, &ignored16_3, &carry);
-	leftover_y = item_stack_break_in_two_more_table_2_ADDRESS;
+	leftover_y = item_stack_break_in_two_more_child_object_2_ADDRESS;
 	vector_spawn_child(object, &ignored16, &u, &ignored16_3, &carry);
 	command = 0x1C00u;
 	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
@@ -274,7 +274,7 @@ uint16_t item_stack_throw_pickup(uint16_t object)
 	uint32_t zero = 0, negative = 0, overflow = 0, carry = 0;
 	uint16_t command = 0, ignored16 = 0, ignored16_2 = 0, u = 0;
 
-	leftover_y = item_stack_throw_pickup_table_ADDRESS;
+	leftover_y = item_stack_throw_pickup_child_object_ADDRESS;
 	vector_spawn_child(object, &ignored16, &u, &ignored16_2, &carry);
 	command = 0x1C00u;
 	vector_queue_sound(command, &zero, &negative, &overflow, &carry);
@@ -341,7 +341,7 @@ uint16_t food_package_start(uint16_t object)
 	uint16_t setup = 0;
 	uint8_t state = 0;
 
-	setup = food_package_start_table_ADDRESS;
+	setup = food_package_start_object_setup_ADDRESS;
 	vector_object_setup(object, setup);
 	OBJECT(object)->flags = 0x80u;
 	OBJECT(object)->attributes = 0x10u;

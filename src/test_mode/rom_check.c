@@ -506,7 +506,7 @@ void game_start_draw_portraits(uint16_t palette_job)
 	scratch_f0(3) = 0u;
 	do
 	{
-		record = game_start_draw_portraits_table[(int8_t)((uint8_t)((uint32_t)scratch_f0(3) << 1)) / 2];
+		record = test_player_records[(int8_t)((uint8_t)((uint32_t)scratch_f0(3) << 1)) / 2];
 		portrait_start(x, record);
 		x += 0xC0u;
 		scratch_f0(3)++;

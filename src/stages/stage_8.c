@@ -287,7 +287,7 @@ void stage_8_setup(void)
 	stage_setup_start();
 	window_bank = 0x13u;
 	set_lines(window_bank);
-	stage_record_entry = stage_8_setup_value;
+	stage_record_entry = stage_slots[8].record;
 	set_step_scene();
 	players_present = players_playing;
 	step_phase++;

@@ -119,7 +119,7 @@ void game_start_run_portraits(void)
 	scratch_f0(1) = 0u;
 	do
 	{
-		test_player = game_start_draw_portraits_table[(int8_t)((uint8_t)((uint32_t)scratch_f0(1) << 1)) / 2];
+		test_player = test_player_records[(int8_t)((uint8_t)((uint32_t)scratch_f0(1) << 1)) / 2];
 		portrait_run(object, test_player);
 		object += 0xC0u;
 		portrait_player_bit = (uint32_t)portrait_player_bit << 1;

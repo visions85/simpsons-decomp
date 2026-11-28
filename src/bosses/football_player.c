@@ -307,8 +307,8 @@ void football_player_ready(uint16_t object)
 	vitality = OBJECT(object)->vitality;
 	if ((uint8_t)(attack_health - vitality) < 8u)
 	{
-		player = rom_03DDA5_ADDRESS;
-		next_wait = rom_03DDA5[(int8_t)player_count];
+		player = 0x7DA5u;
+		next_wait = football_player_attack_delays_by_players[(int8_t)player_count - 1];
 		next_state = 0x14u;
 	}
 	else
@@ -697,8 +697,8 @@ void football_player_run(uint16_t object, uint16_t u)
 		vitality_3 = OBJECT(object)->vitality;
 		if ((uint8_t)(attack_health - vitality_3) < 8u)
 		{
-			player = rom_03DDA5_ADDRESS;
-			next_wait = rom_03DDA5[(int8_t)player_count];
+			player = 0x7DA5u;
+			next_wait = football_player_attack_delays_by_players[(int8_t)player_count - 1];
 			next_state = 0x14u;
 		}
 		else
@@ -805,8 +805,8 @@ void football_player_tackle(uint16_t object, uint16_t u)
 	vitality = OBJECT(object)->vitality;
 	if ((uint8_t)(attack_health - vitality) < 8u)
 	{
-		u = rom_03DDA5_ADDRESS;
-		next_wait = rom_03DDA5[(int8_t)player_count];
+		u = 0x7DA5u;
+		next_wait = football_player_attack_delays_by_players[(int8_t)player_count - 1];
 		next_state = 0x14u;
 	}
 	else
@@ -917,8 +917,8 @@ void football_player_throwing(uint16_t object, uint16_t enemy_handlers)
 	vitality = OBJECT(object)->vitality;
 	if ((uint8_t)(attack_health - vitality) < 8u)
 	{
-		player = rom_03DDA5_ADDRESS;
-		next_wait = rom_03DDA5[(int8_t)player_count];
+		player = 0x7DA5u;
+		next_wait = football_player_attack_delays_by_players[(int8_t)player_count - 1];
 		next_state = 0x14u;
 	}
 	else
@@ -991,8 +991,8 @@ void football_player_charge(uint16_t object, uint16_t enemy_handlers)
 		vitality = OBJECT(object)->vitality;
 		if ((uint8_t)(attack_health - vitality) < 8u)
 		{
-			enemy_handlers = rom_03DDA5_ADDRESS;
-			next_wait = rom_03DDA5[(int8_t)player_count];
+			enemy_handlers = 0x7DA5u;
+			next_wait = football_player_attack_delays_by_players[(int8_t)player_count - 1];
 			next_state = 0x14u;
 		}
 		else
@@ -1091,8 +1091,8 @@ void football_player_flinch(uint16_t object)
 	vitality = OBJECT(object)->vitality;
 	if ((uint8_t)(attack_health - vitality) < 8u)
 	{
-		player = rom_03DDA5_ADDRESS;
-		next_wait = rom_03DDA5[(int8_t)player_count];
+		player = 0x7DA5u;
+		next_wait = football_player_attack_delays_by_players[(int8_t)player_count - 1];
 		next_state = 0x14u;
 	}
 	else

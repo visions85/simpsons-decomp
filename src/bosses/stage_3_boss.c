@@ -406,7 +406,7 @@ uint16_t stage_3_boss_attack_or_wait(uint16_t object, uint16_t target)
 		if (z == 0u)
 		{
 			second = OBJECT(object)->stage_3_boss.second;
-			if (((random_number ^ second) & 0xFu) <= rom_03DF35[(int8_t)player_count])
+			if (((random_number ^ second) & 0xFu) <= stage_3_boss_slow_attack_chances_by_players[(int8_t)player_count - 1])
 			{
 				OBJECT(object)->stage_3_boss.phase = 6u;
 				OBJECT(object)->stage_3_boss.wait = 0xEu;
@@ -418,7 +418,7 @@ uint16_t stage_3_boss_attack_or_wait(uint16_t object, uint16_t target)
 		return stage_3_boss_update(object, target);
 	}
 	second = OBJECT(object)->stage_3_boss.second;
-	if (rom_03DF35[(int8_t)player_count] < ((random_number ^ second) & 0xFu))
+	if (stage_3_boss_slow_attack_chances_by_players[(int8_t)player_count - 1] < ((random_number ^ second) & 0xFu))
 	{
 		OBJECT(object)->stage_3_boss.phase = 6u;
 		OBJECT(object)->stage_3_boss.wait = 1u;

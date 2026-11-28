@@ -24,7 +24,7 @@ void stop_channel(uint16_t channel)
 	z80_block(48);
 	CHANNEL(channel)->sound = 0u;
 	CHANNEL(channel)->priority = 0u;
-	handler = 0xCC3u;
+	handler = channel_idle_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -86,7 +86,7 @@ void restart_frame_timer(void)
 	fm_write = 0x12F9u;
 	write_fm_register(fm_write);
 	z80_block(20);
-	fm_write = 0x140Au;
+	fm_write = fm_effect_0d_delay_ADDRESS;
 	write_fm_register(fm_write);
 }
 

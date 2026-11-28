@@ -258,6 +258,21 @@ ARGUMENT_RECORDS = ((0x07D132, "U", 6, "object setup", ((2, 0x07D1B7),)),
                     (0x07CA8A, "Y", 8, "child object", ()),
                     (0x07CA9E, "Y", 6, "child object", ()))
 # what an instruction reads from memory, by its mnemonic: a byte or a word (BMOVE copies bytes from Y: an indexed table)
+if game_profile.rom.JAPAN:
+    # simpsons2pj's places of the same routines (tools/port_world.py's address_map.txt): the engines, the fixed
+    # program's printer (078EAD, 078EC4 and print_big_text's 078EDB), the stories' operations (03F023) and loop
+    # (03E7CF story_actor_continue, 03E7D2), and the routines that take a record in a register
+    # (start_object_from_setup 07CDAF, set_hit_box 07CE34, story_put_object 0277DF, spawn_child_object 07C6F0, 07C704)
+    ENGINES = ((0x0795FD, 0x079936), (0x07C208, 0x07C597), (0x07B77F, 0x07BA53), (0x07BBBE, 0x07BC01),
+               (0x07C5BA, 0x07C6B6))
+    FIXED_PRINTER = (0x078EAD, 0x078EC4, 0x078EDB)
+    STORY_OPERATIONS = 0x7023
+    STORY_LOOP = (0x67CF, 0x67D2)
+    ARGUMENT_RECORDS = ((0x07CDAF, "U", 6, "object setup", ((2, 0x07CE34),)),
+                        (0x07CE34, "Y", 8, "hit box", ()),
+                        (0x0277DF, "U", OBJECT_START, "object start", ()),
+                        (0x07C6F0, "Y", 8, "child object", ()),
+                        (0x07C704, "Y", 6, "child object", ()))
 READS_8 = {"lda", "ldb", "cmpa", "cmpb", "adda", "addb", "suba", "subb", "anda", "andb", "ora", "orb", "eora", "eorb",
            "bita", "bitb", "adca", "adcb", "sbca", "sbcb", "tst"}
 READS_16 = {"ldd", "ldx", "ldy", "ldu", "lds", "cmpd", "cmpx", "cmpy", "cmpu", "cmps", "addd", "subd", "tstw"}

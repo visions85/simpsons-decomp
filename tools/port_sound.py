@@ -329,6 +329,13 @@ def main():
                     return theirs, "near"
         return None, None
 
+    with open(out / "sound_address_map.txt", "w", encoding="ascii", newline="\n") as file:
+        file.write("# World instruction -> Japanese instruction of the Z80 program (tools/port_sound.py)\n")
+        for ours in matcher.places:
+            theirs = in_place.get(ours, matcher.mapping.get(ours, (None,))[0])
+            if theirs is not None:
+                file.write(f"{ours:04X} {theirs:04X}\n")
+
     how_placed = Counter()
     with open(out / "sound_places.txt", "w", encoding="ascii", newline="\n") as file:
         file.write("# Every place World's sound_symbols.txt names -> its Japanese place, how it was found "

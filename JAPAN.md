@@ -178,16 +178,17 @@ As of 27-11-2026:
       portraits, the test mode's page of the second coin mechanism. Every routine of the listing has a name, and
       every World function a place or a `drop` line (16 the Japanese program does not have); the 27 scripts are
       the same in state, picture and sound after it
-- [ ] The rest of the names: of the World program's 3,626 functions 3,322 are the same in the Japanese one,
+- [x] The rest of the names: of the World program's 3,626 functions 3,322 are the same in the Japanese one,
       instruction for instruction, 9 more but for a value, 212 changed and 83 not matched by their first instruction
       (placed by their body, their neighbours or by hand). The locals of changed functions are named by the
       instructions that write them: `tools/port_world.py` lines up the ones the match left out that are the same
       but for their numbers, and some forty are carried by hand where their lines are in another routine or
-      register here (`japan_symbols.txt`). 184 lines of `symbols.txt` and 76 of `sound_symbols.txt` are still held
-      back (`#? `), with 20 and 45 lines about them: 148 locals (those carried by hand under another routine, the
-      ones of the 16 routines the Japanese program does not have, and the ones whose instructions are gone) and
-      the lines of those 16 routines. No function of either program's C is left without a name (`sub_0xxxxx`,
-      `sound_XXXX`): the entries of tables that are no routine's start in the listing have theirs too
+      register here (`japan_symbols.txt`). Nothing waits for a place any more: the lines of `symbols.txt` and
+      `sound_symbols.txt` still held back (`#? `) are the ones the Japanese program has nothing for, the 26
+      routines and 18 tables it does not have (`drop` lines, with their reasons) and 148 locals of instructions
+      that are gone or that were carried by hand under another routine. No function of either program's C is left
+      without a name (`sub_0xxxxx`, `sound_XXXX`): the entries of tables that are no routine's start in the listing
+      have theirs too
 - [x] The sound program's names: the two drivers are lined up as two texts are, in order, by their longest runs
       of the same instructions (`tools/port_sound.py`; the walk alone had put some 70 names on routines alike in
       shape, the effects' steps and the samples' waits), its work RAM keeps its names (the same addresses in both),
@@ -195,9 +196,10 @@ As of 27-11-2026:
       named after a register than the World decompilation's; 32 lines of `sound_symbols.txt` are held back, those
       of the World driver's unused group of effects, which the Japanese one does not have
 - [ ] The C as readable as the World decompilation's. Upstream's meter (`tools/noise_report.py`, the World figures
-      in brackets): 270 parameters and locals named after a register (187), 106 values named by a number (0), 39
+      in brackets): 271 parameters and locals named after a register (187), 107 values named by a number (0), 39
       stack slots named after their offset (0), 3 addresses of memory with no name (0), one function with no
-      comment (1); 85.0% of the functions with none of it (85.6%). 480 of 3,609 prototypes are other than the
+      comment (1), no table named after its address; 85.1% of the functions with none of it (85.6%). 483 of
+      3,609 prototypes are other than the
       World ones: the Japanese C passes fewer values in 278 of them, more in 161. Done: the gauges' and the seats'
       records as the Japanese program lays them out (`struct gauge_player`, `gauge_character`, `seat`: the World
       structures put their field names on the wrong bytes), the seats' score, state, seconds and controls under
@@ -206,15 +208,34 @@ As of 27-11-2026:
       description for every routine, and one `unread` line that took U out of 360 prototypes. Left: some 380
       locals spread over 210 routines, one or two in most (a register passed on, a value read once), and
       `burns_robot_slow_down`'s shifts
-- [ ] The comments of `symbols.txt` are the World program's: the places they quote are moved where matched, the CPU
-      addresses in their quotes are not
+- [x] The instructions the comments of `symbols.txt` quote (`07961E "LDU #$E555"`): written again from the Japanese
+      listing where the quote is the World listing's words at that place and the Japanese instructions are the same
+      ones (`tools/port_symbols.py`): 12,902 of the 15,217 quotes are the Japanese program's now (3,404 of them
+      with other addresses than the World's). The other 2,315 are still the World's words: code the Japanese
+      program has otherwise, or not at all. The addresses the comments name outside the quotes and the places
+      are not looked at
 - [x] The changed functions read one by one against the World's ([JAPAN_CHANGES.md](JAPAN_CHANGES.md)): the 304
       that are not the same, what each does differently, and the World descriptions that no longer held written
       again (27, in `tools/port/japan_symbols.txt`). The match takes 16-bit values of 6000 and up for program
       addresses; those were compared in every matched pair of instructions too (three more changes)
-- [ ] The window (`simpsons`) played: it builds; its keys are still the four players'
-- [ ] Upstream's other checks on the Japanese program (`check_structure.py`, `noise_report.py`, `coverage.py`,
-      `rom_in_executables.py`) and its README
+- [x] The window (`simpsons`, `ports/sdl2`): two seats' keys and controllers, two coins and the service coin under
+      `SIMPSONS_JAPAN` (its header has the keys). Run with no display (SDL's dummy drivers) on the scripts
+      `two_players`, `join` and `test_io`, it is the reference frame for frame in state, picture and sound. No one
+      has played it by hand
+- [x] Upstream's other checks on the Japanese programs: `check_structure.py` (the C's ifs, loops and switches
+      against the programs' jumps: 10,403 checks of the 053248's functions and 1,506 of the Z80's, no problem),
+      `coverage.py` (no byte of the program unknown: 123,435 of code, 381,603 of described data, 19,250 of fill)
+      and `sound_coverage.py` (no problem), `rom_in_executables.py` (none of the ROM set's 365,101 stretches in
+      `simpsons` or `simpsons_game_headless`), `noise_report.py` (the figures above). For the coverage the data
+      walkers needed the Japanese places of what they have by address (`tools/data_walk.py`: the routines that
+      take a setup, a hit box or a child object in a register, the stories' operations and loop, the printer;
+      `tools/sound_data_walk.py` and `tools/game_profile.py`: the driver's readers and `set_channel_handler`;
+      `tools/sound_assets.py`: the sample table, which it now finds by its name: the 163 samples were being cut by
+      the World table's address), 16 tables their Japanese count or place, and 20 stretches nothing reads a name
+- [x] The README says at its top that this branch is the Japanese set and where its own documents are
+- [x] The data compared with the World set's: every table `symbols.txt` names in both programs, byte for byte, and
+      the sound ROM's banks ([JAPAN_CHANGES.md](JAPAN_CHANGES.md): 56 tables with other values, the game's
+      difficulty among them; four of the six banks of music the same)
 
 ## Notes on the tools
 

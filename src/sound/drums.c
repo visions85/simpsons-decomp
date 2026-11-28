@@ -28,7 +28,7 @@ void fm_drum_1_1(uint16_t channel)
 	key_on(channel);
 	z80_block(39);
 	CHANNEL(channel)->count = 0x50u;
-	handler = 0x4A7Eu;
+	handler = fm_drum_1_1_slide_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -67,7 +67,7 @@ void fm_drum_1_2(uint16_t channel)
 	key_on(channel);
 	z80_block(39);
 	CHANNEL(channel)->count = 0xFFu;
-	handler = 0x4ACBu;
+	handler = fm_drum_1_2_hold_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -103,7 +103,7 @@ void fm_drum_1_3(uint16_t channel)
 	key_on(channel);
 	z80_block(39);
 	CHANNEL(channel)->count = 0x80u;
-	handler = 0x4B04u;
+	handler = fm_drum_1_3_hold_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -140,7 +140,7 @@ void fm_drum_1_4(uint16_t channel)
 	key_on(channel);
 	z80_block(39);
 	CHANNEL(channel)->count = 0x80u;
-	handler = 0x4B3Du;
+	handler = fm_drum_1_4_hold_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -178,7 +178,7 @@ void fm_drum_1_5(uint16_t channel)
 	key_on(channel);
 	z80_block(68);
 	CHANNEL(channel)->fm_drum_1_5.passes = 0x300u;
-	handler = 0x4B81u;
+	handler = fm_drum_1_5_slide_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -221,7 +221,7 @@ void fm_drum_1_6(uint16_t channel)
 	key_on(channel);
 	z80_block(68);
 	CHANNEL(channel)->fm_drum_1_6.passes = 0x300u;
-	handler = 0x4BE4u;
+	handler = fm_drum_1_6_slide_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -264,7 +264,7 @@ void fm_drum_1_7(uint16_t channel)
 	key_on(channel);
 	z80_block(68);
 	CHANNEL(channel)->fm_drum_1_7.passes = 0x300u;
-	handler = 0x4C47u;
+	handler = fm_drum_1_7_slide_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -307,7 +307,7 @@ void fm_drum_1_8(uint16_t channel)
 	key_on(channel);
 	z80_block(68);
 	CHANNEL(channel)->fm_drum_1_8.passes = 0x300u;
-	handler = 0x4CAAu;
+	handler = fm_drum_1_8_slide_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -373,7 +373,7 @@ void fm_drum_2_1_retrigger(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x4D0Fu;
+	handler = fm_drum_2_1_slide_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -443,7 +443,7 @@ void fm_drum_2_2_retrigger(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x4D6Eu;
+	handler = fm_drum_2_2_slide_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -504,7 +504,7 @@ void fm_drum_2_3_retrigger(uint16_t channel)
 	key_on(channel);
 	z80_block(39);
 	CHANNEL(channel)->timer = 0x80u;
-	handler = 0x4DC9u;
+	handler = fm_drum_2_3_slide_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -559,7 +559,7 @@ void fm_drum_2_4_retrigger(uint16_t channel)
 	CHANNEL(channel)->fm_drum_2_4.passes = 0x1800u;
 	fm_drum_2_4_random_turn(channel);
 	z80_block(20);
-	handler = 0x4E27u;
+	handler = fm_drum_2_4_slide_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -700,7 +700,7 @@ void fm_drum_2_5_retrigger(uint16_t channel)
 	z80_block(58);
 	CHANNEL(channel)->count = 0xCu;
 	CHANNEL(channel)->timer = 0x40u;
-	handler = 0x4EE4u;
+	handler = fm_drum_2_5_slide_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -949,7 +949,7 @@ void pcm_drum_1_b(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x5165u;
+	handler = pcm_drum_1_b_note_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -974,7 +974,7 @@ void pcm_drum_1_b_note(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x5178u;
+	handler = pcm_drum_1_b_note_2_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -1008,7 +1008,7 @@ void pcm_drum_1_c(uint16_t channel)
 
 	z80_block(39);
 	CHANNEL(channel)->count = 0x10u;
-	handler = 0x519Bu;
+	handler = pcm_drum_1_c_note_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -1037,7 +1037,7 @@ void pcm_drum_1_c_note(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x51B3u;
+	handler = pcm_drum_1_c_note_2_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -1062,7 +1062,7 @@ void pcm_drum_1_c_note_2(uint16_t channel)
 	z80_block(17);
 	key_on(channel);
 	z80_block(20);
-	handler = 0x51C6u;
+	handler = pcm_drum_1_c_note_3_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 

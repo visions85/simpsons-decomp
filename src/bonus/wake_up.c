@@ -757,17 +757,17 @@ uint16_t bonus_2_place_meter(uint16_t player)
 {
 	uint16_t meter_x = 0;
 	uint8_t kind = 0;
-	uint16_t dx = 0, player_x_place = 0, player_y_place = 0, z = 0;
+	uint16_t t1 = 0, player_x_place = 0, player_y_place = 0, z = 0;
 
 	kind = OBJECT(player)->kind;
-	dx = (((uint32_t)(uint8_t)bonus_2_level_object_offsets[(int8_t)((uint32_t)kind << 1) / 2].dx << 8u) | (uint8_t)bonus_2_level_object_offsets[(int8_t)((uint32_t)kind << 1) / 2].dz);
+	t1 = TABLE16(bonus_2_unread_bytes, (int8_t)((uint8_t)((uint32_t)kind << 1)));
 	player_x_place = OBJECT(player)->x;
-	meter_x = player_x_place + (int8_t)(dx >> 8) + bonus_2_meter_offset;
+	meter_x = player_x_place + (int8_t)(t1 >> 8) + bonus_2_meter_offset;
 	OBJECT(player + 0x60u)->x = meter_x;
 	player_y_place = OBJECT(player)->y;
 	OBJECT(player + 0x60u)->y = player_y_place - 2u;
 	z = OBJECT(player)->z;
-	OBJECT(player + 0x60u)->z = z + (int8_t)dx;
+	OBJECT(player + 0x60u)->z = z + (int8_t)t1;
 	return meter_x;
 }
 
@@ -777,7 +777,7 @@ void bonus_draw_sign(void)
 {
 	uint16_t colour = 0, text = 0;
 
-	text = bonus_draw_sign_table_ADDRESS;
+	text = bonus_draw_sign_text_ADDRESS;
 	colour = 0u;
 	print_big_text(text, colour);
 }

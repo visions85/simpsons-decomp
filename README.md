@@ -7,6 +7,13 @@ own opcodes, with a Z80 sound board) into platform-agnostic C, not an emulator, 
 [tmntarcade-decomp](https://github.com/cheviman/tmntarcade-decomp): both of the game's programs decompiled one
 function at a time into readable C, and checked frame by frame against MAME in state, picture and sound.
 
+> **This branch is the Japanese set.** `symbols.txt`, `sound_symbols.txt`, `src/` and `tests/controls` here are
+> MAME's `simpsons2pj` (2 Players Japan), carried over from the World set's decompilation that the rest of this
+> README describes: [JAPAN.md](JAPAN.md) says how, what differs in the Japanese program and what is left, and
+> [JAPAN_CHANGES.md](JAPAN_CHANGES.md) what each changed routine does differently. The method and the tools below
+> are the same; the figures are the World set's, and where the commands name `simpsons`, the default here is
+> `simpsons2pj` (`SIMPSONS_SET`, `-DSIMPSONS_SET`). Both ROM sets are needed.
+
 **This repository contains no game data.** As with [n64decomp/sm64](https://github.com/n64decomp/sm64), you
 bring your own ROM set (MAME's `simpsons`) for everything else: the tools verify it, extract the assets, and
 you build your own executable, which runs from the assets and opens no ROM.

@@ -432,7 +432,7 @@ void timed_throwable_fall(uint16_t object)
 	vector_queue_sound(command, &zero, &negative, &overflow, &landed);
 	OBJECT(object)->x_speed = 0;
 	OBJECT(object)->flags = 0xC0u;
-	leftover_y = timed_throwable_fall_table_ADDRESS;
+	leftover_y = timed_throwable_fall_box_ADDRESS;
 	vector_set_hit_box(object);
 	OBJECT(object)->kind = 0x9Cu;
 	OBJECT(object)->animation = 0x8Au;
@@ -716,7 +716,7 @@ uint16_t carried_obstacle_open(uint16_t object)
 	OBJECT(object)->x_speed = 0;
 	OBJECT(object)->z_speed = 0;
 	OBJECT(object)->animation = 0x80u;
-	leftover_y = carried_obstacle_open_table_ADDRESS;
+	leftover_y = carried_obstacle_open_child_object_ADDRESS;
 	vector_spawn_child(object, &ignored16, &u, &ignored16_2, &carry);
 	action = OBJECT(object)->action;
 	OBJECT(object)->action = action + 1u;

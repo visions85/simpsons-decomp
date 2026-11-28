@@ -18,7 +18,7 @@ uint16_t goon_bomb(uint16_t object, uint8_t state)
 	uint16_t state_handlers = 0;
 
 	state_2 = (uint8_t)state;
-	state_handlers = hat_goon_throw_end_table_ADDRESS;
+	state_handlers = 0x7F49u;
 	switch ((int8_t)(uint8_t)((uint32_t)state_2 << 1))
 	{
 	case 0:
@@ -56,7 +56,7 @@ uint16_t goon_bomb_broken(uint16_t object)
 
 	for (;;)
 	{
-		step_handlers = goon_bomb_broken_table_ADDRESS;
+		step_handlers = 0x7F51u;
 		action_step = OBJECT(object)->action_step;
 		switch ((int8_t)(uint8_t)((uint32_t)action_step << 1))
 		{

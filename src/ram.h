@@ -1653,6 +1653,12 @@
 #define priority_bits RAM8(priority_bits_ADDRESS)
 
 /* the program's data the code reads by name, which the game loads from its assets (src/table.c) */
+#define unused_bonus_second_sign_code_ADDRESS 0x6E86u    /* 020E86: bank 10 */
+extern const void *unused_bonus_second_sign_code_data;
+#define unused_bonus_second_sign_code ((const uint8_t *)unused_bonus_second_sign_code_data)
+#define unreached_after_bonus_results_print_number_ADDRESS 0x734Au    /* 02134A: bank 10 */
+extern const void *unreached_after_bonus_results_print_number_data;
+#define unreached_after_bonus_results_print_number ((const uint8_t *)unreached_after_bonus_results_print_number_data)
 #define bonus_add_score_table_ADDRESS 0x73D7u    /* 0213D7: bank 10 */
 extern const void *bonus_add_score_table_data;
 #define bonus_add_score_table ((const uint8_t *)bonus_add_score_table_data)
@@ -1683,6 +1689,15 @@ extern const void *bonus_2_squash_zooms_y_data;
 #define bonus_2_level_object_x_moves_ADDRESS 0x7D45u    /* 021D45: bank 10 */
 extern const void *bonus_2_level_object_x_moves_data;
 #define bonus_2_level_object_x_moves ((const int8_t *)bonus_2_level_object_x_moves_data)
+#define bonus_2_unread_bytes_ADDRESS 0x7D51u    /* 021D51: bank 10 */
+extern const void *bonus_2_unread_bytes_data;
+#define bonus_2_unread_bytes ((const uint8_t *)bonus_2_unread_bytes_data)
+#define bonus_2_unread_bytes_2_ADDRESS 0x7D65u    /* 021D65: bank 10 */
+extern const void *bonus_2_unread_bytes_2_data;
+#define bonus_2_unread_bytes_2 ((const uint8_t *)bonus_2_unread_bytes_2_data)
+#define unused_bonus_sign_text_ADDRESS 0x7D74u    /* 021D74: bank 10 */
+extern const void *unused_bonus_sign_text_data;
+#define unused_bonus_sign_text ((const uint8_t *)unused_bonus_sign_text_data)
 #define bonus_results_hop_speeds_ADDRESS 0x7D8Au    /* 021D8A: bank 10 */
 extern const void *bonus_results_hop_speeds_data;
 #define bonus_results_hop_speeds ((const int8_t *)bonus_results_hop_speeds_data)
@@ -1695,9 +1710,9 @@ extern const void *wrestler_gauge_piece_health_by_players_data;
 #define wrestler_animations_ADDRESS 0x7E91u    /* 021E91: bank 10 */
 extern const void *wrestler_animations_data;
 #define wrestler_animations ((const uint16_t *)wrestler_animations_data)
-#define wrestler_jump_chances_by_rank_ADDRESS 0x7ED1u    /* 021ED1: bank 10 */
-extern const void *wrestler_jump_chances_by_rank_data;
-#define wrestler_jump_chances_by_rank ((const uint8_t *)wrestler_jump_chances_by_rank_data)
+#define wrestler_jump_chances_by_players_ADDRESS 0x7ED1u    /* 021ED1: bank 10 */
+extern const void *wrestler_jump_chances_by_players_data;
+#define wrestler_jump_chances_by_players ((const uint8_t *)wrestler_jump_chances_by_players_data)
 #define wrestler_quick_attack_chances_by_players_ADDRESS 0x7ED5u    /* 021ED5: bank 10 */
 extern const void *wrestler_quick_attack_chances_by_players_data;
 #define wrestler_quick_attack_chances_by_players ((const uint8_t *)wrestler_quick_attack_chances_by_players_data)
@@ -1707,6 +1722,9 @@ extern const void *wrestler_guard_chances_by_players_data;
 #define wrestler_speeds_by_rank_ADDRESS 0x7EDDu    /* 021EDD: bank 10 */
 extern const void *wrestler_speeds_by_rank_data;
 #define wrestler_speeds_by_rank ((const uint8_t *)wrestler_speeds_by_rank_data)
+#define player_score_addresses_ADDRESS 0x751Eu    /* 02351E: bank 11 */
+extern const void *player_score_addresses_data;
+#define player_score_addresses ((const uint16_t *)player_score_addresses_data)
 #define name_entry_player_records_ADDRESS 0x7536u    /* 023536: bank 11 */
 extern const void *name_entry_player_records_data;
 #define name_entry_player_records ((const uint16_t *)name_entry_player_records_data)
@@ -1782,39 +1800,18 @@ extern const void *wave_cosines_data;
 #define game_texts_ADDRESS 0x7A5Bu    /* 025A5B: bank 12 */
 extern const void *game_texts_data;
 #define game_texts ((const uint16_t *)game_texts_data)
-#define stage_1_setup_value_ADDRESS 0x600Cu    /* 02600C: bank 13 */
-extern const void *stage_1_setup_value_data;
-#define stage_1_setup_value (*(const uint16_t *)stage_1_setup_value_data)
-#define stage_2_setup_value_ADDRESS 0x600Fu    /* 02600F: bank 13 */
-extern const void *stage_2_setup_value_data;
-#define stage_2_setup_value (*(const uint16_t *)stage_2_setup_value_data)
-#define stage_3_forest_setup_value_ADDRESS 0x6015u    /* 026015: bank 13 */
-extern const void *stage_3_forest_setup_value_data;
-#define stage_3_forest_setup_value (*(const uint16_t *)stage_3_forest_setup_value_data)
-#define stage_3_cemetery_setup_value_ADDRESS 0x6018u    /* 026018: bank 13 */
-extern const void *stage_3_cemetery_setup_value_data;
-#define stage_3_cemetery_setup_value (*(const uint16_t *)stage_3_cemetery_setup_value_data)
-#define stage_4_setup_value_ADDRESS 0x601Bu    /* 02601B: bank 13 */
-extern const void *stage_4_setup_value_data;
-#define stage_4_setup_value (*(const uint16_t *)stage_4_setup_value_data)
-#define stage_5_setup_value_ADDRESS 0x601Eu    /* 02601E: bank 13 */
-extern const void *stage_5_setup_value_data;
-#define stage_5_setup_value (*(const uint16_t *)stage_5_setup_value_data)
-#define stage_7_setup_value_ADDRESS 0x6021u    /* 026021: bank 13 */
-extern const void *stage_7_setup_value_data;
-#define stage_7_setup_value (*(const uint16_t *)stage_7_setup_value_data)
-#define stage_8_setup_value_ADDRESS 0x6024u    /* 026024: bank 13 */
-extern const void *stage_8_setup_value_data;
-#define stage_8_setup_value (*(const uint16_t *)stage_8_setup_value_data)
-#define stage_6_setup_value_ADDRESS 0x6027u    /* 026027: bank 13 */
-extern const void *stage_6_setup_value_data;
-#define stage_6_setup_value (*(const uint16_t *)stage_6_setup_value_data)
+#define unreached_return_before_stage_2_title_card_ADDRESS 0x6F26u    /* 026F26: bank 13 */
+extern const void *unreached_return_before_stage_2_title_card_data;
+#define unreached_return_before_stage_2_title_card ((const uint8_t *)unreached_return_before_stage_2_title_card_data)
 #define screen_shake_lengths_ADDRESS 0x7A14u    /* 027A14: bank 13 */
 extern const void *screen_shake_lengths_data;
 #define screen_shake_lengths ((const uint8_t *)screen_shake_lengths_data)
 #define layer_scroll_records_ADDRESS 0x7A3Bu    /* 027A3B: bank 13 */
 extern const void *layer_scroll_records_data;
 #define layer_scroll_records ((const uint16_t *)layer_scroll_records_data)
+#define stage_records_ADDRESS 0x7A7Fu    /* 027A7F: bank 13 */
+extern const void *stage_records_data;
+#define stage_records ((const uint8_t *)stage_records_data)
 #define krusty_balloon_beaten_health_by_players_ADDRESS 0x7CB2u    /* 027CB2: bank 13 */
 extern const void *krusty_balloon_beaten_health_by_players_data;
 #define krusty_balloon_beaten_health_by_players ((const uint8_t *)krusty_balloon_beaten_health_by_players_data)
@@ -1839,6 +1836,9 @@ extern const void *krusty_balloon_speeds_by_rank_data;
 #define krusty_balloon_throw_z_speeds_ADDRESS 0x7D2Cu    /* 027D2C: bank 13 */
 extern const void *krusty_balloon_throw_z_speeds_data;
 #define krusty_balloon_throw_z_speeds ((const uint16_t *)krusty_balloon_throw_z_speeds_data)
+#define unreached_return_before_kid_in_sunglasses_stop_ADDRESS 0x768Bu    /* 02968B: bank 14 */
+extern const void *unreached_return_before_kid_in_sunglasses_stop_data;
+#define unreached_return_before_kid_in_sunglasses_stop ((const uint8_t *)unreached_return_before_kid_in_sunglasses_stop_data)
 #define goon_from_back_xs_ADDRESS 0x7A72u    /* 029A72: bank 14 */
 extern const void *goon_from_back_xs_data;
 #define goon_from_back_xs ((const uint16_t *)goon_from_back_xs_data)
@@ -1875,6 +1875,9 @@ extern const void *goon_from_below_xs_data;
 #define cemetery_umbrella_goon_xs_ADDRESS 0x7FC3u    /* 029FC3: bank 14 */
 extern const void *cemetery_umbrella_goon_xs_data;
 #define cemetery_umbrella_goon_xs ((const uint16_t *)cemetery_umbrella_goon_xs_data)
+#define unreached_return_before_fat_goon_drop_fall_ADDRESS 0x6229u    /* 02A229: bank 15 */
+extern const void *unreached_return_before_fat_goon_drop_fall_data;
+#define unreached_return_before_fat_goon_drop_fall ((const uint8_t *)unreached_return_before_fat_goon_drop_fall_data)
 #define fat_goon_from_back_xs_ADDRESS 0x7890u    /* 02B890: bank 15 */
 extern const void *fat_goon_from_back_xs_data;
 #define fat_goon_from_back_xs ((const uint16_t *)fat_goon_from_back_xs_data)
@@ -1899,6 +1902,12 @@ extern const void *object_15_spawn_lists_data;
 #define enemy_waves_next_wave_enemies_ADDRESS 0x7A1Bu    /* 02BA1B: bank 15 */
 extern const void *enemy_waves_next_wave_enemies_data;
 #define enemy_waves_next_wave_enemies ((const uint8_t *)enemy_waves_next_wave_enemies_data)
+#define krustyland_door_releases_ADDRESS 0x7D85u    /* 02BD85: bank 15 */
+extern const void *krustyland_door_releases_data;
+#define krustyland_door_releases ((const uint8_t *)krustyland_door_releases_data)
+#define floor_blocker_shape_3_unread_ADDRESS 0x7ED6u    /* 02BED6: bank 15 */
+extern const void *floor_blocker_shape_3_unread_data;
+#define floor_blocker_shape_3_unread ((const uint8_t *)floor_blocker_shape_3_unread_data)
 #define cemetery_obstacle_xs_ADDRESS 0x7B48u    /* 02DB48: bank 16 */
 extern const void *cemetery_obstacle_xs_data;
 #define cemetery_obstacle_xs ((const uint16_t *)cemetery_obstacle_xs_data)
@@ -2079,6 +2088,9 @@ extern const void *flying_saxophone_shot_speeds_data;
 #define rising_scenery_camera_xs_ADDRESS 0x7F5Bu    /* 033F5B: bank 19 */
 extern const void *rising_scenery_camera_xs_data;
 #define rising_scenery_camera_xs ((const uint16_t *)rising_scenery_camera_xs_data)
+#define unreached_return_before_dreamland_boss_defeat_ADDRESS 0x6C6Cu    /* 034C6C: bank 1A */
+extern const void *unreached_return_before_dreamland_boss_defeat_data;
+#define unreached_return_before_dreamland_boss_defeat ((const uint8_t *)unreached_return_before_dreamland_boss_defeat_data)
 #define unused_debug_tile_places_ADDRESS 0x768Du    /* 03568D: bank 1A */
 extern const void *unused_debug_tile_places_data;
 #define unused_debug_tile_places ((const uint16_t *)unused_debug_tile_places_data)
@@ -2148,6 +2160,9 @@ extern const void *spawn_lists_data;
 #define door_spawn_lists_ADDRESS 0x6436u    /* 036436: bank 1B */
 extern const void *door_spawn_lists_data;
 #define door_spawn_lists ((const uint16_t *)door_spawn_lists_data)
+#define door_spawns_end_ADDRESS 0x6455u    /* 036455: bank 1B */
+extern const void *door_spawns_end_data;
+#define door_spawns_end ((const uint8_t *)door_spawns_end_data)
 #define team_move_attack_states_ADDRESS 0x7DFFu    /* 039DFF: bank 1C */
 extern const void *team_move_attack_states_data;
 #define team_move_attack_states ((const uint8_t *)team_move_attack_states_data)
@@ -2166,6 +2181,9 @@ extern const void *team_move_box_widths_data;
 #define zoom_steps_address_ADDRESS 0x602Au    /* 03A02A: bank 1D */
 extern const void *zoom_steps_address_data;
 #define zoom_steps_address ((const uint16_t *)zoom_steps_address_data)
+#define unreached_return_before_stage_8_boss_throw_bombs_ADDRESS 0x6937u    /* 03A937: bank 1D */
+extern const void *unreached_return_before_stage_8_boss_throw_bombs_data;
+#define unreached_return_before_stage_8_boss_throw_bombs ((const uint8_t *)unreached_return_before_stage_8_boss_throw_bombs_data)
 #define stage_8_boss_stop_throwing_chances_by_players_ADDRESS 0x7AF5u    /* 03BAF5: bank 1D */
 extern const void *stage_8_boss_stop_throwing_chances_by_players_data;
 #define stage_8_boss_stop_throwing_chances_by_players ((const uint8_t *)stage_8_boss_stop_throwing_chances_by_players_data)
@@ -2268,33 +2286,36 @@ extern const void *burns_robot_walk_speeds_form_4_data;
 #define zoom_steps_ADDRESS 0x7E13u    /* 03BE13: bank 1D */
 extern const void *zoom_steps_data;
 #define zoom_steps ((const uint16_t *)zoom_steps_data)
+#define football_player_run_unread_byte_ADDRESS 0x661Eu    /* 03C61E: bank 1E */
+extern const void *football_player_run_unread_byte_data;
+#define football_player_run_unread_byte ((const uint8_t *)football_player_run_unread_byte_data)
 #define scripted_object_scripts_ADDRESS 0x78C8u    /* 03D8C8: bank 1E */
 extern const void *scripted_object_scripts_data;
 #define scripted_object_scripts ((const uint16_t *)scripted_object_scripts_data)
 #define scripted_object_script_bytes_ADDRESS 0x78DCu    /* 03D8DC: bank 1E */
 extern const void *scripted_object_script_bytes_data;
 #define scripted_object_script_bytes ((const uint8_t *)scripted_object_script_bytes_data)
-#define rom_03DDA5_ADDRESS 0x7DA5u    /* 03DDA5: bank 1E */
-extern const void *rom_03DDA5_data;
-#define rom_03DDA5 ((const uint8_t *)rom_03DDA5_data)
+#define football_player_attack_delays_by_players_ADDRESS 0x7DA6u    /* 03DDA6: bank 1E */
+extern const void *football_player_attack_delays_by_players_data;
+#define football_player_attack_delays_by_players ((const uint8_t *)football_player_attack_delays_by_players_data)
 #define football_player_speed_ranges_by_rank_ADDRESS 0x7DAAu    /* 03DDAA: bank 1E */
 extern const void *football_player_speed_ranges_by_rank_data;
 #define football_player_speed_ranges_by_rank ((const int8_t *)football_player_speed_ranges_by_rank_data)
-#define bear_walk_table_ADDRESS 0x7E63u    /* 03DE63: bank 1E */
-extern const void *bear_walk_table_data;
-#define bear_walk_table ((const uint8_t *)bear_walk_table_data)
 #define bear_attack_delays_by_players_ADDRESS 0x7E64u    /* 03DE64: bank 1E */
 extern const void *bear_attack_delays_by_players_data;
 #define bear_attack_delays_by_players ((const uint8_t *)bear_attack_delays_by_players_data)
 #define bear_charge_speeds_by_rank_ADDRESS 0x7E80u    /* 03DE80: bank 1E */
 extern const void *bear_charge_speeds_by_rank_data;
 #define bear_charge_speeds_by_rank ((const uint16_t *)bear_charge_speeds_by_rank_data)
-#define rom_03DF35_ADDRESS 0x7F35u    /* 03DF35: bank 1E */
-extern const void *rom_03DF35_data;
-#define rom_03DF35 ((const uint8_t *)rom_03DF35_data)
+#define stage_3_boss_slow_attack_chances_by_players_ADDRESS 0x7F36u    /* 03DF36: bank 1E */
+extern const void *stage_3_boss_slow_attack_chances_by_players_data;
+#define stage_3_boss_slow_attack_chances_by_players ((const uint8_t *)stage_3_boss_slow_attack_chances_by_players_data)
 #define stage_3_boss_follow_up_chances_by_players_ADDRESS 0x7F39u    /* 03DF39: bank 1E */
 extern const void *stage_3_boss_follow_up_chances_by_players_data;
 #define stage_3_boss_follow_up_chances_by_players ((const uint8_t *)stage_3_boss_follow_up_chances_by_players_data)
+#define unreached_return_after_story_add_points_ADDRESS 0x6B57u    /* 03EB57: bank 1F */
+extern const void *unreached_return_after_story_add_points_data;
+#define unreached_return_after_story_add_points ((const uint8_t *)unreached_return_after_story_add_points_data)
 #define story_scripts_ADDRESS 0x709Du    /* 03F09D: bank 1F */
 extern const void *story_scripts_data;
 #define story_scripts ((const uint16_t *)story_scripts_data)
@@ -2346,9 +2367,15 @@ extern const void *rank_step_times_data;
 #define rank_frame_limits_ADDRESS 0x78FBu    /* 0418FB: bank 20 */
 extern const void *rank_frame_limits_data;
 #define rank_frame_limits ((const uint16_t *)rank_frame_limits_data)
+#define unread_pointers_bank_27_ADDRESS 0x6A08u    /* 04EA08: bank 27 */
+extern const void *unread_pointers_bank_27_data;
+#define unread_pointers_bank_27 ((const uint16_t *)unread_pointers_bank_27_data)
 #define palette_effects_ADDRESS 0x6000u    /* 05C000: bank 2E */
 extern const void *palette_effects_data;
 #define palette_effects ((const uint16_t *)palette_effects_data)
+#define unreached_after_test_io_check_run_ADDRESS 0x61D3u    /* 05E1D3: bank 2F */
+extern const void *unreached_after_test_io_check_run_data;
+#define unreached_after_test_io_check_run ((const uint8_t *)unreached_after_test_io_check_run_data)
 #define test_menu_cursor_steps_ADDRESS 0x6526u    /* 05E526: bank 2F */
 extern const void *test_menu_cursor_steps_data;
 #define test_menu_cursor_steps ((const int8_t *)test_menu_cursor_steps_data)
@@ -2358,6 +2385,9 @@ extern const void *sound_test_effects_data;
 #define sound_test_music_ADDRESS 0x68B3u    /* 05E8B3: bank 2F */
 extern const void *sound_test_music_data;
 #define sound_test_music ((const uint16_t *)sound_test_music_data)
+#define unreached_after_player_select_show_cursor_ADDRESS 0x6F8Bu    /* 05EF8B: bank 2F */
+extern const void *unreached_after_player_select_show_cursor_data;
+#define unreached_after_player_select_show_cursor ((const uint8_t *)unreached_after_player_select_show_cursor_data)
 #define test_mode_hex_digit_tiles_ADDRESS 0x75B2u    /* 05F5B2: bank 2F */
 extern const void *test_mode_hex_digit_tiles_data;
 #define test_mode_hex_digit_tiles ((const uint8_t *)test_mode_hex_digit_tiles_data)
@@ -2391,9 +2421,9 @@ extern const void *graphics_rom_result_places_data;
 #define sprite_rom_read_banks_ADDRESS 0x7DF1u    /* 05FDF1: bank 2F */
 extern const void *sprite_rom_read_banks_data;
 #define sprite_rom_read_banks ((const uint8_t *)sprite_rom_read_banks_data)
-#define game_start_draw_portraits_table_ADDRESS 0x7E0Bu    /* 05FE0B: bank 2F */
-extern const void *game_start_draw_portraits_table_data;
-#define game_start_draw_portraits_table ((const uint16_t *)game_start_draw_portraits_table_data)
+#define test_player_records_ADDRESS 0x7E0Bu    /* 05FE0B: bank 2F */
+extern const void *test_player_records_data;
+#define test_player_records ((const uint16_t *)test_player_records_data)
 #define game_start_join_players_table_ADDRESS 0x7E5Bu    /* 05FE5B: bank 2F */
 extern const void *game_start_join_players_table_data;
 #define game_start_join_players_table ((const uint16_t *)game_start_join_players_table_data)
@@ -2403,6 +2433,9 @@ extern const void *player_select_show_cursor_table_data;
 #define palette_request_handlers_ADDRESS 0xB747u    /* 07B747: the fixed program */
 extern const void *palette_request_handlers_data;
 #define palette_request_handlers ((const uint16_t *)palette_request_handlers_data)
+#define unreached_return_before_enemy_line_up_near_target_ADDRESS 0xD544u    /* 07D544: the fixed program */
+extern const void *unreached_return_before_enemy_line_up_near_target_data;
+#define unreached_return_before_enemy_line_up_near_target ((const uint8_t *)unreached_return_before_enemy_line_up_near_target_data)
 #define rom_07DFFF_ADDRESS 0xDFFFu    /* 07DFFF: the fixed program */
 extern const void *rom_07DFFF_data;
 #define rom_07DFFF ((const uint8_t *)rom_07DFFF_data)
@@ -3108,9 +3141,7 @@ extern const void *reset_vector_data;
 #define block_scenes_a_high_0_0_ADDRESS 0x7C0Eu    /* 01FC0E */
 #define block_scenes_a_high_0_0_rest_ADDRESS 0x7FC8u    /* 01FFC8 */
 #define block_scenes_a_high_0_0_fill_ADDRESS 0x7FFEu    /* 01FFFE */
-#define bonus_draw_sign_data_ADDRESS 0x6E86u    /* 020E86 */
-#define bonus_draw_sign_fill_ADDRESS 0x6E8Au    /* 020E8A */
-#define bonus_results_print_number_data_ADDRESS 0x734Au    /* 02134A */
+#define unused_bonus_second_sign_code_fill_ADDRESS 0x6E8Au    /* 020E8A */
 #define bank_10_copyright_text_ADDRESS 0x7B27u    /* 021B27 */
 #define bonus_1_intro_states_ADDRESS 0x7B80u    /* 021B80 */
 #define bonus_1_contest_states_ADDRESS 0x7B86u    /* 021B86 */
@@ -3124,9 +3155,9 @@ extern const void *reset_vector_data;
 #define bonus_hint_blink_steps_ADDRESS 0x7BB6u    /* 021BB6 */
 #define bonus_title_steps_ADDRESS 0x7BBEu    /* 021BBE */
 #define bonus_placement_records_rest_ADDRESS 0x7D18u    /* 021D18 */
-#define bonus_2_level_object_x_moves_rest_ADDRESS 0x7D5Du    /* 021D5D */
-#define bonus_2_level_object_x_moves_fill_ADDRESS 0x7D6Bu    /* 021D6B */
-#define bonus_draw_sign_table_ADDRESS 0x7D6Du    /* 021D6D */
+#define bonus_2_unread_bytes_2_fill_ADDRESS 0x7D6Bu    /* 021D6B */
+#define bonus_draw_sign_text_ADDRESS 0x7D6Du    /* 021D6D */
+#define unused_bonus_sign_text_fill_ADDRESS 0x7D79u    /* 021D79 */
 #define bonus_results_states_ADDRESS 0x7D7Bu    /* 021D7B */
 #define bonus_result_text_ADDRESS 0x7DAAu    /* 021DAA */
 #define bonus_result_player_text_ADDRESS 0x7DBDu    /* 021DBD */
@@ -3193,6 +3224,7 @@ extern const void *reset_vector_data;
 #define staff_roll_names_rest_19_ADDRESS 0x795Du    /* 02395D */
 #define staff_roll_names_rest_20_ADDRESS 0x796Du    /* 02396D */
 #define staff_roll_names_rest_21_ADDRESS 0x7989u    /* 023989 */
+#define staff_roll_names_rest_22_ADDRESS 0x798Cu    /* 02398C */
 #define stage_7_boss_states_ADDRESS 0x7992u    /* 023992 */
 #define stage_7_boss_beaten_actions_ADDRESS 0x79A0u    /* 0239A0 */
 #define stage_7_boss_knocked_down_actions_ADDRESS 0x79A4u    /* 0239A4 */
@@ -3233,7 +3265,6 @@ extern const void *reset_vector_data;
 #define absent_player_blanks_table_2_ADDRESS 0x7A01u    /* 025A01 */
 #define dream_wave_grow_steps_ADDRESS 0x7A0Du    /* 025A0D */
 #define dream_wave_fade_out_steps_ADDRESS 0x7A13u    /* 025A13 */
-#define game_texts_rest_ADDRESS 0x7A81u    /* 025A81 */
 #define game_texts_0_ADDRESS 0x7A85u    /* 025A85 */
 #define game_texts_2_ADDRESS 0x7AABu    /* 025AAB */
 #define game_texts_3_ADDRESS 0x7B80u    /* 025B80 */
@@ -3252,20 +3283,10 @@ extern const void *reset_vector_data;
 #define game_texts_16_ADDRESS 0x7DE2u    /* 025DE2 */
 #define game_texts_17_ADDRESS 0x7E3Eu    /* 025E3E */
 #define game_texts_18_ADDRESS 0x7E9Au    /* 025E9A */
-#define game_texts_18_rest_ADDRESS 0x7EA8u    /* 025EA8 */
-#define game_texts_18_fill_ADDRESS 0x7EBFu    /* 025EBF */
-#define stage_1_setup_value_fill_ADDRESS 0x600Eu    /* 02600E */
-#define stage_2_setup_value_rest_ADDRESS 0x6011u    /* 026011 */
-#define stage_2_setup_value_fill_ADDRESS 0x6014u    /* 026014 */
-#define stage_3_forest_setup_value_fill_ADDRESS 0x6017u    /* 026017 */
-#define stage_3_cemetery_setup_value_fill_ADDRESS 0x601Au    /* 02601A */
-#define stage_4_setup_value_fill_ADDRESS 0x601Du    /* 02601D */
-#define stage_5_setup_value_fill_ADDRESS 0x6020u    /* 026020 */
-#define stage_7_setup_value_fill_ADDRESS 0x6023u    /* 026023 */
-#define stage_8_setup_value_fill_ADDRESS 0x6026u    /* 026026 */
-#define stage_6_setup_value_fill_ADDRESS 0x6029u    /* 026029 */
+#define game_texts_19_ADDRESS 0x7EA8u    /* 025EA8 */
+#define game_texts_20_ADDRESS 0x7EB6u    /* 025EB6 */
+#define game_texts_20_fill_ADDRESS 0x7EBFu    /* 025EBF */
 #define camera_y_free_up_fill_ADDRESS 0x63C5u    /* 0263C5 */
-#define title_card_count_frames_data_ADDRESS 0x6F26u    /* 026F26 */
 #define boss_door_stage_8_table_ADDRESS 0x790Cu    /* 02790C */
 #define cemetery_scroll_update_table_ADDRESS 0x792Eu    /* 02792E */
 #define stage_5_scroll_table_ADDRESS 0x793Au    /* 02793A */
@@ -3279,9 +3300,8 @@ extern const void *reset_vector_data;
 #define camera_check_y_table_2_ADDRESS 0x7A33u    /* 027A33 */
 #define camera_next_entry_table_ADDRESS 0x7A47u    /* 027A47 */
 #define camera_scale_move_table_ADDRESS 0x7A57u    /* 027A57 */
-#define stage_3_part_2_layer_offsets_rest_ADDRESS 0x7A7Fu    /* 027A7F */
-#define stage_3_part_2_layer_offsets_fill_ADDRESS 0x7C58u    /* 027C58 */
-#define stage_3_part_2_layer_offsets_rest_2_ADDRESS 0x7C62u    /* 027C62 */
+#define stage_records_fill_ADDRESS 0x7C58u    /* 027C58 */
+#define stage_records_rest_ADDRESS 0x7C62u    /* 027C62 */
 #define krusty_balloon_states_ADDRESS 0x7C68u    /* 027C68 */
 #define krusty_balloon_beaten_actions_ADDRESS 0x7C74u    /* 027C74 */
 #define krusty_balloon_knocked_up_actions_ADDRESS 0x7C7Cu    /* 027C7C */
@@ -3327,101 +3347,26 @@ extern const void *reset_vector_data;
 #define story_1_text_steps_ADDRESS 0x7F3Bu    /* 027F3B */
 #define story_1_dropped_object_steps_ADDRESS 0x7F43u    /* 027F43 */
 #define story_1_marge_start_ADDRESS 0x7F47u    /* 027F47 */
-#define story_1_marge_start_rest_ADDRESS 0x7F49u    /* 027F49 */
-#define story_1_marge_start_rest_2_ADDRESS 0x7F4Au    /* 027F4A */
-#define story_1_marge_start_rest_3_ADDRESS 0x7F4Bu    /* 027F4B */
-#define story_1_marge_start_rest_4_ADDRESS 0x7F4Du    /* 027F4D */
-#define story_1_marge_start_rest_5_ADDRESS 0x7F4Fu    /* 027F4F */
 #define story_1_homer_start_ADDRESS 0x7F51u    /* 027F51 */
-#define story_1_homer_start_rest_ADDRESS 0x7F53u    /* 027F53 */
-#define story_1_homer_start_rest_2_ADDRESS 0x7F54u    /* 027F54 */
-#define story_1_homer_start_rest_3_ADDRESS 0x7F55u    /* 027F55 */
-#define story_1_homer_start_rest_4_ADDRESS 0x7F57u    /* 027F57 */
-#define story_1_homer_start_rest_5_ADDRESS 0x7F59u    /* 027F59 */
 #define story_1_bart_start_ADDRESS 0x7F5Bu    /* 027F5B */
-#define story_1_bart_start_rest_ADDRESS 0x7F5Du    /* 027F5D */
-#define story_1_bart_start_rest_2_ADDRESS 0x7F5Eu    /* 027F5E */
-#define story_1_bart_start_rest_3_ADDRESS 0x7F5Fu    /* 027F5F */
-#define story_1_bart_start_rest_4_ADDRESS 0x7F61u    /* 027F61 */
-#define story_1_bart_start_rest_5_ADDRESS 0x7F63u    /* 027F63 */
 #define story_1_lisa_start_ADDRESS 0x7F65u    /* 027F65 */
-#define story_1_lisa_start_rest_ADDRESS 0x7F67u    /* 027F67 */
-#define story_1_lisa_start_rest_2_ADDRESS 0x7F68u    /* 027F68 */
-#define story_1_lisa_start_rest_3_ADDRESS 0x7F69u    /* 027F69 */
-#define story_1_lisa_start_rest_4_ADDRESS 0x7F6Bu    /* 027F6B */
-#define story_1_lisa_start_rest_5_ADDRESS 0x7F6Du    /* 027F6D */
 #define story_1_text_start_ADDRESS 0x7F6Fu    /* 027F6F */
-#define story_1_text_start_rest_ADDRESS 0x7F71u    /* 027F71 */
-#define story_1_text_start_rest_2_ADDRESS 0x7F72u    /* 027F72 */
-#define story_1_text_start_rest_3_ADDRESS 0x7F73u    /* 027F73 */
-#define story_1_text_start_rest_4_ADDRESS 0x7F75u    /* 027F75 */
-#define story_1_text_start_rest_5_ADDRESS 0x7F77u    /* 027F77 */
 #define story_1_smithers_start_ADDRESS 0x7F79u    /* 027F79 */
-#define story_1_smithers_start_rest_ADDRESS 0x7F7Bu    /* 027F7B */
-#define story_1_smithers_start_rest_2_ADDRESS 0x7F7Cu    /* 027F7C */
-#define story_1_smithers_start_rest_3_ADDRESS 0x7F7Du    /* 027F7D */
-#define story_1_smithers_start_rest_4_ADDRESS 0x7F7Fu    /* 027F7F */
-#define story_1_smithers_start_rest_5_ADDRESS 0x7F81u    /* 027F81 */
 #define story_1_first_goon_start_ADDRESS 0x7F83u    /* 027F83 */
-#define story_1_first_goon_start_rest_ADDRESS 0x7F85u    /* 027F85 */
-#define story_1_first_goon_start_rest_2_ADDRESS 0x7F86u    /* 027F86 */
-#define story_1_first_goon_start_rest_3_ADDRESS 0x7F87u    /* 027F87 */
-#define story_1_first_goon_start_rest_4_ADDRESS 0x7F89u    /* 027F89 */
-#define story_1_first_goon_start_rest_5_ADDRESS 0x7F8Bu    /* 027F8B */
 #define story_1_second_goon_start_ADDRESS 0x7F8Du    /* 027F8D */
-#define story_1_second_goon_start_rest_ADDRESS 0x7F8Fu    /* 027F8F */
-#define story_1_second_goon_start_rest_2_ADDRESS 0x7F90u    /* 027F90 */
-#define story_1_second_goon_start_rest_3_ADDRESS 0x7F91u    /* 027F91 */
-#define story_1_second_goon_start_rest_4_ADDRESS 0x7F93u    /* 027F93 */
-#define story_1_second_goon_start_rest_5_ADDRESS 0x7F95u    /* 027F95 */
-#define story_1_second_goon_start_rest_6_ADDRESS 0x7F97u    /* 027F97 */
+#define story_1_second_goon_start_rest_ADDRESS 0x7F97u    /* 027F97 */
 #define story_1_street_object_start_1_ADDRESS 0x7FA1u    /* 027FA1 */
-#define story_1_street_object_start_1_rest_ADDRESS 0x7FA3u    /* 027FA3 */
-#define story_1_street_object_start_1_rest_2_ADDRESS 0x7FA4u    /* 027FA4 */
-#define story_1_street_object_start_1_rest_3_ADDRESS 0x7FA5u    /* 027FA5 */
-#define story_1_street_object_start_1_rest_4_ADDRESS 0x7FA7u    /* 027FA7 */
-#define story_1_street_object_start_1_rest_5_ADDRESS 0x7FA9u    /* 027FA9 */
-#define story_1_street_object_start_1_rest_6_ADDRESS 0x7FABu    /* 027FAB */
+#define story_1_street_object_start_1_rest_ADDRESS 0x7FABu    /* 027FAB */
 #define story_1_street_object_start_2_ADDRESS 0x7FB5u    /* 027FB5 */
-#define story_1_street_object_start_2_rest_ADDRESS 0x7FB7u    /* 027FB7 */
-#define story_1_street_object_start_2_rest_2_ADDRESS 0x7FB8u    /* 027FB8 */
-#define story_1_street_object_start_2_rest_3_ADDRESS 0x7FB9u    /* 027FB9 */
-#define story_1_street_object_start_2_rest_4_ADDRESS 0x7FBBu    /* 027FBB */
-#define story_1_street_object_start_2_rest_5_ADDRESS 0x7FBDu    /* 027FBD */
 #define story_1_street_text_start_ADDRESS 0x7FBFu    /* 027FBF */
-#define story_1_street_text_start_rest_ADDRESS 0x7FC1u    /* 027FC1 */
-#define story_1_street_text_start_rest_2_ADDRESS 0x7FC2u    /* 027FC2 */
-#define story_1_street_text_start_rest_3_ADDRESS 0x7FC3u    /* 027FC3 */
-#define story_1_street_text_start_rest_4_ADDRESS 0x7FC5u    /* 027FC5 */
-#define story_1_street_text_start_rest_5_ADDRESS 0x7FC7u    /* 027FC7 */
 #define story_1_redraw_text_start_ADDRESS 0x7FC9u    /* 027FC9 */
-#define story_1_redraw_text_start_rest_ADDRESS 0x7FCBu    /* 027FCB */
-#define story_1_redraw_text_start_rest_2_ADDRESS 0x7FCCu    /* 027FCC */
-#define story_1_redraw_text_start_rest_3_ADDRESS 0x7FCDu    /* 027FCD */
-#define story_1_redraw_text_start_rest_4_ADDRESS 0x7FCFu    /* 027FCF */
-#define story_1_redraw_text_start_rest_5_ADDRESS 0x7FD1u    /* 027FD1 */
 #define story_1_pan_text_start_ADDRESS 0x7FD3u    /* 027FD3 */
-#define story_1_pan_text_start_rest_ADDRESS 0x7FD5u    /* 027FD5 */
-#define story_1_pan_text_start_rest_2_ADDRESS 0x7FD6u    /* 027FD6 */
-#define story_1_pan_text_start_rest_3_ADDRESS 0x7FD7u    /* 027FD7 */
-#define story_1_pan_text_start_rest_4_ADDRESS 0x7FD9u    /* 027FD9 */
-#define story_1_pan_text_start_rest_5_ADDRESS 0x7FDBu    /* 027FDB */
 #define story_1_last_view_text_start_ADDRESS 0x7FDDu    /* 027FDD */
-#define story_1_last_view_text_start_rest_ADDRESS 0x7FDFu    /* 027FDF */
-#define story_1_last_view_text_start_rest_2_ADDRESS 0x7FE0u    /* 027FE0 */
-#define story_1_last_view_text_start_rest_3_ADDRESS 0x7FE1u    /* 027FE1 */
-#define story_1_last_view_text_start_rest_4_ADDRESS 0x7FE3u    /* 027FE3 */
-#define story_1_last_view_text_start_rest_5_ADDRESS 0x7FE5u    /* 027FE5 */
 #define story_1_smithers_drop_start_ADDRESS 0x7FE7u    /* 027FE7 */
-#define story_1_smithers_drop_start_rest_ADDRESS 0x7FE9u    /* 027FE9 */
-#define story_1_smithers_drop_start_rest_2_ADDRESS 0x7FEAu    /* 027FEA */
-#define story_1_smithers_drop_start_rest_3_ADDRESS 0x7FEBu    /* 027FEB */
-#define story_1_smithers_drop_start_rest_4_ADDRESS 0x7FEDu    /* 027FED */
-#define story_1_smithers_drop_start_rest_5_ADDRESS 0x7FEFu    /* 027FEF */
 #define boss_door_states_ADDRESS 0x7FF1u    /* 027FF1 */
 #define boss_door_stage_8_states_ADDRESS 0x7FF7u    /* 027FF7 */
-#define kid_in_sunglasses_walk_down_data_ADDRESS 0x768Bu    /* 02968B */
 #define kid_in_sunglasses_dash_left_fill_ADDRESS 0x76F8u    /* 0296F8 */
+#define goon_base_object_setup_box_ADDRESS 0x7800u    /* 029800 */
 #define goon_close_grabber_set_up_enemy_behaviour_ADDRESS 0x7808u    /* 029808 */
 #define goon_striker_set_up_enemy_behaviour_ADDRESS 0x7860u    /* 029860 */
 #define goon_keeps_away_set_up_enemy_behaviour_ADDRESS 0x78B8u    /* 0298B8 */
@@ -3482,6 +3427,7 @@ extern const void *reset_vector_data;
 #define goon_jump_attack_fall_box_ADDRESS 0x7C0Eu    /* 029C0E */
 #define goon_dash_strike_hit_box_ADDRESS 0x7C16u    /* 029C16 */
 #define goon_approach_strike_hit_box_ADDRESS 0x7C1Eu    /* 029C1E */
+#define goon_approach_strike_hit_box_rest_ADDRESS 0x7C26u    /* 029C26 */
 #define goon_approach_strike_steps_ADDRESS 0x7C4Eu    /* 029C4E */
 #define goon_back_off_steps_ADDRESS 0x7C5Au    /* 029C5A */
 #define goon_dash_strike_steps_ADDRESS 0x7C5Eu    /* 029C5E */
@@ -3493,7 +3439,7 @@ extern const void *reset_vector_data;
 #define goon_jump_attack_steps_ADDRESS 0x7C99u    /* 029C99 */
 #define goon_jump_up_or_grab_steps_ADDRESS 0x7CC3u    /* 029CC3 */
 #define goon_grab_steps_ADDRESS 0x7CCBu    /* 029CCB */
-#define goon_hold_animations_rest_ADDRESS 0x7CD7u    /* 029CD7 */
+#define bomb_goon_setup_box_ADDRESS 0x7CD7u    /* 029CD7 */
 #define bomb_goon_set_up_enemy_behaviour_ADDRESS 0x7CDFu    /* 029CDF */
 #define hat_goon_set_up_enemy_behaviour_ADDRESS 0x7D37u    /* 029D37 */
 #define umbrella_goon_set_up_enemy_behaviour_ADDRESS 0x7D8Fu    /* 029D8F */
@@ -3527,17 +3473,16 @@ extern const void *reset_vector_data;
 #define goon_strike_and_run_steps_ADDRESS 0x7F21u    /* 029F21 */
 #define hat_goon_throw_hat_steps_ADDRESS 0x7F27u    /* 029F27 */
 #define hat_goon_throw_release_child_ADDRESS 0x7F2Fu    /* 029F2F */
+#define goon_bomb_setup_box_ADDRESS 0x7F35u    /* 029F35 */
 #define goon_bomb_fly_box_ADDRESS 0x7F3Du    /* 029F3D */
-#define hat_goon_throw_end_table_ADDRESS 0x7F49u    /* 029F49 */
-#define goon_bomb_broken_table_ADDRESS 0x7F51u    /* 029F51 */
+#define goon_bomb_fly_box_rest_ADDRESS 0x7F45u    /* 029F45 */
 #define goon_bomb_setup_ADDRESS 0x7F55u    /* 029F55 */
 #define goon_bomb_explosion_end_table_ADDRESS 0x7F5Bu    /* 029F5B */
 #define goon_bomb_run_in_step_table_ADDRESS 0x7F67u    /* 029F67 */
 #define goon_bomb_run_in_throw_child_ADDRESS 0x7F6Du    /* 029F6D */
 #define goon_from_below_body_box_ADDRESS 0x7F73u    /* 029F73 */
 #define goon_from_below_entrance_box_ADDRESS 0x7F7Bu    /* 029F7B */
-#define goon_bomb_run_in_end_table_ADDRESS 0x7F83u    /* 029F83 */
-#define goon_striker_jump_in_set_up_table_ADDRESS 0x7F8Fu    /* 029F8F */
+#define goon_bomb_run_in_end_box_ADDRESS 0x7F83u    /* 029F83 */
 #define goon_jump_in_step_table_ADDRESS 0x7F9Fu    /* 029F9F */
 #define goon_jump_in_land_table_ADDRESS 0x7FA3u    /* 029FA3 */
 #define goon_from_below_step_table_ADDRESS 0x7FB3u    /* 029FB3 */
@@ -3545,12 +3490,12 @@ extern const void *reset_vector_data;
 #define kid_in_sunglasses_states_ADDRESS 0x7FD5u    /* 029FD5 */
 #define kid_in_sunglasses_setup_ADDRESS 0x7FEDu    /* 029FED */
 #define cemetery_umbrella_goon_xs_fill_ADDRESS 0x7FFFu    /* 029FFF */
-#define fat_goon_drop_route_update_data_ADDRESS 0x6229u    /* 02A229 */
-#define police_car_driving_off_data_ADDRESS 0x751Du    /* 02B51D */
-#define police_car_driving_off_fill_ADDRESS 0x75E5u    /* 02B5E5 */
+#define police_car_driving_off_fill_ADDRESS 0x751Du    /* 02B51D */
+#define fat_goon_object_setup_box_ADDRESS 0x75E0u    /* 02B5E0 */
 #define fat_goon_behaviour_ADDRESS 0x75E8u    /* 02B5E8 */
 #define moe_spawner_update_table_ADDRESS 0x7640u    /* 02B640 */
 #define fat_goon_object_setup_ADDRESS 0x764Cu    /* 02B64C */
+#define fat_goon_base_object_setup_box_ADDRESS 0x7652u    /* 02B652 */
 #define fat_goon_grabber_setup_enemy_behaviour_ADDRESS 0x765Au    /* 02B65A */
 #define fat_goon_puncher_setup_enemy_behaviour_ADDRESS 0x76B2u    /* 02B6B2 */
 #define fat_goon_jumper_setup_enemy_behaviour_ADDRESS 0x770Au    /* 02B70A */
@@ -3560,6 +3505,7 @@ extern const void *reset_vector_data;
 #define fat_goon_grabber_start_table_ADDRESS 0x77CCu    /* 02B7CC */
 #define fat_goon_weaken_table_ADDRESS 0x77D8u    /* 02B7D8 */
 #define fat_goon_jumper_start_table_ADDRESS 0x77E4u    /* 02B7E4 */
+#define descent_balloon_setup_box_ADDRESS 0x77F0u    /* 02B7F0 */
 #define kind_85_start_table_ADDRESS 0x77F8u    /* 02B7F8 */
 #define fat_goon_waiting_table_ADDRESS 0x7804u    /* 02B804 */
 #define fat_goon_drop_route_update_table_ADDRESS 0x7810u    /* 02B810 */
@@ -3588,11 +3534,7 @@ extern const void *reset_vector_data;
 #define fat_goon_strike_hit_box_ADDRESS 0x7924u    /* 02B924 */
 #define fat_goon_reach_strike_hit_box_ADDRESS 0x792Cu    /* 02B92C */
 #define fat_goon_heavy_strike_hit_box_ADDRESS 0x7934u    /* 02B934 */
-#define descent_balloon_fly_away_table_ADDRESS 0x7944u    /* 02B944 */
-#define fat_goon_back_off_end_table_ADDRESS 0x7948u    /* 02B948 */
-#define fat_goon_bump_end_table_ADDRESS 0x7950u    /* 02B950 */
-#define fat_goon_strike_end_table_ADDRESS 0x795Cu    /* 02B95C */
-#define fat_goon_body_slam_end_table_ADDRESS 0x796Au    /* 02B96A */
+#define fat_goon_heavy_strike_hit_box_rest_ADDRESS 0x793Cu    /* 02B93C */
 #define fat_goon_reach_strike_steps_ADDRESS 0x7979u    /* 02B979 */
 #define fat_goon_idle_action_steps_ADDRESS 0x7983u    /* 02B983 */
 #define fat_goon_heavy_strike_steps_ADDRESS 0x7985u    /* 02B985 */
@@ -3609,7 +3551,6 @@ extern const void *reset_vector_data;
 #define cleared_wave_wait_table_ADDRESS 0x79E5u    /* 02B9E5 */
 #define scroll_lock_table_ADDRESS 0x79E9u    /* 02B9E9 */
 #define enemy_waves_end_enemies_fill_ADDRESS 0x79FEu    /* 02B9FE */
-#define object_15_spawn_lists_rest_ADDRESS 0x7A19u    /* 02BA19 */
 #define enemy_waves_next_wave_enemies_fill_ADDRESS 0x7A4Fu    /* 02BA4F */
 #define object_15_spawn_lists_3_ADDRESS 0x7A53u    /* 02BA53 */
 #define object_15_spawn_lists_9_ADDRESS 0x7A8Bu    /* 02BA8B */
@@ -3621,12 +3562,14 @@ extern const void *reset_vector_data;
 #define object_15_spawn_lists_10_ADDRESS 0x7BA3u    /* 02BBA3 */
 #define object_15_spawn_lists_6_ADDRESS 0x7BD3u    /* 02BBD3 */
 #define object_15_spawn_lists_7_ADDRESS 0x7C43u    /* 02BC43 */
-#define object_15_spawn_lists_7_rest_ADDRESS 0x7C7Bu    /* 02BC7B */
+#define object_15_spawn_lists_13_ADDRESS 0x7C7Bu    /* 02BC7B */
 #define object_15_spawn_lists_8_ADDRESS 0x7CA3u    /* 02BCA3 */
 #define object_15_spawn_lists_11_ADDRESS 0x7CC3u    /* 02BCC3 */
 #define object_15_spawn_lists_12_ADDRESS 0x7CE3u    /* 02BCE3 */
-#define object_15_spawn_lists_12_rest_ADDRESS 0x7D03u    /* 02BD03 */
-#define object_15_spawn_lists_12_fill_ADDRESS 0x7D22u    /* 02BD22 */
+#define moe_spawner_setup_box_ADDRESS 0x7D03u    /* 02BD03 */
+#define burger_eater_setup_box_ADDRESS 0x7D0Bu    /* 02BD0B */
+#define bleeding_gums_murphy_setup_box_ADDRESS 0x7D13u    /* 02BD13 */
+#define caged_gorilla_leaper_setup_box_ADDRESS 0x7D1Bu    /* 02BD1B */
 #define moe_spawner_states_ADDRESS 0x7D23u    /* 02BD23 */
 #define moe_spawner_setup_ADDRESS 0x7D29u    /* 02BD29 */
 #define moe_spawner_object_child_ADDRESS 0x7D2Fu    /* 02BD2F */
@@ -3638,7 +3581,6 @@ extern const void *reset_vector_data;
 #define drink_vendor_let_out_child_ADDRESS 0x7D5Fu    /* 02BD5F */
 #define krustyland_door_states_ADDRESS 0x7D67u    /* 02BD67 */
 #define krustyland_door_setup_ADDRESS 0x7D73u    /* 02BD73 */
-#define krustyland_doors_rest_ADDRESS 0x7D85u    /* 02BD85 */
 #define caged_gorilla_leaper_states_ADDRESS 0x7DB4u    /* 02BDB4 */
 #define caged_gorilla_leaper_child_ADDRESS 0x7DC2u    /* 02BDC2 */
 #define caged_gorilla_leaper_setup_ADDRESS 0x7DCAu    /* 02BDCA */
@@ -3653,40 +3595,58 @@ extern const void *reset_vector_data;
 #define bleeding_gums_murphy_setup_ADDRESS 0x7E30u    /* 02BE30 */
 #define dream_ball_fling_states_ADDRESS 0x7E36u    /* 02BE36 */
 #define dream_ball_fling_setup_ADDRESS 0x7E3Au    /* 02BE3A */
-#define dream_ball_flings_fill_ADDRESS 0x7E50u    /* 02BE50 */
+#define cemetery_piece_setup_box_ADDRESS 0x7E50u    /* 02BE50 */
 #define cemetery_piece_states_ADDRESS 0x7E58u    /* 02BE58 */
 #define cemetery_piece_setup_ADDRESS 0x7E88u    /* 02BE88 */
+#define floor_blocker_setup_box_ADDRESS 0x7E8Eu    /* 02BE8E */
 #define floor_blocker_states_ADDRESS 0x7E96u    /* 02BE96 */
 #define floor_blocker_setup_ADDRESS 0x7E9Cu    /* 02BE9C */
 #define floor_blocker_parts_ADDRESS 0x7EA2u    /* 02BEA2 */
 #define floor_blocker_shape_1_ADDRESS 0x7EAAu    /* 02BEAA */
 #define floor_blocker_shape_2_ADDRESS 0x7EB6u    /* 02BEB6 */
 #define floor_blocker_shape_3_ADDRESS 0x7EC2u    /* 02BEC2 */
+#define goon_hat_throw_setup_box_ADDRESS 0x7ECEu    /* 02BECE */
+#define floor_blocker_shape_3_unread_fill_ADDRESS 0x7EE3u    /* 02BEE3 */
 #define goon_hat_burst_steps_table_ADDRESS 0x7EE6u    /* 02BEE6 */
 #define goon_hat_floor_priority_table_ADDRESS 0x7EEEu    /* 02BEEE */
 #define goon_hat_throw_setup_ADDRESS 0x7EF2u    /* 02BEF2 */
+#define police_car_setup_box_ADDRESS 0x7EF8u    /* 02BEF8 */
+#define police_car_setup_box_rest_ADDRESS 0x7F00u    /* 02BF00 */
 #define police_car_states_ADDRESS 0x7F04u    /* 02BF04 */
 #define police_car_hit_step_handlers_ADDRESS 0x7F10u    /* 02BF10 */
 #define police_car_setup_ADDRESS 0x7F16u    /* 02BF16 */
 #define police_car_arrivals_fill_ADDRESS 0x7F24u    /* 02BF24 */
-#define woman_in_apron_back_data_ADDRESS 0x7A66u    /* 02DA66 */
-#define bomb_explode_table_ADDRESS 0x7A78u    /* 02DA78 */
-#define bomb_blast_table_ADDRESS 0x7A80u    /* 02DA80 */
+#define woman_in_apron_back_fill_ADDRESS 0x7A66u    /* 02DA66 */
+#define bomb_start_object_setup_box_ADDRESS 0x7A70u    /* 02DA70 */
+#define bomb_explode_box_ADDRESS 0x7A78u    /* 02DA78 */
+#define bomb_blast_box_ADDRESS 0x7A80u    /* 02DA80 */
 #define obstacle_settle_box_ADDRESS 0x7A88u    /* 02DA88 */
 #define obstacle_knocked_box_ADDRESS 0x7A90u    /* 02DA90 */
 #define carried_obstacle_fly_box_ADDRESS 0x7A98u    /* 02DA98 */
+#define throwable_setup_box_ADDRESS 0x7AA0u    /* 02DAA0 */
 #define throwable_throw_box_ADDRESS 0x7AA8u    /* 02DAA8 */
 #define throwable_rebound_box_ADDRESS 0x7AB0u    /* 02DAB0 */
+#define cemetery_obstacle_setup_box_ADDRESS 0x7AB8u    /* 02DAB8 */
 #define timed_throwable_throw_box_ADDRESS 0x7AC0u    /* 02DAC0 */
-#define timed_throwable_fall_table_ADDRESS 0x7AC8u    /* 02DAC8 */
+#define timed_throwable_fall_box_ADDRESS 0x7AC8u    /* 02DAC8 */
 #define obstacle_smash_box_ADDRESS 0x7AD0u    /* 02DAD0 */
+#define shaking_scenery_setup_box_ADDRESS 0x7AD8u    /* 02DAD8 */
+#define boulder_setup_box_ADDRESS 0x7AE0u    /* 02DAE0 */
+#define gorge_rock_setup_box_ADDRESS 0x7AE8u    /* 02DAE8 */
+#define charging_scenery_setup_box_ADDRESS 0x7AF0u    /* 02DAF0 */
+#define platform_scenery_setup_box_ADDRESS 0x7AF8u    /* 02DAF8 */
 #define platform_scenery_launch_box_ADDRESS 0x7B00u    /* 02DB00 */
+#define moes_street_scenery_riser_setup_box_ADDRESS 0x7B08u    /* 02DB08 */
 #define running_animal_thrown_box_ADDRESS 0x7B10u    /* 02DB10 */
+#define bouncing_throwable_setup_box_ADDRESS 0x7B18u    /* 02DB18 */
 #define bouncing_throwable_throw_box_ADDRESS 0x7B20u    /* 02DB20 */
+#define dreamland_obstacle_setup_box_ADDRESS 0x7B28u    /* 02DB28 */
+#define dreamland_obstacle_setup_box_rest_ADDRESS 0x7B30u    /* 02DB30 */
 #define cemetery_obstacle_states_ADDRESS 0x7B34u    /* 02DB34 */
 #define cemetery_obstacle_broken_step_handlers_ADDRESS 0x7B3Cu    /* 02DB3C */
 #define cemetery_obstacle_break_child_ADDRESS 0x7B42u    /* 02DB42 */
 #define cemetery_obstacle_setup_ADDRESS 0x7B98u    /* 02DB98 */
+#define cemetery_obstacle_setup_rest_ADDRESS 0x7B9Eu    /* 02DB9E */
 #define heavy_obstacle_states_ADDRESS 0x7BA2u    /* 02DBA2 */
 #define timed_throwable_states_ADDRESS 0x7BAAu    /* 02DBAA */
 #define heavy_obstacle_hit_actions_ADDRESS 0x7BBCu    /* 02DBBC */
@@ -3703,7 +3663,8 @@ extern const void *reset_vector_data;
 #define carried_obstacle_break_actions_ADDRESS 0x7C8Bu    /* 02DC8B */
 #define carried_obstacle_drop_actions_ADDRESS 0x7C8Fu    /* 02DC8F */
 #define carried_obstacle_open_steps_table_ADDRESS 0x7C95u    /* 02DC95 */
-#define carried_obstacle_open_table_ADDRESS 0x7C9Bu    /* 02DC9B */
+#define carried_obstacle_open_child_object_ADDRESS 0x7C9Bu    /* 02DC9B */
+#define carried_obstacle_open_child_object_rest_ADDRESS 0x7CA3u    /* 02DCA3 */
 #define throwable_states_ADDRESS 0x7CA7u    /* 02DCA7 */
 #define throwable_stop_actions_ADDRESS 0x7CB7u    /* 02DCB7 */
 #define throwable_setup_ADDRESS 0x7CBBu    /* 02DCBB */
@@ -3716,7 +3677,7 @@ extern const void *reset_vector_data;
 #define platform_scenery_shape_4_ADDRESS 0x7D07u    /* 02DD07 */
 #define platform_scenery_shape_5_ADDRESS 0x7D13u    /* 02DD13 */
 #define platform_scenery_react_actions_ADDRESS 0x7D1Fu    /* 02DD1F */
-#define platform_scenery_launch_table_ADDRESS 0x7D25u    /* 02DD25 */
+#define platform_scenery_launch_child_object_ADDRESS 0x7D25u    /* 02DD25 */
 #define platform_scenery_crash_debris_1_ADDRESS 0x7D2Du    /* 02DD2D */
 #define platform_scenery_crash_debris_2_ADDRESS 0x7D33u    /* 02DD33 */
 #define scenery_debris_states_ADDRESS 0x7D39u    /* 02DD39 */
@@ -3730,8 +3691,9 @@ extern const void *reset_vector_data;
 #define charging_scenery_setup_ADDRESS 0x7D87u    /* 02DD87 */
 #define charging_scenery_goon_left_ADDRESS 0x7D95u    /* 02DD95 */
 #define charging_scenery_goon_right_ADDRESS 0x7D9Du    /* 02DD9D */
+#define charging_scenery_goon_right_rest_ADDRESS 0x7DA5u    /* 02DDA5 */
 #define charging_scenery_charge_table_ADDRESS 0x7DA9u    /* 02DDA9 */
-#define bomb_start_table_ADDRESS 0x7DB7u    /* 02DDB7 */
+#define bomb_start_object_setup_ADDRESS 0x7DB7u    /* 02DDB7 */
 #define bomb_steps_table_ADDRESS 0x7DBDu    /* 02DDBD */
 #define obstacle_states_ADDRESS 0x7DC9u    /* 02DDC9 */
 #define heavy_obstacle_setup_ADDRESS 0x7DF7u    /* 02DDF7 */
@@ -3748,6 +3710,7 @@ extern const void *reset_vector_data;
 #define shaken_object_states_ADDRESS 0x7E45u    /* 02DE45 */
 #define shaken_object_setup_ADDRESS 0x7E4Du    /* 02DE4D */
 #define shaken_object_land_child_ADDRESS 0x7E53u    /* 02DE53 */
+#define shaken_object_land_child_rest_ADDRESS 0x7E59u    /* 02DE59 */
 #define shaking_scenery_states_ADDRESS 0x7E5Fu    /* 02DE5F */
 #define shaking_scenery_child_1_ADDRESS 0x7E9Fu    /* 02DE9F */
 #define shaking_scenery_child_2_ADDRESS 0x7EA7u    /* 02DEA7 */
@@ -3760,36 +3723,55 @@ extern const void *reset_vector_data;
 #define shaking_scenery_bit_2_ADDRESS 0x7EF3u    /* 02DEF3 */
 #define shaking_scenery_hit_actions_ADDRESS 0x7EFBu    /* 02DEFB */
 #define shaking_scenery_drop_food_child_ADDRESS 0x7EFFu    /* 02DEFF */
+#define shaking_scenery_drop_food_child_rest_ADDRESS 0x7F07u    /* 02DF07 */
 #define running_animal_states_ADDRESS 0x7F0Du    /* 02DF0D */
 #define running_animal_hit_step_handlers_ADDRESS 0x7F1Du    /* 02DF1D */
 #define running_animal_setup_ADDRESS 0x7F37u    /* 02DF37 */
+#define running_animal_setup_rest_ADDRESS 0x7F3Du    /* 02DF3D */
 #define bouncing_throwable_states_ADDRESS 0x7F41u    /* 02DF41 */
 #define bouncing_throwable_setup_ADDRESS 0x7F51u    /* 02DF51 */
+#define bouncing_throwable_setup_rest_ADDRESS 0x7F57u    /* 02DF57 */
 #define dreamland_obstacle_states_ADDRESS 0x7F5Bu    /* 02DF5B */
 #define dreamland_obstacle_setup_ADDRESS 0x7F6Du    /* 02DF6D */
 #define dreamland_obstacle_drop_step_handlers_ADDRESS 0x7F93u    /* 02DF93 */
+#define bird_item_setup_box_ADDRESS 0x7F99u    /* 02DF99 */
 #define bird_item_states_ADDRESS 0x7FA1u    /* 02DFA1 */
 #define bird_item_setup_ADDRESS 0x7FA9u    /* 02DFA9 */
+#define woman_in_apron_setup_box_ADDRESS 0x7FAFu    /* 02DFAF */
 #define woman_in_apron_states_ADDRESS 0x7FB7u    /* 02DFB7 */
 #define woman_in_apron_child_ADDRESS 0x7FC7u    /* 02DFC7 */
 #define woman_in_apron_setup_ADDRESS 0x7FCFu    /* 02DFCF */
-#define unused_kind_b7_speed_up_data_ADDRESS 0x6157u    /* 02E157 */
-#define unused_kind_b7_speed_up_fill_ADDRESS 0x618Au    /* 02E18A */
-#define food_set_hit_kind_table_ADDRESS 0x618Fu    /* 02E18F */
+#define woman_in_apron_setup_fill_ADDRESS 0x7FD5u    /* 02DFD5 */
+#define unused_obstacle_setup_box_ADDRESS 0x6157u    /* 02E157 */
+#define unused_obstacle_setup_box_rest_ADDRESS 0x615Fu    /* 02E15F */
+#define unused_obstacle_setup_box_rest_2_ADDRESS 0x6167u    /* 02E167 */
+#define unused_obstacle_setup_box_rest_3_ADDRESS 0x616Fu    /* 02E16F */
+#define sideshow_bob_setup_box_ADDRESS 0x6177u    /* 02E177 */
+#define girl_with_food_setup_box_ADDRESS 0x617Fu    /* 02E17F */
+#define food_setup_box_ADDRESS 0x6187u    /* 02E187 */
+#define food_set_hit_kind_box_ADDRESS 0x618Fu    /* 02E18F */
+#define food_jump_out_setup_box_ADDRESS 0x6197u    /* 02E197 */
+#define carried_item_setup_box_ADDRESS 0x619Fu    /* 02E19F */
+#define carried_item_setup_box_rest_ADDRESS 0x61A7u    /* 02E1A7 */
+#define carried_item_setup_box_rest_2_ADDRESS 0x61AFu    /* 02E1AF */
 #define unused_homer_object_rest_fill_ADDRESS 0x7983u    /* 02F983 */
+#define looping_scenery_setup_box_ADDRESS 0x7990u    /* 02F990 */
 #define looping_scenery_states_ADDRESS 0x7998u    /* 02F998 */
 #define looping_scenery_setup_ADDRESS 0x799Cu    /* 02F99C */
 #define looping_scenery_leaving_states_ADDRESS 0x79CAu    /* 02F9CA */
-#define looping_scenery_leave_table_ADDRESS 0x79D8u    /* 02F9D8 */
+#define unused_kind_b7_setup_box_ADDRESS 0x79D0u    /* 02F9D0 */
+#define looping_scenery_leave_box_ADDRESS 0x79D8u    /* 02F9D8 */
 #define unused_kind_b7_setup_ADDRESS 0x79E0u    /* 02F9E0 */
 #define unused_kind_b7_speed_up_table_ADDRESS 0x79E6u    /* 02F9E6 */
-#define food_thrower_throw_table_ADDRESS 0x79EAu    /* 02F9EA */
+#define food_thrower_throw_child_object_ADDRESS 0x79EAu    /* 02F9EA */
+#define food_thrower_throw_child_object_rest_ADDRESS 0x79F2u    /* 02F9F2 */
 #define unused_obstacle_update_table_ADDRESS 0x79F6u    /* 02F9F6 */
 #define unused_obstacle_break_steps_table_ADDRESS 0x79FAu    /* 02F9FA */
 #define unused_obstacle_setup_ADDRESS 0x79FEu    /* 02F9FE */
 #define item_states_ADDRESS 0x7A04u    /* 02FA04 */
 #define item_setups_rest_ADDRESS 0x7A12u    /* 02FA12 */
-#define item_setups_fill_ADDRESS 0x7A23u    /* 02FA23 */
+#define item_setups_rest_2_ADDRESS 0x7A18u    /* 02FA18 */
+#define item_setups_rest_3_ADDRESS 0x7A1Eu    /* 02FA1E */
 #define item_taken_table_ADDRESS 0x7A24u    /* 02FA24 */
 #define food_jump_out_states_ADDRESS 0x7A34u    /* 02FA34 */
 #define food_jump_out_setup_ADDRESS 0x7A54u    /* 02FA54 */
@@ -3799,18 +3781,29 @@ extern const void *reset_vector_data;
 #define girl_with_food_states_ADDRESS 0x7AAAu    /* 02FAAA */
 #define girl_with_food_setup_ADDRESS 0x7AB8u    /* 02FAB8 */
 #define girl_with_food_partners_rest_ADDRESS 0x7AC6u    /* 02FAC6 */
+#define girl_with_food_partners_rest_2_ADDRESS 0x7ACEu    /* 02FACE */
+#define girl_with_food_partners_rest_3_ADDRESS 0x7AD6u    /* 02FAD6 */
+#define girl_with_food_partners_rest_4_ADDRESS 0x7ADEu    /* 02FADE */
 #define girl_with_food_food_drops_rest_ADDRESS 0x7AEEu    /* 02FAEE */
+#define girl_with_food_food_drops_rest_2_ADDRESS 0x7AF6u    /* 02FAF6 */
+#define girl_with_food_food_drops_rest_3_ADDRESS 0x7AFEu    /* 02FAFE */
+#define girl_with_food_food_drops_rest_4_ADDRESS 0x7B06u    /* 02FB06 */
 #define sideshow_bob_states_ADDRESS 0x7B0Eu    /* 02FB0E */
 #define sideshow_bob_setup_ADDRESS 0x7B1Cu    /* 02FB1C */
 #define sideshow_bob_drop_food_child_ADDRESS 0x7B22u    /* 02FB22 */
 #define item_carrier_states_ADDRESS 0x7B2Au    /* 02FB2A */
 #define carried_item_setup_ADDRESS 0x7B3Eu    /* 02FB3E */
+#define carried_item_setup_rest_ADDRESS 0x7B44u    /* 02FB44 */
+#define carried_item_setup_rest_2_ADDRESS 0x7B4Au    /* 02FB4A */
 #define item_carrier_items_rest_ADDRESS 0x7B56u    /* 02FB56 */
-#define item_carrier_items_fill_ADDRESS 0x7B63u    /* 02FB63 */
+#define item_carrier_items_rest_2_ADDRESS 0x7B5Eu    /* 02FB5E */
+#define item_carrier_items_rest_3_ADDRESS 0x7B66u    /* 02FB66 */
 #define carried_item_states_ADDRESS 0x7B6Eu    /* 02FB6E */
-#define carried_item_kinds_fill_ADDRESS 0x7B79u    /* 02FB79 */
+#define bystander_setup_box_ADDRESS 0x7B79u    /* 02FB79 */
 #define bystander_states_ADDRESS 0x7B81u    /* 02FB81 */
 #define bystander_setup_ADDRESS 0x7B97u    /* 02FB97 */
+#define fireman_goon_object_setup_box_ADDRESS 0x7B9Du    /* 02FB9D */
+#define fireman_goon_missile_setup_box_ADDRESS 0x7BA5u    /* 02FBA5 */
 #define fireman_goon_setup_enemy_behaviour_ADDRESS 0x7BADu    /* 02FBAD */
 #define bystander_gone_table_ADDRESS 0x7C05u    /* 02FC05 */
 #define fireman_goon_object_setup_ADDRESS 0x7C11u    /* 02FC11 */
@@ -3819,14 +3812,17 @@ extern const void *reset_vector_data;
 #define fireman_goon_put_in_missile_child_ADDRESS 0x7C31u    /* 02FC31 */
 #define fireman_goon_missile_states_ADDRESS 0x7C37u    /* 02FC37 */
 #define fireman_goon_missile_setup_ADDRESS 0x7C3Fu    /* 02FC3F */
+#define kent_brockman_setup_box_ADDRESS 0x7C45u    /* 02FC45 */
 #define kent_brockman_states_ADDRESS 0x7C4Du    /* 02FC4D */
 #define kent_brockman_setup_ADDRESS 0x7C57u    /* 02FC57 */
 #define one_eared_rabbit_body_box_ADDRESS 0x7C64u    /* 02FC64 */
+#define clown_ball_setup_box_ADDRESS 0x7C6Cu    /* 02FC6C */
 #define one_eared_rabbit_strike_hit_box_ADDRESS 0x7C74u    /* 02FC74 */
 #define clown_on_ball_body_box_ADDRESS 0x7C7Cu    /* 02FC7C */
 #define clown_on_ball_strike_box_ADDRESS 0x7C84u    /* 02FC84 */
 #define teacup_goon_body_box_ADDRESS 0x7C8Cu    /* 02FC8C */
 #define teacup_goon_leap_off_box_ADDRESS 0x7C94u    /* 02FC94 */
+#define teacup_goon_piece_setup_box_ADDRESS 0x7C9Cu    /* 02FC9C */
 #define one_eared_rabbit_start_enemy_behaviour_ADDRESS 0x7CA4u    /* 02FCA4 */
 #define clown_on_ball_start_enemy_behaviour_ADDRESS 0x7CFCu    /* 02FCFC */
 #define teacup_goon_ride_states_ADDRESS 0x7D54u    /* 02FD54 */
@@ -3837,6 +3833,7 @@ extern const void *reset_vector_data;
 #define teacup_goon_ride_arm_put_in_riders_child_ADDRESS 0x7D83u    /* 02FD83 */
 #define teacup_goon_piece_states_ADDRESS 0x7D8Bu    /* 02FD8B */
 #define teacup_goon_piece_setup_ADDRESS 0x7D91u    /* 02FD91 */
+#define teacup_goon_piece_setup_rest_ADDRESS 0x7D97u    /* 02FD97 */
 #define teacup_goon_piece_blink_table_ADDRESS 0x7D9Bu    /* 02FD9B */
 #define teacup_goon_beaten_child_ADDRESS 0x7DB1u    /* 02FDB1 */
 #define teacup_goon_hit_steps_table_ADDRESS 0x7DB7u    /* 02FDB7 */
@@ -3858,9 +3855,14 @@ extern const void *reset_vector_data;
 #define clown_on_ball_charge_steps_ADDRESS 0x7E39u    /* 02FE39 */
 #define clown_on_ball_pause_steps_ADDRESS 0x7E41u    /* 02FE41 */
 #define clown_on_ball_hop_steps_ADDRESS 0x7E49u    /* 02FE49 */
-#define orbit_cosines_rest_ADDRESS 0x7E8Du    /* 02FE8D */
+#define krustyland_bear_setup_box_ADDRESS 0x7E8Du    /* 02FE8D */
 #define caged_gorilla_body_box_ADDRESS 0x7E95u    /* 02FE95 */
 #define caged_gorilla_hit_box_ADDRESS 0x7E9Du    /* 02FE9D */
+#define buzzing_chaser_setup_box_ADDRESS 0x7EA5u    /* 02FEA5 */
+#define bluebird_setup_box_ADDRESS 0x7EADu    /* 02FEAD */
+#define random_pose_figure_setup_box_ADDRESS 0x7EB5u    /* 02FEB5 */
+#define random_pose_figure_setup_box_rest_ADDRESS 0x7EBDu    /* 02FEBD */
+#define unused_homer_object_setup_box_ADDRESS 0x7ECDu    /* 02FECD */
 #define krustyland_bear_states_ADDRESS 0x7ED5u    /* 02FED5 */
 #define krustyland_bear_setup_ADDRESS 0x7EE1u    /* 02FEE1 */
 #define caged_gorilla_states_ADDRESS 0x7EE7u    /* 02FEE7 */
@@ -3876,12 +3878,14 @@ extern const void *reset_vector_data;
 #define unused_homer_object_setup_ADDRESS 0x7F93u    /* 02FF93 */
 #define unused_homer_object_setup_fill_ADDRESS 0x7F99u    /* 02FF99 */
 #define cloud_devil_drop_bolt_child_ADDRESS 0x6FE0u    /* 030FE0 */
-#define strongbox_end_data_ADDRESS 0x78A1u    /* 0318A1 */
+#define rising_zombie_object_setup_box_ADDRESS 0x78A1u    /* 0318A1 */
+#define rising_zombie_object_setup_box_rest_ADDRESS 0x78A9u    /* 0318A9 */
 #define zombie_body_box_ADDRESS 0x78B1u    /* 0318B1 */
 #define zombie_swipe_hit_box_ADDRESS 0x78B9u    /* 0318B9 */
 #define zombie_leap_rise_box_ADDRESS 0x78C1u    /* 0318C1 */
 #define ghost_on_rope_body_box_ADDRESS 0x78C9u    /* 0318C9 */
 #define ghost_on_rope_drop_box_ADDRESS 0x78D1u    /* 0318D1 */
+#define wandering_zombie_object_setup_box_ADDRESS 0x78D9u    /* 0318D9 */
 #define zombie_behaviour_ADDRESS 0x78E1u    /* 0318E1 */
 #define object_18_behaviours_3_ADDRESS 0x7939u    /* 031939 */
 #define object_18_behaviours_3_rest_ADDRESS 0x7991u    /* 031991 */
@@ -3898,6 +3902,8 @@ extern const void *reset_vector_data;
 #define ghost_on_rope_object_setup_ADDRESS 0x7A4Bu    /* 031A4B */
 #define rising_zombie_states_ADDRESS 0x7A59u    /* 031A59 */
 #define rising_zombie_object_setup_ADDRESS 0x7A93u    /* 031A93 */
+#define grabbing_zombie_object_setup_box_ADDRESS 0x7A99u    /* 031A99 */
+#define grabbing_zombie_object_setup_box_rest_ADDRESS 0x7AA1u    /* 031AA1 */
 #define grabbing_zombie_behaviour_ADDRESS 0x7AA9u    /* 031AA9 */
 #define rising_zombie_walk_off_table_ADDRESS 0x7B01u    /* 031B01 */
 #define grabbing_zombie_object_setup_ADDRESS 0x7B0Du    /* 031B0D */
@@ -3930,19 +3936,29 @@ extern const void *reset_vector_data;
 #define knight_object_setup_ADDRESS 0x7D12u    /* 031D12 */
 #define knight_come_in_table_ADDRESS 0x7D58u    /* 031D58 */
 #define knight_strike_steps_ADDRESS 0x7D92u    /* 031D92 */
+#define cloud_devil_object_setup_box_ADDRESS 0x7D98u    /* 031D98 */
+#define lightning_bolt_object_setup_box_ADDRESS 0x7DA0u    /* 031DA0 */
 #define lightning_bolt_states_ADDRESS 0x7DA8u    /* 031DA8 */
 #define lightning_bolt_object_setup_ADDRESS 0x7DACu    /* 031DAC */
+#define lightning_bolt_object_setup_rest_ADDRESS 0x7DB2u    /* 031DB2 */
 #define lightning_bolt_end_table_ADDRESS 0x7DB6u    /* 031DB6 */
 #define cloud_devil_object_setup_ADDRESS 0x7DE3u    /* 031DE3 */
 #define cloud_devil_come_in_table_ADDRESS 0x7DE9u    /* 031DE9 */
 #define cloud_devil_hurt_table_ADDRESS 0x7DEFu    /* 031DEF */
 #define cloud_devil_die_table_ADDRESS 0x7DF3u    /* 031DF3 */
-#define kind_c7_fast_velocities_rest_ADDRESS 0x7EC1u    /* 031EC1 */
+#define woman_in_green_carrier_object_setup_box_ADDRESS 0x7EC1u    /* 031EC1 */
+#define belly_dancer_watcher_object_setup_box_ADDRESS 0x7EC9u    /* 031EC9 */
+#define moe_object_setup_box_ADDRESS 0x7ED1u    /* 031ED1 */
+#define walking_kind_87_object_setup_box_ADDRESS 0x7ED9u    /* 031ED9 */
+#define belly_dancer_thrower_object_setup_box_ADDRESS 0x7EE1u    /* 031EE1 */
+#define spark_shot_object_setup_box_ADDRESS 0x7EE9u    /* 031EE9 */
+#define barney_bystander_object_setup_box_ADDRESS 0x7EF1u    /* 031EF1 */
 #define unused_figure_hit_box_fill_ADDRESS 0x7F01u    /* 031F01 */
 #define unused_figure_hit_box_rest_ADDRESS 0x7F09u    /* 031F09 */
 #define spark_shot_states_ADDRESS 0x7F0Du    /* 031F0D */
 #define spark_shot_burst_steps_ADDRESS 0x7F11u    /* 031F11 */
 #define spark_shot_object_setup_ADDRESS 0x7F15u    /* 031F15 */
+#define spark_shot_object_setup_rest_ADDRESS 0x7F1Bu    /* 031F1B */
 #define spark_shot_fly_table_ADDRESS 0x7F1Du    /* 031F1D */
 #define belly_dancer_thrower_hurt_table_ADDRESS 0x7F29u    /* 031F29 */
 #define unused_kind_8e_thrower_run_step_table_ADDRESS 0x7F2Du    /* 031F2D */
@@ -3954,6 +3970,7 @@ extern const void *reset_vector_data;
 #define moe_object_setup_ADDRESS 0x7F65u    /* 031F65 */
 #define belly_dancer_watcher_states_ADDRESS 0x7F6Bu    /* 031F6B */
 #define belly_dancer_watcher_object_setup_ADDRESS 0x7F79u    /* 031F79 */
+#define belly_dancer_watcher_object_setup_rest_ADDRESS 0x7F7Fu    /* 031F7F */
 #define unused_kind_8e_watcher_no_op_table_ADDRESS 0x7F85u    /* 031F85 */
 #define barney_bystander_leave_table_ADDRESS 0x7F89u    /* 031F89 */
 #define barney_bystander_hurt_table_ADDRESS 0x7F8Fu    /* 031F8F */
@@ -3962,22 +3979,24 @@ extern const void *reset_vector_data;
 #define woman_in_green_carrier_hurt_table_ADDRESS 0x7FAFu    /* 031FAF */
 #define woman_in_green_carrier_object_setup_ADDRESS 0x7FB3u    /* 031FB3 */
 #define woman_in_green_carrier_pick_up_child_ADDRESS 0x7FB9u    /* 031FB9 */
-#define strongbox_burst_table_ADDRESS 0x7FC9u    /* 031FC9 */
+#define strongbox_start_object_setup_box_ADDRESS 0x7FC1u    /* 031FC1 */
+#define strongbox_burst_box_ADDRESS 0x7FC9u    /* 031FC9 */
+#define strongbox_burst_box_rest_ADDRESS 0x7FD1u    /* 031FD1 */
 #define woman_in_green_carrier_done_table_ADDRESS 0x7FD5u    /* 031FD5 */
-#define woman_in_green_carrier_done_table_rest_ADDRESS 0x7FD6u    /* 031FD6 */
-#define strongbox_start_table_ADDRESS 0x7FE3u    /* 031FE3 */
-#define strongbox_start_table_fill_ADDRESS 0x7FE4u    /* 031FE4 */
+#define strongbox_start_object_setup_ADDRESS 0x7FE3u    /* 031FE3 */
 #define strongbox_shake_steps_table_ADDRESS 0x7FE9u    /* 031FE9 */
-#define strongbox_shake_steps_table_rest_ADDRESS 0x7FEAu    /* 031FEA */
-#define strongbox_burst_table_2_ADDRESS 0x7FEFu    /* 031FEF */
+#define strongbox_burst_child_object_ADDRESS 0x7FEFu    /* 031FEF */
+#define strongbox_burst_child_object_fill_ADDRESS 0x7FF7u    /* 031FF7 */
 #define rabbit_stand_fill_ADDRESS 0x7797u    /* 033797 */
 #define bouncing_prop_bounce_off_edge_box_ADDRESS 0x7800u    /* 033800 */
 #define bouncing_prop_bounce_start_box_ADDRESS 0x7808u    /* 033808 */
+#define bouncing_prop_bounce_start_box_rest_ADDRESS 0x7810u    /* 033810 */
 #define bouncing_prop_states_ADDRESS 0x7814u    /* 033814 */
 #define bouncing_prop_leave_steps_ADDRESS 0x7822u    /* 033822 */
 #define bouncing_prop_object_setup_ADDRESS 0x782Au    /* 03382A */
 #define bouncing_prop_bounce_steps_ADDRESS 0x7830u    /* 033830 */
 #define ninja_body_box_ADDRESS 0x7834u    /* 033834 */
+#define ninja_star_object_setup_box_ADDRESS 0x783Cu    /* 03383C */
 #define ninja_hop_strike_hit_box_ADDRESS 0x7844u    /* 033844 */
 #define ninja_jump_attack_dive_box_ADDRESS 0x784Cu    /* 03384C */
 #define ninja_crouch_strike_hit_box_ADDRESS 0x7854u    /* 033854 */
@@ -4001,16 +4020,18 @@ extern const void *reset_vector_data;
 #define ninja_jump_attack_steps_ADDRESS 0x7A16u    /* 033A16 */
 #define ninja_rush_steps_ADDRESS 0x7A20u    /* 033A20 */
 #define ninja_vanish_steps_ADDRESS 0x7A28u    /* 033A28 */
+#define robot_piece_object_setup_box_ADDRESS 0x7A34u    /* 033A34 */
 #define robot_scrap_throw_box_ADDRESS 0x7A3Cu    /* 033A3C */
-#define ninja_vanish_end_table_ADDRESS 0x7A48u    /* 033A48 */
-#define robot_scrap_burst_table_ADDRESS 0x7A58u    /* 033A58 */
+#define robot_scrap_throw_box_rest_ADDRESS 0x7A44u    /* 033A44 */
 #define robot_piece_object_setup_ADDRESS 0x7A5Cu    /* 033A5C */
 #define robot_piece_states_ADDRESS 0x7A62u    /* 033A62 */
-#define robot_pieces_rest_ADDRESS 0x7A8Cu    /* 033A8C */
-#define robot_pieces_fill_ADDRESS 0x7A91u    /* 033A91 */
+#define robot_spark_object_setup_box_ADDRESS 0x7A8Cu    /* 033A8C */
 #define robot_body_box_ADDRESS 0x7A94u    /* 033A94 */
 #define robot_punch_first_hit_box_ADDRESS 0x7A9Cu    /* 033A9C */
 #define robot_punch_second_hit_box_ADDRESS 0x7AA4u    /* 033AA4 */
+#define robot_punch_second_hit_box_rest_ADDRESS 0x7AACu    /* 033AAC */
+#define goon_lift_object_setup_box_ADDRESS 0x7ABCu    /* 033ABC */
+#define goon_lift_part_object_setup_box_ADDRESS 0x7AC4u    /* 033AC4 */
 #define robot_behaviour_ADDRESS 0x7ACCu    /* 033ACC */
 #define robot_spark_states_ADDRESS 0x7B24u    /* 033B24 */
 #define robot_spark_object_setup_ADDRESS 0x7B2Cu    /* 033B2C */
@@ -4020,9 +4041,15 @@ extern const void *reset_vector_data;
 #define robot_punch_steps_ADDRESS 0x7B60u    /* 033B60 */
 #define robot_advance_shock_steps_ADDRESS 0x7B6Cu    /* 033B6C */
 #define robot_shock_92_steps_ADDRESS 0x7B92u    /* 033B92 */
-#define robot_sparks_by_frame_9d_data_ADDRESS 0x7BACu    /* 033BAC */
+#define robot_sparks_by_frame_9d_child_object_ADDRESS 0x7BACu    /* 033BAC */
+#define robot_sparks_by_frame_9d_child_object_2_ADDRESS 0x7BB4u    /* 033BB4 */
+#define robot_sparks_by_frame_9d_child_object_3_ADDRESS 0x7BBCu    /* 033BBC */
+#define robot_sparks_by_frame_9d_child_object_4_ADDRESS 0x7BC4u    /* 033BC4 */
 #define robot_shock_91_steps_ADDRESS 0x7BCCu    /* 033BCC */
-#define robot_sparks_by_frame_9d_data_2_ADDRESS 0x7BE6u    /* 033BE6 */
+#define robot_sparks_by_frame_9d_child_object_5_ADDRESS 0x7BE6u    /* 033BE6 */
+#define robot_sparks_by_frame_9d_child_object_6_ADDRESS 0x7BEEu    /* 033BEE */
+#define robot_sparks_by_frame_9d_child_object_7_ADDRESS 0x7BF6u    /* 033BF6 */
+#define robot_sparks_by_frame_9d_child_object_8_ADDRESS 0x7BFEu    /* 033BFE */
 #define robot_hit_reaction_table_ADDRESS 0x7C06u    /* 033C06 */
 #define robot_launch_part_steps_ADDRESS 0x7C64u    /* 033C64 */
 #define robot_launch_part_release_child_ADDRESS 0x7C6Cu    /* 033C6C */
@@ -4038,6 +4065,7 @@ extern const void *reset_vector_data;
 #define goon_lift_part_object_setup_ADDRESS 0x7CECu    /* 033CEC */
 #define donut_body_box_ADDRESS 0x7CFAu    /* 033CFA */
 #define donut_roll_go_box_ADDRESS 0x7D02u    /* 033D02 */
+#define donut_shot_object_setup_box_ADDRESS 0x7D0Au    /* 033D0A */
 #define donut_behaviour_ADDRESS 0x7D12u    /* 033D12 */
 #define goon_lift_part_idle_table_ADDRESS 0x7D6Au    /* 033D6A */
 #define donut_object_setup_ADDRESS 0x7D76u    /* 033D76 */
@@ -4047,29 +4075,39 @@ extern const void *reset_vector_data;
 #define donut_throw_release_child_ADDRESS 0x7DB2u    /* 033DB2 */
 #define donut_shot_states_ADDRESS 0x7DBAu    /* 033DBA */
 #define donut_shot_object_setup_ADDRESS 0x7DBEu    /* 033DBE */
+#define flying_saxophone_object_setup_box_ADDRESS 0x7DC4u    /* 033DC4 */
+#define flying_saxophone_shot_object_setup_box_ADDRESS 0x7DCCu    /* 033DCC */
+#define flying_saxophone_shot_object_setup_box_rest_ADDRESS 0x7DD4u    /* 033DD4 */
 #define donut_shot_fly_table_ADDRESS 0x7DD8u    /* 033DD8 */
 #define flying_saxophone_object_setup_ADDRESS 0x7E13u    /* 033E13 */
 #define flying_saxophone_come_in_table_ADDRESS 0x7E19u    /* 033E19 */
-#define flying_saxophone_volley_shots_data_ADDRESS 0x7E2Bu    /* 033E2B */
-#define flying_saxophone_single_shots_data_ADDRESS 0x7E4Fu    /* 033E4F */
+#define flying_saxophone_volley_shots_child_object_ADDRESS 0x7E2Bu    /* 033E2B */
+#define flying_saxophone_volley_shots_child_object_2_ADDRESS 0x7E33u    /* 033E33 */
+#define flying_saxophone_volley_shots_child_object_3_ADDRESS 0x7E3Bu    /* 033E3B */
+#define flying_saxophone_volley_shots_child_object_4_ADDRESS 0x7E43u    /* 033E43 */
+#define flying_saxophone_single_shots_child_object_ADDRESS 0x7E4Fu    /* 033E4F */
+#define flying_saxophone_single_shots_child_object_2_ADDRESS 0x7E57u    /* 033E57 */
 #define flying_saxophone_hurt_table_ADDRESS 0x7E5Fu    /* 033E5F */
 #define flying_saxophone_die_table_ADDRESS 0x7E63u    /* 033E63 */
 #define flying_saxophone_shot_states_ADDRESS 0x7F31u    /* 033F31 */
 #define flying_saxophone_shot_object_setup_ADDRESS 0x7F39u    /* 033F39 */
 #define rising_scenery_steps_ADDRESS 0x7F55u    /* 033F55 */
 #define rising_scenery_setup_ADDRESS 0x7F5Fu    /* 033F5F */
+#define rabbit_setup_box_ADDRESS 0x7F65u    /* 033F65 */
+#define rabbit_setup_box_rest_ADDRESS 0x7F6Du    /* 033F6D */
 #define rabbit_states_ADDRESS 0x7F73u    /* 033F73 */
 #define rabbit_hit_step_handlers_ADDRESS 0x7F77u    /* 033F77 */
 #define rabbit_setup_ADDRESS 0x7F7Bu    /* 033F7B */
 #define rabbit_setup_fill_ADDRESS 0x7F81u    /* 033F81 */
-#define dreamland_boss_lash_end_data_ADDRESS 0x6C6Cu    /* 034C6C */
 #define dreamland_boss_chain_link_follow_data_ADDRESS 0x72E9u    /* 0352E9 */
 #define dreamland_boss_chain_link_follow_table_ADDRESS 0x72EDu    /* 0352ED */
 #define food_package_done_fill_ADDRESS 0x7672u    /* 035672 */
 #define dreamland_boss_body_box_ADDRESS 0x76ADu    /* 0356AD */
 #define dreamland_boss_attack_box_ADDRESS 0x76B5u    /* 0356B5 */
 #define dreamland_boss_defeat_burst_box_ADDRESS 0x76BDu    /* 0356BD */
+#define boss_ball_object_setup_box_ADDRESS 0x76C5u    /* 0356C5 */
 #define boss_ball_land_box_ADDRESS 0x76CDu    /* 0356CD */
+#define boss_ball_land_box_rest_ADDRESS 0x76D5u    /* 0356D5 */
 #define dreamland_boss_run_step_table_ADDRESS 0x76D9u    /* 0356D9 */
 #define dreamland_boss_object_setup_ADDRESS 0x7715u    /* 035715 */
 #define dreamland_boss_entrance_table_ADDRESS 0x771Bu    /* 03571B */
@@ -4078,6 +4116,7 @@ extern const void *reset_vector_data;
 #define dreamland_boss_charge_table_ADDRESS 0x774Bu    /* 03574B */
 #define dreamland_boss_change_to_second_form_table_ADDRESS 0x7751u    /* 035751 */
 #define dreamland_boss_second_change_flash_child_ADDRESS 0x7757u    /* 035757 */
+#define dreamland_boss_second_change_flash_child_rest_ADDRESS 0x775Fu    /* 03575F */
 #define dreamland_boss_first_form_hit_table_ADDRESS 0x7763u    /* 035763 */
 #define dreamland_boss_pose_round_table_ADDRESS 0x7773u    /* 035773 */
 #define code_table_035787_ADDRESS 0x7787u    /* 035787 */
@@ -4086,6 +4125,7 @@ extern const void *reset_vector_data;
 #define dreamland_boss_third_form_walk_table_ADDRESS 0x77C5u    /* 0357C5 */
 #define dreamland_boss_spit_table_ADDRESS 0x77CBu    /* 0357CB */
 #define dreamland_boss_spit_ball_child_ADDRESS 0x77D1u    /* 0357D1 */
+#define dreamland_boss_spit_ball_child_rest_ADDRESS 0x77D7u    /* 0357D7 */
 #define dreamland_boss_third_form_hit_table_ADDRESS 0x77DBu    /* 0357DB */
 #define dreamland_boss_change_to_last_form_table_ADDRESS 0x77E9u    /* 0357E9 */
 #define dreamland_boss_wobble_table_ADDRESS 0x77F1u    /* 0357F1 */
@@ -4093,8 +4133,10 @@ extern const void *reset_vector_data;
 #define dreamland_boss_creep_table_ADDRESS 0x7809u    /* 035809 */
 #define dreamland_boss_lash_table_ADDRESS 0x781Du    /* 03581D */
 #define dreamland_boss_defeat_table_ADDRESS 0x7821u    /* 035821 */
-#define object_1a_released_objects_data_ADDRESS 0x7839u    /* 035839 */
-#define object_1a_released_objects_data_fill_ADDRESS 0x7856u    /* 035856 */
+#define object_1a_released_objects_child_object_ADDRESS 0x7839u    /* 035839 */
+#define object_1a_released_objects_child_object_2_ADDRESS 0x7841u    /* 035841 */
+#define object_1a_released_objects_child_object_3_ADDRESS 0x7849u    /* 035849 */
+#define object_1a_released_objects_child_object_4_ADDRESS 0x7851u    /* 035851 */
 #define boss_ball_states_ADDRESS 0x7859u    /* 035859 */
 #define boss_ball_object_setup_ADDRESS 0x7873u    /* 035873 */
 #define boss_ball_fly_out_child_ADDRESS 0x7881u    /* 035881 */
@@ -4102,9 +4144,11 @@ extern const void *reset_vector_data;
 #define boss_ball_trail_object_setup_ADDRESS 0x788Du    /* 03588D */
 #define boss_ball_trail_fade_table_ADDRESS 0x7893u    /* 035893 */
 #define dreamland_boss_shadow_object_setup_ADDRESS 0x7897u    /* 035897 */
+#define chain_holder_object_setup_box_ADDRESS 0x789Du    /* 03589D */
 #define dreamland_boss_shadow_follow_table_ADDRESS 0x78A5u    /* 0358A5 */
 #define chain_holder_put_out_chain_child_ADDRESS 0x78ABu    /* 0358AB */
 #define chain_holder_object_setup_ADDRESS 0x78B3u    /* 0358B3 */
+#define chain_holder_object_setup_rest_ADDRESS 0x78B9u    /* 0358B9 */
 #define chain_holder_watch_table_ADDRESS 0x78BDu    /* 0358BD */
 #define dreamland_boss_chain_pop_table_ADDRESS 0x78C7u    /* 0358C7 */
 #define dreamland_boss_chain_object_setup_ADDRESS 0x78CDu    /* 0358CD */
@@ -4126,27 +4170,26 @@ extern const void *reset_vector_data;
 #define object_1a_dive_path_rest_4_ADDRESS 0x7DF3u    /* 035DF3 */
 #define object_1a_dive_path_rest_5_ADDRESS 0x7E7Au    /* 035E7A */
 #define object_1a_dive_path_rest_6_ADDRESS 0x7EA1u    /* 035EA1 */
-#define object_1a_sines_rest_ADDRESS 0x7F45u    /* 035F45 */
-#define object_1a_sines_fill_ADDRESS 0x7F77u    /* 035F77 */
 #define dropped_pickup_land_table_ADDRESS 0x7F8Du    /* 035F8D */
-#define item_box_break_table_ADDRESS 0x7FA0u    /* 035FA0 */
-#define dropped_pickup_start_table_2_ADDRESS 0x7FA8u    /* 035FA8 */
+#define item_box_break_child_object_ADDRESS 0x7FA0u    /* 035FA0 */
+#define dropped_pickup_start_object_setup_ADDRESS 0x7FA8u    /* 035FA8 */
 #define item_box_hit_steps_table_ADDRESS 0x7FAEu    /* 035FAE */
 #define item_box_vanish_table_ADDRESS 0x7FB6u    /* 035FB6 */
-#define item_stack_break_in_two_table_ADDRESS 0x7FBAu    /* 035FBA */
-#define item_stack_break_in_two_table_2_ADDRESS 0x7FC2u    /* 035FC2 */
-#define item_stack_break_in_two_more_table_ADDRESS 0x7FCAu    /* 035FCA */
-#define item_stack_break_in_two_more_table_2_ADDRESS 0x7FD2u    /* 035FD2 */
-#define item_stack_throw_pickup_table_ADDRESS 0x7FDAu    /* 035FDA */
+#define item_stack_break_in_two_child_object_ADDRESS 0x7FBAu    /* 035FBA */
+#define item_stack_break_in_two_child_object_2_ADDRESS 0x7FC2u    /* 035FC2 */
+#define item_stack_break_in_two_more_child_object_ADDRESS 0x7FCAu    /* 035FCA */
+#define item_stack_break_in_two_more_child_object_2_ADDRESS 0x7FD2u    /* 035FD2 */
+#define item_stack_throw_pickup_child_object_ADDRESS 0x7FDAu    /* 035FDA */
 #define item_stack_break_table_ADDRESS 0x7FE2u    /* 035FE2 */
-#define item_stack_throw_pickup_table_2_ADDRESS 0x7FECu    /* 035FEC */
+#define item_stack_throw_pickup_table_ADDRESS 0x7FECu    /* 035FEC */
 #define food_package_hit_steps_table_ADDRESS 0x7FF2u    /* 035FF2 */
-#define food_package_start_table_ADDRESS 0x7FF6u    /* 035FF6 */
-#define woman_in_apron_device_rest_data_ADDRESS 0x635Fu    /* 03635F */
-#define woman_in_apron_device_rest_fill_ADDRESS 0x6417u    /* 036417 */
+#define food_package_start_object_setup_ADDRESS 0x7FF6u    /* 035FF6 */
+#define woman_in_apron_device_rest_fill_ADDRESS 0x635Fu    /* 03635F */
+#define car_doors_setup_box_ADDRESS 0x6400u    /* 036400 */
+#define car_doors_setup_box_rest_ADDRESS 0x6408u    /* 036408 */
+#define door_kind_12_setup_box_ADDRESS 0x6410u    /* 036410 */
 #define car_doors_states_ADDRESS 0x6418u    /* 036418 */
 #define car_doors_setup_ADDRESS 0x6430u    /* 036430 */
-#define door_spawns_rest_ADDRESS 0x6455u    /* 036455 */
 #define door_kind_12_states_ADDRESS 0x6456u    /* 036456 */
 #define door_kind_12_setup_ADDRESS 0x6464u    /* 036464 */
 #define door_kind_12_enemy_lists_ADDRESS 0x647Au    /* 03647A */
@@ -4208,15 +4251,14 @@ extern const void *reset_vector_data;
 #define team_walk_velocities_ADDRESS 0x7F87u    /* 039F87 */
 #define burns_robot_run_fill_ADDRESS 0x600Cu    /* 03A00C */
 #define zoom_steps_address_fill_ADDRESS 0x602Cu    /* 03A02C */
-#define stage_8_boss_bomb_blast_data_ADDRESS 0x6937u    /* 03A937 */
 #define mr_burns_done_fill_ADDRESS 0x7A02u    /* 03BA02 */
 #define bank_1d_states_ADDRESS 0x7A40u    /* 03BA40 */
 #define stage_8_boss_speak_child_ADDRESS 0x7AB8u    /* 03BAB8 */
 #define stage_8_boss_throw_child_1_ADDRESS 0x7ABEu    /* 03BABE */
 #define stage_8_boss_throw_child_2_ADDRESS 0x7AC4u    /* 03BAC4 */
 #define stage_8_boss_throw_child_3_ADDRESS 0x7ACCu    /* 03BACC */
-#define stage_8_boss_defeat_blast_table_ADDRESS 0x7AD4u    /* 03BAD4 */
-#define stage_8_boss_defeat_blast_table_2_ADDRESS 0x7ADCu    /* 03BADC */
+#define stage_8_boss_defeat_blast_child_object_ADDRESS 0x7AD4u    /* 03BAD4 */
+#define stage_8_boss_defeat_blast_child_object_2_ADDRESS 0x7ADCu    /* 03BADC */
 #define stage_8_boss_box_ADDRESS 0x7AE4u    /* 03BAE4 */
 #define stage_8_boss_box_rest_ADDRESS 0x7AE6u    /* 03BAE6 */
 #define stage_8_boss_wind_up_box_ADDRESS 0x7AE8u    /* 03BAE8 */
@@ -4249,15 +4291,12 @@ extern const void *reset_vector_data;
 #define burns_shot_states_ADDRESS 0x7E03u    /* 03BE03 */
 #define mr_burns_states_ADDRESS 0x7E07u    /* 03BE07 */
 #define zoom_steps_fill_ADDRESS 0x7FF3u    /* 03BFF3 */
-#define football_player_run_data_ADDRESS 0x661Eu    /* 03C61E */
-#define football_player_run_fill_ADDRESS 0x661Fu    /* 03C61F */
-#define scripted_object_wait_x_data_ADDRESS 0x7CFAu    /* 03DCFA */
-#define scripted_object_wait_x_fill_ADDRESS 0x7D6Du    /* 03DD6D */
+#define football_player_run_unread_byte_fill_ADDRESS 0x661Fu    /* 03C61F */
+#define scripted_object_wait_x_fill_ADDRESS 0x7CFAu    /* 03DCFA */
 #define football_player_states_ADDRESS 0x7D70u    /* 03DD70 */
 #define football_player_child_ADDRESS 0x7D9Au    /* 03DD9A */
 #define football_player_box_ADDRESS 0x7DA2u    /* 03DDA2 */
 #define football_player_box_rest_ADDRESS 0x7DA4u    /* 03DDA4 */
-#define football_player_box_rest_2_ADDRESS 0x7DA6u    /* 03DDA6 */
 #define football_player_beaten_vitality_ADDRESS 0x7DB9u    /* 03DDB9 */
 #define football_player_gauge_healths_ADDRESS 0x7DBDu    /* 03DDBD */
 #define football_player_throw_child_ADDRESS 0x7DC2u    /* 03DDC2 */
@@ -4301,7 +4340,6 @@ extern const void *reset_vector_data;
 #define stage_3_bosses_joined_box_rest_ADDRESS 0x7F30u    /* 03DF30 */
 #define stage_3_boss_strike_box_ADDRESS 0x7F32u    /* 03DF32 */
 #define stage_3_boss_strike_box_rest_ADDRESS 0x7F34u    /* 03DF34 */
-#define stage_3_boss_strike_box_rest_2_ADDRESS 0x7F36u    /* 03DF36 */
 #define stage_3_boss_beaten_vitality_ADDRESS 0x7F3Du    /* 03DF3D */
 #define stage_3_boss_walk_speeds_1_ADDRESS 0x7F42u    /* 03DF42 */
 #define stage_3_boss_walk_speeds_2_ADDRESS 0x7F52u    /* 03DF52 */
@@ -4314,21 +4352,44 @@ extern const void *reset_vector_data;
 #define scripted_object_commands_ADDRESS 0x7FAAu    /* 03DFAA */
 #define story_scripts_19_ADDRESS 0x677Au    /* 03E77A */
 #define story_scripts_84_ADDRESS 0x6A43u    /* 03EA43 */
-#define story_scripts_84_fill_ADDRESS 0x6A74u    /* 03EA74 */
+#define story_scripts_85_ADDRESS 0x6A5Cu    /* 03EA5C */
 #define story_scripts_88_ADDRESS 0x6A80u    /* 03EA80 */
+#define story_scripts_89_ADDRESS 0x6AAAu    /* 03EAAA */
 #define story_scripts_76_ADDRESS 0x6B15u    /* 03EB15 */
-#define story_add_points_data_ADDRESS 0x6B57u    /* 03EB57 */
+#define story_scripts_77_ADDRESS 0x6B30u    /* 03EB30 */
 #define player_update_class_fill_ADDRESS 0x6EF1u    /* 03EEF1 */
 #define story_actor_run_table_ADDRESS 0x7000u    /* 03F000 */
 #define story_actor_operations_ADDRESS 0x7023u    /* 03F023 */
 #define player_line_up_orders_ADDRESS 0x7071u    /* 03F071 */
 #define story_player_place_offsets_ADDRESS 0x7081u    /* 03F081 */
 #define story_scripts_64_ADDRESS 0x7091u    /* 03F091 */
-#define story_scripts_64_fill_ADDRESS 0x709Cu    /* 03F09C */
 #define story_scripts_11_ADDRESS 0x7175u    /* 03F175 */
-#define story_scripts_11_fill_ADDRESS 0x7BF0u    /* 03FBF0 */
+#define story_scripts_57_ADDRESS 0x71E2u    /* 03F1E2 */
+#define story_scripts_17_ADDRESS 0x7285u    /* 03F285 */
+#define story_scripts_21_ADDRESS 0x72FDu    /* 03F2FD */
+#define story_scripts_22_ADDRESS 0x731Cu    /* 03F31C */
+#define story_scripts_23_ADDRESS 0x7340u    /* 03F340 */
+#define story_scripts_25_ADDRESS 0x739Cu    /* 03F39C */
+#define story_scripts_45_ADDRESS 0x742Au    /* 03F42A */
+#define story_scripts_68_ADDRESS 0x74B0u    /* 03F4B0 */
+#define story_scripts_29_ADDRESS 0x7609u    /* 03F609 */
+#define story_scripts_31_ADDRESS 0x766Eu    /* 03F66E */
+#define story_scripts_33_ADDRESS 0x771Du    /* 03F71D */
+#define story_scripts_13_ADDRESS 0x7855u    /* 03F855 */
+#define story_scripts_14_ADDRESS 0x786Eu    /* 03F86E */
+#define story_scripts_1_ADDRESS 0x791Du    /* 03F91D */
+#define story_scripts_7_ADDRESS 0x79BFu    /* 03F9BF */
+#define story_scripts_37_ADDRESS 0x7A7Fu    /* 03FA7F */
+#define story_scripts_43_ADDRESS 0x7BADu    /* 03FBAD */
+#define story_scripts_81_ADDRESS 0x7BCBu    /* 03FBCB */
+#define story_scripts_49_ADDRESS 0x7BE7u    /* 03FBE7 */
 #define story_scripts_52_ADDRESS 0x7C00u    /* 03FC00 */
+#define story_scripts_53_ADDRESS 0x7CF3u    /* 03FCF3 */
+#define story_scripts_92_ADDRESS 0x7D8Eu    /* 03FD8E */
+#define story_scripts_93_ADDRESS 0x7DD1u    /* 03FDD1 */
 #define story_scripts_100_ADDRESS 0x7E4Bu    /* 03FE4B */
+#define story_scripts_101_ADDRESS 0x7E58u    /* 03FE58 */
+#define story_scripts_97_ADDRESS 0x7E74u    /* 03FE74 */
 #define player_second_sprite_run_table_ADDRESS 0x7E82u    /* 03FE82 */
 #define story_scene_settings_ADDRESS 0x7F07u    /* 03FF07 */
 #define set_spawn_level_fill_ADDRESS 0x6E83u    /* 040E83 */
@@ -4371,28 +4432,26 @@ extern const void *reset_vector_data;
 #define profile_texts_7_ADDRESS 0x724Cu    /* 04124C */
 #define profile_texts_8_ADDRESS 0x726Bu    /* 04126B */
 #define gauge_characters_fill_ADDRESS 0x72F2u    /* 0412F2 */
-#define gauge_player_columns_rest_ADDRESS 0x7316u    /* 041316 */
-#define gauge_pictures_rest_ADDRESS 0x732Eu    /* 04132E */
-#define gauge_pictures_rest_2_ADDRESS 0x7340u    /* 041340 */
-#define gauge_pictures_rest_3_ADDRESS 0x734Fu    /* 04134F */
-#define gauge_pictures_rest_4_ADDRESS 0x7358u    /* 041358 */
-#define gauge_pictures_rest_5_ADDRESS 0x736Cu    /* 04136C */
-#define gauge_pictures_rest_6_ADDRESS 0x7386u    /* 041386 */
-#define gauge_pictures_rest_7_ADDRESS 0x73A0u    /* 0413A0 */
-#define gauge_pictures_rest_8_ADDRESS 0x73C6u    /* 0413C6 */
-#define gauge_pictures_rest_9_ADDRESS 0x73D5u    /* 0413D5 */
-#define gauge_pictures_rest_10_ADDRESS 0x73E4u    /* 0413E4 */
-#define gauge_pictures_rest_11_ADDRESS 0x73F3u    /* 0413F3 */
-#define gauge_pictures_rest_12_ADDRESS 0x7402u    /* 041402 */
-#define gauge_pictures_rest_13_ADDRESS 0x7412u    /* 041412 */
-#define gauge_pictures_rest_14_ADDRESS 0x7450u    /* 041450 */
-#define gauge_pictures_rest_15_ADDRESS 0x7462u    /* 041462 */
-#define gauge_pictures_rest_16_ADDRESS 0x7474u    /* 041474 */
-#define gauge_pictures_rest_17_ADDRESS 0x7486u    /* 041486 */
-#define gauge_pictures_rest_18_ADDRESS 0x74A4u    /* 0414A4 */
-#define gauge_pictures_rest_19_ADDRESS 0x74D6u    /* 0414D6 */
-#define gauge_pictures_rest_20_ADDRESS 0x74F6u    /* 0414F6 */
-#define gauge_pictures_rest_21_ADDRESS 0x7516u    /* 041516 */
+#define gauge_pictures_rest_ADDRESS 0x7340u    /* 041340 */
+#define gauge_pictures_rest_2_ADDRESS 0x734Fu    /* 04134F */
+#define gauge_pictures_rest_3_ADDRESS 0x7358u    /* 041358 */
+#define gauge_pictures_rest_4_ADDRESS 0x736Cu    /* 04136C */
+#define gauge_pictures_rest_5_ADDRESS 0x7386u    /* 041386 */
+#define gauge_pictures_rest_6_ADDRESS 0x73A0u    /* 0413A0 */
+#define gauge_pictures_rest_7_ADDRESS 0x73C6u    /* 0413C6 */
+#define gauge_pictures_rest_8_ADDRESS 0x73D5u    /* 0413D5 */
+#define gauge_pictures_rest_9_ADDRESS 0x73E4u    /* 0413E4 */
+#define gauge_pictures_rest_10_ADDRESS 0x73F3u    /* 0413F3 */
+#define gauge_pictures_rest_11_ADDRESS 0x7402u    /* 041402 */
+#define gauge_pictures_rest_12_ADDRESS 0x7412u    /* 041412 */
+#define gauge_pictures_rest_13_ADDRESS 0x7450u    /* 041450 */
+#define gauge_pictures_rest_14_ADDRESS 0x7462u    /* 041462 */
+#define gauge_pictures_rest_15_ADDRESS 0x7474u    /* 041474 */
+#define gauge_pictures_rest_16_ADDRESS 0x7486u    /* 041486 */
+#define gauge_pictures_rest_17_ADDRESS 0x74A4u    /* 0414A4 */
+#define gauge_pictures_rest_18_ADDRESS 0x74D6u    /* 0414D6 */
+#define gauge_pictures_rest_19_ADDRESS 0x74F6u    /* 0414F6 */
+#define gauge_pictures_rest_20_ADDRESS 0x7516u    /* 041516 */
 #define continue_count_blank_picture_ADDRESS 0x7539u    /* 041539 */
 #define continue_count_blank_picture_rest_ADDRESS 0x757Cu    /* 04157C */
 #define continue_count_blank_picture_rest_2_ADDRESS 0x75BFu    /* 0415BF */
@@ -4405,8 +4464,6 @@ extern const void *reset_vector_data;
 #define continue_count_blank_picture_rest_9_ADDRESS 0x7794u    /* 041794 */
 #define continue_picture_ADDRESS 0x77D7u    /* 0417D7 */
 #define game_over_picture_ADDRESS 0x7828u    /* 041828 */
-#define big_digits_rest_ADDRESS 0x78A5u    /* 0418A5 */
-#define big_digits_fill_ADDRESS 0x78C8u    /* 0418C8 */
 #define bcd_bit_values_ADDRESS 0x78C9u    /* 0418C9 */
 #define rank_frame_limits_fill_ADDRESS 0x7913u    /* 041913 */
 #define rank_frame_limits_rest_ADDRESS 0x6000u    /* 042000 */
@@ -6203,7 +6260,6 @@ extern const void *reset_vector_data;
 #define grim_reaper_animations_8_sprites_3_ADDRESS 0x694Eu    /* 04E94E */
 #define grim_reaper_animations_8_sprites_4_ADDRESS 0x6966u    /* 04E966 */
 #define hit_sparks_animations_ADDRESS 0x699Cu    /* 04E99C */
-#define hit_sparks_animations_rest_ADDRESS 0x6A08u    /* 04EA08 */
 #define hit_sparks_animations_0_ADDRESS 0x6A14u    /* 04EA14 */
 #define hit_sparks_animations_0_sprites_ADDRESS 0x6A28u    /* 04EA28 */
 #define hit_sparks_animations_0_sprites_2_ADDRESS 0x6A2Eu    /* 04EA2E */
@@ -7775,18 +7831,15 @@ extern const void *reset_vector_data;
 #define test_screen_check_page_steps_ADDRESS 0x60C8u    /* 05E0C8 */
 #define test_color_check_page_steps_ADDRESS 0x60F1u    /* 05E0F1 */
 #define test_io_check_page_steps_ADDRESS 0x617Cu    /* 05E17C */
-#define test_io_check_run_data_ADDRESS 0x61D3u    /* 05E1D3 */
 #define test_music_page_steps_ADDRESS 0x61FDu    /* 05E1FD */
 #define test_sound_page_steps_ADDRESS 0x6259u    /* 05E259 */
 #define test_options_page_steps_ADDRESS 0x62ABu    /* 05E2AB */
 #define test_choose_setting_steps_ADDRESS 0x644Fu    /* 05E44F */
 #define test_factory_setting_page_steps_ADDRESS 0x6491u    /* 05E491 */
 #define test_print_table_ADDRESS 0x66B5u    /* 05E6B5 */
-#define player_select_show_cursor_data_ADDRESS 0x6F8Bu    /* 05EF8B */
 #define portrait_come_alive_fill_ADDRESS 0x706Bu    /* 05F06B */
 #define boot_table_ADDRESS 0x71E0u    /* 05F1E0 */
 #define test_pages_ADDRESS 0x7580u    /* 05F580 */
-#define test_mode_texts_rest_ADDRESS 0x75F2u    /* 05F5F2 */
 #define test_mode_texts_0_ADDRESS 0x75F4u    /* 05F5F4 */
 #define test_mode_texts_1_ADDRESS 0x763Au    /* 05F63A */
 #define test_mode_texts_2_ADDRESS 0x7646u    /* 05F646 */
@@ -7809,7 +7862,6 @@ extern const void *reset_vector_data;
 #define test_mode_texts_19_ADDRESS 0x78ACu    /* 05F8AC */
 #define test_mode_texts_21_ADDRESS 0x78E8u    /* 05F8E8 */
 #define test_mode_texts_20_ADDRESS 0x7924u    /* 05F924 */
-#define test_mode_words_rest_ADDRESS 0x79CCu    /* 05F9CC */
 #define test_mode_words_0_ADDRESS 0x79CEu    /* 05F9CE */
 #define test_mode_words_1_ADDRESS 0x79D4u    /* 05F9D4 */
 #define test_mode_words_2_ADDRESS 0x79E0u    /* 05F9E0 */
@@ -7861,7 +7913,7 @@ extern const void *reset_vector_data;
 #define test_mode_words_52_ADDRESS 0x7BB5u    /* 05FBB5 */
 #define test_text_without_ADDRESS 0x7BC1u    /* 05FBC1 */
 #define test_text_with_ADDRESS 0x7BCFu    /* 05FBCF */
-#define test_text_with_rest_ADDRESS 0x7BD7u    /* 05FBD7 */
+#define test_mode_words_55_ADDRESS 0x7BD7u    /* 05FBD7 */
 #define test_text_on_ADDRESS 0x7BE2u    /* 05FBE2 */
 #define test_text_off_ADDRESS 0x7BE5u    /* 05FBE5 */
 #define eeprom_unlock_bits_ADDRESS 0x7CF9u    /* 05FCF9 */
@@ -7877,10 +7929,6 @@ extern const void *reset_vector_data;
 #define portrait_run_table_ADDRESS 0x7DFBu    /* 05FDFB */
 #define portrait_animate_table_ADDRESS 0x7E01u    /* 05FE01 */
 #define portrait_live_table_ADDRESS 0x7E09u    /* 05FE09 */
-#define game_start_draw_portraits_table_rest_ADDRESS 0x7E13u    /* 05FE13 */
-#define game_start_draw_portraits_table_rest_2_ADDRESS 0x7E25u    /* 05FE25 */
-#define game_start_draw_portraits_table_rest_3_ADDRESS 0x7E37u    /* 05FE37 */
-#define game_start_draw_portraits_table_rest_4_ADDRESS 0x7E49u    /* 05FE49 */
 #define game_start_join_players_table_rest_ADDRESS 0x7E5Fu    /* 05FE5F */
 #define game_start_join_players_table_rest_2_ADDRESS 0x7E67u    /* 05FE67 */
 #define portrait_areas_fill_ADDRESS 0x7E87u    /* 05FE87 */
@@ -12551,14 +12599,12 @@ extern const void *reset_vector_data;
 #define fixed_program_start_ADDRESS 0x8000u    /* 078000 */
 #define fixed_program_start_rest_ADDRESS 0x807Bu    /* 07807B */
 #define object_take_special_hit_as_code_read_as_tiles_ADDRESS 0x8093u    /* 078093 */
-#define vector_goon_start_data_ADDRESS 0x80D8u    /* 0780D8 */
 #define vector_enemy_think_as_code_read_as_tiles_ADDRESS 0x80DBu    /* 0780DB */
 #define vector_goon_setup_as_code_read_as_tiles_ADDRESS 0x80F9u    /* 0780F9 */
 #define vector_check_landing_as_code_read_as_a_map_ADDRESS 0x8162u    /* 078162 */
 #define request_palette_sets_as_code_read_as_tiles_ADDRESS 0xB759u    /* 07B759 */
 #define run_palette_jobs_table_ADDRESS 0xB917u    /* 07B917 */
 #define palette_job_load_sets_as_code_read_as_tiles_ADDRESS 0xB927u    /* 07B927 */
-#define enemy_walk_to_target_side_step_data_ADDRESS 0xD544u    /* 07D544 */
 #define enemy_back_to_thinking_after_animation_as_code_read_as_a_map_ADDRESS 0xDA7Bu    /* 07DA7B */
 #define enemy_hurt_get_up_fill_ADDRESS 0xDFABu    /* 07DFAB */
 #define default_high_scores_ADDRESS 0xE300u    /* 07E300 */
@@ -12567,8 +12613,6 @@ extern const void *reset_vector_data;
 #define check_result_texts_ADDRESS 0xE39Bu    /* 07E39B */
 #define irq_handler_table_ADDRESS 0xE3ABu    /* 07E3AB */
 #define test_mode_table_ADDRESS 0xE3B1u    /* 07E3B1 */
-#define score_additions_rest_ADDRESS 0xE3D1u    /* 07E3D1 */
-#define score_additions_fill_ADDRESS 0xE3E0u    /* 07E3E0 */
 #define hurt_effect_rows_table_ADDRESS 0xE4CAu    /* 07E4CA */
 #define hurt_effect_rows_table_2_ADDRESS 0xE4D6u    /* 07E4D6 */
 #define hurt_effect_rows_table_3_ADDRESS 0xE4E2u    /* 07E4E2 */
@@ -12772,6 +12816,7 @@ extern const void *reset_vector_data;
 #define enemy_defeated_forward_steps_ADDRESS 0xF23Cu    /* 07F23C */
 #define enemy_defeated_backward_steps_ADDRESS 0xF242u    /* 07F242 */
 #define enemy_pit_steps_ADDRESS 0xF248u    /* 07F248 */
+#define fireman_goon_effect_setup_box_ADDRESS 0xF24Cu    /* 07F24C */
 #define fireman_goon_effect_steps_ADDRESS 0xF254u    /* 07F254 */
 #define fireman_goon_effect_setup_ADDRESS 0xF258u    /* 07F258 */
 #define fireman_goon_effect_child_ADDRESS 0xF25Eu    /* 07F25E */
@@ -15419,6 +15464,14 @@ struct seat
 	uint16_t pressed;
 };
 
+struct dropped_pickup
+{
+	uint8_t attributes;
+	uint8_t next_type;
+	uint8_t animation;
+	uint8_t kind;
+};
+
 #pragma pack(pop)
 
 _Static_assert(sizeof(struct animation_set) == 0x2, "struct animation_set has the size of the program ROM's records");
@@ -15548,6 +15601,7 @@ _Static_assert(sizeof(struct demo) == 0x8, "struct demo has the size of the prog
 _Static_assert(sizeof(struct gauge_player) == 0x19, "struct gauge_player has the size of the program ROM's records");
 _Static_assert(sizeof(struct gauge_character) == 0x8, "struct gauge_character has the size of the program ROM's records");
 _Static_assert(sizeof(struct seat) == 0x27, "struct seat has the size of the program ROM's records");
+_Static_assert(sizeof(struct dropped_pickup) == 0x4, "struct dropped_pickup has the size of the program ROM's records");
 
 #define ANIMATION_SET(address) ((const struct animation_set *)data_record((address), sizeof(struct animation_set)))
 #define SHADOW_SPRITE(address) ((const struct shadow_sprite *)data_record((address), sizeof(struct shadow_sprite)))
@@ -15757,6 +15811,7 @@ _Static_assert(sizeof(struct seat) == 0x27, "struct seat has the size of the pro
 #define GAUGE_PLAYER(address) ((const struct gauge_player *)data_record((address), sizeof(struct gauge_player)))
 #define GAUGE_CHARACTER(address) ((const struct gauge_character *)data_record((address), sizeof(struct gauge_character)))
 #define SEAT(address) ((const struct seat *)data_record((address), sizeof(struct seat)))
+#define DROPPED_PICKUP(address) ((const struct dropped_pickup *)data_record((address), sizeof(struct dropped_pickup)))
 
 /* the program ROM's tables of records, by name: name[i].field */
 #define bonus_1_players_ADDRESS 0x7BD0u    /* 021BD0 */
@@ -15765,7 +15820,7 @@ extern const void *bonus_1_players_data;
 #define bonus_placement_records_ADDRESS 0x7C38u    /* 021C38 */
 extern const void *bonus_placement_records_data;
 #define bonus_placement_records ((const struct placement *)(bonus_placement_records_data))
-#define bonus_2_level_object_offsets_ADDRESS 0x7D51u    /* 021D51 */
+#define bonus_2_level_object_offsets_ADDRESS 0x7D59u    /* 021D59 */
 extern const void *bonus_2_level_object_offsets_data;
 #define bonus_2_level_object_offsets ((const struct xz_offset *)(bonus_2_level_object_offsets_data))
 #define wrestler_hit_boxes_ADDRESS 0x7EB1u    /* 021EB1 */
@@ -15795,6 +15850,9 @@ extern const void *unused_player_kind_list_data;
 #define stage_end_exit_speeds_ADDRESS 0x79DDu    /* 0259DD */
 extern const void *stage_end_exit_speeds_data;
 #define stage_end_exit_speeds ((const struct exit_speed *)(stage_end_exit_speeds_data))
+#define stage_slots_ADDRESS 0x600Cu    /* 02600C */
+extern const void *stage_slots_data;
+#define stage_slots ((const struct stage_slot *)(stage_slots_data))
 #define screen_shake_steps_ADDRESS 0x7A04u    /* 027A04 */
 extern const void *screen_shake_steps_data;
 #define screen_shake_steps ((const struct shake_step *)(screen_shake_steps_data))
@@ -15996,6 +16054,9 @@ extern const void *object_1a_chain_links_data;
 #define object_1a_path_starts_ADDRESS 0x7929u    /* 035929 */
 extern const void *object_1a_path_starts_data;
 #define object_1a_path_starts ((const struct path_start *)(object_1a_path_starts_data))
+#define dropped_pickups_ADDRESS 0x7F34u    /* 035F34 */
+extern const void *dropped_pickups_data;
+#define dropped_pickups ((const struct dropped_pickup *)(dropped_pickups_data))
 #define doors_jump_table_spare_slot_ADDRESS 0x6021u    /* 036021 */
 extern const void *doors_jump_table_spare_slot_data;
 #define doors_jump_table_spare_slot ((const struct vector *)(doors_jump_table_spare_slot_data))
@@ -16065,9 +16126,15 @@ extern const void *big_digits_data;
 #define test_mode_palettes_ADDRESS 0x7BE9u    /* 05FBE9 */
 extern const void *test_mode_palettes_data;
 #define test_mode_palettes ((const struct test_palette *)(test_mode_palettes_data))
+#define test_players_ADDRESS 0x7E13u    /* 05FE13 */
+extern const void *test_players_data;
+#define test_players ((const struct test_player *)(test_players_data))
 #define portrait_areas_ADDRESS 0x7E77u    /* 05FE77 */
 extern const void *portrait_areas_data;
 #define portrait_areas ((const struct portrait_area *)(portrait_areas_data))
+#define vector_to_dead_dispatch_ADDRESS 0x80D8u    /* 0780D8 */
+extern const void *vector_to_dead_dispatch_data;
+#define vector_to_dead_dispatch ((const struct vector *)(vector_to_dead_dispatch_data))
 #define fixed_jump_table_spare_slot_ADDRESS 0x80F6u    /* 0780F6 */
 extern const void *fixed_jump_table_spare_slot_data;
 #define fixed_jump_table_spare_slot ((const struct vector *)(fixed_jump_table_spare_slot_data))

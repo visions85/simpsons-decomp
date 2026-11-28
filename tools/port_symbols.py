@@ -126,6 +126,70 @@ def main():
     own_variables = {line.split()[0] for line in own_lines
                      if len(line.split()) >= 3 and line.split()[1] == "var" and not line.startswith("#")}
 
+    # The comments quote the World program's instructions after their places (07961E "LDU #$E5BB"): a quote that is
+    # what the World listing has at that place is written again from the Japanese listing at the place's Japanese
+    # one, instruction by instruction, when the Japanese instructions are the same ones (their mnemonics); the
+    # addresses in it are then the Japanese program's. Quotes that are not the listing's words stay as they are
+    def listing(path):
+        found, order = {}, []
+        if path.exists():
+            for text in path.read_text(encoding="ascii", errors="replace").splitlines():
+                if text.startswith("    ") and len(text) > 17 and text[4:10].strip():
+                    try:
+                        int(text[4:10], 16)
+                    except ValueError:
+                        continue
+                    found[text[4:10]] = " ".join(text[17:].split())
+                    order.append(text[4:10])
+        return found, {place: k for k, place in enumerate(order)}, order
+
+    quotes = Counter()
+    instruction_places, map_path = {}, ROOT / "build" / "port" / "address_map.txt"
+    if not arguments.sound and map_path.exists():
+        for text in map_path.read_text(encoding="ascii").splitlines():
+            if text and not text.startswith("#"):
+                instruction_places[text.split()[0]] = text.split()[1]
+    world_listing = listing(ROOT / "build" / "port" / "world.s")
+    japan_listing = listing(ROOT / "build" / "listing" / "simpsons.s")
+    QUOTE = re.compile(r'\b([0-9A-F]{6}) "([^"]*)"')
+
+    def port_quotes(text):
+        if arguments.sound or not world_listing[0] or not japan_listing[0]:
+            return text
+
+        def again(match):
+            ours, quote = match.group(1), match.group(2)
+            parts = [" ".join(part.split()) for part in quote.split(";")]
+            theirs = places.get(ours)
+            if ours not in world_listing[1] or theirs is None or theirs not in japan_listing[1]:
+                quotes["left"] += 1
+                return match.group(0)
+            at, there = world_listing[1][ours], japan_listing[1][theirs]
+            written, step = [], 0
+            for part in parts:
+                # (a quote leaves instructions out, and its place can be a line or two before its first one: each
+                # part is looked for from where the one before was, a few instructions on; its Japanese instruction
+                # is the one the match pairs it with, else the one as many instructions on)
+                found = next((ahead for ahead in range(step, step + 8) if at + ahead < len(world_listing[2])
+                              and world_listing[0][world_listing[2][at + ahead]] == part), None)
+                if found is None:
+                    break
+                place = instruction_places.get(world_listing[2][at + found])
+                if place is None and there + found < len(japan_listing[2]):
+                    place = japan_listing[2][there + found]
+                other = japan_listing[0].get(place)
+                if other is None or other.split()[0] != part.split()[0]:
+                    break
+                written.append(other)
+                step = found + 1
+            if len(written) != len(parts):
+                quotes["left"] += 1
+                return match.group(0)
+            quotes["written again" if written != parts else "the same"] += 1
+            return f'{ours} "{"; ".join(written)}"'
+
+        return QUOTE.sub(again, text)
+
     lines = world_path.read_text(encoding="utf-8").splitlines()
     # (upstream's own header, up to its first blank line, gives way to this one)
     start = next(k for k, line in enumerate(lines) if not line.startswith("#"))
@@ -133,6 +197,7 @@ def main():
         start = next(k for k, line in enumerate(lines) if line.startswith("# ========"))
     out, counts = [HEADER.rstrip("\n")], Counter()
     for line in lines[start:]:
+        line = port_quotes(line)
         body, hash_, comment = line.partition("#")
         unmatched = [token for token in PLACE.findall(body) if token not in places]
         comment = PLACE.sub(lambda m: places.get(m.group(0), m.group(0)), comment)
@@ -213,6 +278,9 @@ def main():
     out.append("")
     out.extend(own_lines)
     Path(arguments.out).write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n")
+    if quotes:
+        print(f"quoted instructions: {quotes['written again']} written again from the Japanese listing, "
+              f"{quotes['the same']} the same there, {quotes['left']} left as they are")
     left_out = counts["locals' places left out"]
     if counts["locals lined up"] or left_out:
         print(f"locals: {counts['locals lined up']} instructions the match left out lined up inside their functions, "

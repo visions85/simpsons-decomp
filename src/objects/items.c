@@ -291,7 +291,7 @@ uint16_t food_set_hit_kind(uint16_t object)
 	a = scratch_f0(0);
 	if (a >= 0xAu && a <= 0xBu)
 	{
-		leftover_y = food_set_hit_kind_table_ADDRESS;
+		leftover_y = food_set_hit_kind_box_ADDRESS;
 		vector_set_hit_box(object);
 	}
 	return hit_kinds;

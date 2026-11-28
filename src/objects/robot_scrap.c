@@ -32,7 +32,7 @@ uint16_t robot_scrap_burst(uint16_t object)
 
 	for (;;)
 	{
-		action_handlers = robot_scrap_burst_table_ADDRESS;
+		action_handlers = 0x7A58u;
 		action = OBJECT(object)->action;
 		switch ((int8_t)(uint8_t)((uint32_t)action << 1))
 		{

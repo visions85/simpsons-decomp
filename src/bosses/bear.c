@@ -781,9 +781,9 @@ void bear_walk(uint16_t object)
 		bear_move(object, player);
 		return;
 	}
-	object_2 = bear_walk_table_ADDRESS;
+	object_2 = 0x7E63u;
 	attack_state = 0x11u;
-	attack_wait = bear_walk_table[(int8_t)player_count];
+	attack_wait = bear_attack_delays_by_players[(int8_t)player_count - 1];
 	state_wait = ((uint32_t)attack_state << 8) | attack_wait;
 	animation_number = 0x8AFAu;
 	stage_boss_set_state(object, state_wait, animation_number);

@@ -105,7 +105,7 @@ uint16_t food_thrower_throw(uint16_t object, uint16_t object_2)
 
 	if ((frame_count & 0xFu) != 0u)
 		return object_2;
-	leftover_y = food_thrower_throw_table_ADDRESS;
+	leftover_y = food_thrower_throw_child_object_ADDRESS;
 	vector_spawn_child(object, &ignored16, &object_2, &ignored16_2, &slot_found);
 	if (slot_found)
 	{

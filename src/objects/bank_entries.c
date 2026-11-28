@@ -296,7 +296,7 @@ uint16_t food_package_update(uint16_t object, uint8_t state)
 	uint16_t states = 0;
 
 	b = (uint8_t)state;
-	states = item_stack_throw_pickup_table_2_ADDRESS;
+	states = item_stack_throw_pickup_table_ADDRESS;
 	switch ((int8_t)(uint8_t)((uint32_t)b << 1))
 	{
 	case 0:

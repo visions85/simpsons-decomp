@@ -35,6 +35,13 @@
  *      F3                             smooth or sharp pixels
  *    Game controllers, players 1 to 4 in the order they are plugged: the pad or the left stick moves, A attacks,
  *    B jumps, Back is the coin, Start the start button.
+ *
+ *    The Japanese set (SIMPSONS_JAPAN, simpsons2pj) has two seats for the four characters: a coin and the seat's
+ *    start button open PLAYER SELECT, the stick moves the seat's cursor, the attack button takes the character.
+ *      arrows, Z or left Ctrl, X or left Alt     seat 1        R F D G, A, S     seat 2
+ *      5, 6                                      coins 1-2     1, 2              start 1-2
+ *      9                                         the service coin
+ *    Game controllers: seats 1 and 2 in the order they are plugged.
  */
 #include "game/game.h"
 #include "simpsons/machine.h"
@@ -51,7 +58,11 @@
 #include <string.h>
 
 #define TITLE               "The Simpsons"
+#ifdef SIMPSONS_JAPAN
+#define PLAYERS             2
+#else
 #define PLAYERS             4
+#endif
 #define WINDOW_SCALE        3
 #define STICK_DEAD_ZONE     8000
 #define QUEUE_FRAMES_MAX    6          /* sound queued beyond this many frames is dropped */
@@ -238,6 +249,17 @@ static void read_controls(void)
 			attack |= keys[SDL_SCANCODE_Z] || keys[SDL_SCANCODE_LCTRL];
 			jump |= keys[SDL_SCANCODE_X] || keys[SDL_SCANCODE_LALT];
 		}
+#ifdef SIMPSONS_JAPAN
+		else if (player == 1)    /* (the second seat on the keyboard too: R F D G as MAME has player 2's) */
+		{
+			left |= keys[SDL_SCANCODE_D] != 0;
+			right |= keys[SDL_SCANCODE_G] != 0;
+			up |= keys[SDL_SCANCODE_R] != 0;
+			down |= keys[SDL_SCANCODE_F] != 0;
+			attack |= keys[SDL_SCANCODE_A] != 0;
+			jump |= keys[SDL_SCANCODE_S] != 0;
+		}
+#endif
 		pressed |= left ? SIMPSONS_LEFT : 0;
 		pressed |= right ? SIMPSONS_RIGHT : 0;
 		pressed |= up ? SIMPSONS_UP : 0;
@@ -249,6 +271,12 @@ static void read_controls(void)
 		if (keys[SDL_SCANCODE_5 + player] || button(pad, SDL_CONTROLLER_BUTTON_BACK))
 			coins &= (uint8_t)~(SIMPSONS_COIN1 << player);
 	}
+#ifdef SIMPSONS_JAPAN
+	for (int player = PLAYERS; player < 4; player++)
+		simpsons_board.players[player] = 0xFF;    /* (the board's other two ports: nothing pressed) */
+	if (keys[SDL_SCANCODE_9])
+		coins &= (uint8_t)~SIMPSONS_SERVICE1;
+#endif
 	simpsons_board.coins = coins;
 	if (keys[SDL_SCANCODE_F2] || service_held)
 		simpsons_board.test &= (uint8_t)~SIMPSONS_TEST_SERVICE;

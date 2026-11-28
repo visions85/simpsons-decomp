@@ -352,7 +352,7 @@ uint16_t music_tick(uint16_t channel)
 				z80_block(96);
 				CHANNEL(channel)->sound = CHANNEL(channel)->song;
 				CHANNEL(channel)->priority = CHANNEL(channel)->music_priority;
-				handler = 0x4404u;
+				handler = music_pitch_envelope_1_ADDRESS;
 				set_channel_handler(handler, channel);
 				return channel;
 			}
@@ -374,7 +374,7 @@ uint16_t music_tick(uint16_t channel)
 			z80_block(96);
 			CHANNEL(channel)->sound = CHANNEL(channel)->song;
 			CHANNEL(channel)->priority = CHANNEL(channel)->music_priority;
-			handler = 0x4404u;
+			handler = music_pitch_envelope_1_ADDRESS;
 			set_channel_handler(handler, channel);
 			return channel;
 		case track_set_detune_ADDRESS:
@@ -650,7 +650,7 @@ void music_pitch_envelope_1(uint16_t channel)
 	}
 	z80_block(58);
 	CHANNEL(channel)->envelope_count = CHANNEL(channel)->envelope_count_2;
-	handler = 0x4441u;
+	handler = music_pitch_envelope_2_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -701,7 +701,7 @@ void music_pitch_envelope_2(uint16_t channel)
 	}
 	z80_block(58);
 	CHANNEL(channel)->envelope_count = CHANNEL(channel)->envelope_count_3;
-	handler = 0x447Eu;
+	handler = music_pitch_envelope_3_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -752,7 +752,7 @@ void music_pitch_envelope_3(uint16_t channel)
 	}
 	z80_block(58);
 	CHANNEL(channel)->envelope_count = CHANNEL(channel)->envelope_count_4;
-	handler = 0x44BBu;
+	handler = music_pitch_envelope_4_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -802,7 +802,7 @@ void music_pitch_envelope_4(uint16_t channel)
 		return;
 	}
 	z80_block(20);
-	handler = 0x44F2u;
+	handler = music_note_tick_ADDRESS;
 	set_channel_handler(handler, channel);
 }
 
@@ -987,6 +987,6 @@ void drum_done(uint16_t channel)
 	uint16_t handler = 0;
 
 	z80_block(20);
-	handler = 0xCC3u;
+	handler = channel_idle_ADDRESS;
 	set_channel_handler(handler, channel);
 }

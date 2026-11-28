@@ -236,7 +236,7 @@ SOUND_CODE_VALUES = True
 # ... those an "ld hl,HANDLER" hands set_channel_handler (0C33: "ld hl,$436A; jp $0C33", stop_channel 0C30 "ld
 # hl,$0C39" runs into it): a function's address loaded for something else is a number (self_test_failed 0B28 "ld
 # bc,$1000", a delay; fm_effect_33_retrigger "ld hl,$1208", a pitch)
-SOUND_HANDLER_SETTERS = (0x0C33,)
+SOUND_HANDLER_SETTERS = (0x0CBD,) if rom.JAPAN else (0x0C33,)    # (simpsons2pj's set_channel_handler)
 # a pitch is a number, whatever data of the program ROM is at that address (fm_effect_0e "ld hl,$1400; ... call $0DE8"
 # would read as a place in a patch): what set_pitch and pcm_set_pitch take in HL
 SOUND_NUMBER_ARGUMENTS = {"set_pitch": ("hl",), "pcm_set_pitch": ("hl",)}

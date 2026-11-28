@@ -17,7 +17,7 @@ uint16_t bomb_start(uint16_t object)
 	uint16_t setup = 0;
 	uint8_t attributes = 0, state = 0;
 
-	setup = bomb_start_table_ADDRESS;
+	setup = bomb_start_object_setup_ADDRESS;
 	vector_object_setup(object, setup);
 	attributes = OBJECT(object)->attributes;
 	OBJECT(object)->attributes = (attributes & 0x30u) | 0x87u;
@@ -129,7 +129,7 @@ uint16_t bomb_explode(uint16_t object, uint16_t palette_job)
 	OBJECT(object)->animation = 0x88u;
 	attributes = OBJECT(object)->attributes;
 	OBJECT(object)->attributes = (attributes & 0x70u) | 0x83u;
-	leftover_y = bomb_explode_table_ADDRESS;
+	leftover_y = bomb_explode_box_ADDRESS;
 	vector_set_hit_box(object);
 	OBJECT(object)->flags = 0xC0u;
 	action_step = OBJECT(object)->action_step;
@@ -142,7 +142,7 @@ void bomb_blast(uint16_t object)
 {
 	uint8_t action_step = 0;
 
-	leftover_y = bomb_blast_table_ADDRESS;
+	leftover_y = bomb_blast_box_ADDRESS;
 	vector_set_hit_box(object);
 	OBJECT(object)->flags = 0x80u;
 	check_hits_with_enemies(object);
