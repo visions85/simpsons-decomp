@@ -1717,11 +1717,11 @@ uint16_t player_start_jump_attack(uint16_t z, uint16_t move_hit, uint16_t player
 {
 	uint16_t command = 0, cursor = 0;
 	uint16_t player_z = 0;
-	uint8_t t1 = 0, t2 = 0, attributes = 0;
+	uint8_t held_low = 0, held_low_again = 0, attributes = 0;
 	uint16_t floor_z = 0, height_above_floor = 0, gravity_address = 0, gravity = 0, rise_address = 0, rise_speed = 0;
 
-	t1 = (uint8_t)OBJECT(player)->player.held;
-	if (t1 == 0u)
+	held_low = (uint8_t)OBJECT(player)->player.held;
+	if (held_low == 0u)
 	{
 		command = 0x3F20u;
 		player_play_voice(player, command);
@@ -1732,8 +1732,8 @@ uint16_t player_start_jump_attack(uint16_t z, uint16_t move_hit, uint16_t player
 	cursor = player_jump_attack_settings_ADDRESS;
 	if ((int16_t)height_above_floor < 0x40)
 		cursor += 0xAu;
-	t2 = (uint8_t)OBJECT(player)->player.held;
-	if (t2 == 0u)
+	held_low_again = (uint8_t)OBJECT(player)->player.held;
+	if (held_low_again == 0u)
 		move_hit = mem_read16(cursor);
 	gravity_address = cursor + 2u;
 	gravity = mem_read16(gravity_address);
@@ -3402,7 +3402,7 @@ void player_work_heavy_object(uint16_t kind, uint16_t player)
 {
 	uint8_t a = 0, first_animation = 0;
 	uint16_t held_object = 0, left_of_held = 0;
-	uint8_t controls = 0, heavy_object_presses = 0, controls_pressed = 0, heavy_object_presses_2 = 0, controls_pressed_2 = 0, heavy_object_presses_3 = 0, heavy_workers = 0, t1 = 0, count_before = 0;
+	uint8_t controls = 0, heavy_object_presses = 0, controls_pressed = 0, heavy_object_presses_2 = 0, controls_pressed_2 = 0, heavy_object_presses_3 = 0, heavy_workers = 0, held_kind = 0, count_before = 0;
 	uint16_t held = 0, held_2 = 0;
 
 	controls = OBJECT(player)->player.controls;
@@ -3448,8 +3448,8 @@ void player_work_heavy_object(uint16_t kind, uint16_t player)
 	heavy_workers = io_read8(heavy_object_workers);
 	io_write8(heavy_object_workers, heavy_workers + 1u);
 	held_2 = OBJECT(player)->player.held;
-	t1 = mem_read8(held_2 + 4u);
-	if (t1 != 5u)
+	held_kind = mem_read8(held_2 + 4u);
+	if (held_kind != 5u)
 	{
 		player_take_touches(kind, player);
 		return;

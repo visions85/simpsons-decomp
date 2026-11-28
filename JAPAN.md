@@ -195,19 +195,30 @@ As of 27-11-2026:
       and the Japanese driver's four FM effects of its own are named and described. Its C has two locals more
       named after a register than the World decompilation's; 32 lines of `sound_symbols.txt` are held back, those
       of the World driver's unused group of effects, which the Japanese one does not have
-- [ ] The C as readable as the World decompilation's. Upstream's meter (`tools/noise_report.py`, the World figures
-      in brackets): 271 parameters and locals named after a register (187), 107 values named by a number (0), 39
-      stack slots named after their offset (0), 3 addresses of memory with no name (0), one function with no
-      comment (1), no table named after its address; 85.1% of the functions with none of it (85.6%). 483 of
-      3,609 prototypes are other than the
-      World ones: the Japanese C passes fewer values in 278 of them, more in 161. Done: the gauges' and the seats'
-      records as the Japanese program lays them out (`struct gauge_player`, `gauge_character`, `seat`: the World
-      structures put their field names on the wrong bytes), the seats' score, state, seconds and controls under
-      their own names, the locals of some 65 of its own and of its most changed routines (the ending's count
-      among them), the states' tables and setups, the counters and the bytes kept on the stack named by rule, a
-      description for every routine, and one `unread` line that took U out of 360 prototypes. Left: some 380
-      locals spread over 210 routines, one or two in most (a register passed on, a value read once), and
-      `burns_robot_slow_down`'s shifts
+- [x] The C read against the World decompilation's for what it names. Upstream's meter (`tools/noise_report.py`,
+      the World figures in brackets): no value named by a number in a routine the game runs (0), no stack slot
+      named after its offset (0), no address of memory without a name (0), one function with no comment (1), no
+      table named after its address; 85.2% of the functions with none of what the meter counts (85.6%), 99.0% of
+      the lines (99.1%). Done for it: the gauges' and the seats' records as the Japanese program lays them out
+      (`struct gauge_player`, `gauge_character`, `seat`: the World structures put their field names on the wrong
+      bytes), the seats' score, state, seconds and controls under their own names, the locals of its own and of
+      its changed routines (the ending's count among them: 167 routines by hand), the fields of its own
+      objects (the strongbox's floor, the scattered food's bounces, the type a dropped pickup turns into), the
+      story actor's record where the ending's count brings it back from the stack, a description for every
+      routine, one `unread` line that took U out of 360 prototypes, and the word before the attract's tables
+      that read as an entry of them (the notes on the tools, below: D out of 18 prototypes)
+- [ ] What the C still has more of than the World's: 259 parameters and locals named after a register (187): a
+      value a routine only hands on, U and X mostly, where the Japanese program's routines read a register after
+      a call that the World's do not (the opening story's steps, the dreamland boss's and the goons' steps);
+      959 reads and writes through a worked-out address (763), in the seats' code, which walks the seats' bytes
+      with a pointer (`player_select` 24, the gauges' pictures 25, the bonus games' portraits 21), and in the
+      ten routines nothing runs any more (the wandering zombie's eight, `goon_hat_turn_back`,
+      `goon_hat_return`: 58 of those reads and the 14 values still named by a number), whose object no caller
+      gives a type: a typed `param` line for them made `stage_8_boss_move` write through a name it does
+      not have, so they have the name only. 467 of 3,609 prototypes are other than the World ones (the Japanese
+      C passes fewer values in 194, more in 78, and hands back another type in 398): the registers a routine
+      takes and gives are worked out from its callers, and the tables of code read past their ends take in
+      other neighbours here
 - [x] The instructions the comments of `symbols.txt` quote (`07961E "LDU #$E555"`): written again from the Japanese
       listing where the quote is the World listing's words at that place and the Japanese instructions are the same
       ones (`tools/port_symbols.py`): 12,902 of the 15,217 quotes are the Japanese program's now (3,404 of them
@@ -223,10 +234,12 @@ As of 27-11-2026:
       `two_players`, `join` and `test_io`, it is the reference frame for frame in state, picture and sound. No one
       has played it by hand
 - [x] Upstream's other checks on the Japanese programs: `check_structure.py` (the C's ifs, loops and switches
-      against the programs' jumps: 10,403 checks of the 053248's functions and 1,506 of the Z80's, no problem),
-      `coverage.py` (no byte of the program unknown: 123,435 of code, 381,603 of described data, 19,250 of fill)
+      against the programs' jumps: 10,368 checks of the 053248's functions and 1,506 of the Z80's, no problem),
+      `coverage.py` (no byte of the program unknown: 123,435 of code, 381,610 of described data, 19,243 of fill)
       and `sound_coverage.py` (no problem), `rom_in_executables.py` (none of the ROM set's 365,101 stretches in
-      `simpsons` or `simpsons_game_headless`), `noise_report.py` (the figures above). For the coverage the data
+      `simpsons` or `simpsons_game_headless`), `check_sound_board.py --references build/scenarios_jp` (the sound
+      board on its own against the 27 scripts' references: no frame differs, its state the same),
+      `noise_report.py` (the figures above). For the coverage the data
       walkers needed the Japanese places of what they have by address (`tools/data_walk.py`: the routines that
       take a setup, a hit box or a child object in a register, the stories' operations and loop, the printer;
       `tools/sound_data_walk.py` and `tools/game_profile.py`: the driver's readers and `set_channel_handler`;
@@ -239,13 +252,18 @@ As of 27-11-2026:
 
 ## Notes on the tools
 
-- Three fixes in the shared core (`tools/core`, the arcade-decomp submodule) that the Japanese program needs, kept here
+- Four changes in the shared core (`tools/core`, the arcade-decomp submodule) that the Japanese program needs, kept here
   as `tools/port/arcade-decomp-japan.patch` (`git -C tools/core apply ../port/arcade-decomp-japan.patch` in a new
   clone): an indexed read of work RAM printed without parentheses around an index that ends in a shift (`RAM8(base +
   x >> 1)`, which C reads as the whole sum shifted), and a family's own table read through a pointer whose address
   the code works out; and `unread` lines of `symbols.txt` taken into the 053248's decompiler, which read them
   and did nothing with them (a register a routine takes only on a path the game never runs is no parameter: one
   such line, for `request_absent_players_palettes`, keeps U from being a parameter and a result of some 360
-  routines). None changes what the World program's C says.
+  routines); and places the profile gives that a table of code is not read back over (`NO_TABLE_ENTRIES_BEHIND`
+  in `tools/game_profile.py`). A table read without a length is read both ways up to the first word that is no
+  code address; bank 20 of the Japanese program has what an earlier link left in its free bytes just before the
+  attract's tables at 7000, and its last word, 6A1E, happens to be the address of `gauge_draw_seat_choosing`:
+  each of the attract's steps had a case that called it, and its D went through 18 prototypes. None changes
+  what the World program's C says.
 - `tools/decompile.py` takes some 8 minutes and 4.6 GB here; it writes nothing when a function fails, so check that it
   ended well before building.

@@ -35,12 +35,12 @@ void queue_sound(uint16_t command, uint32_t *p_zero, uint32_t *p_negative, uint3
 	uint32_t negative = *p_negative;
 	uint32_t overflow = *p_overflow;
 	uint32_t carry = *p_carry;
-	uint8_t t2 = 0;
-	uint16_t t1 = 0;
+	uint8_t attract_sound_now = 0;
+	uint16_t command_plus_one = 0;
 
-	t1 = command + 1u;
-	negative = t1 >> 15;
-	zero = t1 == 0u;
+	command_plus_one = command + 1u;
+	negative = command_plus_one >> 15;
+	zero = command_plus_one == 0u;
 	overflow = (uint32_t)(int16_t)command - (int16_t)0xFFFFu != (uint32_t)(int16_t)(command + 1u);
 	carry = command < 0xFFFFu;
 	if (command != 0xFFFFu)
@@ -49,11 +49,11 @@ void queue_sound(uint16_t command, uint32_t *p_zero, uint32_t *p_negative, uint3
 			queue_sound_always(command, &zero, &negative, &overflow, &carry);
 		else
 		{
-			t2 = attract_sound;
-			negative = t2 >> 7;
-			zero = t2 == 0u;
+			attract_sound_now = attract_sound;
+			negative = attract_sound_now >> 7;
+			zero = attract_sound_now == 0u;
 			overflow = 0u;
-			if (t2 != 0u)
+			if (attract_sound_now != 0u)
 				queue_sound_always(command, &zero, &negative, &overflow, &carry);
 		}
 	}
@@ -81,11 +81,11 @@ void queue_sound_always(uint16_t command, uint32_t *p_zero, uint32_t *p_negative
 	uint32_t overflow = *p_overflow;
 	uint32_t carry = *p_carry;
 	uint16_t queue_place = 0;
-	uint16_t t1 = 0, sound_slot_place = 0;
+	uint16_t command_plus_one = 0, sound_slot_place = 0;
 
-	t1 = command + 1u;
-	negative = t1 >> 15;
-	zero = t1 == 0u;
+	command_plus_one = command + 1u;
+	negative = command_plus_one >> 15;
+	zero = command_plus_one == 0u;
 	overflow = (uint32_t)(int16_t)command - (int16_t)0xFFFFu != (uint32_t)(int16_t)(command + 1u);
 	carry = command < 0xFFFFu;
 	if (command != 0xFFFFu)

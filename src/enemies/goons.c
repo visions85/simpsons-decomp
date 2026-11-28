@@ -6352,14 +6352,14 @@ uint32_t cemetery_umbrella_goon_float_down(uint16_t object)
 	uint32_t carry = 0;
 	uint8_t a = 0;
 	uint8_t animation_flags = 0;
-	uint16_t z_speed = 0, falling_z_speed = 0, t1 = 0, floor_z = 0, t2 = 0, z = 0, floor_z_2 = 0;
+	uint16_t z_speed = 0, falling_z_speed = 0, slowed_z_speed = 0, floor_z = 0, landing_limit = 0, z = 0, floor_z_2 = 0;
 
 	z_speed = OBJECT(object)->z_speed;
 	falling_z_speed = z_speed - 0x60u;
 	a = (uint8_t)(falling_z_speed >> 8);
-	t1 = ((uint32_t)a << 8) | (falling_z_speed & 0xFFu);
-	OBJECT(object)->z_speed = t1;
-	if ((int16_t)t1 >= 0)
+	slowed_z_speed = ((uint32_t)a << 8) | (falling_z_speed & 0xFFu);
+	OBJECT(object)->z_speed = slowed_z_speed;
+	if ((int16_t)slowed_z_speed >= 0)
 	{
 		carry = 0u;
 		return carry;
@@ -6367,8 +6367,8 @@ uint32_t cemetery_umbrella_goon_float_down(uint16_t object)
 	if (a < 0xFCu)
 		OBJECT(object)->z_speed = (OBJECT(object)->z_speed & 0xFFu) | 0xFC00u;
 	floor_z = OBJECT(object)->floor_z;
-	t2 = floor_z + 7u;
-	landing_z = t2;
+	landing_limit = floor_z + 7u;
+	landing_z = landing_limit;
 	z = OBJECT(object)->z;
 	if (landing_z < z)
 	{

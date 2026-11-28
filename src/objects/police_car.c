@@ -911,10 +911,10 @@ uint16_t timed_throwable_update(uint16_t object, uint16_t list_1_handlers)
 {
 	uint16_t states = 0;
 	uint8_t state = 0, state_2 = 0, state_3 = 0;
-	uint16_t t1 = 0;
+	uint16_t x_now = 0;
 
-	t1 = OBJECT(object)->x;
-	if (t1 >= 0x200u)
+	x_now = OBJECT(object)->x;
+	if (x_now >= 0x200u)
 	{
 		OBJECT(object)->flags = 0u;
 		return list_1_handlers;

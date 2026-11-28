@@ -78,7 +78,7 @@ void title_scroll_layers(void)
 }
 
 /* The attract's step after a coin that gave no credit yet: the title with INSERT COIN, by mode_phase */
-void attract_coin_title(uint16_t u, uint8_t d)
+void attract_coin_title(uint16_t u)
 {
 	for (;;)
 	{
@@ -93,22 +93,22 @@ void attract_coin_title(uint16_t u, uint8_t d)
 		case 4:
 			break;
 		case -54:
-			attract_opening_scene(u, d);
+			attract_opening_scene(u);
 			return;
 		case -52:
 		case -50:
 		case -48:
 		case -46:
-			attract_demo(u, d);
+			attract_demo(u);
 			return;
 		case -44:
-			attract_title(u, d);
+			attract_title(u);
 			return;
 		case -42:
-			attract_high_scores(u, d);
+			attract_high_scores(u);
 			return;
 		case -40:
-			attract_warning(u, d);
+			attract_warning(u);
 			return;
 		case -38:
 			continue;
@@ -119,7 +119,7 @@ void attract_coin_title(uint16_t u, uint8_t d)
 			attract_wait_clear();
 			return;
 		case -32:
-			attract_opening_run(u, d);
+			attract_opening_run(u);
 			return;
 		case -30:
 			attract_next_scene();

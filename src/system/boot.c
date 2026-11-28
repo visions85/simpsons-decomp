@@ -20,7 +20,7 @@ void boot(void)
 	uint32_t work_ram_good = 0;
 	uint8_t a = 0, control = 0, delay = 0, eeprom_bad = 0, free_mark_high = 0, free_mark_low = 0, job_argument = 0, job_argument_2 = 0, job_kind = 0, letters_left = 0, pattern = 0, screen_flip = 0, sprite_control = 0, table_bytes_left = 0;
 	uint16_t bytes_left = 0, clear_from = 0, clear_to = 0, count = 0, d = 0, default_entries = 0, destination = 0, high_score_place = 0, ignored16 = 0, ignored16_2 = 0, job_place = 0, letters = 0, palette_count = 0, place = 0, queue_place = 0, source = 0, test_place = 0, text_number = 0, wait_left = 0;
-	uint8_t power_on_count = 0, old_scroll_control = 0, sound_irq_read = 0, old_flip = 0, watchdog_read = 0, letters_left_was = 0, watchdog_read_10 = 0, delay_was = 0, watchdog_read_2 = 0, watchdog_read_3 = 0, dma_still_pending = 0, t1 = 0, test_inputs = 0, test_inputs_2 = 0, old_flip_2 = 0, watchdog_read_5 = 0, watchdog_read_7 = 0, delay_was_2 = 0, table_bytes_left_was = 0, watchdog_read_8 = 0;
+	uint8_t power_on_count = 0, old_scroll_control = 0, sound_irq_read = 0, old_flip = 0, watchdog_read = 0, letters_left_was = 0, watchdog_read_10 = 0, delay_was = 0, watchdog_read_2 = 0, watchdog_read_3 = 0, dma_still_pending = 0, wait_before = 0, test_inputs = 0, test_inputs_2 = 0, old_flip_2 = 0, watchdog_read_5 = 0, watchdog_read_7 = 0, delay_was_2 = 0, table_bytes_left_was = 0, watchdog_read_8 = 0;
 	uint16_t pattern_place = 0, remaining_bytes = 0, checked_place = 0, letter_place = 0, tile_place = 0, remaining_wait = 0, remaining_bytes_2 = 0, cleared_place = 0, remaining_bytes_3 = 0, remaining_wait_2 = 0, job_slot_place = 0, sound_slot_place = 0, default_byte_place = 0, high_score_byte_place = 0, job_word = 0, taken_job_place = 0;
 
 	delay = 0u;
@@ -248,9 +248,9 @@ void boot(void)
 	} while (dma_still_pending != 0u);
 	do
 	{
-		t1 = a;
-		a = t1 - 1u;
-	} while (t1 != 1u);
+		wait_before = a;
+		a = wait_before - 1u;
+	} while (wait_before != 1u);
 	test_inputs = io_read8(test_eeprom_port);
 	if ((test_inputs & 1u) == 0u)
 	{
@@ -886,7 +886,7 @@ uint16_t test_ram_words(uint16_t count, uint16_t start)
 	uint16_t bad = 0, d = 0, pattern = 0, word_place = 0, words_left = 0;
 	uint16_t words_to_test = 0;
 	uint8_t watchdog_read = 0, watchdog_read_2 = 0, watchdog_read_3 = 0;
-	uint16_t written_word_place = 0, wait_left_was = 0, t1 = 0, checked_word_place = 0, words_left_was = 0;
+	uint16_t written_word_place = 0, wait_left_was = 0, words_left_before = 0, checked_word_place = 0, words_left_was = 0;
 
 	pattern = 0xFFFFu;
 	ram_test_start = start;
@@ -907,9 +907,9 @@ uint16_t test_ram_words(uint16_t count, uint16_t start)
 		d = 0x1000u;
 		do
 		{
-			t1 = d;
-			d = t1 - 1u;
-		} while (t1 != 1u);
+			words_left_before = d;
+			d = words_left_before - 1u;
+		} while (words_left_before != 1u);
 		watchdog_read_2 = io_read8(watchdog_port);
 		words_to_test = count;
 		words_left = words_to_test;
@@ -1006,13 +1006,13 @@ void BOARD_ORIGINAL(add_rom_bytes)(uint16_t start, uint16_t count)
 {
 	uint32_t carry = 0;
 	uint8_t a = 0, b = 0;
-	uint8_t t1 = 0, rom_byte = 0, watchdog_read = 0, t2 = 0;
+	uint8_t watchdog_read_midway = 0, rom_byte = 0, watchdog_read = 0, delay_before = 0;
 	uint16_t sum_before = 0, byte_place = 0;
 
 	do
 	{
 		if (count == floor_map_ADDRESS)
-			t1 = io_read8(watchdog_port);
+			watchdog_read_midway = io_read8(watchdog_port);
 		sum_before = rom_sum;
 		b = (uint8_t)sum_before;
 		byte_place = start;
@@ -1026,9 +1026,9 @@ void BOARD_ORIGINAL(add_rom_bytes)(uint16_t start, uint16_t count)
 	a = 0u;
 	do
 	{
-		t2 = a;
-		a = t2 - 1u;
-	} while (t2 != 1u);
+		delay_before = a;
+		a = delay_before - 1u;
+	} while (delay_before != 1u);
 }
 
 /* Prints OK, or BAD in red when B is not 0 (and marks the check as failed), at the tile RAM's U. */

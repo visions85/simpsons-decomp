@@ -29,7 +29,7 @@ uint16_t dropped_pickup_start(uint16_t object)
 	OBJECT(object)->kind = (uint8_t)(kind_and_animation >> 8u);
 	OBJECT(object)->animation = (uint8_t)kind_and_animation;
 	next_type = DROPPED_PICKUP(record)->next_type;
-	OBJECT(object)->per_kind_3E = next_type;
+	OBJECT(object)->dropped_pickup.next_type = next_type;
 	attributes = OBJECT(object)->attributes;
 	record_attributes = DROPPED_PICKUP(record)->attributes;
 	OBJECT(object)->attributes = (attributes & 0x30u) | record_attributes;
@@ -62,7 +62,7 @@ void dropped_pickup_land(uint16_t object)
 {
 	uint32_t zero = 0, negative = 0, overflow = 0, landed = 0;
 	uint16_t command = 0;
-	uint8_t per_kind_3E = 0;
+	uint8_t next_type = 0;
 
 	landed = vector_apply_gravity(object);
 	if (landed == 0u)
@@ -70,8 +70,8 @@ void dropped_pickup_land(uint16_t object)
 	OBJECT(object)->x_speed = 0;
 	command = 0x2000u;
 	vector_queue_sound(command, &zero, &negative, &overflow, &landed);
-	per_kind_3E = OBJECT(object)->per_kind_3E;
-	OBJECT(object)->type = per_kind_3E;
+	next_type = OBJECT(object)->dropped_pickup.next_type;
+	OBJECT(object)->type = next_type;
 	OBJECT(object)->state = 0u;
 	OBJECT(object)->action = 0u;
 	OBJECT(object)->action_step = 0u;
@@ -372,7 +372,7 @@ uint16_t food_package_open(uint16_t object, uint16_t u)
 	animation = food_package_open_table[(int8_t)parameter];
 	OBJECT(object)->animation = animation;
 	OBJECT(object)->parameter = animation & 0x7Fu;
-	OBJECT(object)->per_kind_3E = 0x27u;
+	OBJECT(object)->food_package.next_type = 0x27u;
 	floor_cell = 0u;
 	vector_floor_at_offset(object, &floor_cell, &negative);
 	floor_height = (uint8_t)(floor_cell >> 8);

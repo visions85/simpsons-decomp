@@ -116,7 +116,7 @@ void knight_setup(uint16_t object)
 {
 	uint8_t a = 0, timer = 0, variant = 0;
 	uint16_t entrance = 0, setup = 0;
-	uint8_t first_form = 0, parameter = 0, kind = 0, parameter_2 = 0, t1 = 0, parameter_3 = 0, t2 = 0, state = 0;
+	uint8_t first_form = 0, parameter = 0, kind = 0, parameter_2 = 0, side_bit = 0, parameter_3 = 0, timer_bit = 0, state = 0;
 	uint16_t wait = 0, kind_2 = 0, start_x = 0;
 
 	setup = knight_object_setup_ADDRESS;
@@ -136,9 +136,9 @@ void knight_setup(uint16_t object)
 		kind = KNIGHT_ENTRANCE(entrance)->kind;
 		OBJECT(object)->knight.fighting_kind = kind;
 		parameter_2 = OBJECT(object)->parameter;
-		t1 = parameter_2 & 1u;
-		a = t1;
-		if (t1 != 0u)
+		side_bit = parameter_2 & 1u;
+		a = side_bit;
+		if (side_bit != 0u)
 		{
 			OBJECT(object)->carried = a;
 			OBJECT(object)->vitality = a;
@@ -154,9 +154,9 @@ void knight_setup(uint16_t object)
 	timer = (uint8_t)(wait >> 8);
 	OBJECT(object)->timer = timer;
 	OBJECT(object)->kind = wait;
-	t2 = timer & 1u;
-	a = t2;
-	if (t2 != 0u)
+	timer_bit = timer & 1u;
+	a = timer_bit;
+	if (timer_bit != 0u)
 	{
 		OBJECT(object)->carried = a;
 		OBJECT(object)->vitality = a;

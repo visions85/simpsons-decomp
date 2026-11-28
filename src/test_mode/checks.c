@@ -511,7 +511,7 @@ void test_io_check_run(uint16_t *p_d, uint32_t *p_line_chosen)
 	uint16_t d = 0, port = 0, tiles = 0;
 	uint8_t ports_remaining = 0, kept_byte = 0;
 	uint16_t row_place_high = 0;
-	uint8_t bits_before_shift = 0, bits_to_go = 0, t1 = 0, coin_bits_before_shift = 0, ports_to_go = 0;
+	uint8_t bits_before_shift = 0, bits_to_go = 0, coin_bits = 0, coin_bits_before_shift = 0, ports_to_go = 0;
 	uint16_t port_place = 0;
 
 	port = player_1_input_port;
@@ -548,9 +548,9 @@ void test_io_check_run(uint16_t *p_d, uint32_t *p_line_chosen)
 		{
 			tiles += 0x40u;
 			b = 0u;
-			t1 = scratch_f0(2);
-			scratch_f0(2) = t1 >> 1;
-			if (t1 & 1u)
+			coin_bits = scratch_f0(2);
+			scratch_f0(2) = coin_bits >> 1;
+			if (coin_bits & 1u)
 				b++;
 			bit_2 = b;
 			tiles = test_io_check_draw_bit(tiles, bit_2);

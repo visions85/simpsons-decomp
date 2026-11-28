@@ -58,9 +58,9 @@ void name_entry_set_up(uint16_t *p_object, uint32_t *p_carry)
 	uint32_t half_carry = 0;
 	uint8_t place_2 = 0, place_number = 0, player_offset = 0, tens = 0;
 	uint16_t column_and_picture = 0, entry = 0, entry_2 = 0, high_score_place = 0, initials = 0, letter_and_colour = 0, name_entry_player = 0, object = 0, object_count = 0, place = 0, place_suffix = 0, ranked = 0, sprite = 0, value = 0;
-	uint8_t stack = 0, stack_2 = 0;
+	uint8_t entry_low = 0, entry_high = 0;
 	uint8_t place_tens = 0, players_left = 0, maggies_left = 0, old_entry_phase = 0;
-	uint16_t ranking_at = 0, score = 0, player_score = 0, no_place_at = 0, no_place_entry = 0, sprites = 0, place_at = 0, place_entry = 0, sprites_2 = 0, score_2 = 0, entry_player_score = 0, sprites_3 = 0, sprites_4 = 0, high_score_entry = 0, t1 = 0, high_score_entry_2 = 0, place_x = 0, place_y = 0, sprites_5 = 0, tens_x = 0, x_after_tens = 0, sprites_6 = 0, units_x = 0, x_after_units = 0, sprites_7 = 0, suffix = 0, suffix_x = 0, x_after_suffix = 0, initial_at = 0, other_initials_at = 0, maggie_x = 0, maggie_offset = 0, next_maggie_offset = 0;
+	uint16_t ranking_at = 0, score = 0, player_score = 0, no_place_at = 0, no_place_entry = 0, sprites = 0, place_at = 0, place_entry = 0, sprites_2 = 0, score_2 = 0, entry_player_score = 0, sprites_3 = 0, sprites_4 = 0, high_score_entry = 0, score_shown = 0, high_score_entry_2 = 0, place_x = 0, place_y = 0, sprites_5 = 0, tens_x = 0, x_after_tens = 0, sprites_6 = 0, units_x = 0, x_after_units = 0, sprites_7 = 0, suffix = 0, suffix_x = 0, x_after_suffix = 0, initial_at = 0, other_initials_at = 0, maggie_x = 0, maggie_offset = 0, next_maggie_offset = 0;
 
 	object = OBJECT_ADDRESS(0);
 	object_count = 0x800u;
@@ -121,18 +121,18 @@ void name_entry_set_up(uint16_t *p_object, uint32_t *p_carry)
 			sprites_4 = NAME_ENTRY_PLAYER(name_entry_player + 0x19u)->sprites;
 			column_and_picture = ((uint32_t)mem_read8(sprites_3) << 8) | (uint8_t)(1u + mem_read8(sprites_4));
 			name_entry_draw_picture(name_entry_player, column_and_picture);
-			stack_2 = entry >> 8;
-			stack = (uint8_t)entry;
+			entry_high = entry >> 8;
+			entry_low = (uint8_t)entry;
 			high_score_entry = NAME_ENTRY_PLAYER(name_entry_player + 0x19u)->high_score_entry;
 			place = high_score_entry;
-			t1 = entry_score;
-			value = t1;
+			score_shown = entry_score;
+			value = score_shown;
 			print_bcd_word(place, value);
 			high_score_entry_2 = NAME_ENTRY_PLAYER(name_entry_player + 0x19u)->high_score_entry;
 			place = high_score_entry_2 + 4u;
 			value = 0u;
 			vector_print_hex_byte(place, value);
-			entry = ((uint32_t)stack_2 << 8) | stack;
+			entry = ((uint32_t)entry_high << 8) | entry_low;
 			place_x = NAME_ENTRY_PLAYER(name_entry_player)->place_x;
 			sprite_text_x = place_x;
 			place_y = NAME_ENTRY_PLAYER(name_entry_player)->place_y;
@@ -160,15 +160,15 @@ void name_entry_set_up(uint16_t *p_object, uint32_t *p_carry)
 			x_after_units = units_x + 0x10u;
 			sprite_text_x = x_after_units;
 			sprites_7 = NAME_ENTRY_PLAYER(name_entry_player + 0x19u)->sprites;
-			stack = mem_read8(sprites_7);
+			entry_low = mem_read8(sprites_7);
 			suffix = place_suffixes_ADDRESS + (int8_t)((uint32_t)mem_read8(entry) << 1);
 			place_suffix = suffix + 1u;
-			letter_and_colour = ((uint32_t)PLACE_SUFFIX(suffix)->first << 8) | (uint8_t)(0xAu + stack);
+			letter_and_colour = ((uint32_t)PLACE_SUFFIX(suffix)->first << 8) | (uint8_t)(0xAu + entry_low);
 			sprite = print_sprite_letter(sprite, letter_and_colour);
 			suffix_x = sprite_text_x;
 			x_after_suffix = suffix_x + 0x10u;
 			sprite_text_x = x_after_suffix;
-			letter_and_colour = ((uint32_t)PLACE_SUFFIX(place_suffix - 0x1u)->second << 8) | (uint8_t)(0xAu + stack);
+			letter_and_colour = ((uint32_t)PLACE_SUFFIX(place_suffix - 0x1u)->second << 8) | (uint8_t)(0xAu + entry_low);
 			print_sprite_letter(sprite, letter_and_colour);
 		}
 		entry += 4u;
@@ -223,11 +223,11 @@ void name_entry_type_initials(uint16_t *p_entry, uint32_t *p_done)
 	uint16_t command = 0, entry = 0, name_entry_player = 0;
 	uint8_t kept_word_high = 0, kept_word_low = 0;
 	uint8_t entries_left = 0, old_entry_phase = 0;
-	uint16_t t1 = 0, new_entry_time = 0, player_text_x = 0, next_player_text_x = 0;
+	uint16_t time_before = 0, new_entry_time = 0, player_text_x = 0, next_player_text_x = 0;
 
 	name_entry_run_maggies();
-	t1 = io_read16(name_entry_time);
-	new_entry_time = t1 + 1u;
+	time_before = io_read16(name_entry_time);
+	new_entry_time = time_before + 1u;
 	timer_high = (uint8_t)(new_entry_time >> 8);
 	timer_low = (uint8_t)new_entry_time;
 	io_write16(name_entry_time, ((uint32_t)timer_high << 8) | timer_low);
@@ -289,7 +289,7 @@ void name_entry_type_initials(uint16_t *p_entry, uint32_t *p_done)
 uint16_t name_entry_run_maggies(void)
 {
 	uint16_t object = 0;
-	uint8_t maggies_left = 0, t1 = 0;
+	uint8_t maggies_left = 0, letter_taken_read = 0;
 	uint16_t maggie_x = 0;
 
 	object = OBJECT_ADDRESS(8);
@@ -304,8 +304,8 @@ uint16_t name_entry_run_maggies(void)
 		maggies_left = scratch_f0(0);
 		scratch_f0(0) = maggies_left - 1u;
 	} while (maggies_left != 1u);
-	t1 = io_read8(0x386Cu);
-	io_write8(0x386Cu, 0u);
+	letter_taken_read = io_read8(name_entry_letter_taken);
+	io_write8(name_entry_letter_taken, 0u);
 	return object;
 }
 
@@ -349,10 +349,10 @@ uint16_t name_entry_maggie_steps(uint16_t object)
 /* Walks until a letter is taken (386C): then animation 88 of kind 11, stopped, and the next step. */
 uint32_t name_entry_maggie_walk(uint16_t object, uint32_t carry)
 {
-	uint8_t t1 = 0, type = 0;
+	uint8_t letter_taken_now = 0, type = 0;
 
-	t1 = io_read8(0x386Cu);
-	if (t1 != 0u)
+	letter_taken_now = io_read8(name_entry_letter_taken);
+	if (letter_taken_now != 0u)
 	{
 		OBJECT(object)->kind = 0x11u;
 		OBJECT(object)->animation = 0x88u;
@@ -369,16 +369,16 @@ uint32_t name_entry_maggie_turn(uint16_t object, uint32_t carry)
 {
 	uint32_t zero = 0, negative = 0, overflow = 0;
 	uint16_t command = 0;
-	uint8_t animation_flags = 0, t1 = 0, count_before = 0, type = 0;
+	uint8_t animation_flags = 0, sound_played = 0, count_before = 0, type = 0;
 
 	animation_flags = OBJECT(object)->animation_flags;
 	if ((animation_flags & 1u) == 0u)
 		return carry;
-	t1 = io_read8(0x386Du);
-	if (t1 == 0u)
+	sound_played = io_read8(name_entry_maggie_sound_played);
+	if (sound_played == 0u)
 	{
-		count_before = io_read8(0x386Du);
-		io_write8(0x386Du, count_before + 1u);
+		count_before = io_read8(name_entry_maggie_sound_played);
+		io_write8(name_entry_maggie_sound_played, count_before + 1u);
 		command = 0x4800u;
 		vector_queue_sound(command, &zero, &negative, &overflow, &carry);
 	}
@@ -391,14 +391,14 @@ uint32_t name_entry_maggie_turn(uint16_t object, uint32_t carry)
 /* When animation 89 ends: animation 87 for 40 frames, the sound's flag cleared. */
 uint32_t name_entry_maggie_look(uint16_t object, uint32_t carry)
 {
-	uint8_t animation_flags = 0, t1 = 0, type = 0;
+	uint8_t animation_flags = 0, sound_played_read = 0, type = 0;
 
 	animation_flags = OBJECT(object)->animation_flags;
 	if ((animation_flags & 1u) != 0u)
 	{
-		t1 = io_read8(0x386Du);
+		sound_played_read = io_read8(name_entry_maggie_sound_played);
 		carry = 0u;
-		io_write8(0x386Du, 0u);
+		io_write8(name_entry_maggie_sound_played, 0u);
 		OBJECT(object)->animation = 0x87u;
 		OBJECT(object)->action = 0x40u;
 		type = OBJECT(object)->type;
@@ -429,11 +429,11 @@ void name_entry_linger(uint16_t *p_x, uint32_t *p_done)
 {
 	uint32_t done = *p_done;
 	uint16_t command = 0, timer = 0, x = 0;
-	uint16_t t1 = 0;
+	uint16_t time_before = 0;
 
 	x = name_entry_run_maggies();
-	t1 = io_read16(name_entry_time);
-	timer = t1 + 1u;
+	time_before = io_read16(name_entry_time);
+	timer = time_before + 1u;
 	io_write16(name_entry_time, timer);
 	if (timer == 0x100u)
 		name_entry_save(&x, &done);
@@ -516,7 +516,7 @@ uint16_t name_entry_edit_initials(uint16_t entry, uint16_t name_entry_player)
 	uint16_t command = 0, initials = 0, letter_and_colour = 0, sprite = 0;
 	uint8_t kept_pointer_low = 0, kept_pointer_high = 0;
 	uint8_t up_initial = 0, down_initial = 0, count_before = 0, next_initial = 0, last_initial = 0, letters_left = 0;
-	uint16_t repeat_wait = 0, repeat_wait_2 = 0, controls_pressed = 0, repeat_wait_3 = 0, controls_held = 0, controls_pressed_2 = 0, repeat_wait_4 = 0, initials_2 = 0, letter_up_at = 0, controls_pressed_3 = 0, repeat_wait_5 = 0, controls_held_2 = 0, controls_pressed_4 = 0, repeat_wait_6 = 0, initials_3 = 0, letter_down_at = 0, controls_pressed_5 = 0, initials_4 = 0, initials_5 = 0, letter_at = 0, t1 = 0, letter_x = 0, next_letter_x = 0;
+	uint16_t repeat_wait = 0, repeat_wait_2 = 0, controls_pressed = 0, repeat_wait_3 = 0, controls_held = 0, controls_pressed_2 = 0, repeat_wait_4 = 0, initials_2 = 0, letter_up_at = 0, controls_pressed_3 = 0, repeat_wait_5 = 0, controls_held_2 = 0, controls_pressed_4 = 0, repeat_wait_6 = 0, initials_3 = 0, letter_down_at = 0, controls_pressed_5 = 0, initials_4 = 0, initials_5 = 0, letter_at = 0, play_status_address = 0, letter_x = 0, next_letter_x = 0;
 
 	repeat_wait = NAME_ENTRY_PLAYER(name_entry_player)->repeat_wait;
 	if (mem_read8(repeat_wait) != 0u)
@@ -587,8 +587,8 @@ uint16_t name_entry_edit_initials(uint16_t entry, uint16_t name_entry_player)
 	controls_pressed_5 = NAME_ENTRY_PLAYER(name_entry_player)->controls_pressed;
 	if ((mem_read8(controls_pressed_5) & 0x30u) != 0u)
 	{
-		count_before = io_read8(0x386Cu);
-		io_write8(0x386Cu, count_before + 1u);
+		count_before = io_read8(name_entry_letter_taken);
+		io_write8(name_entry_letter_taken, count_before + 1u);
 		command = 0x4400u;
 		vector_queue_sound_always(command);
 		next_initial = mem_read8(entry + 3u);
@@ -615,9 +615,9 @@ uint16_t name_entry_edit_initials(uint16_t entry, uint16_t name_entry_player)
 		kept_pointer_low = (uint8_t)sprite;
 		letter_at = initials;
 		initials = letter_at + 1u;
-		t1 = io_read16(entry_player_record + 0x19u);
+		play_status_address = io_read16(entry_player_record + 0x19u);
 		sprite = ((uint32_t)kept_pointer_high << 8) | kept_pointer_low;
-		letter_and_colour = ((uint32_t)mem_read8(letter_at) << 8) | (uint8_t)(mem_read8(t1) + 0xAu);
+		letter_and_colour = ((uint32_t)mem_read8(letter_at) << 8) | (uint8_t)(mem_read8(play_status_address) + 0xAu);
 		sprite = print_sprite_letter(sprite, letter_and_colour);
 		if (mem_read8(entry) != 0xFFu && initials_left == 1u)
 		{
@@ -662,7 +662,7 @@ void name_entry_draw_picture(uint16_t name_entry_player, uint16_t column_and_pic
 {
 	uint8_t colour = 0, colour_2 = 0, column = 0;
 	uint16_t picture = 0, tile = 0;
-	uint8_t block_colour = 0, picture_number = 0, column_number = 0, stack = 0, columns_to_draw = 0, stack_13 = 0, rows_to_draw = 0, block_width = 0, column_and_blank = 0;
+	uint8_t block_colour = 0, picture_number = 0, column_number = 0, column_offset = 0, columns_to_draw = 0, column_block = 0, rows_to_draw = 0, block_width = 0, column_and_blank = 0;
 	uint8_t colour_3 = 0, columns_left = 0, rows_left = 0;
 	uint16_t block = 0, width_at = 0, height_at = 0, colour_at = 0, tile_code_at = 0, tile_place = 0, end_mark_at = 0;
 
@@ -671,20 +671,20 @@ void name_entry_draw_picture(uint16_t name_entry_player, uint16_t column_and_pic
 	column_number = column & 0x7Fu;
 	picture_number = (uint8_t)column_and_picture;
 	colour_3 = NAME_ENTRY_PLAYER(name_entry_player)->colour;
-	stack = colour_3 * 0xEu;
-	stack_13 = name_entry_picture_blocks[108 + column_number];
+	column_offset = colour_3 * 0xEu;
+	column_block = name_entry_picture_blocks[108 + column_number];
 	picture = (((uint32_t)(NAME_ENTRY_PLAYER(name_entry_players_ADDRESS + (int8_t)((uint32_t)picture_number << 1) + 0x4Bu)->high_score_entry & 0xFFu) << 8u) | (NAME_ENTRY_PLAYER(name_entry_players_ADDRESS + (int8_t)((uint32_t)picture_number << 1) + 0x4Bu)->controls_pressed >> 8u));
 	do
 	{
 		block = picture;
-		tile = mem_read16(block) + (int8_t)stack;
+		tile = mem_read16(block) + (int8_t)column_offset;
 		width_at = block + 2u;
 		block_width = mem_read8(width_at);
 		height_at = width_at + 1u;
 		rows_to_draw = mem_read8(height_at);
 		colour_at = height_at + 1u;
 		picture = colour_at + 1u;
-		colour = mem_read8(colour_at) | stack_13;
+		colour = mem_read8(colour_at) | column_block;
 		if ((int8_t)column_and_blank < 0)
 			colour = 0u;
 		block_colour = colour;

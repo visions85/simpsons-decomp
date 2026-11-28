@@ -17,7 +17,7 @@ void game_mode_frame(void)
 {
 	uint8_t a = 0, b = 0;
 	uint16_t u = 0, x = 0;
-	uint8_t t1 = 0;
+	uint8_t seat_character = 0;
 
 	next_random();
 	gauges_shown = 1u;
@@ -33,9 +33,9 @@ void game_mode_frame(void)
 	a = 0u;
 	do
 	{
-		t1 = seat_characters((uint16_t)(int8_t)a);
-		b = t1;
-		if ((int8_t)t1 >= 0)
+		seat_character = seat_characters((uint16_t)(int8_t)a);
+		b = seat_character;
+		if ((int8_t)seat_character >= 0)
 			character_seats((uint16_t)(int8_t)b) = a;
 		a++;
 	} while (a != 2u);
@@ -778,7 +778,7 @@ uint16_t end_game(void)
 uint16_t request_absent_players_palettes(void)
 {
 	uint16_t palette_job = 0, request = 0;
-	uint16_t t1 = 0;
+	uint16_t blank_effect = 0;
 
 	scratch_f0(0) = 0u;
 	scratch_f0(1) = players_playing;
@@ -787,8 +787,8 @@ uint16_t request_absent_players_palettes(void)
 		if ((scratch_f0(1) & 1u) == 0u)
 		{
 			palette_request_kind = 2u;
-			t1 = scratch_f0(0) + 0x4Du;
-			request = t1;
+			blank_effect = scratch_f0(0) + 0x4Du;
+			request = blank_effect;
 			palette_job = palette_request(palette_job, request);
 		}
 		scratch_f0(1) = scratch_f0(1) >> 1;

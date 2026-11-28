@@ -12,14 +12,14 @@
 #include "game.h"
 
 /* The attract's opening, by its substep */
-void attract_opening(uint16_t u, uint16_t d)
+void attract_opening(uint16_t u)
 {
 	uint8_t phase_offset = 0;
-	uint16_t move = 0, x = 0;
+	uint16_t move = 0, move_number = 0, object = 0;
 
 	for (;;)
 	{
-		x = attract_opening_phases_ADDRESS;
+		object = attract_opening_phases_ADDRESS;
 		phase_offset = (uint32_t)step_phase << 1;
 		switch ((int8_t)phase_offset)
 		{
@@ -136,49 +136,45 @@ void attract_opening(uint16_t u, uint16_t d)
 			return;
 		case 74:
 			move = (uint16_t)leftover_y;
-			d |= (uint32_t)phase_offset << 8;
-			attract_profile_move_out(x, move, d);
+			move_number = (uint32_t)phase_offset << 8;
+			attract_profile_move_out(object, move, move_number);
 			return;
 		case 76:
 		case 82:
-			attract_profile_move_stop(x);
+			attract_profile_move_stop(object);
 			return;
 		case 78:
-			d |= (uint32_t)phase_offset << 8;
-			attract_profile_move_pause(x, d);
+			move_number = (uint32_t)phase_offset << 8;
+			attract_profile_move_pause(object, move_number);
 			return;
 		case 80:
 			move = (uint16_t)leftover_y;
-			attract_profile_move_back(x, move);
+			attract_profile_move_back(object, move);
 			return;
 		case 84:
 			break;
-		case -18:
-			d |= (uint32_t)phase_offset << 8;
-			gauge_draw_seat_choosing(x, d);
-			return;
 		case -16:
 			continue;
 		case -14:
-			attract_opening_end(u, d);
+			attract_opening_end(u);
 			return;
 		case -12:
-			attract_bart(u, d);
+			attract_bart(u);
 			return;
 		case -10:
-			attract_homer(u, d);
+			attract_homer(u);
 			return;
 		case -8:
-			attract_lisa(u, d);
+			attract_lisa(u);
 			return;
 		case -6:
-			attract_marge(u, d);
+			attract_marge(u);
 			return;
 		case -4:
-			attract_leap(u, d);
+			attract_leap(u);
 			return;
 		case -2:
-			attract_last_screen(u, d);
+			attract_last_screen(u);
 			return;
 		}
 		break;
@@ -285,14 +281,14 @@ void attract_opening_zoom(void)
 }
 
 /* The opening's second part, by its substep */
-void attract_opening_end(uint16_t u, uint16_t d)
+void attract_opening_end(uint16_t u)
 {
 	uint8_t phase_offset = 0;
-	uint16_t move = 0, x = 0;
+	uint16_t move = 0, move_number = 0, object = 0;
 
 	for (;;)
 	{
-		x = attract_opening_end_phases_ADDRESS;
+		object = attract_opening_end_phases_ADDRESS;
 		phase_offset = (uint32_t)step_phase << 1;
 		switch ((int8_t)phase_offset)
 		{
@@ -403,49 +399,45 @@ void attract_opening_end(uint16_t u, uint16_t d)
 			return;
 		case 70:
 			move = (uint16_t)leftover_y;
-			d |= (uint32_t)phase_offset << 8;
-			attract_profile_move_out(x, move, d);
+			move_number = (uint32_t)phase_offset << 8;
+			attract_profile_move_out(object, move, move_number);
 			return;
 		case 72:
 		case 78:
-			attract_profile_move_stop(x);
+			attract_profile_move_stop(object);
 			return;
 		case 74:
-			d |= (uint32_t)phase_offset << 8;
-			attract_profile_move_pause(x, d);
+			move_number = (uint32_t)phase_offset << 8;
+			attract_profile_move_pause(object, move_number);
 			return;
 		case 76:
 			move = (uint16_t)leftover_y;
-			attract_profile_move_back(x, move);
+			attract_profile_move_back(object, move);
 			return;
 		case 80:
 			break;
-		case -22:
-			d |= (uint32_t)phase_offset << 8;
-			gauge_draw_seat_choosing(x, d);
-			return;
 		case -20:
-			attract_opening(u, d);
+			attract_opening(u);
 			return;
 		case -18:
 			continue;
 		case -16:
-			attract_bart(u, d);
+			attract_bart(u);
 			return;
 		case -14:
-			attract_homer(u, d);
+			attract_homer(u);
 			return;
 		case -12:
-			attract_lisa(u, d);
+			attract_lisa(u);
 			return;
 		case -10:
-			attract_marge(u, d);
+			attract_marge(u);
 			return;
 		case -8:
-			attract_leap(u, d);
+			attract_leap(u);
 			return;
 		case -6:
-			attract_last_screen(u, d);
+			attract_last_screen(u);
 			return;
 		case -4:
 			attract_opening_start(u);
@@ -550,14 +542,14 @@ void attract_opening_end_wait(void)
 }
 
 /* Bart's part of the attract, by its substep */
-void attract_bart(uint16_t u, uint16_t d)
+void attract_bart(uint16_t u)
 {
 	uint8_t phase_offset = 0;
-	uint16_t move = 0, x = 0;
+	uint16_t move = 0, move_number = 0, object = 0;
 
 	for (;;)
 	{
-		x = attract_bart_phases_ADDRESS;
+		object = attract_bart_phases_ADDRESS;
 		phase_offset = (uint32_t)step_phase << 1;
 		switch ((int8_t)phase_offset)
 		{
@@ -659,49 +651,45 @@ void attract_bart(uint16_t u, uint16_t d)
 			return;
 		case 64:
 			move = (uint16_t)leftover_y;
-			d |= (uint32_t)phase_offset << 8;
-			attract_profile_move_out(x, move, d);
+			move_number = (uint32_t)phase_offset << 8;
+			attract_profile_move_out(object, move, move_number);
 			return;
 		case 66:
 		case 72:
-			attract_profile_move_stop(x);
+			attract_profile_move_stop(object);
 			return;
 		case 68:
-			d |= (uint32_t)phase_offset << 8;
-			attract_profile_move_pause(x, d);
+			move_number = (uint32_t)phase_offset << 8;
+			attract_profile_move_pause(object, move_number);
 			return;
 		case 70:
 			move = (uint16_t)leftover_y;
-			attract_profile_move_back(x, move);
+			attract_profile_move_back(object, move);
 			return;
 		case 74:
 			break;
-		case -28:
-			d |= (uint32_t)phase_offset << 8;
-			gauge_draw_seat_choosing(x, d);
-			return;
 		case -26:
-			attract_opening(u, d);
+			attract_opening(u);
 			return;
 		case -24:
-			attract_opening_end(u, d);
+			attract_opening_end(u);
 			return;
 		case -22:
 			continue;
 		case -20:
-			attract_homer(u, d);
+			attract_homer(u);
 			return;
 		case -18:
-			attract_lisa(u, d);
+			attract_lisa(u);
 			return;
 		case -16:
-			attract_marge(u, d);
+			attract_marge(u);
 			return;
 		case -14:
-			attract_leap(u, d);
+			attract_leap(u);
 			return;
 		case -12:
-			attract_last_screen(u, d);
+			attract_last_screen(u);
 			return;
 		case -10:
 			attract_opening_start(u);
@@ -838,14 +826,14 @@ void attract_bart_profile_end(uint16_t palette_job)
 }
 
 /* Homer's part of the attract, by its substep */
-void attract_homer(uint16_t u, uint16_t d)
+void attract_homer(uint16_t u)
 {
 	uint8_t phase_offset = 0;
-	uint16_t move = 0, x = 0;
+	uint16_t move = 0, move_number = 0, object = 0;
 
 	for (;;)
 	{
-		x = attract_homer_phases_ADDRESS;
+		object = attract_homer_phases_ADDRESS;
 		phase_offset = (uint32_t)step_phase << 1;
 		switch ((int8_t)phase_offset)
 		{
@@ -929,49 +917,45 @@ void attract_homer(uint16_t u, uint16_t d)
 			return;
 		case 52:
 			move = (uint16_t)leftover_y;
-			d |= (uint32_t)phase_offset << 8;
-			attract_profile_move_out(x, move, d);
+			move_number = (uint32_t)phase_offset << 8;
+			attract_profile_move_out(object, move, move_number);
 			return;
 		case 54:
 		case 60:
-			attract_profile_move_stop(x);
+			attract_profile_move_stop(object);
 			return;
 		case 56:
-			d |= (uint32_t)phase_offset << 8;
-			attract_profile_move_pause(x, d);
+			move_number = (uint32_t)phase_offset << 8;
+			attract_profile_move_pause(object, move_number);
 			return;
 		case 58:
 			move = (uint16_t)leftover_y;
-			attract_profile_move_back(x, move);
+			attract_profile_move_back(object, move);
 			return;
 		case 62:
 			break;
-		case -40:
-			d |= (uint32_t)phase_offset << 8;
-			gauge_draw_seat_choosing(x, d);
-			return;
 		case -38:
-			attract_opening(u, d);
+			attract_opening(u);
 			return;
 		case -36:
-			attract_opening_end(u, d);
+			attract_opening_end(u);
 			return;
 		case -34:
-			attract_bart(u, d);
+			attract_bart(u);
 			return;
 		case -32:
 			continue;
 		case -30:
-			attract_lisa(u, d);
+			attract_lisa(u);
 			return;
 		case -28:
-			attract_marge(u, d);
+			attract_marge(u);
 			return;
 		case -26:
-			attract_leap(u, d);
+			attract_leap(u);
 			return;
 		case -24:
-			attract_last_screen(u, d);
+			attract_last_screen(u);
 			return;
 		case -22:
 			attract_opening_start(u);
@@ -1111,14 +1095,14 @@ void attract_homer_profile_end(void)
 }
 
 /* Lisa's part of the attract, by its substep */
-void attract_lisa(uint16_t u, uint16_t d)
+void attract_lisa(uint16_t u)
 {
 	uint8_t phase_offset = 0;
-	uint16_t move = 0, x = 0;
+	uint16_t move = 0, move_number = 0, object = 0;
 
 	for (;;)
 	{
-		x = attract_lisa_phases_ADDRESS;
+		object = attract_lisa_phases_ADDRESS;
 		phase_offset = (uint32_t)step_phase << 1;
 		switch ((int8_t)phase_offset)
 		{
@@ -1184,49 +1168,45 @@ void attract_lisa(uint16_t u, uint16_t d)
 			return;
 		case 40:
 			move = (uint16_t)leftover_y;
-			d |= (uint32_t)phase_offset << 8;
-			attract_profile_move_out(x, move, d);
+			move_number = (uint32_t)phase_offset << 8;
+			attract_profile_move_out(object, move, move_number);
 			return;
 		case 42:
 		case 48:
-			attract_profile_move_stop(x);
+			attract_profile_move_stop(object);
 			return;
 		case 44:
-			d |= (uint32_t)phase_offset << 8;
-			attract_profile_move_pause(x, d);
+			move_number = (uint32_t)phase_offset << 8;
+			attract_profile_move_pause(object, move_number);
 			return;
 		case 46:
 			move = (uint16_t)leftover_y;
-			attract_profile_move_back(x, move);
+			attract_profile_move_back(object, move);
 			return;
 		case 50:
 			break;
-		case -52:
-			d |= (uint32_t)phase_offset << 8;
-			gauge_draw_seat_choosing(x, d);
-			return;
 		case -50:
-			attract_opening(u, d);
+			attract_opening(u);
 			return;
 		case -48:
-			attract_opening_end(u, d);
+			attract_opening_end(u);
 			return;
 		case -46:
-			attract_bart(u, d);
+			attract_bart(u);
 			return;
 		case -44:
-			attract_homer(u, d);
+			attract_homer(u);
 			return;
 		case -42:
 			continue;
 		case -40:
-			attract_marge(u, d);
+			attract_marge(u);
 			return;
 		case -38:
-			attract_leap(u, d);
+			attract_leap(u);
 			return;
 		case -36:
-			attract_last_screen(u, d);
+			attract_last_screen(u);
 			return;
 		case -34:
 			attract_opening_start(u);
@@ -1422,14 +1402,14 @@ void attract_lisa_scene_animate(void)
 }
 
 /* Marge and Maggie's part of the attract, by its substep */
-void attract_marge(uint16_t u, uint16_t d)
+void attract_marge(uint16_t u)
 {
 	uint8_t phase_offset = 0;
-	uint16_t move = 0, x = 0;
+	uint16_t move = 0, move_number = 0, object = 0;
 
 	for (;;)
 	{
-		x = attract_marge_phases_ADDRESS;
+		object = attract_marge_phases_ADDRESS;
 		phase_offset = (uint32_t)step_phase << 1;
 		switch ((int8_t)phase_offset)
 		{
@@ -1477,49 +1457,45 @@ void attract_marge(uint16_t u, uint16_t d)
 			return;
 		case 28:
 			move = (uint16_t)leftover_y;
-			d |= (uint32_t)phase_offset << 8;
-			attract_profile_move_out(x, move, d);
+			move_number = (uint32_t)phase_offset << 8;
+			attract_profile_move_out(object, move, move_number);
 			return;
 		case 30:
 		case 36:
-			attract_profile_move_stop(x);
+			attract_profile_move_stop(object);
 			return;
 		case 32:
-			d |= (uint32_t)phase_offset << 8;
-			attract_profile_move_pause(x, d);
+			move_number = (uint32_t)phase_offset << 8;
+			attract_profile_move_pause(object, move_number);
 			return;
 		case 34:
 			move = (uint16_t)leftover_y;
-			attract_profile_move_back(x, move);
+			attract_profile_move_back(object, move);
 			return;
 		case 38:
 			break;
-		case -64:
-			d |= (uint32_t)phase_offset << 8;
-			gauge_draw_seat_choosing(x, d);
-			return;
 		case -62:
-			attract_opening(u, d);
+			attract_opening(u);
 			return;
 		case -60:
-			attract_opening_end(u, d);
+			attract_opening_end(u);
 			return;
 		case -58:
-			attract_bart(u, d);
+			attract_bart(u);
 			return;
 		case -56:
-			attract_homer(u, d);
+			attract_homer(u);
 			return;
 		case -54:
-			attract_lisa(u, d);
+			attract_lisa(u);
 			return;
 		case -52:
 			continue;
 		case -50:
-			attract_leap(u, d);
+			attract_leap(u);
 			return;
 		case -48:
-			attract_last_screen(u, d);
+			attract_last_screen(u);
 			return;
 		case -46:
 			attract_opening_start(u);
@@ -1808,14 +1784,14 @@ uint16_t attract_marge_scene_wrap(void)
 }
 
 /* The attract's leap scene, by its substep */
-void attract_leap(uint16_t u, uint16_t d)
+void attract_leap(uint16_t u)
 {
 	uint8_t phase_offset = 0;
-	uint16_t move = 0, x = 0;
+	uint16_t move = 0, move_number = 0, object = 0;
 
 	for (;;)
 	{
-		x = attract_leap_phases_ADDRESS;
+		object = attract_leap_phases_ADDRESS;
 		phase_offset = (uint32_t)step_phase << 1;
 		switch ((int8_t)phase_offset)
 		{
@@ -1842,49 +1818,45 @@ void attract_leap(uint16_t u, uint16_t d)
 			return;
 		case 14:
 			move = (uint16_t)leftover_y;
-			d |= (uint32_t)phase_offset << 8;
-			attract_profile_move_out(x, move, d);
+			move_number = (uint32_t)phase_offset << 8;
+			attract_profile_move_out(object, move, move_number);
 			return;
 		case 16:
 		case 22:
-			attract_profile_move_stop(x);
+			attract_profile_move_stop(object);
 			return;
 		case 18:
-			d |= (uint32_t)phase_offset << 8;
-			attract_profile_move_pause(x, d);
+			move_number = (uint32_t)phase_offset << 8;
+			attract_profile_move_pause(object, move_number);
 			return;
 		case 20:
 			move = (uint16_t)leftover_y;
-			attract_profile_move_back(x, move);
+			attract_profile_move_back(object, move);
 			return;
 		case 24:
 			break;
-		case -78:
-			d |= (uint32_t)phase_offset << 8;
-			gauge_draw_seat_choosing(x, d);
-			return;
 		case -76:
-			attract_opening(u, d);
+			attract_opening(u);
 			return;
 		case -74:
-			attract_opening_end(u, d);
+			attract_opening_end(u);
 			return;
 		case -72:
-			attract_bart(u, d);
+			attract_bart(u);
 			return;
 		case -70:
-			attract_homer(u, d);
+			attract_homer(u);
 			return;
 		case -68:
-			attract_lisa(u, d);
+			attract_lisa(u);
 			return;
 		case -66:
-			attract_marge(u, d);
+			attract_marge(u);
 			return;
 		case -64:
 			continue;
 		case -62:
-			attract_last_screen(u, d);
+			attract_last_screen(u);
 			return;
 		case -60:
 			attract_opening_start(u);
@@ -2086,14 +2058,14 @@ void attract_leap_end(void)
 }
 
 /* The attract's last screen of this part, by its substep */
-void attract_last_screen(uint16_t u, uint16_t d)
+void attract_last_screen(uint16_t u)
 {
 	uint8_t phase_offset = 0;
-	uint16_t move = 0, x = 0;
+	uint16_t move = 0, move_number = 0, object = 0;
 
 	for (;;)
 	{
-		x = attract_last_screen_phases_ADDRESS;
+		object = attract_last_screen_phases_ADDRESS;
 		phase_offset = (uint32_t)step_phase << 1;
 		switch ((int8_t)phase_offset)
 		{
@@ -2105,47 +2077,43 @@ void attract_last_screen(uint16_t u, uint16_t d)
 			return;
 		case 4:
 			move = (uint16_t)leftover_y;
-			d |= (uint32_t)phase_offset << 8;
-			attract_profile_move_out(x, move, d);
+			move_number = (uint32_t)phase_offset << 8;
+			attract_profile_move_out(object, move, move_number);
 			return;
 		case 6:
 		case 12:
-			attract_profile_move_stop(x);
+			attract_profile_move_stop(object);
 			return;
 		case 8:
-			d |= (uint32_t)phase_offset << 8;
-			attract_profile_move_pause(x, d);
+			move_number = (uint32_t)phase_offset << 8;
+			attract_profile_move_pause(object, move_number);
 			return;
 		case 10:
 			move = (uint16_t)leftover_y;
-			attract_profile_move_back(x, move);
+			attract_profile_move_back(object, move);
 			return;
 		case 14:
 			break;
-		case -88:
-			d |= (uint32_t)phase_offset << 8;
-			gauge_draw_seat_choosing(x, d);
-			return;
 		case -86:
-			attract_opening(u, d);
+			attract_opening(u);
 			return;
 		case -84:
-			attract_opening_end(u, d);
+			attract_opening_end(u);
 			return;
 		case -82:
-			attract_bart(u, d);
+			attract_bart(u);
 			return;
 		case -80:
-			attract_homer(u, d);
+			attract_homer(u);
 			return;
 		case -78:
-			attract_lisa(u, d);
+			attract_lisa(u);
 			return;
 		case -76:
-			attract_marge(u, d);
+			attract_marge(u);
 			return;
 		case -74:
-			attract_leap(u, d);
+			attract_leap(u);
 			return;
 		case -72:
 			continue;
@@ -2322,15 +2290,14 @@ uint16_t attract_profile_place(uint16_t object, uint16_t picture)
 /* Runs move A of the profile picture in X by its step */
 void attract_profile_move(uint16_t object, uint16_t move_number)
 {
-	uint8_t b = 0, d = 0, state_index = 0;
+	uint8_t b = 0;
 	uint16_t move = 0, move_steps = 0;
 	uint8_t move_step = 0;
 
 	move_steps = attract_profile_move_steps_ADDRESS;
 	leftover_y = profile_moves[((move_number | b) >> 8) & 0x7Fu];
 	move_step = OBJECT(object)->attract_profile.move_step;
-	state_index = (uint32_t)move_step << 1;
-	switch ((int8_t)state_index)
+	switch ((int8_t)(uint8_t)((uint32_t)move_step << 1))
 	{
 	case 0:
 		move = (uint16_t)leftover_y;
@@ -2350,41 +2317,29 @@ void attract_profile_move(uint16_t object, uint16_t move_number)
 	case 10:
 		attract_profile_move_done();
 		return;
-	case -92:
-		move_number |= state_index;
-		gauge_draw_seat_choosing(object, move_number);
-		return;
 	case -90:
-		d = state_index;
-		attract_opening(move_steps, d);
+		attract_opening(move_steps);
 		return;
 	case -88:
-		d = state_index;
-		attract_opening_end(move_steps, d);
+		attract_opening_end(move_steps);
 		return;
 	case -86:
-		d = state_index;
-		attract_bart(move_steps, d);
+		attract_bart(move_steps);
 		return;
 	case -84:
-		d = state_index;
-		attract_homer(move_steps, d);
+		attract_homer(move_steps);
 		return;
 	case -82:
-		d = state_index;
-		attract_lisa(move_steps, d);
+		attract_lisa(move_steps);
 		return;
 	case -80:
-		d = state_index;
-		attract_marge(move_steps, d);
+		attract_marge(move_steps);
 		return;
 	case -78:
-		d = state_index;
-		attract_leap(move_steps, d);
+		attract_leap(move_steps);
 		return;
 	case -76:
-		d = state_index;
-		attract_last_screen(move_steps, d);
+		attract_last_screen(move_steps);
 		return;
 	case -74:
 		attract_opening_start(move_steps);

@@ -156,7 +156,7 @@ uint16_t test_rom_check_6g(uint16_t d)
 	uint32_t answered = 0;
 	uint8_t a = 0, answer_bits = 0, no_sound_cpu = 0, sprite_control = 0;
 	uint16_t d_2 = 0, place = 0, sum = 0;
-	uint8_t stack = 0, stack_2 = 0;
+	uint8_t sum_low = 0, sum_high = 0;
 	uint8_t sound_cpu_missing = 0;
 
 	sprite_control = sprite_chip_control | 0x10u;
@@ -178,9 +178,9 @@ uint16_t test_rom_check_6g(uint16_t d)
 	}
 	d_2 = check_sample_rom_1f();
 	a = (uint8_t)(d_2 >> 8);
-	stack = (uint8_t)d_2;
-	stack_2 = a;
-	sum = ((uint32_t)stack_2 << 8) | stack;
+	sum_low = (uint8_t)d_2;
+	sum_high = a;
+	sum = ((uint32_t)sum_high << 8) | sum_low;
 	d_2 = vector_ask_sound_cpu_check();
 	answer_bits = (uint8_t)(d_2 >> 8);
 	place = 0x251Fu;
@@ -202,7 +202,7 @@ uint16_t test_rom_check_7g(uint16_t d)
 {
 	uint8_t a = 0, answer_bits = 0, no_sound_cpu = 0;
 	uint16_t d_2 = 0, place = 0, sum = 0;
-	uint8_t stack = 0, stack_10002 = 0;
+	uint8_t sum_high = 0, sum_low = 0;
 	uint8_t sound_cpu_missing = 0;
 
 	sound_cpu_missing = rom_check_no_sound_cpu;
@@ -215,9 +215,9 @@ uint16_t test_rom_check_7g(uint16_t d)
 	}
 	d_2 = check_sample_rom_1d();
 	a = (uint8_t)(d_2 >> 8);
-	stack = a;
-	stack_10002 = (uint8_t)d_2;
-	sum = ((uint32_t)stack << 8) | stack_10002;
+	sum_high = a;
+	sum_low = (uint8_t)d_2;
+	sum = ((uint32_t)sum_high << 8) | sum_low;
 	d_2 = vector_ask_sound_cpu_check();
 	answer_bits = (uint8_t)(d_2 >> 8);
 	place = 0x259Fu;
@@ -302,7 +302,7 @@ uint16_t test_sum_sprite_rom(uint16_t sum)
 	uint32_t carry = 0;
 	uint8_t control = 0, output = 0;
 	uint16_t reads_left = 0, x = 0, y = 0;
-	uint8_t stack = 0, stack_4 = 0, stack_5 = 0, stack_6 = 0;
+	uint8_t reads_left_low = 0, reads_left_high = 0, sum_low = 0, sum_high = 0;
 	uint8_t first_byte = 0, second_byte = 0, watchdog_read = 0;
 	uint16_t old_address_low = 0, address_low_before = 0, remaining_reads = 0;
 
@@ -329,19 +329,19 @@ uint16_t test_sum_sprite_rom(uint16_t sum)
 		carry = (uint16_t)(address_low_before + 4u) < address_low_before;
 		sprite_rom_address_low = address_low_before + 4u;
 		sprite_rom_address_high += carry;
-		stack_4 = reads_left >> 8;
-		stack = (uint8_t)reads_left;
-		stack_6 = sum >> 8;
-		stack_5 = (uint8_t)sum;
-		x = ((uint32_t)stack_6 << 8) | stack_5;
-		y = ((uint32_t)stack_4 << 8) | stack;
-		stack_4 = y >> 8;
-		stack = (uint8_t)y;
-		stack_6 = x >> 8;
-		stack_5 = (uint8_t)x;
-		sum = ((uint32_t)stack_6 << 8) | stack_5;
+		reads_left_high = reads_left >> 8;
+		reads_left_low = (uint8_t)reads_left;
+		sum_high = sum >> 8;
+		sum_low = (uint8_t)sum;
+		x = ((uint32_t)sum_high << 8) | sum_low;
+		y = ((uint32_t)reads_left_high << 8) | reads_left_low;
+		reads_left_high = y >> 8;
+		reads_left_low = (uint8_t)y;
+		sum_high = x >> 8;
+		sum_low = (uint8_t)x;
+		sum = ((uint32_t)sum_high << 8) | sum_low;
 		watchdog_read = io_read8(watchdog_port);
-		remaining_reads = (((uint32_t)stack_4 << 8) | stack) - 1u;
+		remaining_reads = (((uint32_t)reads_left_high << 8) | reads_left_low) - 1u;
 		reads_left = remaining_reads;
 	} while (remaining_reads != 0u);
 	output = board_output | 0x20u;

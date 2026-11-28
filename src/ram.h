@@ -309,8 +309,6 @@
 #define players_push_y RAM16S(players_push_y_ADDRESS)
 #define scratch_f0_ADDRESS 0x48F0u
 #define scratch_f0(index) RAM8(scratch_f0_ADDRESS + (index))
-#define unk_48F6_ADDRESS 0x48F6u
-#define unk_48F6 RAM16(unk_48F6_ADDRESS)
 #define sound_queue_write_ADDRESS 0x4900u
 #define sound_queue_write RAM16(sound_queue_write_ADDRESS)
 #define sound_queue_read_ADDRESS 0x4902u
@@ -617,7 +615,7 @@
 #define bonus_draw_y RAM16(bonus_draw_y_ADDRESS)
 #define first_player_slots_left_ADDRESS 0x48F0u
 #define first_player_slots_left RAM8(first_player_slots_left_ADDRESS)
-#define seats_left_ADDRESS 0x48F6u
+#define seats_left_ADDRESS 0x48F7u
 #define seats_left RAM8(seats_left_ADDRESS)
 #define results_number_ADDRESS 0x48F0u
 #define results_number RAM8(results_number_ADDRESS)
@@ -2746,8 +2744,8 @@ extern const void *reset_vector_data;
 #define name_entry_time 0x385Eu
 #define name_entry_ranking 0x3860u
 #define VIDEO_3862 0x3862u
-#define VIDEO_386C 0x386Cu
-#define VIDEO_386D 0x386Du
+#define name_entry_letter_taken 0x386Cu
+#define name_entry_maggie_sound_played 0x386Du
 #define tile_chip_layer_b_x 0x3A00u
 #define palette_jobs 0x3C00u
 
@@ -4393,7 +4391,6 @@ extern const void *reset_vector_data;
 #define player_second_sprite_run_table_ADDRESS 0x7E82u    /* 03FE82 */
 #define story_scene_settings_ADDRESS 0x7F07u    /* 03FF07 */
 #define set_spawn_level_fill_ADDRESS 0x6E83u    /* 040E83 */
-#define set_spawn_level_data_ADDRESS 0x6FFEu    /* 040FFE */
 #define attract_opening_scenes_ADDRESS 0x7000u    /* 041000 */
 #define attract_opening_phases_ADDRESS 0x7010u    /* 041010 */
 #define attract_opening_end_phases_ADDRESS 0x7014u    /* 041014 */
@@ -14160,6 +14157,11 @@ struct object
 		} drink_vendor;
 		struct
 		{
+			uint8_t pad_00[0x21];
+			uint8_t next_type;
+		} dropped_pickup;
+		struct
+		{
 			uint8_t pad_00[0x1A];
 			uint8_t step_level;
 			uint8_t pad_1B[0x7];
@@ -14379,6 +14381,20 @@ struct object
 			uint8_t pad_22[0x1];
 			uint8_t bounces_left;
 		} food_jump_out;
+		struct
+		{
+			uint8_t pad_00[0x21];
+			uint8_t next_type;
+		} food_package;
+		struct
+		{
+			uint8_t pad_00[0x1B];
+			uint8_t moving;
+			uint8_t pad_1C[0x4];
+			uint16_t gravity;
+			uint8_t pad_22[0x1];
+			uint8_t bounces_left;
+		} food_scatter;
 		struct
 		{
 			uint8_t pad_00[0x20];
@@ -15067,7 +15083,16 @@ struct object
 			uint8_t script_number;
 			uint16_t script;
 			uint8_t wait;
+			uint8_t count_step;
 		} story_actor;
+		struct
+		{
+			uint8_t pad_00[0x26];
+			uint16_t floor_row;
+			uint8_t pad_28[0x3];
+			uint8_t floor_column;
+			uint8_t old_floor_cell;
+		} strongbox;
 		struct
 		{
 			uint8_t pad_00[0x20];

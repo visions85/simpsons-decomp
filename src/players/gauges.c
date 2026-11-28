@@ -16,37 +16,37 @@ void gauge_print_score(uint16_t gauge_player)
 {
 	uint8_t a = 0, b = 0;
 	uint16_t gauge_player_2 = 0, place = 0, value = 0, x = 0;
-	uint16_t stack = 0;
-	uint8_t t3 = 0;
-	uint16_t score_tiles = 0, score = 0, t1 = 0, t2 = 0;
+	uint16_t tiles_kept = 0;
+	uint8_t blanks_left_before = 0;
+	uint16_t score_tiles = 0, score = 0, score_now = 0, blank_place = 0;
 
 	gauge_player_2 = gauge_player;
 	score_tiles = GAUGE_PLAYER(gauge_player)->score_tiles;
 	x = score_tiles;
 	score = GAUGE_PLAYER(gauge_player_2)->score;
-	t1 = mem_read16(score);
-	a = (uint8_t)(t1 >> 8);
-	b = (uint8_t)t1;
-	if (t1 == 0u)
+	score_now = mem_read16(score);
+	a = (uint8_t)(score_now >> 8);
+	b = (uint8_t)score_now;
+	if (score_now == 0u)
 	{
 		b = 4u;
 		do
 		{
 			mem_write8(x - 0x2000u, 0u);
-			t2 = x;
-			x = t2 + 1u;
-			mem_write8(t2, 0x10u);
-			t3 = b;
-			b = t3 - 1u;
-		} while (t3 != 1u);
+			blank_place = x;
+			x = blank_place + 1u;
+			mem_write8(blank_place, 0x10u);
+			blanks_left_before = b;
+			b = blanks_left_before - 1u;
+		} while (blanks_left_before != 1u);
 		value = 0u;
 		print_bcd_byte(x, value);
 		return;
 	}
-	stack = x;
+	tiles_kept = x;
 	value = ((uint32_t)a << 8) | b;
 	print_bcd_word(x, value);
-	place = stack + 4u;
+	place = tiles_kept + 4u;
 	value = 0u;
 	vector_print_hex_byte(place, value);
 }
@@ -138,24 +138,24 @@ void gauge_draw_seat_choosing(uint16_t gauge, uint16_t status)
 	uint8_t blank_count = 0, blank_flag = 0;
 	uint16_t count_and_blank = 0, count_tiles = 0, plain_picture = 0, quarter_and_picture = 0;
 	uint8_t blank_kept = 0;
-	uint16_t t1 = 0, count_address = 0, cursor_address = 0;
+	uint16_t count_tiles_address = 0, count_address = 0, cursor_address = 0;
 
 	blank_flag = (uint8_t)(status >> 8);
 	if ((status & 0x30u) == 0u)
 		blank_flag = 0x80u;
 	blank_kept = blank_flag;
-	plain_picture = ((uint32_t)(uint8_t)((mem_read8(gauge) + 2u) | blank_kept) << 8) | 0xBu;
+	plain_picture = ((uint32_t)(uint8_t)((GAUGE_PLAYER(gauge)->number + 2u) | blank_kept) << 8) | 0xBu;
 	gauge_draw_picture_plain(plain_picture);
 	blank_count = blank_kept;
 	if (blank_count != 0u)
 		blank_count = 0xFFu;
-	t1 = mem_read16(gauge + 0x15u);
-	count_tiles = t1;
-	count_address = mem_read16(gauge + 1u);
-	count_and_blank = ((uint32_t)mem_read8(count_address) << 8) | blank_count;
+	count_tiles_address = GAUGE_PLAYER(gauge)->count_tiles;
+	count_tiles = count_tiles_address;
+	count_address = GAUGE_PLAYER(gauge)->counters;
+	count_and_blank = ((uint32_t)PLAYER_COUNTERS(count_address)->seconds << 8) | blank_count;
 	gauge_print_seat_count(count_tiles, count_and_blank);
-	cursor_address = mem_read16(gauge + 0xFu);
-	quarter_and_picture = ((uint32_t)(uint8_t)(mem_read8(gauge) + 4u) << 8) | (uint8_t)(mem_read8(cursor_address) + 0xCu);
+	cursor_address = GAUGE_PLAYER(gauge)->character;
+	quarter_and_picture = ((uint32_t)(uint8_t)(GAUGE_PLAYER(gauge)->number + 4u) << 8) | (uint8_t)(mem_read8(cursor_address) + 0xCu);
 	gauge_draw_picture(gauge, quarter_and_picture);
 }
 
@@ -510,23 +510,23 @@ void gauge_draw_picture_mapped(uint16_t gauge_player, uint16_t seat_and_picture)
 {
 	uint8_t a = 0, character_number = 0, colour = 0, seat_byte = 0;
 	uint16_t cursor = 0, tile = 0;
-	uint8_t stack_D = 0, draw_colour = 0, stack_F = 0, quarter_column = 0, columns_left = 0, character_colour = 0, rows_left = 0, part_width = 0, seat_and_blank = 0;
+	uint8_t quarter = 0, draw_colour = 0, picture = 0, quarter_column = 0, columns_left = 0, character_colour = 0, rows_left = 0, part_width = 0, seat_and_blank = 0;
 	uint8_t columns_before = 0, rows_before = 0;
 	uint16_t other_character = 0, idle_characters = 0, part = 0, columns_address = 0, rows_address = 0, colour_address = 0, tile_place = 0, source = 0, tile_place_2 = 0, end_mark = 0;
 
 	seat_byte = (uint8_t)(seat_and_picture >> 8);
 	seat_and_blank = seat_byte;
-	stack_D = seat_byte & 0x7Fu;
-	stack_F = (uint8_t)seat_and_picture;
+	quarter = seat_byte & 0x7Fu;
+	picture = (uint8_t)seat_and_picture;
 	other_character = GAUGE_PLAYER(gauge_player)->other_character;
 	idle_characters = GAUGE_PLAYER(gauge_player)->idle_characters;
 	character_number = mem_read8(idle_characters + (int8_t)mem_read8(other_character));
 	character_colour = GAUGE_COLUMN(gauge_player_columns_ADDRESS + (int8_t)character_number)->column;
-	quarter_column = GAUGE_COLUMN(gauge_player_columns_ADDRESS + stack_D + 0x4u)->column;
-	a = stack_D;
+	quarter_column = GAUGE_COLUMN(gauge_player_columns_ADDRESS + quarter + 0x4u)->column;
+	a = quarter;
 	if (a > 1u)
 		a -= 2u;
-	cursor = gauge_pictures[(int8_t)((uint8_t)((uint32_t)stack_F << 1)) / 2];
+	cursor = gauge_pictures[(int8_t)((uint8_t)((uint32_t)picture << 1)) / 2];
 	do
 	{
 		part = cursor;
@@ -578,20 +578,20 @@ void gauge_draw_picture_plain(uint16_t plain_picture)
 {
 	uint8_t a = 0, colour = 0;
 	uint16_t cursor = 0, tile = 0;
-	uint8_t stack_D = 0, draw_colour = 0, stack_F = 0, quarter_column = 0, columns_left = 0, stack = 0, rows_left = 0, part_width = 0, stack_16 = 0;
+	uint8_t quarter = 0, draw_colour = 0, picture = 0, quarter_column = 0, columns_left = 0, character_colour = 0, rows_left = 0, part_width = 0, seat_and_blank = 0;
 	uint8_t columns_before = 0, rows_before = 0;
 	uint16_t part = 0, columns_address = 0, rows_address = 0, colour_address = 0, tile_place = 0, source = 0, tile_place_2 = 0, end_mark = 0;
 
 	a = (uint8_t)(plain_picture >> 8);
-	stack_16 = a;
-	stack_D = a & 0x7Fu;
-	stack_F = (uint8_t)plain_picture;
-	stack = 0u;
-	quarter_column = GAUGE_COLUMN(gauge_player_columns_ADDRESS + stack_D + 0x4u)->column;
-	a = stack_D;
+	seat_and_blank = a;
+	quarter = a & 0x7Fu;
+	picture = (uint8_t)plain_picture;
+	character_colour = 0u;
+	quarter_column = GAUGE_COLUMN(gauge_player_columns_ADDRESS + quarter + 0x4u)->column;
+	a = quarter;
 	if (a > 1u)
 		a -= 2u;
-	cursor = gauge_pictures[stack_F & 0x7Fu];
+	cursor = gauge_pictures[picture & 0x7Fu];
 	do
 	{
 		part = cursor;
@@ -602,14 +602,14 @@ void gauge_draw_picture_plain(uint16_t plain_picture)
 		rows_left = mem_read8(rows_address);
 		colour_address = rows_address + 1u;
 		cursor = colour_address + 1u;
-		draw_colour = mem_read8(colour_address) | stack;
+		draw_colour = mem_read8(colour_address) | character_colour;
 		do
 		{
 			columns_left = part_width;
 			colour = draw_colour;
 			do
 			{
-				if ((int8_t)stack_16 < 0)
+				if ((int8_t)seat_and_blank < 0)
 				{
 					mem_write8(tile - 0x2000u, 0u);
 					cursor++;
@@ -643,18 +643,18 @@ void gauge_draw_picture(uint16_t gauge_player, uint16_t quarter_and_picture)
 {
 	uint8_t a = 0, colour = 0, quarter_byte = 0;
 	uint16_t cursor = 0, tile = 0;
-	uint8_t stack_D = 0, draw_colour = 0, picture_number = 0, quarter_column = 0, columns_left = 0, character_colour = 0, rows_left = 0, part_width = 0, quarter_and_blank = 0;
+	uint8_t quarter = 0, draw_colour = 0, picture_number = 0, quarter_column = 0, columns_left = 0, character_colour = 0, rows_left = 0, part_width = 0, quarter_and_blank = 0;
 	uint8_t columns_before = 0, rows_before = 0;
 	uint16_t character = 0, part = 0, columns_address = 0, rows_address = 0, colour_address = 0, tile_place = 0, source = 0, tile_place_2 = 0, end_mark = 0;
 
 	quarter_byte = (uint8_t)(quarter_and_picture >> 8);
 	quarter_and_blank = quarter_byte;
-	stack_D = quarter_byte & 0x7Fu;
+	quarter = quarter_byte & 0x7Fu;
 	picture_number = (uint8_t)quarter_and_picture;
 	character = GAUGE_PLAYER(gauge_player)->character;
 	character_colour = GAUGE_COLUMN(gauge_player_columns_ADDRESS + (int8_t)mem_read8(character))->column;
-	quarter_column = GAUGE_COLUMN(gauge_player_columns_ADDRESS + stack_D + 0x4u)->column;
-	a = stack_D;
+	quarter_column = GAUGE_COLUMN(gauge_player_columns_ADDRESS + quarter + 0x4u)->column;
+	a = quarter;
 	if (a > 1u)
 		a -= 2u;
 	cursor = gauge_pictures[(int8_t)((uint8_t)((uint32_t)picture_number << 1)) / 2];

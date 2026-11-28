@@ -62,7 +62,7 @@ void game_start_join_players(void)
 	uint8_t character = 0;
 	uint16_t seat_record = 0, slot_credit = 0, x = 0, y = 0;
 	uint8_t seat = 0;
-	uint8_t portraits_left_before = 0, t1 = 0, portrait_alive = 0;
+	uint8_t portraits_left_before = 0, seat_character = 0, portrait_alive = 0;
 	uint16_t cursor_place = 0, portrait_offset = 0, state_address = 0;
 
 	seat = 0u;
@@ -87,9 +87,9 @@ void game_start_join_players(void)
 	{
 		cursor_place = y;
 		y = cursor_place + 1u;
-		t1 = mem_read8(cursor_place);
-		character = t1;
-		if ((int8_t)t1 >= 0)
+		seat_character = mem_read8(cursor_place);
+		character = seat_character;
+		if ((int8_t)seat_character >= 0)
 		{
 			portrait_offset = character * 0xC0u;
 			x = OBJECT_ADDRESS(14) + portrait_offset;
@@ -132,13 +132,13 @@ void game_start_run_portraits(void)
 void player_select_show_cursor(uint16_t seat_record)
 {
 	uint16_t cursor_object = 0;
-	uint16_t cursor_address = 0, t1 = 0, cursor_address_again = 0, cursor_x = 0;
+	uint16_t cursor_address = 0, cursor_object_address = 0, cursor_address_again = 0, cursor_x = 0;
 
 	cursor_address = mem_read16(seat_record + 4u);
 	if ((int8_t)mem_read8(cursor_address) >= 0)
 	{
-		t1 = mem_read16(seat_record + 2u);
-		cursor_object = t1;
+		cursor_object_address = mem_read16(seat_record + 2u);
+		cursor_object = cursor_object_address;
 		OBJECT(cursor_object)->flags = 0x80u;
 		OBJECT(cursor_object)->animation_flags = 0x80u;
 		cursor_address_again = mem_read16(seat_record + 4u);

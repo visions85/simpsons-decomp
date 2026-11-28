@@ -12,7 +12,7 @@
 #include "game.h"
 
 /* The attract's demo step: its start, then its frames, by mode_phase */
-void attract_demo(uint16_t u, uint8_t d)
+void attract_demo(uint16_t u)
 {
 	for (;;)
 	{
@@ -57,7 +57,7 @@ void attract_demo(uint16_t u, uint8_t d)
 		case 24:
 			break;
 		case -34:
-			attract_opening_scene(u, d);
+			attract_opening_scene(u);
 			return;
 		case -32:
 		case -30:
@@ -65,16 +65,16 @@ void attract_demo(uint16_t u, uint8_t d)
 		case -26:
 			continue;
 		case -24:
-			attract_title(u, d);
+			attract_title(u);
 			return;
 		case -22:
-			attract_high_scores(u, d);
+			attract_high_scores(u);
 			return;
 		case -20:
-			attract_warning(u, d);
+			attract_warning(u);
 			return;
 		case -18:
-			attract_coin_title(u, d);
+			attract_coin_title(u);
 			return;
 		case -16:
 			attract_clear_screen();
@@ -83,7 +83,7 @@ void attract_demo(uint16_t u, uint8_t d)
 			attract_wait_clear();
 			return;
 		case -12:
-			attract_opening_run(u, d);
+			attract_opening_run(u);
 			return;
 		case -10:
 			attract_next_scene();
@@ -191,7 +191,7 @@ void demo_play(uint16_t palette_job)
 {
 	uint8_t controls_2 = 0, kind = 0;
 	uint16_t controls = 0, input_step = 0, object = 0, playback = 0, port = 0, request = 0, seat = 0;
-	uint8_t t1 = 0, step_frames_left = 0, frames = 0, left_before = 0;
+	uint8_t scroll_control_read = 0, step_frames_left = 0, frames = 0, left_before = 0;
 	uint16_t demo_frames_left = 0;
 
 	if (step_phase == 2u)
@@ -207,7 +207,7 @@ void demo_play(uint16_t palette_job)
 	demo_frames = demo_frames_left - 1u;
 	if (demo_frames_left == 1u)
 	{
-		t1 = io_read8(tile_chip_scroll_control);
+		scroll_control_read = io_read8(tile_chip_scroll_control);
 		io_write8(tile_chip_scroll_control, 0u);
 		reset_for_play();
 		mode_step++;

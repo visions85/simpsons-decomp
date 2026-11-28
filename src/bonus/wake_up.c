@@ -757,17 +757,17 @@ uint16_t bonus_2_place_meter(uint16_t player)
 {
 	uint16_t meter_x = 0;
 	uint8_t kind = 0;
-	uint16_t t1 = 0, player_x_place = 0, player_y_place = 0, z = 0;
+	uint16_t level_offset = 0, player_x_place = 0, player_y_place = 0, z = 0;
 
 	kind = OBJECT(player)->kind;
-	t1 = TABLE16(bonus_2_unread_bytes, (int8_t)((uint8_t)((uint32_t)kind << 1)));
+	level_offset = TABLE16(bonus_2_unread_bytes, (int8_t)((uint8_t)((uint32_t)kind << 1)));
 	player_x_place = OBJECT(player)->x;
-	meter_x = player_x_place + (int8_t)(t1 >> 8) + bonus_2_meter_offset;
+	meter_x = player_x_place + (int8_t)(level_offset >> 8) + bonus_2_meter_offset;
 	OBJECT(player + 0x60u)->x = meter_x;
 	player_y_place = OBJECT(player)->y;
 	OBJECT(player + 0x60u)->y = player_y_place - 2u;
 	z = OBJECT(player)->z;
-	OBJECT(player + 0x60u)->z = z + (int8_t)t1;
+	OBJECT(player + 0x60u)->z = z + (int8_t)level_offset;
 	return meter_x;
 }
 

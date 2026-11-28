@@ -175,12 +175,12 @@ uint16_t cemetery_obstacle_raise_floor(uint16_t object, uint16_t floor_place)
    in any other it is taken away once left of 0040. */
 uint16_t cemetery_obstacle_stand(uint16_t object, uint16_t u)
 {
-	uint16_t t1 = 0;
+	uint16_t x_now = 0;
 
 	if (scene == 4u)
 		return cemetery_obstacle_wait_boss(object, u);
-	t1 = OBJECT(object)->x;
-	if (t1 >= 0x40u)
+	x_now = OBJECT(object)->x;
+	if (x_now >= 0x40u)
 	{
 		cemetery_obstacle_idle();
 		return u;

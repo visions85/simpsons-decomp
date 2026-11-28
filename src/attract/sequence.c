@@ -16,177 +16,183 @@
    first character (the first seat's on character 0, the second's on 3) and starts the game (state 2). */
 void attract(uint16_t second_seat_port_place)
 {
-	bool L_07995F = false, L_07999D = false, L_0799C5 = false;
-	uint8_t b = 0, low_byte = 0;
-	uint8_t stack = 0;
-	uint16_t credit_count = 0, credits_before = 0, credits_left = 0, credits_before_2 = 0, credits_left_2 = 0, slot_2_credit_count = 0, credits_now = 0;
+	uint8_t b = 0;
+	uint16_t credits_before = 0, credits_left = 0, credits_before_2 = 0, credits_left_2 = 0;
 
 	in_attract = 1u;
 	gauges_shown = 0u;
-	if (separate_coin_slots == 0u)
+	if (separate_coin_slots != 0u)
 	{
-		credit_count = credits;
-		b = (uint8_t)credit_count;
-		L_07995F = credit_count == 0u;
-		if (!L_07995F)
+		if (slot_credits != 0u)
 		{
-			b = players_joined;
-			if ((b & 0x40u) != 0u)
-			{
-				credits_before = credits;
-				credits_left = credits_before - 1u;
-				credits = credits_left;
-				L_07999D = true;
-			}
-			if (!L_07999D)
-			{
-				if ((b & 0x80u) != 0u)
-				{
-					credits_before_2 = credits;
-					credits_left_2 = credits_before_2 - 1u;
-					credits = credits_left_2;
-					L_0799C5 = true;
-				}
-				if (!L_0799C5)
-					L_07995F = true;
-			}
-		}
-	}
-	if (!L_07995F)
-	{
-		if (L_07999D || L_0799C5 || !L_07995F)
-		{
-			if (L_07999D || !L_0799C5)
-			{
-				if (L_07999D || slot_credits != 0u)
-				{
-					characters_taken = 1u;
-					seat_characters(0) = 0u;
-					seat_characters(1) = 0xFFu;
-					character_seats(0) = 0u;
-					seat_1_state = 2u;
-					seat_2_state = 0u;
-					AT16(player_variables, -1) = 0u;
-					homer_lives = 0u;
-					bart_lives = 0u;
-					lisa_lives = 0u;
-					in_attract = 0u;
-					players_playing = 0u;
-					seats_playing = 0u;
-					game_mode++;
-					mode_step = 0u;
-					mode_phase = 0u;
-					game_step = 0u;
-					step_phase = 0u;
-					step_subphase = 0u;
-					step_countdown = 0u;
-					game_mode = 2u;
-					unused_mode_word = 0u;
-					attract_timer = 0u;
-					scene_timer &= 0xFFu;
-					step_timer = 0u;
-					unused_mode_byte = 0u;
-					return;
-				}
-				slot_2_credit_count = slot_2_credits;
-				b = (uint8_t)slot_2_credit_count;
-			}
-			if (L_0799C5 || slot_2_credit_count != 0u)
-			{
-				characters_taken = 8u;
-				seat_characters(0) = 0xFFu;
-				seat_characters(1) = 3u;
-				character_seats(3) = 1u;
-				seat_1_state = 0u;
-				seat_2_state = 2u;
-				AT16(player_variables, -1) = 0u;
-				homer_lives = 0u;
-				bart_lives = 0u;
-				lisa_lives = 0u;
-				in_attract = 0u;
-				players_playing = 0u;
-				seats_playing = 0u;
-				game_mode++;
-				mode_step = 0u;
-				mode_phase = 0u;
-				game_step = 0u;
-				step_phase = 0u;
-				step_subphase = 0u;
-				step_countdown = 0u;
-				game_mode = 2u;
-				unused_mode_word = 0u;
-				attract_timer = 0u;
-				scene_timer &= 0xFFu;
-				step_timer = 0u;
-				unused_mode_byte = 0u;
-				return;
-			}
-		}
-	}
-	if (coins_inserted != 0u)
-	{
-		mode_step++;
-		stack = b;
-		mode_phase = 0u;
-		game_step = 0u;
-		step_phase = 0u;
-		step_subphase = 0u;
-		step_countdown = 0u;
-		b = stack;
-		mode_step = 8u;
-	}
-	else if (separate_coin_slots == 0u)
-	{
-		credits_now = credits;
-		b = (uint8_t)credits_now;
-		if (credits_now != 0u && mode_step != 8u)
-		{
-			mode_step++;
-			stack = b;
+			characters_taken = 1u;
+			seat_characters(0) = 0u;
+			seat_characters(1) = 0xFFu;
+			character_seats(0) = 0u;
+			seat_1_state = 2u;
+			seat_2_state = 0u;
+			AT16(player_variables, -1) = 0u;
+			homer_lives = 0u;
+			bart_lives = 0u;
+			lisa_lives = 0u;
+			in_attract = 0u;
+			players_playing = 0u;
+			seats_playing = 0u;
+			game_mode++;
+			mode_step = 0u;
 			mode_phase = 0u;
 			game_step = 0u;
 			step_phase = 0u;
 			step_subphase = 0u;
 			step_countdown = 0u;
-			b = stack;
-			mode_step = 8u;
+			game_mode = 2u;
+			unused_mode_word = 0u;
+			attract_timer = 0u;
+			scene_timer &= 0xFFu;
+			step_timer = 0u;
+			unused_mode_byte = 0u;
+			return;
 		}
+		if (slot_2_credits != 0u)
+		{
+			characters_taken = 8u;
+			seat_characters(0) = 0xFFu;
+			seat_characters(1) = 3u;
+			character_seats(3) = 1u;
+			seat_1_state = 0u;
+			seat_2_state = 2u;
+			AT16(player_variables, -1) = 0u;
+			homer_lives = 0u;
+			bart_lives = 0u;
+			lisa_lives = 0u;
+			in_attract = 0u;
+			players_playing = 0u;
+			seats_playing = 0u;
+			game_mode++;
+			mode_step = 0u;
+			mode_phase = 0u;
+			game_step = 0u;
+			step_phase = 0u;
+			step_subphase = 0u;
+			step_countdown = 0u;
+			game_mode = 2u;
+			unused_mode_word = 0u;
+			attract_timer = 0u;
+			scene_timer &= 0xFFu;
+			step_timer = 0u;
+			unused_mode_byte = 0u;
+			return;
+		}
+	}
+	else if (credits != 0u)
+	{
+		b = players_joined;
+		if ((b & 0x40u) != 0u)
+		{
+			credits_before = credits;
+			credits_left = credits_before - 1u;
+			credits = credits_left;
+			characters_taken = 1u;
+			seat_characters(0) = 0u;
+			seat_characters(1) = 0xFFu;
+			character_seats(0) = 0u;
+			seat_1_state = 2u;
+			seat_2_state = 0u;
+			AT16(player_variables, -1) = 0u;
+			homer_lives = 0u;
+			bart_lives = 0u;
+			lisa_lives = 0u;
+			in_attract = 0u;
+			players_playing = 0u;
+			seats_playing = 0u;
+			game_mode++;
+			mode_step = 0u;
+			mode_phase = 0u;
+			game_step = 0u;
+			step_phase = 0u;
+			step_subphase = 0u;
+			step_countdown = 0u;
+			game_mode = 2u;
+			unused_mode_word = 0u;
+			attract_timer = 0u;
+			scene_timer &= 0xFFu;
+			step_timer = 0u;
+			unused_mode_byte = 0u;
+			return;
+		}
+		if ((b & 0x80u) != 0u)
+		{
+			credits_before_2 = credits;
+			credits_left_2 = credits_before_2 - 1u;
+			credits = credits_left_2;
+			characters_taken = 8u;
+			seat_characters(0) = 0xFFu;
+			seat_characters(1) = 3u;
+			character_seats(3) = 1u;
+			seat_1_state = 0u;
+			seat_2_state = 2u;
+			AT16(player_variables, -1) = 0u;
+			homer_lives = 0u;
+			bart_lives = 0u;
+			lisa_lives = 0u;
+			in_attract = 0u;
+			players_playing = 0u;
+			seats_playing = 0u;
+			game_mode++;
+			mode_step = 0u;
+			mode_phase = 0u;
+			game_step = 0u;
+			step_phase = 0u;
+			step_subphase = 0u;
+			step_countdown = 0u;
+			game_mode = 2u;
+			unused_mode_word = 0u;
+			attract_timer = 0u;
+			scene_timer &= 0xFFu;
+			step_timer = 0u;
+			unused_mode_byte = 0u;
+			return;
+		}
+	}
+	if (coins_inserted != 0u || (separate_coin_slots == 0u && credits != 0u && mode_step != 8u))
+	{
+		mode_step++;
+		mode_phase = 0u;
+		game_step = 0u;
+		step_phase = 0u;
+		step_subphase = 0u;
+		step_countdown = 0u;
+		mode_step = 8u;
 	}
 	switch ((int8_t)(uint8_t)((uint32_t)mode_step << 1))
 	{
 	case 0:
-		low_byte = b;
-		attract_opening_scene(second_seat_port_place, low_byte);
+		attract_opening_scene(second_seat_port_place);
 		return;
 	case 2:
 	case 4:
 	case 6:
 	case 8:
-		low_byte = b;
-		attract_demo(second_seat_port_place, low_byte);
+		attract_demo(second_seat_port_place);
 		return;
 	case 10:
-		low_byte = b;
-		attract_title(second_seat_port_place, low_byte);
+		attract_title(second_seat_port_place);
 		return;
 	case 12:
-		low_byte = b;
-		attract_high_scores(second_seat_port_place, low_byte);
+		attract_high_scores(second_seat_port_place);
 		return;
 	case 14:
-		low_byte = b;
-		attract_warning(second_seat_port_place, low_byte);
+		attract_warning(second_seat_port_place);
 		return;
 	case 16:
-		low_byte = b;
-		attract_coin_title(second_seat_port_place, low_byte);
+		attract_coin_title(second_seat_port_place);
 		return;
 	}
 }
 
 /* The attract's scene 0 by its step: the screens cleared, then bank 20's opening run step by step, then
    the next scene. */
-void attract_opening_scene(uint16_t u, uint8_t d)
+void attract_opening_scene(uint16_t u)
 {
 	for (;;)
 	{
@@ -199,7 +205,7 @@ void attract_opening_scene(uint16_t u, uint8_t d)
 			attract_wait_clear();
 			return;
 		case 4:
-			attract_opening_run(u, d);
+			attract_opening_run(u);
 			return;
 		case 6:
 			attract_next_scene();
@@ -260,19 +266,19 @@ void attract_opening_scene(uint16_t u, uint8_t d)
 		case -14:
 		case -12:
 		case -10:
-			attract_demo(u, d);
+			attract_demo(u);
 			return;
 		case -8:
-			attract_title(u, d);
+			attract_title(u);
 			return;
 		case -6:
-			attract_high_scores(u, d);
+			attract_high_scores(u);
 			return;
 		case -4:
-			attract_warning(u, d);
+			attract_warning(u);
 			return;
 		case -2:
-			attract_coin_title(u, d);
+			attract_coin_title(u);
 			return;
 		}
 		break;
@@ -304,51 +310,40 @@ void attract_wait_clear(void)
 }
 
 /* Runs bank 20's opening for its step. */
-void attract_opening_run(uint16_t u, uint16_t d)
+void attract_opening_run(uint16_t u)
 {
-	uint8_t b = 0, d_2 = 0, step_offset = 0;
-	uint16_t move = 0, object = 0;
-	uint8_t stack = 0;
+	uint8_t step_offset = 0;
+	uint16_t move = 0, move_number = 0, object = 0;
 
-	stack = (uint8_t)d;
 	window_bank = 0x20u;
 	set_lines(window_bank);
-	b = stack;
 	object = attract_opening_scenes_ADDRESS;
 	step_offset = (uint32_t)game_step << 1;
 	switch ((int8_t)step_offset)
 	{
 	case 0:
-		d_2 = b;
-		attract_opening(u, d_2);
+		attract_opening(u);
 		return;
 	case 2:
-		d_2 = b;
-		attract_opening_end(u, d_2);
+		attract_opening_end(u);
 		return;
 	case 4:
-		d_2 = b;
-		attract_bart(u, d_2);
+		attract_bart(u);
 		return;
 	case 6:
-		d_2 = b;
-		attract_homer(u, d_2);
+		attract_homer(u);
 		return;
 	case 8:
-		d_2 = b;
-		attract_lisa(u, d_2);
+		attract_lisa(u);
 		return;
 	case 10:
-		d_2 = b;
-		attract_marge(u, d_2);
+		attract_marge(u);
 		return;
 	case 12:
-		d_2 = b;
-		attract_leap(u, d_2);
+		attract_leap(u);
 		return;
 	case 14:
-		d_2 = b;
-		attract_last_screen(u, d_2);
+		attract_last_screen(u);
 		return;
 	case 16:
 		attract_opening_start(u);
@@ -463,16 +458,16 @@ void attract_opening_run(uint16_t u, uint16_t d)
 		return;
 	case 90:
 		move = (uint16_t)leftover_y;
-		d |= (uint32_t)step_offset << 8;
-		attract_profile_move_out(object, move, d);
+		move_number = (uint32_t)step_offset << 8;
+		attract_profile_move_out(object, move, move_number);
 		return;
 	case 92:
 	case 98:
 		attract_profile_move_stop(object);
 		return;
 	case 94:
-		d |= (uint32_t)step_offset << 8;
-		attract_profile_move_pause(object, d);
+		move_number = (uint32_t)step_offset << 8;
+		attract_profile_move_pause(object, move_number);
 		return;
 	case 96:
 		move = (uint16_t)leftover_y;
@@ -504,7 +499,7 @@ void attract_next_scene(void)
 
 /* The attract's scene 2 by its step: the title screen with the copyright, then the Life in Hell
    characters' credits. */
-void attract_title(uint16_t u, uint8_t d)
+void attract_title(uint16_t u)
 {
 	for (;;)
 	{
@@ -561,24 +556,24 @@ void attract_title(uint16_t u, uint8_t d)
 		case 32:
 			break;
 		case -26:
-			attract_opening_scene(u, d);
+			attract_opening_scene(u);
 			return;
 		case -24:
 		case -22:
 		case -20:
 		case -18:
-			attract_demo(u, d);
+			attract_demo(u);
 			return;
 		case -16:
 			continue;
 		case -14:
-			attract_high_scores(u, d);
+			attract_high_scores(u);
 			return;
 		case -12:
-			attract_warning(u, d);
+			attract_warning(u);
 			return;
 		case -10:
-			attract_coin_title(u, d);
+			attract_coin_title(u);
 			return;
 		case -8:
 			attract_clear_screen();
@@ -587,7 +582,7 @@ void attract_title(uint16_t u, uint8_t d)
 			attract_wait_clear();
 			return;
 		case -4:
-			attract_opening_run(u, d);
+			attract_opening_run(u);
 			return;
 		case -2:
 			attract_next_scene();

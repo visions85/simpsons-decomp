@@ -303,8 +303,8 @@ uint16_t player_request_scroll(uint16_t velocity, uint16_t player)
 {
 	uint8_t y_speed_high = 0, y_speed_low = 0;
 	uint16_t d = 0, others_line_y = 0, place_x = 0, place_y = 0, scroll_line_x = 0;
-	uint8_t stack_10003 = 0, stack_10004 = 0;
-	uint16_t stack = 0;
+	uint8_t y_speed_kept_high = 0, y_speed_kept_low = 0;
+	uint16_t kept_speed = 0;
 	uint8_t attributes = 0, flags = 0, flags_2 = 0, flags_3 = 0, flags_4 = 0, flags_5 = 0, flags_6 = 0, flags_7 = 0, flags_8 = 0;
 	uint16_t player_x = 0, x_speed = 0, player_y = 0, y_speed = 0, new_y_speed = 0, upper_scroll_line = 0, upper_others_line = 0, y_speed_2 = 0, push_sum = 0, lower_scroll_line = 0, lower_others_line = 0;
 
@@ -367,14 +367,14 @@ uint16_t player_request_scroll(uint16_t velocity, uint16_t player)
 						y_speed_low = flags_4;
 						if (flags_4 == 0u || (int16_t)OBJECT(OBJECT_ADDRESS(6))->y < (int16_t)others_line_y)
 						{
-							stack_10003 = y_speed_high;
-							stack_10004 = y_speed_low;
+							y_speed_kept_high = y_speed_high;
+							y_speed_kept_low = y_speed_low;
 							y_speed_2 = OBJECT(player)->y_speed;
 							push_sum = y_speed_2 + players_push_y;
 							players_push_y = push_sum;
-							stack = ((uint32_t)stack_10003 << 8) | stack_10004;
-							y_speed_high = (uint8_t)(stack >> 8);
-							y_speed_low = (uint8_t)stack;
+							kept_speed = ((uint32_t)y_speed_kept_high << 8) | y_speed_kept_low;
+							y_speed_high = (uint8_t)(kept_speed >> 8);
+							y_speed_low = (uint8_t)kept_speed;
 						}
 					}
 				}
@@ -404,14 +404,14 @@ uint16_t player_request_scroll(uint16_t velocity, uint16_t player)
 						y_speed_low = flags_8;
 						if (flags_8 == 0u || (int16_t)others_line_y < (int16_t)OBJECT(OBJECT_ADDRESS(6))->y)
 						{
-							stack_10003 = y_speed_high;
-							stack_10004 = y_speed_low;
+							y_speed_kept_high = y_speed_high;
+							y_speed_kept_low = y_speed_low;
 							y_speed_2 = OBJECT(player)->y_speed;
 							push_sum = y_speed_2 + players_push_y;
 							players_push_y = push_sum;
-							stack = ((uint32_t)stack_10003 << 8) | stack_10004;
-							y_speed_high = (uint8_t)(stack >> 8);
-							y_speed_low = (uint8_t)stack;
+							kept_speed = ((uint32_t)y_speed_kept_high << 8) | y_speed_kept_low;
+							y_speed_high = (uint8_t)(kept_speed >> 8);
+							y_speed_low = (uint8_t)kept_speed;
 							d = ((uint32_t)y_speed_high << 8) | y_speed_low;
 							return d;
 						}

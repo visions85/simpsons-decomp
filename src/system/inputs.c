@@ -83,11 +83,11 @@ void read_controls(uint16_t controls, uint16_t *p_port, uint16_t *p_pressed_pair
 	uint16_t port = (uint16_t)*p_port;
 	uint16_t pressed_pair = (uint16_t)*p_pressed_pair;
 	uint8_t b = 0;
-	uint8_t t1 = 0;
+	uint8_t attract_now = 0;
 
-	t1 = in_attract;
-	b = t1;
-	if (t1 != 0u)
+	attract_now = in_attract;
+	b = attract_now;
+	if (attract_now != 0u)
 		pressed_pair |= b;
 	else
 		update_controls(controls, &port, &pressed_pair);
@@ -104,7 +104,7 @@ void update_controls(uint16_t controls, uint16_t *p_port, uint16_t *p_seat)
 	uint16_t seat = (uint16_t)*p_seat;
 	uint8_t character = 0, pressed = 0;
 	uint16_t pressed_pair = 0;
-	uint8_t last = 0, t1 = 0, character_last = 0, character_last_again = 0;
+	uint8_t last = 0, seat_character = 0, character_last = 0, character_last_again = 0;
 
 	PLAYER_INPUT(controls)->last = PLAYER_INPUT(controls)->now;
 	PLAYER_INPUT(controls)->now = ~mem_read8(port);
@@ -112,9 +112,9 @@ void update_controls(uint16_t controls, uint16_t *p_port, uint16_t *p_seat)
 	pressed = ~last & PLAYER_INPUT(controls)->now;
 	PLAYER_INPUT(controls)->pressed = pressed;
 	port = seat_characters_ADDRESS;
-	t1 = seat_characters(seat >> 8);
-	character = t1;
-	if ((int8_t)t1 >= 0)
+	seat_character = seat_characters(seat >> 8);
+	character = seat_character;
+	if ((int8_t)seat_character >= 0)
 	{
 		port = update_controls_table[(int8_t)((uint8_t)((uint32_t)character << 1)) / 2];
 		io_write8(port + 1u, mem_read8(port));

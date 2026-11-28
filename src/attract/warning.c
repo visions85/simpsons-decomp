@@ -12,7 +12,7 @@
 #include "game.h"
 
 /* The attract's export warning step, by mode_phase */
-void attract_warning(uint16_t u, uint8_t d)
+void attract_warning(uint16_t u)
 {
 	for (;;)
 	{
@@ -39,24 +39,24 @@ void attract_warning(uint16_t u, uint8_t d)
 		case 12:
 			break;
 		case -46:
-			attract_opening_scene(u, d);
+			attract_opening_scene(u);
 			return;
 		case -44:
 		case -42:
 		case -40:
 		case -38:
-			attract_demo(u, d);
+			attract_demo(u);
 			return;
 		case -36:
-			attract_title(u, d);
+			attract_title(u);
 			return;
 		case -34:
-			attract_high_scores(u, d);
+			attract_high_scores(u);
 			return;
 		case -32:
 			continue;
 		case -30:
-			attract_coin_title(u, d);
+			attract_coin_title(u);
 			return;
 		case -28:
 			attract_clear_screen();
@@ -65,7 +65,7 @@ void attract_warning(uint16_t u, uint8_t d)
 			attract_wait_clear();
 			return;
 		case -24:
-			attract_opening_run(u, d);
+			attract_opening_run(u);
 			return;
 		case -22:
 			attract_next_scene();

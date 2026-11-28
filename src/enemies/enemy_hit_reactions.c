@@ -573,11 +573,11 @@ void enemy_knocked_forward(uint16_t object, uint8_t step, uint16_t *p_step_handl
 /* Starts it: thrown forward at speed 4 (the knock forward's: 2), then as the knock forward goes. */
 void enemy_knocked_far_forward_start(uint16_t object)
 {
-	uint16_t t1 = 0;
+	uint16_t knock_speed = 0;
 
 	OBJECT(object)->x_speed = 0x400;
-	t1 = ((random_number & 2u) << 8) + 0x500u;
-	OBJECT(object)->z_speed = t1;
+	knock_speed = ((random_number & 2u) << 8) + 0x500u;
+	OBJECT(object)->z_speed = knock_speed;
 	enemy_knocked_far_forward_launch(object);
 }
 
@@ -893,11 +893,11 @@ void enemy_knocked_back(uint16_t object, uint8_t step, uint16_t *p_step_handlers
 /* Starts it: thrown back at speed 4, then as the knock back goes. */
 void enemy_knocked_far_back_start(uint16_t object)
 {
-	uint16_t t1 = 0;
+	uint16_t knock_speed = 0;
 
 	OBJECT(object)->x_speed = -0x400;
-	t1 = ((random_number & 2u) << 8) + 0x500u;
-	OBJECT(object)->z_speed = t1;
+	knock_speed = ((random_number & 2u) << 8) + 0x500u;
+	OBJECT(object)->z_speed = knock_speed;
 	enemy_knocked_far_back_launch(object);
 }
 

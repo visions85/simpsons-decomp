@@ -178,7 +178,7 @@ void high_scores_print_entries(uint16_t entry, uint16_t first_place)
 	uint16_t entry_icon = 0, icons = 0, letter_and_colour = 0, sprite = 0;
 	uint8_t saved_entry_low = 0, saved_entry_high = 0, digits_low_then_icon = 0, digits_high_then_sprite_low = 0, sprite_high = 0;
 	uint8_t place_tens = 0, initials_to_print = 0, digits_left = 0, left_before = 0, entries_left = 0;
-	uint16_t place_tens_x = 0, x_after_tens = 0, initial_at = 0, initial_x = 0, x_after_initial = 0, score_at = 0, bcd_score = 0, digits = 0, digits_shifted = 0, stored_digits = 0, digit_x = 0, x_after_digit = 0, t1 = 0, t2 = 0, entry_y = 0, next_entry_y = 0;
+	uint16_t place_tens_x = 0, x_after_tens = 0, initial_at = 0, initial_x = 0, x_after_initial = 0, score_at = 0, bcd_score = 0, digits = 0, digits_shifted = 0, stored_digits = 0, digit_x = 0, x_after_digit = 0, zero_x = 0, next_zero_x = 0, entry_y = 0, next_entry_y = 0;
 
 	sprite = 0x2000u;
 	table_place = first_place >> 8;
@@ -247,9 +247,9 @@ void high_scores_print_entries(uint16_t entry, uint16_t first_place)
 		{
 			letter_and_colour = 0x3000u;
 			sprite = print_sprite_letter(sprite, letter_and_colour);
-			t1 = sprite_text_x;
-			t2 = t1 + 0x10u;
-			sprite_text_x = t2;
+			zero_x = sprite_text_x;
+			next_zero_x = zero_x + 0x10u;
+			sprite_text_x = next_zero_x;
 			left_before = digits_low_then_icon;
 			digits_low_then_icon = left_before - 1u;
 		} while (left_before != 1u);
@@ -333,7 +333,7 @@ uint16_t put_sprite(uint16_t sprite, uint16_t colour)
 }
 
 /* The attract's high score step, by mode_phase */
-void attract_high_scores(uint16_t u, uint8_t d)
+void attract_high_scores(uint16_t u)
 {
 	for (;;)
 	{
@@ -372,24 +372,24 @@ void attract_high_scores(uint16_t u, uint8_t d)
 		case 20:
 			break;
 		case -38:
-			attract_opening_scene(u, d);
+			attract_opening_scene(u);
 			return;
 		case -36:
 		case -34:
 		case -32:
 		case -30:
-			attract_demo(u, d);
+			attract_demo(u);
 			return;
 		case -28:
-			attract_title(u, d);
+			attract_title(u);
 			return;
 		case -26:
 			continue;
 		case -24:
-			attract_warning(u, d);
+			attract_warning(u);
 			return;
 		case -22:
-			attract_coin_title(u, d);
+			attract_coin_title(u);
 			return;
 		case -20:
 			attract_clear_screen();
@@ -398,7 +398,7 @@ void attract_high_scores(uint16_t u, uint8_t d)
 			attract_wait_clear();
 			return;
 		case -16:
-			attract_opening_run(u, d);
+			attract_opening_run(u);
 			return;
 		case -14:
 			attract_next_scene();

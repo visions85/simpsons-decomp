@@ -338,12 +338,12 @@ uint16_t food_package_update(uint16_t object, uint8_t state)
 void unused_show_debug_values(void)
 {
 	uint16_t place = 0, value = 0;
-	uint8_t t1 = 0, object_1a_level_shown = 0;
+	uint8_t objects_in_play = 0, object_1a_level_shown = 0;
 	uint16_t camera_x_now = 0, shown_scroll_x = 0;
 
-	t1 = io_read8(list_1_objects_in_play);
+	objects_in_play = io_read8(list_1_objects_in_play);
 	place = unused_debug_tile_places[0];
-	value = (uint32_t)t1 << 8;
+	value = (uint32_t)objects_in_play << 8;
 	vector_print_hex_byte(place, value);
 	object_1a_level_shown = io_read8(dreamland_boss_phase_vitality);
 	place = unused_debug_tile_places[1];

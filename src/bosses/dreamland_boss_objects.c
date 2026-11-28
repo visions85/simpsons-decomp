@@ -73,7 +73,7 @@ uint16_t boss_ball_fly_out(uint16_t object, uint16_t target_player)
 	uint8_t angle = 0, timer = 0;
 	uint16_t direction = 0, ignored16 = 0, ignored16_2 = 0, ignored16_3 = 0;
 	uint8_t timer_2 = 0, heading = 0, state = 0, timer_3 = 0;
-	uint16_t target = 0, target_2 = 0, player_x = 0, ball_x = 0, dx = 0, x_difference = 0, distance = 0, z_speed = 0, t1 = 0;
+	uint16_t target = 0, target_2 = 0, player_x = 0, ball_x = 0, dx = 0, x_difference = 0, distance = 0, z_speed = 0, raised_z_speed = 0;
 
 	timer_2 = OBJECT(object)->timer;
 	OBJECT(object)->timer = timer_2 - 1u;
@@ -110,8 +110,8 @@ uint16_t boss_ball_fly_out(uint16_t object, uint16_t target_player)
 	if (distance >= 0x20u)
 	{
 		z_speed = OBJECT(object)->z_speed;
-		t1 = (random_number & 0x3Fu) + z_speed;
-		OBJECT(object)->z_speed = t1;
+		raised_z_speed = (random_number & 0x3Fu) + z_speed;
+		OBJECT(object)->z_speed = raised_z_speed;
 	}
 	return target_player;
 }

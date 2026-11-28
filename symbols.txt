@@ -15240,7 +15240,7 @@ comment burns_robot_form_2_broken Form 2 broken: slows, sheds its pieces and goe
 param burns_robot_form_2_broken x robot
 # 03AB30 "LDA #$0A; ADDA #$30,X; ADDA #$34,X; LBSR $72FE" (its look), "LDD #$6E00; LBSR $8680", "LBSR $7509"
 03AB30  func  burns_robot_start_breaking
-comment burns_robot_start_breaking Starts breaking: its breaking look for its form, sound 6E, slowed to a quarter.
+# (tools/port/japan_symbols.txt's comment instead) comment burns_robot_start_breaking Starts breaking: its breaking look for its form, sound 6E, slowed to a quarter.
 param burns_robot_start_breaking x robot
 # 03AB48 "ANDA #$02", piece 2 at x + 20, piece 82, piece 2 again, "INC #$34,X", health, walk, target
 03AB48  func  burns_robot_shed_form_2
@@ -15419,7 +15419,7 @@ comment burns_robot_lunge A lunge (form 2's first attack): slows, winds up, hits
 param burns_robot_lunge x robot
 # 03AFEF "LBSR $753D; INC #$28,X"
 03AFEF  func  burns_robot_slow_down_step
-comment burns_robot_slow_down_step Slows to a quarter of its speed, then the next step.
+# (tools/port/japan_symbols.txt's comment instead) comment burns_robot_slow_down_step Slows to a quarter of its speed, then the next step.
 param burns_robot_slow_down_step x robot
 # handler 0B (03B4FB): 03AFF6 "LDU #$7B66; ... JSR [A,U]; LBRA $6ED0" (03B002, 03B017, 03B030, 03B074; then it steers)
 03AFF6  func  burns_robot_part_attack
@@ -15450,7 +15450,7 @@ param burns_robot_lob_bombs x robot
 # 03B09B "LDA #$30,X; ADDA #$34,X; ASLA; ADDA #$1C; LBSR $72FE", "CMPA #$02; LBEQ $7509" (form base 2 slows) "LBRA
 # $74FE" (else stops)
 03B09B  func  burns_robot_lob_aim
-comment burns_robot_lob_aim Takes its throwing look by form, slowing (forms 2-4) or stopping.
+# (tools/port/japan_symbols.txt's comment instead) comment burns_robot_lob_aim Takes its throwing look by form, slowing (forms 2-4) or stopping.
 param burns_robot_lob_aim x robot
 # 03B0B5 "ANDA #$02", "LDB #$02; LBSR $867D", "LDA #$C8; STA ,U", "LDD #$0200" (by facing), "LDA #$09 ... ADDA #$30,X;
 # ADDA #$34,X; LBSR $751E" (object_1d_parts 9 + form, type 26), "LDY #$7B76; LDA #$3D,X; ASLA; LDD A,Y; STD #$14,U"
@@ -15573,7 +15573,7 @@ comment burns_robot_stop Stops: no x, y or height speed.
 param burns_robot_stop x self
 # 03B509 "ASRA; RORB" twice on 0F and 14
 # (tools/port/japan_symbols.txt's line instead) 03B509  func  burns_robot_slow_down
-comment burns_robot_slow_down Slows to a quarter of its x and y speeds.
+# (tools/port/japan_symbols.txt's comment instead) comment burns_robot_slow_down Slows to a quarter of its x and y speeds.
 param burns_robot_slow_down x robot
 # 03B54A (symbols.txt: struct part, object_1d_parts) "LDY #$7D21; LEAY A,Y", bit 7 of A turned (09 = 40, x offset
 # negated)
@@ -37109,7 +37109,7 @@ scoped global strongbox_restore_floor 48F4 floor_columns_left u8
 scoped global clear_objects_from 48E8 cleared_objects_left u8
 scoped global clear_objects_from 48E9 cleared_object_words_left u8
 scoped global cemetery_umbrella_goon_float_down 48E8 landing_z u16
-scoped global bonus_mark_players_in_game 48F6 seats_left u8
+scoped global bonus_mark_players_in_game 48F7 seats_left u8
 scoped global bonus_show_portrait 48F8 bonus_draw_x u16
 scoped global bonus_show_portrait 48FA bonus_draw_y u16
 scoped global bonus_results_place_next 48FA box_tiles_place u16
@@ -37412,6 +37412,197 @@ field dropped_pickup 03 attributes u8
 # drop name_entry_columns
 # drop burns_robot_shot_times
 # drop credit_picture
+
+# ======== the seventh pass: every value named by a number and every stack slot named by its offset (from the
+# line of C that sets each), the name entry's two flags, and the unreached routines' object ========
+386C  io  name_entry_letter_taken  u8
+386D  io  name_entry_maggie_sound_played  u8
+param wandering_zombie_hit x object
+param wandering_zombie_start_sinking x object
+param wandering_zombie_remove_when_sunk x object
+param wandering_zombie_setup x object
+param wandering_zombie_wait x object
+param wandering_zombie_set_off x object
+param wandering_zombie_walk x object
+param wandering_zombie_remove_when_gone x object
+param goon_hat_turn_back x object
+param goon_hat_return x object
+local demo_play 079D30 t1 scroll_control_read
+local high_scores_print_entries 0226B9 t4 zero_x
+local high_scores_print_entries 0226BC t2 next_zero_x
+local attract 079978 s10002 kept_low_byte
+local attract_opening_run 079A53 s1 kept_low_byte
+local bonus_1_intro_show_how 0200DE t1 shared_value
+local bonus_1_blow_until_done 0201AC t2 next_sign_x
+local bonus_1_blow_until_done 0201DC t1 player_offset
+local bonus_results_start 020F21 t2 box_tiles
+local bonus_results_place_next 021126 s2 look_kept
+local bonus_results_place_next 021134 s10003 box_x_high
+local bonus_results_place_next 021134 s10004 box_x_low
+local bonus_show_player_portraits 0211F8,021234 s9 portrait_low
+local bonus_results_draw_box 021388 t6 tile_place
+local bonus_results_draw_box 021391 t1 rows_place
+local bonus_add_score 0213F6 t1 swapped_score
+local bonus_add_score 0213FC t1 low_result
+local bonus_2_place_meter 020E5D t4 level_offset
+local burns_robot_run 03B360 t5 y_and_fraction
+local burns_robot_run 03B363 t6 y_before_speed
+local burns_robot_run 03B36C t3 y_high
+local burns_robot_run 03B371 t6 screen_y
+local burns_robot_lunge 03AFEC t2 doubled_step
+local burns_robot_part_attack 03AFFC t2 doubled_step
+local burns_robot_lob_bombs 03B098 t2 doubled_step
+local burns_robot_lob_aim 03B0AD t2 step_past_two
+local burns_robot_slow_down 03B53D t3 shift_count
+local burns_robot_slow_down 03B53D t7 x_speed_shifted
+local burns_robot_slow_down 03B53D t9 shifted_zero
+local burns_robot_slow_down 03B53D t10 shifted_overflow
+local burns_robot_slow_down 03B53D t11 shifted_carry
+local burns_robot_slow_down 03B540 t3 shift_count_2
+local burns_robot_slow_down 03B540 t7 x_speed_shifted_again
+local burns_robot_slow_down 03B540 t9 shifted_again_zero
+local burns_robot_slow_down 03B540 t10 shifted_again_overflow
+local burns_robot_slow_down 03B540 t11 shifted_again_carry
+local burns_robot_slow_down 03B543 t3 shift_count_3
+local burns_robot_slow_down 03B543 t7 y_speed_shifted
+local burns_robot_slow_down 03B543 t9 y_shifted_zero
+local burns_robot_slow_down 03B543 t10 y_shifted_overflow
+local burns_robot_slow_down 03B543 t11 y_shifted_carry
+local boss_ball_fly_out 034EBE t7 raised_z_speed
+local stage_7_boss_order_throws 022F4C t3 parent_low
+local stage_7_boss_order_throw 022FA0 s2 kept_object
+local enemy_knocked_far_forward_start 07DAC6 t2 knock_speed
+local enemy_knocked_far_back_start 07DB66 t2 knock_speed
+local cemetery_umbrella_goon_float_down 0295B0 t3 slowed_z_speed
+local cemetery_umbrella_goon_float_down 0295C1 t2 landing_limit
+local knight_setup 030C84 t2 side_bit
+local knight_setup 030C5D t2 timer_bit
+local game_mode_frame 079F31 t2 seat_character
+local request_absent_players_palettes 07B1F9 t2 blank_effect
+local name_entry_set_up 0220A2,022101 s1 entry_low
+local name_entry_set_up 0220A2 s2 entry_high
+local name_entry_set_up 0220A7 t4 score_shown
+local name_entry_type_initials 02219B t3 time_before
+local name_entry_linger 0222A8 t3 time_before
+local name_entry_edit_initials 0223D7 t5 play_status_address
+local name_entry_draw_picture 022470 s11 column_offset
+local name_entry_draw_picture 02247B s13 column_block
+local unused_show_debug_values 034029 t1 objects_in_play
+local hurry_up_check_scroll 03D18A t1 enemies_entered_now
+local food_jump_out_start 02E379 t4 random_y_speed
+local cap_fall_and_land 07CE02 t2 landing_limit
+local cemetery_obstacle_stand 02C14A t5 x_now
+local timed_throwable_update 02C1C7 t5 x_now
+local scripted_object 03DC03 t1 landing_height_word
+local gauge_print_score 040968 s6 tiles_kept
+local gauge_print_score 040963 t8 score_now
+local gauge_print_score 040980 t1 blank_place
+local gauge_print_score 040982 t1 blanks_left_before
+local gauge_draw_seat_choosing 040A3A t5 count_tiles_address
+local gauge_draw_picture_plain 040CDC s13 character_colour
+local gauge_draw_picture_plain 040CCE s16 seat_and_blank
+local player_request_scroll 039A24 s4 kept_speed
+local player_request_scroll 039A17 s10003 y_speed_kept_high
+local player_request_scroll 039A17 s10004 y_speed_kept_low
+local player_join 07B297,07B2B9 s1 seat_low
+local player_join 07B297 s2 seat_high
+local player_join 07B297 s3 rank_kept
+local player_join 07B28F t4 last_score_again
+local player_join 07B2F9 t5 counters_address
+local award_enemy_points 07B6DF t2 hitter_seat_read
+local player_start_jump_attack 03893E t3 held_low
+local player_start_jump_attack 03895B t3 held_low_again
+local player_work_heavy_object 039183 t3 held_kind
+local game_start_join_players 05EF0B t2 seat_character
+local player_select_show_cursor 05EF72 t5 cursor_object_address
+local stage_8_end_reunion 0251C2 t3 spot_x_read
+local stage_8_end_reunion 0251C6 t6 extra_x_sum
+local stage_8_end_reunion 0251CB t3 spot_y_read
+local stage_8_end_reunion 0251CF t6 extra_y_sum
+local stage_8_end_late_run_stop 025312 t3 stop_animation
+local story_actor_run 03E1D5,03E25B,03E2A3 s4 saved_seat_place_high
+local story_actor_run 03E1D5,03E25B s5 saved_object_low
+local story_actor_run 03E1D5,03E25B s6 saved_object_high
+local story_actor_run 03E1D1 t2 seat_read
+local story_actor_run 03E24A t2 counted_seat_read
+local story_actor_remove 03E8BA t1 objects_left_before
+local story_add_points 03E990 t1 swapped_score
+local story_add_points 03E996 t1 low_result
+local boot 078319 t1 wait_before
+local test_ram_words 0788D2 t1 words_left_before
+local eeprom_delay_watchdog 05EA18 t1 watchdog_read
+local read_controls 078D6A t2 attract_now
+local update_controls 078D85 t2 seat_character
+local queue_sound 0792D1 t2 command_plus_one
+local queue_sound 0792DB t2 attract_sound_now
+local queue_sound_always 0792EB t2 command_plus_one
+local test_io_check_run 05E1BA t2 coin_bits
+local test_rom_check_6g 05EBCF s1 sum_low
+local test_rom_check_6g 05EBCF s2 sum_high
+local test_rom_check_7g 05EBF6 s10001 sum_high
+local test_rom_check_7g 05EBF6 s10002 sum_low
+local test_sum_sprite_rom 05ECF8,05ECFC s3 reads_left_low
+local test_sum_sprite_rom 05ECF8,05ECFC s4 reads_left_high
+local test_sum_sprite_rom 05ECF8,05ECFC s5 sum_low
+local test_sum_sprite_rom 05ECF8,05ECFC s6 sum_high
+local name_entry_run_maggies 022236 t1 letter_taken_read
+local name_entry_maggie_walk 022244 t1 letter_taken_now
+local name_entry_maggie_turn 02225F t1 sound_played
+local name_entry_maggie_look 02227F t1 sound_played_read
+
+# ---- burns_robot_slow_down as the Japanese program has it ----
+# 03B53D "ASRWA #$0F,X; ASRWA #$0F,X; ASRWA #$14,X; ASRWA #$14,X; RTS": opcode BD shifts the word in memory right by
+# the count in A's low four bits (MAME's konami.lst, ASRDI: "indexed addr.mode takes it from A"), where the World
+# routine halves each speed twice in D (03B509 "LDD #$0F,X; ASRA; RORB; ASRA; RORB; STD #$0F,X"). A is what the caller
+# left: 0 at the lunge's step 0 (03AFE9 "LDA #$28,X; ASLA; JMP [A,U]": no shift at all, and the flags stay the
+# caller's, which is why the C hands them in), 2 from burns_robot_lob_aim (03B0AA "LDA #$30,X; CMPA #$02; LBEQ $753D":
+# each speed to a 16th), 6E from burns_robot_start_breaking (03AB3B "LDD #$6E00; LBSR $8180": 14 shifts, twice: 0, or
+# -1 for a speed below 0)
+comment burns_robot_slow_down Shifts its x and y speeds right, each twice by the count in the low four bits of A as the caller left it (the World routine halves each twice): not at all with A 0, to a 16th with A 2, to 0 or -1 with A 6E.
+comment burns_robot_slow_down_step Shifts its speeds right by its caller's A (burns_robot_slow_down; twice its step from the steps' tables, so not at all at step 0), then the next step.
+comment burns_robot_start_breaking Starts breaking: its breaking look for its form, sound 6E, its speeds shifted down to 0 or -1 (burns_robot_slow_down with the sound's 6E in A).
+comment burns_robot_lob_aim Takes its throwing look by form; forms 2-4 (form base 2) have their speeds shifted down to a 16th (burns_robot_slow_down with A 2), the others stop.
+
+# ---- eighth pass: the fields of the Japanese objects that had no name, and what was left of the numbered values ----
+# the strongbox (type D7) keeps the floor it raises in its record: 03174D "STB #$34,X" the column of its cell, 03173D
+# "STA #$33,X" the cell's old value (put back by strongbox_restore_floor 0317EC), 03174B "STD #$38,X" the row's place
+scoped object strongbox 33 old_floor_cell u8
+scoped object strongbox 34 floor_column u8
+scoped object strongbox 38 floor_row u16
+# the scattered food (type DC), as food_jump_out has them: 3C its bounces left (3), 3E what its z speed loses a frame
+# (02E2C9 "SUBD #$3E,X"), 44 cleared once it is at a wall (80 until then)
+scoped object food_scatter 3C bounces_left u8
+scoped object food_scatter 3E gravity u16
+scoped object food_scatter 44 moving u8
+# the dropped pickup (type D8) and the food package (type D6): the type the object becomes when it lands (03552E "LDA
+# #$3E,X; STA ,X")
+scoped object dropped_pickup 3E next_type u8
+scoped object food_package 3E next_type u8
+# the balloon's object in X (bonus_1's fields: its flyer, middle part and blower) and the results' box in U
+param bonus_1_intro_place_parts x balloon object.bonus_1
+local bonus_results_count_points 02106D,0210C1 u counted_box object.bonus_results
+# add_rom_bytes: the watchdog read half way (078951 "TST $1FCA" at 4000 bytes left) and the wait's count (07896E)
+local add_rom_bytes 078951 t1 watchdog_read_midway
+local add_rom_bytes 07896E t1 delay_before
+# the stack slots the gauge's pictures and the bonus's portraits keep (their offsets in hexadecimal): the quarter of
+# the gauge and the picture's number (040CB3 "ANDA #$7F; STA $0D,S"), the portrait's and the box's bytes
+local gauge_draw_picture_mapped 040CB3 sD quarter
+local gauge_draw_picture_mapped 040CB6 sF picture
+local gauge_draw_picture_plain 040CD3 sD quarter
+local gauge_draw_picture_plain 040CD6 sF picture
+local gauge_draw_picture 040CEB sD quarter
+local bonus_show_player_portraits 0211F8,021234 sA portrait_high
+local bonus_show_player_portraits 021242 sB box_low
+local bonus_show_player_portraits 021242 sC box_high
+# story_actor_run: the Japanese routine's count of the ending keeps the actor on the stack and brings it back (03E1B8,
+# 03E211, 03E2AE, 03E2B9 "PULLS X", 03E2A1 "PULLS X,U"): the actor's record again, as at 03E08B and 03E312; its
+# field 2C is the count's step (03E208 "CLR #$2C,X" is the seat's object's)
+local story_actor_run 03E1B8 x object object.story_actor
+local story_actor_run 03E211 x object object.story_actor
+local story_actor_run 03E2A1 x object object.story_actor
+local story_actor_run 03E2AE x object object.story_actor
+local story_actor_run 03E2B9 x object object.story_actor
+scoped object story_actor 2C count_step u8
 
 # ======== lengths of tables of code, worked out by tools/port_world.py ========
 023602  data  code_table_023602  record=2 count=8 code=0    # (World 023683: 8 entries, none before it)

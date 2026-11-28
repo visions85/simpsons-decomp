@@ -225,6 +225,11 @@ SOUND_CREATED = "06-11-2026"                    # when src/sound/ was first writ
 # the registers the whole program keeps (global variables in C, by sound_symbols.txt's register lines): the self test
 # leaves its results in the other bank's AF', BC', DE' and HL' (09E6-09FA, 0771-0785, 081F-0833), which the commands
 # F1-F7 hand back to the 053248 (04BE-0533)
+# bytes a table of code read backwards stops at (konami_cpu/analysis.py): simpsons2pj's bank 20 has what an earlier
+# link left in its free bytes up to 7000 (040E83-040FFF), and the last word of it, 6A1E, is a code address of the
+# bank (gauge_draw_seat_choosing): the attract's tables at 7000-7065, read back from their own addresses as the World
+# set's are, would take it for an entry
+NO_TABLE_ENTRIES_BEHIND = (0x040FFE, 0x040FFF) if rom.JAPAN else ()
 SOUND_CONTEXT = ("a_alt", "bc_alt", "de_alt", "hl_alt")
 SOUND_LOADED_TABLES = True                      # the tables the C reads by name, which the board sets (src/sound/tables.c)
 SOUND_TABLES_USED_ONLY = True                   # only the ones the C reads: ld bc,$0007 (a count) names none

@@ -1915,7 +1915,7 @@ uint16_t stage_7_boss_order_throws(uint16_t object)
 	uint8_t other_enemies = 0, throws = 0;
 	uint16_t helper_number = 0;
 	uint8_t other_enemy_count = 0;
-	uint8_t state = 0, vitality = 0, t1 = 0, enemies_last_frame = 0, throws_allowed = 0, throws_wanted = 0, throws_to_order = 0;
+	uint8_t state = 0, vitality = 0, parent_low = 0, enemies_last_frame = 0, throws_allowed = 0, throws_wanted = 0, throws_to_order = 0;
 	uint16_t throw_wait = 0, new_throw_wait = 0, attack_time = 0, throw_wait_2 = 0;
 
 	state = OBJECT(object)->state;
@@ -1924,8 +1924,8 @@ uint16_t stage_7_boss_order_throws(uint16_t object)
 		vitality = OBJECT(object)->vitality;
 		if (vitality != 0u)
 		{
-			t1 = (uint8_t)OBJECT(object)->parent;
-			if (t1 <= 0xAu)
+			parent_low = (uint8_t)OBJECT(object)->parent;
+			if (parent_low <= 0xAu)
 			{
 				throw_wait = OBJECT(object)->stage_7_boss.throw_wait;
 				new_throw_wait = throw_wait + 1u;
@@ -1968,15 +1968,15 @@ uint16_t stage_7_boss_order_throw(uint16_t object, uint16_t helper_number)
 {
 	uint32_t slot_found = 0;
 	uint16_t helper = 0, ignored16 = 0, ignored16_2 = 0, ignored16_3 = 0;
-	uint16_t stack = 0;
+	uint16_t kept_object = 0;
 	uint8_t state = 0, count_before = 0;
 
-	stack = object;
+	kept_object = object;
 	helper = mem_read16(object + (uint8_t)(((uint32_t)(helper_number >> 8) << 1) + 0x33u));
 	state = OBJECT(helper)->state;
 	if (state != 0u)
 	{
-		object = stack;
+		object = kept_object;
 		return object;
 	}
 	leftover_y = stage_7_boss_order_throw_child_ADDRESS;
@@ -1984,11 +1984,11 @@ uint16_t stage_7_boss_order_throw(uint16_t object, uint16_t helper_number)
 	if (slot_found)
 	{
 		OBJECT(helper)->state = 7u;
-		object = stack;
+		object = kept_object;
 		count_before = (uint8_t)OBJECT(object)->parent;
 		OBJECT(object)->parent = (OBJECT(object)->parent & 0xFF00u) | (count_before + 1u & 0xFFu);
 	}
-	object = stack;
+	object = kept_object;
 	return object;
 }
 

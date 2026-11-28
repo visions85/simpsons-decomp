@@ -36,9 +36,8 @@ The Japanese program is a later build of the same source, tidied:
   `erase_text` no longer has the big digit's and the BCD byte's lines after it (`print_big_digit`,
   `print_bcd_digits`); `enemy_knocked_forward_start` and `enemy_knocked_back_start` are short, their lines in
   routines of the far knock's (`enemy_knocked_far_forward_launch`, `..._back_launch`).
-- **Other instructions for the same thing**: `burns_robot_slow_down` (four `ASRW` for its shifts by hand);
-  `ask_sound_cpu_check` (its count in Y, not X); `read_controls` (B, not A); `game_start_run_portraits` (its count
-  in direct page F1, not on the stack); `player_join`, `player_continue_countdown`, `continue_screen` (`CLRD; STD`
+- **Other instructions for the same thing**: `ask_sound_cpu_check` (its count in Y, not X); `read_controls` (B,
+  not A); `game_start_run_portraits` (its count in direct page F1, not on the stack); `player_join`, `player_continue_countdown`, `continue_screen` (`CLRD; STD`
   for `CLRW`) and `irq_handler` (`LDD; ADDD #1; STD` for `INCW`); `knight_get_up` (the same stores in another
   order); `player_jump_attack` (its test of field 4E after the first lines, not before).
 - **The watchdog read at other lines**: `boot`, `test_ram_words`, `test_ram_bytes`, `test_sum_tile_rom`,
@@ -177,6 +176,13 @@ The Japanese program is a later build of the same source, tidied:
   back at the edge (79 past the scroll); `burns_robot_take_hit`: turns toward its target and may back off;
   `burns_robot_stop`: no longer clears the z speed; `burns_robot_lob_due`: a fixed 0480 for a table's value by
   `rank`; `burns_robot_part_attack_hold`: bit 0 for bit 1.
+- `burns_robot_slow_down` is four `ASRWA` (opcode BD: the word in memory shifted right by the count in A's low
+  four bits) where the World routine halves each speed twice in D. It no longer makes a quarter of the speeds:
+  what it makes is by the A its caller left. At step 0 of the lunge, of the held part's attack and of the bombs
+  (`burns_robot_slow_down_step`, A twice the step) nothing is shifted and the robot keeps its speed;
+  `burns_robot_lob_aim` comes with 2 in A, each speed shifted twice by 2 (a 16th); `burns_robot_start_breaking`
+  with the 6E of its sound, 14 places twice (0, or -1 for a speed below 0). The `stage8` script runs the routine
+  from all three, and the C is the reference there frame for frame.
 - `bear_walk` (3000 to 8000), `bear_knocked_down` (0F, 0C, 14 to 11, 0D, 15), `bear_knocked_away` (24 to 30,
   three times), `bear_attack_wait`, `football_player_start_tackle` (a call less each), `football_player_run`
   (0C to 08), `stage_8_boss_run_around` (a shift less), `dreamland_boss_first_form_hit_start` (7 to 3),

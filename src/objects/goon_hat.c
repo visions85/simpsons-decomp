@@ -122,57 +122,57 @@ void goon_hat_done(void)
 
 /* (No table of the bank has it here: the hat does not come back.) After 32 frames turns the hat back
    towards its thrower. */
-void goon_hat_turn_back(uint16_t x)
+void goon_hat_turn_back(uint16_t object)
 {
 	uint8_t left_before = 0, t1 = 0, count_before = 0;
 	uint16_t t2 = 0;
 
-	left_before = mem_read8(x + 0x3Bu);
-	mem_write8(x + 0x3Bu, left_before - 1u);
+	left_before = mem_read8(object + 0x3Bu);
+	mem_write8(object + 0x3Bu, left_before - 1u);
 	if (left_before != 1u)
 		return;
-	mem_write8(x + 0x3Bu, 0x20u);
-	t1 = mem_read8(x + 0x31u);
+	mem_write8(object + 0x3Bu, 0x20u);
+	t1 = mem_read8(object + 0x31u);
 	if (t1 == 0u)
 	{
-		mem_write8(x + 2u, 3u);
+		mem_write8(object + 2u, 3u);
 		return;
 	}
-	t2 = mem_read16(x + 0xFu);
-	mem_write16(x + 0xFu, 0u - t2);
-	count_before = mem_read8(x + 2u);
-	mem_write8(x + 2u, count_before + 1u);
-	face_movement(x);
+	t2 = mem_read16(object + 0xFu);
+	mem_write16(object + 0xFu, 0u - t2);
+	count_before = mem_read8(object + 2u);
+	mem_write8(object + 2u, count_before + 1u);
+	face_movement(object);
 }
 
 /* (No table of the bank has it here.) Flies back; when its time runs out it goes away unless its thrower
    still throws. */
-void goon_hat_return(uint16_t x)
+void goon_hat_return(uint16_t object)
 {
 	uint16_t thrower = 0;
 	uint8_t t1 = 0, left_before = 0, state = 0, count_before = 0;
 	uint16_t t2 = 0;
 
-	t1 = mem_read8(x + 0x31u);
+	t1 = mem_read8(object + 0x31u);
 	if (t1 == 0u)
 	{
-		mem_write8(x + 2u, 3u);
+		mem_write8(object + 2u, 3u);
 		return;
 	}
-	left_before = mem_read8(x + 0x3Bu);
-	mem_write8(x + 0x3Bu, left_before - 1u);
+	left_before = mem_read8(object + 0x3Bu);
+	mem_write8(object + 0x3Bu, left_before - 1u);
 	if (left_before != 1u)
 		return;
-	t2 = mem_read16(x + 0x40u);
+	t2 = mem_read16(object + 0x40u);
 	thrower = t2;
 	state = OBJECT(thrower)->state;
 	if (state != 4u)
 	{
-		mem_write8(x, 0u);
+		mem_write8(object, 0u);
 		return;
 	}
-	count_before = mem_read8(x + 2u);
-	mem_write8(x + 2u, count_before + 1u);
+	count_before = mem_read8(object + 2u);
+	mem_write8(object + 2u, count_before + 1u);
 }
 
 /* Ends the hat's flight once its thrower is back at its throwing step. */

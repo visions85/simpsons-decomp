@@ -613,9 +613,9 @@ void player_join(uint16_t seat)
 	uint32_t in_high_scores = 0;
 	uint8_t a = 0, b = 0, character = 0, seat_character = 0;
 	uint16_t counters = 0, d = 0, player = 0;
-	uint8_t stack = 0, stack_2 = 0, stack_3 = 0;
+	uint8_t seat_low = 0, seat_high = 0, rank_kept = 0;
 	uint8_t initial_3 = 0, tries_before = 0;
-	uint16_t play_status = 0, seat_pressed = 0, state = 0, seat_pressed_2 = 0, credits_before = 0, credits_left = 0, countdown = 0, state_2 = 0, score = 0, last_score = 0, score_2 = 0, t1 = 0, character_2 = 0, initial = 0, character_address = 0, character_and_bit = 0, cursor_address = 0, t2 = 0, play_status_address = 0, state_address = 0;
+	uint16_t play_status = 0, seat_pressed = 0, state = 0, seat_pressed_2 = 0, credits_before = 0, credits_left = 0, countdown = 0, state_2 = 0, score = 0, last_score = 0, score_2 = 0, last_score_again = 0, character_2 = 0, initial = 0, character_address = 0, character_and_bit = 0, cursor_address = 0, counters_address = 0, play_status_address = 0, state_address = 0;
 
 	play_status = SEAT(seat)->play_status;
 	mem_write8(play_status, 0u);
@@ -651,15 +651,15 @@ void player_join(uint16_t seat)
 		new_high_score_points = last_score;
 		score_2 = SEAT(seat)->score;
 		mem_write16(score_2, 0u);
-		t1 = new_high_score_points;
-		d = t1;
+		last_score_again = new_high_score_points;
+		d = last_score_again;
 		high_score_rank(&d, &in_high_scores);
 		a = (uint8_t)(d >> 8);
 		if (in_high_scores)
 		{
-			stack_2 = seat >> 8;
-			stack = (uint8_t)seat;
-			stack_3 = a;
+			seat_high = seat >> 8;
+			seat_low = (uint8_t)seat;
+			rank_kept = a;
 			character_2 = SEAT(seat)->character;
 			seat_character = mem_read8(character_2);
 			new_high_score_player = seat_character;
@@ -669,18 +669,18 @@ void player_join(uint16_t seat)
 			new_high_score = ((uint32_t)(initial >> 8) << 8) | b;
 			initial_3 = PLAYER(player)->initial_3;
 			new_high_score_initial_3 = initial_3;
-			seat = ((uint32_t)stack_2 << 8) | stack;
-			d = ((uint32_t)stack_3 << 8) | b;
+			seat = ((uint32_t)seat_high << 8) | seat_low;
+			d = ((uint32_t)rank_kept << 8) | b;
 			insert_high_score(d);
 		}
 	}
 	character_address = mem_read16(seat + 0x25u);
 	character = mem_read8(character_address);
-	stack = character;
+	seat_low = character;
 	d = (d & 0xFFu) | ((uint32_t)character << 8);
 	d = character_bit(d);
 	b = (uint8_t)d;
-	new_high_score = ((uint32_t)stack << 8) | b;
+	new_high_score = ((uint32_t)seat_low << 8) | b;
 	new_high_score_initial_3 = 4u;
 	do
 	{
@@ -701,8 +701,8 @@ void player_join(uint16_t seat)
 	cursor_address = mem_read16(seat + 0x1Du);
 	mem_write8(cursor_address, character_and_bit >> 8);
 	characters_taken = b;
-	t2 = mem_read16(seat + 7u);
-	counters = t2;
+	counters_address = mem_read16(seat + 7u);
+	counters = counters_address;
 	mem_write8(counters, 5u);
 	mem_write8(counters + 1u, 0u);
 	play_status_address = mem_read16(seat + 0x19u);
@@ -1079,7 +1079,7 @@ void award_enemy_points(void)
 {
 	uint8_t hitter_seat = 0, points_code = 0, points_number = 0;
 	uint16_t job = 0, object = 0, seats = 0;
-	uint8_t points = 0, t1 = 0, objects_before = 0;
+	uint8_t points = 0, hitter_seat_read = 0, objects_before = 0;
 
 	if (in_attract != 0u)
 		return;
@@ -1094,9 +1094,9 @@ void award_enemy_points(void)
 		{
 			enemy_points = points_code;
 			points_number = points_code & 0xFu;
-			t1 = character_seats(((((enemy_points & 0x30u) >> 1) >> 1) >> 1) >> 1);
-			hitter_seat = t1;
-			if ((int8_t)t1 >= 0)
+			hitter_seat_read = character_seats(((((enemy_points & 0x30u) >> 1) >> 1) >> 1) >> 1);
+			hitter_seat = hitter_seat_read;
+			if ((int8_t)hitter_seat_read >= 0)
 			{
 				job = ((uint32_t)(uint8_t)(hitter_seat + 3u) << 8) | points_number;
 				queue_job(job);

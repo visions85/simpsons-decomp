@@ -377,9 +377,9 @@ void unused_eeprom_send_ones(void)
 /* Reads the watchdog's port, then eeprom_delay. */
 void eeprom_delay_watchdog(void)
 {
-	uint8_t t1 = 0;
+	uint8_t watchdog_read = 0;
 
-	t1 = io_read8(watchdog_port);
+	watchdog_read = io_read8(watchdog_port);
 	eeprom_delay();
 }
 

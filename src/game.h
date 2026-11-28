@@ -22,7 +22,7 @@
 extern uint16_t leftover_y;
 
 /* attract/demo.c: the attract's demo: the recorded inputs played through the game */
-void attract_demo(uint16_t u, uint8_t d);
+void attract_demo(uint16_t u);
 void demo_start(void);
 void demo_play(uint16_t palette_job);
 
@@ -38,35 +38,35 @@ void high_scores_print_entries(uint16_t entry, uint16_t first_place);
 uint16_t print_sprite_letter(uint16_t sprite, uint16_t letter_and_colour);
 void unused_print_sprite_code(uint16_t sprite_codes, uint16_t sprite);
 uint16_t put_sprite(uint16_t sprite, uint16_t colour);
-void attract_high_scores(uint16_t u, uint8_t d);
+void attract_high_scores(uint16_t u);
 void high_scores_start(uint16_t palette_job);
 void high_scores_draw_background(void);
 void high_scores_show(uint16_t palette_job);
 void high_scores_close(uint16_t palette_job);
 
 /* attract/intro.c: the attract's opening and the family's profiles */
-void attract_opening(uint16_t u, uint16_t d);
+void attract_opening(uint16_t u);
 void attract_opening_start(uint16_t palette_job);
 void attract_opening_zoom(void);
-void attract_opening_end(uint16_t u, uint16_t d);
+void attract_opening_end(uint16_t u);
 void attract_opening_end_start(void);
 void attract_opening_end_scroll(void);
 void attract_opening_end_wait(void);
-void attract_bart(uint16_t u, uint16_t d);
+void attract_bart(uint16_t u);
 void attract_bart_scene_start(void);
 void attract_bart_scene_move(void);
 void attract_bart_scene_wait(void);
 void attract_bart_profile_start(void);
 void attract_bart_profile_type(void);
 void attract_bart_profile_end(uint16_t palette_job);
-void attract_homer(uint16_t u, uint16_t d);
+void attract_homer(uint16_t u);
 void attract_homer_scene_start(void);
 void attract_homer_scene_wait(void);
 void attract_homer_scene_end(void);
 void attract_homer_profile_start(void);
 void attract_homer_profile_type(void);
 void attract_homer_profile_end(void);
-void attract_lisa(uint16_t u, uint16_t d);
+void attract_lisa(uint16_t u);
 void attract_lisa_scene_start(void);
 void attract_lisa_scene_walk(void);
 void attract_lisa_scene_play(void);
@@ -74,7 +74,7 @@ void attract_lisa_profile_start(void);
 void attract_lisa_profile_type(void);
 void attract_lisa_profile_end(uint16_t palette_job);
 void attract_lisa_scene_animate(void);
-void attract_marge(uint16_t u, uint16_t d);
+void attract_marge(uint16_t u);
 void attract_marge_scene_start(void);
 void attract_marge_scene_wait(void);
 void attract_marge_scene_pose(void);
@@ -84,13 +84,13 @@ void attract_marge_profile_start(uint16_t action_step);
 void attract_marge_profile_type(void);
 void attract_marge_profile_end(void);
 uint16_t attract_marge_scene_wrap(void);
-void attract_leap(uint16_t u, uint16_t d);
+void attract_leap(uint16_t u);
 void attract_leap_start(void);
 void attract_leap_rise(void);
 void attract_leap_fall(void);
 void attract_leap_land(void);
 void attract_leap_end(void);
-void attract_last_screen(uint16_t u, uint16_t d);
+void attract_last_screen(uint16_t u);
 void attract_last_screen_start(uint16_t palette_job);
 void attract_last_screen_wait(uint16_t palette_job);
 uint16_t attract_profile_place(uint16_t object, uint16_t picture);
@@ -109,12 +109,12 @@ void attract_reset_layers(void);
 
 /* attract/sequence.c: the attract mode: its scenes until a credit starts the game */
 void attract(uint16_t second_seat_port_place);
-void attract_opening_scene(uint16_t u, uint8_t d);
+void attract_opening_scene(uint16_t u);
 void attract_clear_screen(void);
 void attract_wait_clear(void);
-void attract_opening_run(uint16_t u, uint16_t d);
+void attract_opening_run(uint16_t u);
 void attract_next_scene(void);
-void attract_title(uint16_t u, uint8_t d);
+void attract_title(uint16_t u);
 void attract_title_clear(void);
 void attract_title_wait(uint16_t palette_job);
 void attract_title_draw(uint16_t palette_job);
@@ -123,14 +123,14 @@ void attract_title_draw(uint16_t palette_job);
 void title_show_notices(void);
 void title_end(void);
 void title_scroll_layers(void);
-void attract_coin_title(uint16_t u, uint8_t d);
+void attract_coin_title(uint16_t u);
 void coin_title_clear(void);
 void coin_title_start(void);
 void coin_title_draw(void);
 void coin_title_blink(void);
 
 /* attract/warning.c: the attract's export warning (skipped in this set) */
-void attract_warning(uint16_t u, uint8_t d);
+void attract_warning(uint16_t u);
 void warning_start(uint16_t palette_job);
 void warning_first_page(void);
 void warning_second_page(void);
@@ -2264,8 +2264,8 @@ void goon_hat_burst(uint16_t object);
 void goon_hat_floor_priority(uint16_t object);
 uint16_t goon_hat_throw_start(uint16_t object);
 void goon_hat_done(void);
-void goon_hat_turn_back(uint16_t x);
-void goon_hat_return(uint16_t x);
+void goon_hat_turn_back(uint16_t object);
+void goon_hat_return(uint16_t object);
 uint16_t goon_hat_check_thrower(uint16_t object, uint16_t thrower);
 
 /* objects/goon_lift.c: stage 7's lift that brings goons down (5280 types 39 and 3A) */

@@ -105,7 +105,7 @@ uint32_t bonus_results_start(void)
 	uint16_t d = 0, object = 0;
 	uint8_t kept_a = 0;
 	uint8_t old_boxes_placed = 0;
-	uint16_t t1 = 0;
+	uint16_t box_tiles = 0;
 
 	io_write8(bonus_results_state, 1u);
 	io_write8(results_last_result, 0xFFu);
@@ -118,8 +118,8 @@ uint32_t bonus_results_start(void)
 		d = bonus_place_times(d);
 		a = (uint8_t)(d >> 8);
 		b = (uint8_t)d;
-		t1 = (((uint32_t)a << 8) | b) + 0x2310u;
-		OBJECT(object)->parent = t1;
+		box_tiles = (((uint32_t)a << 8) | b) + 0x2310u;
+		OBJECT(object)->parent = box_tiles;
 		OBJECT(object)->enemy_class = -1;
 		OBJECT(object)->parameter = 0u;
 		OBJECT(object)->blocked = 0u;
@@ -266,9 +266,9 @@ uint32_t bonus_results_count_points(void)
 {
 	uint32_t zero = 0, negative = 0, overflow = 0, results_done = 0;
 	uint8_t a = 0, b = 0, players_done = 0, points_shown = 0;
-	uint16_t box = 0, box_x = 0, command = 0, d = 0, number = 0, object = 0, points = 0, x = 0, y = 0;
+	uint16_t box = 0, box_x = 0, command = 0, counted_box = 0, d = 0, number = 0, points = 0, x = 0, y = 0;
 	uint8_t box_number = 0, seconds_shifted = 0;
-	uint8_t results_frames_left = 0, points_shown_2 = 0, target_dy = 0, target_dy_2 = 0, look = 0, per_kind = 0, box_look = 0;
+	uint8_t results_frames_left = 0, points_shown_2 = 0, target_dy = 0, target_dy_2 = 0, look = 0, place = 0, box_look = 0;
 	uint16_t time_place = 0;
 
 	results_frames_left = io_read8(bonus_results_timer);
@@ -331,13 +331,13 @@ uint32_t bonus_results_count_points(void)
 		return results_done;
 	}
 	a = 0u;
-	object = OBJECT_ADDRESS(14);
+	counted_box = OBJECT_ADDRESS(14);
 	do
 	{
-		per_kind = OBJECT(object)->per_kind_45;
-		if (per_kind == 1u && bonus_seconds != 0u)
+		place = OBJECT(counted_box)->bonus_results.place;
+		if (place == 1u && bonus_seconds != 0u)
 		{
-			box_look = (uint8_t)OBJECT(object)->target_dy;
+			box_look = OBJECT(counted_box)->bonus_results.look;
 			if (box_look == 3u)
 			{
 				box_number = a;
@@ -348,7 +348,7 @@ uint32_t bonus_results_count_points(void)
 				box_x = 0x78u + (((uint32_t)a << 8) | b);
 				box_tiles_place = 0x2640u;
 				y = bonus_results_read_places_table_ADDRESS;
-				bonus_results_draw_box(box_x, y, object);
+				bonus_results_draw_box(box_x, y, counted_box);
 				d = ((uint32_t)box_number << 8) | 9u;
 				d = bonus_place_times(d);
 				a = (uint8_t)(d >> 8);
@@ -361,11 +361,11 @@ uint32_t bonus_results_count_points(void)
 				b = (((bonus_frames >> 1) >> 1) >> 1) >> 1;
 				mem_write8(time_place + 1u, b);
 				d = b | seconds_shifted;
-				bonus_add_score(object, d);
+				bonus_add_score(counted_box, d);
 				a = box_number;
 			}
 		}
-		object += 0xC0u;
+		counted_box += 0xC0u;
 		a++;
 	} while (a != 4u);
 	io_write16(bonus_results_state, 0u);
@@ -388,7 +388,7 @@ void bonus_results_place_next(uint16_t sign_kind)
 {
 	uint8_t a = 0, b = 0, box_number = 0, look = 0, place = 0, placed = 0, players_left = 0, result = 0;
 	uint16_t box = 0, box_text = 0, box_x = 0, d = 0, kind = 0, object = 0, y = 0;
-	uint8_t box_number_2 = 0, stack = 0, stack_10003 = 0, stack_10004 = 0;
+	uint8_t box_number_2 = 0, look_kept = 0, box_x_high = 0, box_x_low = 0;
 	uint8_t type = 0, placed_before = 0, players_left_before = 0, look_2 = 0, result_to_place = 0, current_place = 0, old_boxes_placed = 0, boxes_placed = 0, old_place = 0;
 	uint16_t box_x_sum = 0;
 	uint32_t kind_halfword = 0;
@@ -427,7 +427,7 @@ void bonus_results_place_next(uint16_t sign_kind)
 		result_to_place = io_read8(results_last_result);
 		if ((uint8_t)OBJECT(box - 0x540u)->type == result_to_place)
 		{
-			stack = look;
+			look_kept = look;
 			d = (d & 0xFFu) | ((uint32_t)box_number_2 << 8);
 			d = bonus_place_x(d);
 			a = (uint8_t)(d >> 8);
@@ -437,9 +437,9 @@ void bonus_results_place_next(uint16_t sign_kind)
 			b = (uint8_t)box_x_sum;
 			OBJECT(box)->x = ((uint32_t)a << 8) | b;
 			OBJECT(box + 0x60u)->x = ((uint32_t)a << 8) | b;
-			stack_10003 = a;
-			stack_10004 = b;
-			box_x = ((uint32_t)stack_10003 << 8) | stack_10004;
+			box_x_high = a;
+			box_x_low = b;
+			box_x = ((uint32_t)box_x_high << 8) | box_x_low;
 			OBJECT(box)->flags = 0x80u;
 			OBJECT(box + 0x60u)->flags = 0x80u;
 			OBJECT(box)->y = 0x60u;
@@ -456,7 +456,7 @@ void bonus_results_place_next(uint16_t sign_kind)
 			OBJECT(box)->blocked = 0xAu;
 			current_place = io_read8(results_place);
 			place = current_place;
-			if (stack == 3u)
+			if (look_kept == 3u)
 			{
 				box_text = bonus_result_player_text_ADDRESS;
 				if ((uint8_t)OBJECT(box - 0x540u)->type == 0u)
@@ -497,7 +497,7 @@ void bonus_show_player_portraits(void)
 {
 	uint8_t box_number = 0, look = 0, old_look = 0, players_bits = 0, portraits_left = 0, seat_place = 0;
 	uint16_t kind = 0, look_and_place = 0, object = 0, places = 0, portrait = 0;
-	uint8_t players_bits_kept = 0, portraits_left_kept = 0, stack = 0, stack_A = 0, stack_B = 0, stack_C = 0;
+	uint8_t players_bits_kept = 0, portraits_left_kept = 0, portrait_low = 0, portrait_high = 0, box_low = 0, box_high = 0;
 	uint8_t current_look = 0, look_before = 0, portrait_kind = 0, portrait_step_before = 0, results_state = 0, seat_place_read = 0, seat_place_again = 0, portraits_left_before = 0;
 	uint16_t box_offset = 0, box_object = 0;
 
@@ -537,19 +537,19 @@ void bonus_show_player_portraits(void)
 						seat_place = seat_place_read;
 						if ((int8_t)seat_place_read >= 0)
 						{
-							stack_A = portrait >> 8;
-							stack = (uint8_t)portrait;
+							portrait_high = portrait >> 8;
+							portrait_low = (uint8_t)portrait;
 							box_number = io_read8(players_stop_request + (int8_t)(seat_place + 1u));
 							box_offset = box_number * 0xC0u;
 							box_object = box_offset + OBJECT_ADDRESS(14);
-							stack_B = box_object;
-							stack_C = box_object >> 8;
-							object = ((uint32_t)stack_C << 8) | stack_B;
+							box_low = box_object;
+							box_high = box_object >> 8;
+							object = ((uint32_t)box_high << 8) | box_low;
 							kind = 0xEC2u;
 							seat_place_again = mem_read8(places + 0x31F3u);
 							look_and_place = 0x100u | (uint8_t)(seat_place_again + 1u);
 							bonus_show_portrait(kind, object, look_and_place);
-							portrait = ((uint32_t)stack_A << 8) | stack;
+							portrait = ((uint32_t)portrait_high << 8) | portrait_low;
 						}
 					}
 				}
@@ -560,9 +560,9 @@ void bonus_show_player_portraits(void)
 			if ((players_bits_kept & 1u) != 0u)
 			{
 				mem_write8(portrait + 2u, 0xFFu);
-				stack = portrait_animation;
-				stack_A = mem_read8(places) + 9u;
-				kind = ((uint32_t)stack_A << 8) | stack;
+				portrait_low = portrait_animation;
+				portrait_high = mem_read8(places) + 9u;
+				kind = ((uint32_t)portrait_high << 8) | portrait_low;
 				look = 3u;
 			}
 			else
@@ -811,7 +811,7 @@ void bonus_results_draw_box(uint16_t box_x, uint16_t y, uint16_t box)
 	uint8_t colour_or_rows = 0, first_tile_high = 0, first_tile_low = 0;
 	uint16_t box_start = 0;
 	uint8_t look = 0, tile_rows_before = 0, colour_rows_before = 0;
-	uint16_t subtracted_scroll = 0, screen_x = 0, tile_column = 0, t1 = 0, t2 = 0;
+	uint16_t subtracted_scroll = 0, screen_x = 0, tile_column = 0, tile_place = 0, rows_place = 0;
 
 	colour = 0xB2u;
 	look = OBJECT(box)->bonus_results.look;
@@ -822,14 +822,14 @@ void bonus_results_draw_box(uint16_t box_x, uint16_t y, uint16_t box)
 	subtracted_scroll = io_read16(0xA0u);
 	screen_x = box_start - subtracted_scroll;
 	tile_column = screen_x >> 3;
-	t1 = tile_column + box_tiles_place;
-	first_tile_high = t1 >> 8;
-	first_tile_low = t1;
+	tile_place = tile_column + box_tiles_place;
+	first_tile_high = tile_place >> 8;
+	first_tile_low = tile_place;
 	tiles = ((uint32_t)first_tile_high << 8) | first_tile_low;
 	colour = colour_or_rows;
-	t2 = y;
-	box_tiles = t2 + 1u;
-	rows = mem_read8(t2);
+	rows_place = y;
+	box_tiles = rows_place + 1u;
+	rows = mem_read8(rows_place);
 	if ((uint8_t)OBJECT(box - 0x540u)->type == 0u)
 		rows = 4u;
 	colour_or_rows = rows;
@@ -875,7 +875,7 @@ void bonus_add_score(uint16_t object, uint16_t points)
 	uint16_t score_place = 0;
 	uint8_t points_low = 0, points_high = 0, box_low = 0, box_high = 0;
 	uint8_t low_sum = 0, low_digits = 0, high_sum = 0;
-	uint16_t box_offset = 0, seat_offset = 0, score_before = 0, t1 = 0, t2 = 0;
+	uint16_t box_offset = 0, seat_offset = 0, score_before = 0, swapped_score = 0, low_result = 0;
 
 	points_low = (uint8_t)points;
 	points_high = points >> 8;
@@ -892,9 +892,9 @@ void bonus_add_score(uint16_t object, uint16_t points)
 	score_place = seat_1_score_ADDRESS + seat_offset;
 	score_before = mem_read16(score_place);
 	a = (uint8_t)(score_before >> 8);
-	t1 = ((uint32_t)a << 8) | (uint8_t)score_before;
+	swapped_score = ((uint32_t)a << 8) | (uint8_t)score_before;
 	score_high = a;
-	a = (uint8_t)t1;
+	a = (uint8_t)swapped_score;
 	low_sum = a + points_low;
 	half_carry = ((a ^ points_low ^ low_sum) >> 4) & 1u;
 	carry = (uint8_t)(a + points_low) < a;
@@ -902,10 +902,10 @@ void bonus_add_score(uint16_t object, uint16_t points)
 	low_digits = konami_daa(a, half_carry, carry);
 	carry = konami_daa_carry(a, half_carry, carry);
 	a = low_digits;
-	t2 = a | 0x1000u;
+	low_result = a | 0x1000u;
 	a = score_high;
 	high_sum = a + points_high + carry;
 	half_carry = ((a ^ points_high ^ high_sum) >> 4) & 1u;
 	carry = konami_carry_add8(a, points_high, carry);
-	mem_write16(score_place, (konami_daa(high_sum, half_carry, carry) << 8) | (uint8_t)t2);
+	mem_write16(score_place, (konami_daa(high_sum, half_carry, carry) << 8) | (uint8_t)low_result);
 }

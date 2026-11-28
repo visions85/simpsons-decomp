@@ -112,6 +112,30 @@ index 6916cda..9469843 100644
          after = self.table_after(base)
          if after is None:
              return None
+diff --git a/konami_cpu/analysis.py b/konami_cpu/analysis.py
+index 1943e9e..4349e8b 100644
+--- a/konami_cpu/analysis.py
++++ b/konami_cpu/analysis.py
+@@ -81,6 +81,9 @@ VECTOR_AREA = 0xFFF0            # the vectors are no code: an erased one (FFFF,
+ RESET_BANK = getattr(game_profile, "RESET_BANK", 0)            # the bank the board's reset selects
+ BANK_SHADOW = getattr(game_profile, "BANK_SHADOW", None)        # the direct page byte the program keeps its bank in
+ UNUSED_ENTRIES = frozenset(getattr(game_profile, "TABLE_UNUSED_ENTRIES", (0x0000, 0xFFFF)))
++# places no table of code reaches back over, where the bytes before one are no code and still read as an entry (what an
++# earlier link left in a bank's free bytes: its last word can be a code address of the bank)
++NO_ENTRIES_BEHIND = frozenset(getattr(game_profile, "NO_TABLE_ENTRIES_BEHIND", ()))
+ TRIAL_INSTRUCTIONS = 12         # a trial decode: this many valid instructions, or fewer up to a jump or return
+ MAX_TABLE = 256
+ # the values a register can hold where a block starts before it is no longer followed: few, as a loop that moves a
+@@ -193,7 +196,8 @@ class Analysis:
+         # without tables starts, and at an entry that starts an instruction inside such code
+         self.code_starts = set()
+         self.bad_entries = set()
+-        self.code_behind = set()    # code's bytes, operands too, that a table read backwards stops at
++        # code's bytes, operands too, that a table read backwards stops at (and the profile's NO_TABLE_ENTRIES_BEHIND)
++        self.code_behind = set(NO_ENTRIES_BEHIND)
+         self.decoded = {}           # {(bank, cpu): Instruction}: what a decode gives does not change from walk to walk
+         self.table_starts = set()   # where tables of code start, as any walk found them: no place named as data there
+                                     # stops another table (tables overlap)
 diff --git a/konami_cpu/decompile.py b/konami_cpu/decompile.py
 index 19d13a8..83c790d 100644
 --- a/konami_cpu/decompile.py

@@ -331,15 +331,15 @@ void hurry_up_after_hit(uint16_t object)
 void hurry_up_check_scroll(uint16_t object)
 {
 	uint16_t scroll_x = 0;
-	uint8_t t1 = 0;
+	uint8_t enemies_entered_now = 0;
 	uint16_t scroll_x_2 = 0;
 
 	scroll_x = camera_x;
 	scroll_x_2 = OBJECT(object)->hurry_up.scroll_x;
 	if (scroll_x == scroll_x_2)
 	{
-		t1 = io_read8(enemies_entered);
-		if (t1 == 0u)
+		enemies_entered_now = io_read8(enemies_entered);
+		if (enemies_entered_now == 0u)
 		{
 			OBJECT(object)->hurry_up.scroll_x = scroll_x;
 			return;

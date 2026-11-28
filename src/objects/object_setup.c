@@ -71,13 +71,13 @@ uint32_t cap_fall_and_land(uint16_t object, uint16_t z_speed)
 {
 	uint32_t landed = 0;
 	uint8_t animation_flags = 0;
-	uint16_t floor_z = 0, t1 = 0, z = 0, floor_z_2 = 0;
+	uint16_t floor_z = 0, landing_limit = 0, z = 0, floor_z_2 = 0;
 
 	if (z_speed >> 8 < 0xF8u)
 		OBJECT(object)->z_speed = (OBJECT(object)->z_speed & 0xFFu) | 0xF800u;
 	floor_z = OBJECT(object)->floor_z;
-	t1 = floor_z + 7u;
-	land_at_height = t1;
+	landing_limit = floor_z + 7u;
+	land_at_height = landing_limit;
 	z = OBJECT(object)->z;
 	if (land_at_height < z)
 	{
