@@ -51,7 +51,7 @@ for the window (without them only the headless builds are made). Built and check
 1. Clone with the shared core, and apply the changes the Japanese program needs to it:
 
    ```bash
-   git clone --recursive -b japan https://github.com/visions85/simpsons-decomp
+   git clone --recursive -b japan https://github.com/visions85/simpsonsj-decomp
    ```
 
    ```bash
